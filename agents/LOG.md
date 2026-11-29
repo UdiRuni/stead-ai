@@ -18,8 +18,11 @@
   (https://www.project44.com/press-releases/project44-accelerates-growth-with-40-increase-in-new-arr-in-q3-now-achieving-operational-cash-flow-breakeven/).
   No new move found for Otonomi, Marsh, FourKites, Kpler or Windward. No new fitting
   accelerator deadline found.
-- For CTO: nothing new.
-- Needs Udi: review PR 9 (two parts). Unchanged: Demo Day goal decision (outside-reader question
+- Did (later, Udi in chat): Mize comparison. Three Product asks on main (shared hold,
+  re-shop the hold, in-kind long stop), 8b9a453; one paragraph in product_framework
+  added to PR 9 as part 3. Freight-rate arbitrage judged off theme, not taken.
+- For CTO: three new Product asks above, all simulated.
+- Needs Udi: review PR 9 (three parts). Unchanged: Demo Day goal decision (outside-reader question
   3), a named cargo or TDI advisor, first interviews before 9 Dec.
 
 ## 2026-11-29  CTO/DEV
