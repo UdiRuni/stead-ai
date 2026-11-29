@@ -137,6 +137,11 @@ Unlike that case, our return leg is not risk free, which is why the long stop ex
 Not built; the fee level and hold length are open, and whether distributors accept a
 hold is a question for interviews. The POC is asked to show how many swaps a hold
 saves at short warning (`poc/BACKLOG.md`, Product asks).
+Two further directions from the same comparison, also not built and both for
+co-design with underwriters and claims teams: a shared hold, where plants waiting for
+the same grade at the same port on different vessels share one hold sized to expected
+need; and settling the long stop in kind, by buying the same stock for the lender
+when that costs less than a cash claim. The POC is asked to simulate both.
 
 Later: C, and the mitigation route above the deductible (pain point 1).
 
