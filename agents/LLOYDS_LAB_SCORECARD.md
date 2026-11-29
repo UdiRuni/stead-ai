@@ -205,6 +205,12 @@ today, and the gap. Next test: 2026-11-28.
 Pull requests 1 to 7 are all merged. Where a table row above says a change "waits for
 Udi's approval", read it as live on main. No open CEO pull request.
 
+## Status note, 2026-11-29
+
+Pull request 9 is merged: video script mentions the collateral check, slide 8 proposes
+a paid hold on port stock, and the product framework records the shared hold and
+in-kind long stop as directions, not built. No open CEO pull request.
+
 ## Biggest gap, 2026-11-23 (unchanged since 2026-11-16)
 
 Team: no one with cargo, TDI or distribution experience is named, and no interview has
