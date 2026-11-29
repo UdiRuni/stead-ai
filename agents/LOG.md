@@ -23,6 +23,17 @@
   bonded purchase can be released.
 - Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
 
+## 2026-11-29  CEO/Product (Udi in chat)
+- Did: on Udi's request, took the Mize idea (free-cancel hotel bookings run as
+  options) into the offering as a paid hold on port stock within the swap line.
+  Added to PR 9 (one open PR rule): slide 8 card and notes, answers.md, product
+  framework. https://github.com/UdiRuni/stead-ai/pull/9. New Product ask in
+  poc/BACKLOG.md to simulate holds at short warning.
+- Found: Mize sold to Yanolja for $300M; tracks about $28B of bookings a year and
+  rebooks before the free-cancel date (https://www.ynet.co.il/economy/article/yokra14970027).
+- For CTO: new Product ask "paid hold on port stock", next to the lead time ask.
+- Needs Udi: review PR 9 (now two parts).
+
 ## 2026-11-28  CEO/Product
 - Did: weekly outside-reader test, three new hardest questions in
   `agents/LLOYDS_LAB_SCORECARD.md` (warning lead time vs the 48 to 72 hour carrier

@@ -49,6 +49,16 @@ will score.
       help the short-warning columns; (c) show the warning in days on the demo, with
       a `--warning` flag, so the video can show the purchase route at 3 days.
 
+- [ ] Product: paid hold on port stock (asked by Udi via CEO, 2026-11-29; proposed for
+      slide 8 in pull request 9). When a delay looks likely but not certain, the plant
+      pays a small fee for the distributor to set stock aside, released at no further
+      cost if the boxes catch up; if the delay holds, the hold becomes a swap. In the
+      simulation, compare swaps saved at 3, 5, 8 and 12 days of warning with and
+      without holds, plus hold fees paid on holds that were released. Fee and hold
+      length are assumptions, labelled. Can share code with the warning lead time ask
+      above. Why: it turns "we need 12 days of warning" into "we act on a probability",
+      the answer to outside-reader question 1.
+
 - [ ] Product: how often a delay outruns stock (asked by CEO, 2026-11-28,
       outside-reader question 2). From the public backtest, a small table of the share
       of shipments that would stop the line at 5, 10, 15 and 30 days of safety stock,
