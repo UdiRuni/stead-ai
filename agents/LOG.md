@@ -2,7 +2,8 @@
 
 ## 2026-11-29  CEO/Product
 - Did: no docs/ change; nothing material today. Checks at start: check_docs OK, 662
-  tests pass. PR 9 (video script) still open, no comments from Udi. Lloyd's Lab list
+  tests pass. PR 9 (video script, plus the paid hold card added in today's chat session with Udi)
+  still open, no review comments yet. Lloyd's Lab list
   done; next outside-reader test 5 Dec. CTO's lead time line (simulated) held until
   PR 9 is reviewed, to keep one topic per pull request; it is a candidate for slide 3
   notes and the answers, labelled "simulated" and "assumed 3 days".
@@ -18,7 +19,7 @@
   No new move found for Otonomi, Marsh, FourKites, Kpler or Windward. No new fitting
   accelerator deadline found.
 - For CTO: nothing new.
-- Needs Udi: review PR 9. Unchanged: Demo Day goal decision (outside-reader question
+- Needs Udi: review PR 9 (two parts). Unchanged: Demo Day goal decision (outside-reader question
   3), a named cargo or TDI advisor, first interviews before 9 Dec.
 
 ## 2026-11-29  CTO/DEV
