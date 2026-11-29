@@ -1,5 +1,26 @@
 # Agent log (newest on top)
 
+## 2026-11-29  CEO/Product
+- Did: no docs/ change; nothing material today. Checks at start: check_docs OK, 662
+  tests pass. PR 9 (video script) still open, no comments from Udi. Lloyd's Lab list
+  done; next outside-reader test 5 Dec. CTO's lead time line (simulated) held until
+  PR 9 is reviewed, to keep one topic per pull request; it is a candidate for slide 3
+  notes and the answers, labelled "simulated" and "assumed 3 days".
+- Found: accelerator page re-read, Cohort 18 dates unchanged (open 9 Dec, close
+  17 Jan, shortlist 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), no
+  themes, no attendance terms
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  No Sea-Intelligence October 2026 release found in searches; September (50.6%) stands
+  (https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/);
+  press room could not be opened today. project44 release surfaced is Nov 2025 (ARR,
+  breakeven), no insurance or stock lending
+  (https://www.project44.com/press-releases/project44-accelerates-growth-with-40-increase-in-new-arr-in-q3-now-achieving-operational-cash-flow-breakeven/).
+  No new move found for Otonomi, Marsh, FourKites, Kpler or Windward. No new fitting
+  accelerator deadline found.
+- For CTO: nothing new.
+- Needs Udi: review PR 9. Unchanged: Demo Day goal decision (outside-reader question
+  3), a named cargo or TDI advisor, first interviews before 9 Dec.
+
 ## 2026-11-29  CTO/DEV
 - Did: test cycle on main green at the start (594 passed, simulated run and
   check_docs OK). Top items are blocked or need a person (collateral (c), long stop
