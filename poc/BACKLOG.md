@@ -42,12 +42,12 @@ will score.
       spot series that may be stored in the repo, to replace the proxy; (d) show the
       price-move shares on the demo term sheet, beside the break-evens.
 
-- [ ] Product: warning lead time sensitivity (asked by CEO, 2026-11-28, outside-reader
-      question 1). In the public-data backtest, show the share of thin-stock delays
-      where a loan still binds, and where only the purchase route still works, at 3, 5,
-      8 and 12 days of warning. Simulated, labelled as such. Why: reviewers will set
-      our T-12 target against the 48 to 72 hour carrier lag on slide 2 and ask what
-      still works with less notice.
+- [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
+      open: (a) a sourced figure for how many days a purchase from bonded stock takes
+      (order, payment, release); 3 days is an assumption; (b) let stock that frees
+      after T but before the line stops (T plus safety stock days) count, which would
+      help the short-warning columns; (c) show the warning in days on the demo, with
+      a `--warning` flag, so the video can show the purchase route at 3 days.
 
 - [ ] Product: how often a delay outruns stock (asked by CEO, 2026-11-28,
       outside-reader question 2). From the public backtest, a small table of the share
@@ -93,6 +93,17 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-11-29 Product: warning lead time sensitivity (CEO ask, outside-reader
+      question 1). `(cd poc && python3 -m steadpoc.leadtime)` replays the 23 usable
+      public months; each delay that outruns stock is drawn once and judged at 3, 5,
+      8 and 12 days of warning. SIMULATED: 1,652 such delays. Loan binds: 0%, 0%,
+      78%, 85%. Only the purchase works: 69%, 78%, 0%, 0%. No stock free by T: 31%,
+      22%, 22%, 15%. Assumptions: loan bound by T-8 (brief), purchase needs 3 days
+      (not sourced; sensitivity rows for 1, 2, 3 and 5 days at 2, 3 and 5 days of
+      warning), plant has cash and room, stock free by T. With 2 days of warning
+      nothing works unless a purchase can close in 2 days. 68 new tests. $68,000
+      unchanged.
 
 - [x] 2026-11-28 Product: purchase route (c), first cut on public data.
       `(cd poc && python3 -m steadpoc.pricemoves)` sets the purchase break-evens
