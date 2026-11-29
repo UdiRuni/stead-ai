@@ -59,6 +59,29 @@ will score.
       above. Why: it turns "we need 12 days of warning" into "we act on a probability",
       the answer to outside-reader question 1.
 
+- [ ] Product: shared hold across plants (asked by Udi via CEO, 2026-11-29, from the
+      Mize comparison). Several plants waiting for the same grade at the same port, on
+      different vessels, share one hold sized to expected need, not the sum of maximum
+      needs. In the simulation, compare stock held and swaps saved with one shared hold
+      against one hold per plant; count the cases where two delays land together and
+      the shared hold runs short. Plants on the same vessel never share (their delays
+      move together; see the accumulation item). Why: it makes the hold cheap enough to
+      sell, and it is pooling an underwriter will recognise.
+
+- [ ] Product: re-shop the hold before the bind (asked by Udi via CEO, 2026-11-29).
+      After a hold is placed, keep checking other mock distributors' bonded stock and
+      move the hold if an identical grade is cheaper or nearer, until the bind. Mock
+      feeds only; we have no real distributor feed. Why: it is the direct analogue of
+      rebooking before the free-cancel date, and shows the matching engine keeps
+      working after the first match.
+
+- [ ] Product: settle the long stop in kind (asked by Udi via CEO, 2026-11-29). When
+      the late boxes miss the long-stop date, compare a cash claim with buying the same
+      stock for the lender at market price, using the resin price index already in
+      `pricemoves.py` as a proxy. Report how often in-kind settlement costs less, and
+      by how much, labelled simulated. Why: a lower claim cost is a direct reason for a
+      syndicate to write the long stop, and a topic to co-design with claims teams.
+
 - [ ] Product: how often a delay outruns stock (asked by CEO, 2026-11-28,
       outside-reader question 2). From the public backtest, a small table of the share
       of shipments that would stop the line at 5, 10, 15 and 30 days of safety stock,
