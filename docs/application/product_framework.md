@@ -125,6 +125,24 @@ It is what the Lab's ten weeks are planned around.
 Next: B. It is the product a broker can place and a syndicate can budget for. We
 present it as direction, not as something built.
 
+Within B, a paid hold (proposed 2026-11-29, Udi's request). When a delay looks likely
+but not yet certain, the plant pays a small fee for the distributor to set identical
+stock aside, and releases it at no further cost if the boxes catch up; if the delay
+holds, the hold becomes a swap. This lets us act on a probability rather than a
+certain delay, so a 3 to 5 day warning can still end in a swap, and it gives the
+distributor a fee even when no swap follows. The idea is borrowed from hotel-booking
+optimisation, where free cancellation turns each booking into an option
+(Mize, ynet, 27 Nov 2026, https://www.ynet.co.il/economy/article/yokra14970027).
+Unlike that case, our return leg is not risk free, which is why the long stop exists.
+Not built; the fee level and hold length are open, and whether distributors accept a
+hold is a question for interviews. The POC is asked to show how many swaps a hold
+saves at short warning (`poc/BACKLOG.md`, Product asks).
+Two further directions from the same comparison, also not built and both for
+co-design with underwriters and claims teams: a shared hold, where plants waiting for
+the same grade at the same port on different vessels share one hold sized to expected
+need; and settling the long stop in kind, by buying the same stock for the lender
+when that costs less than a cash claim. The POC is asked to simulate both.
+
 Later: C, and the mitigation route above the deductible (pain point 1).
 
 The journey, for solution A: the plant's booking number is entered once. Each new
@@ -149,7 +167,7 @@ method, not a quote, and accumulation is not in it yet.
 
 | Tradeoff | Workaround |
 |---|---|
-| Lead time. A swap arranged at the alert needs 8 or more days; some delays show later | The standing line (B) moves the slow steps to before the delay |
+| Lead time. A swap arranged at the alert needs 8 or more days; some delays show later | The standing line (B) moves the slow steps to before the delay, and a paid hold lets us reserve stock while the delay is still only likely |
 | Stock depth is unmeasured | Start with grades distributors hold in volume; measure with the first distributor's data |
 | Premium per swap is small | We say so. The standing line makes it annual; the mitigation route makes the saving, not the premium, the prize |
 | Accumulation and systemic events | Single-shipment delays only; per-vessel and per-event limits; systemic events excluded. To be worded with underwriters |
