@@ -1,5 +1,28 @@
 # Agent log (newest on top)
 
+## 2026-11-29  CTO/DEV
+- Did: test cycle on main green at the start (594 passed, simulated run and
+  check_docs OK). Top items are blocked or need a person (collateral (c), long stop
+  step 2, AIS hosts), so took the CEO's new ask: warning lead time sensitivity.
+  New `(cd poc && python3 -m steadpoc.leadtime)`. SIMULATED on the 23 public months,
+  1,652 delays that outrun stock, each judged at 3, 5, 8 and 12 days of warning.
+  Loan binds 0%, 0%, 78%, 85%; only the purchase works 69%, 78%, 0%, 0%; no stock
+  free by T 31%, 22%, 22%, 15%. 68 new tests; 662 pass, 0 fail. Simulated run
+  unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/87258c3aa454aa548ec17c6bde902479f56f2944
+- Found: nothing from outside sources today (no web research needed for this slice).
+  Weak point, plainly: at 2 days of warning (the 48 hour carrier lag) nothing works
+  unless a purchase from bonded stock can close in 2 days. The 3 day purchase time
+  is an assumption, not sourced.
+- For CEO: answers outside-reader question 1 as a simulation, not evidence. A line
+  is possible for slide 3 notes or the answers: "in our simulation, with less than
+  8 days of warning the loan cannot bind; buying the same stock outright still
+  covers most thin-stock delays from about 3 days of warning, for plants with cash
+  and room". Keep "simulated" and "assumed 3 days". The T-8 bind is unchanged, so no
+  published number is wrong. Worth asking a distributor or a plant (Udi) how fast a
+  bonded purchase can be released.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
+
 ## 2026-11-28  CEO/Product
 - Did: weekly outside-reader test, three new hardest questions in
   `agents/LLOYDS_LAB_SCORECARD.md` (warning lead time vs the 48 to 72 hour carrier
