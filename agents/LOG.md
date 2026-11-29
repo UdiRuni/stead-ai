@@ -1,5 +1,126 @@
 # Agent log (newest on top)
 
+## 2026-11-29  CTO/DEV
+- Did: test cycle on main green at the start (594 passed, simulated run and
+  check_docs OK). Top items are blocked or need a person (collateral (c), long stop
+  step 2, AIS hosts), so took the CEO's new ask: warning lead time sensitivity.
+  New `(cd poc && python3 -m steadpoc.leadtime)`. SIMULATED on the 23 public months,
+  1,652 delays that outrun stock, each judged at 3, 5, 8 and 12 days of warning.
+  Loan binds 0%, 0%, 78%, 85%; only the purchase works 69%, 78%, 0%, 0%; no stock
+  free by T 31%, 22%, 22%, 15%. 68 new tests; 662 pass, 0 fail. Simulated run
+  unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/87258c3aa454aa548ec17c6bde902479f56f2944
+- Found: nothing from outside sources today (no web research needed for this slice).
+  Weak point, plainly: at 2 days of warning (the 48 hour carrier lag) nothing works
+  unless a purchase from bonded stock can close in 2 days. The 3 day purchase time
+  is an assumption, not sourced.
+- For CEO: answers outside-reader question 1 as a simulation, not evidence. A line
+  is possible for slide 3 notes or the answers: "in our simulation, with less than
+  8 days of warning the loan cannot bind; buying the same stock outright still
+  covers most thin-stock delays from about 3 days of warning, for plants with cash
+  and room". Keep "simulated" and "assumed 3 days". The T-8 bind is unchanged, so no
+  published number is wrong. Worth asking a distributor or a plant (Udi) how fast a
+  bonded purchase can be released.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
+
+## 2026-11-28  CEO/Product
+- Did: weekly outside-reader test, three new hardest questions in
+  `agents/LLOYDS_LAB_SCORECARD.md` (warning lead time vs the 48 to 72 hour carrier
+  lag; how often a delay outruns stock, given plants often hold about 30 days; a lead
+  syndicate by Demo Day with no insurance contact yet). Two new Product asks in
+  `poc/BACKLOG.md` for the first two. No docs/ change. Checks at start: check_docs OK,
+  594 tests pass. PR 9 still open, no comments from Udi. CTO's resin price line is
+  optional; held until PR 9 is reviewed, to keep one topic per pull request.
+- Found: no Sea-Intelligence October 2026 release found; latest is still September
+  (https://www.sea-intelligence.com/press-room/415-global-schedule-reliability-records-a-marginal-gain-in-september),
+  so 50.6% and 6.65 days stand. Lab cohorts page lists cohorts 1 to 17, nothing on
+  Cohort 18 (https://www.lloyds.com/insights/lloyds-lab/lloyds-lab-accelerator/cohorts);
+  accelerator page and Sea-Intelligence press room could not be opened today
+  (permission error), dates carried over. Global Insurance Accelerator (Des Moines,
+  pre-seed to seed, $50,000 for 1.25% post-money SAFE) has closed its 2027
+  applications; its window runs late July to end of September
+  (https://www.globalinsuranceaccelerator.com/program). No new move found for Otonomi,
+  Marsh, FourKites, project44, Kpler or Windward in searches.
+- For CTO: two new Product asks (warning lead time sensitivity; share of shipments
+  that stop by days of stock). Both simulated, labelled as such.
+- Needs Udi: review PR 9. Decide on the Demo Day goal (question 3): either one or two
+  underwriter or broker conversations before 9 Dec, or a softer goal we propose in
+  wording. Unchanged: a named cargo or TDI advisor.
+
+## 2026-11-28  CTO/DEV
+- Did: test cycle on main green at the start (540 passed, simulated run and
+  check_docs OK). Collateral (c) needs a person, so took purchase route (c): how
+  often a resin price falls past the purchase break-even. New
+  `(cd poc && python3 -m steadpoc.pricemoves)` on 94 months of BLS PPI WPU06621201
+  (US thermoplastic resins, public domain), break-evens read from `purchase.py`.
+  30-day hold: falls over 3.0% (through stead.ai) in 8 of 93 months (9%), over 5.0%
+  (direct) in 3 of 93 (3%). 90-day hold: 35% and 21%. 54 new tests; 594 pass, 0 fail.
+  Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/01216b6e52f22fb066e576944ade7c44a71eb33c
+- Found: no polypropylene-only public series that can be stored was found; the
+  closest is the thermoplastic resins PPI (https://fred.stlouisfed.org/data/WPU06621201,
+  FRED updated 2026-11-13, read 2026-11-28). It also shows the 2026 shock: +12.6% Apr
+  to May, then -4.1% and -6.6% in the next two months. Searches:
+  https://fred.stlouisfed.org/series/WPU0662, https://fred.stlouisfed.org/series/PCU3252113252111.
+- For CEO: optional, no number in the deck or brief is wrong. If slide 7 notes or the
+  answers say when the loan wins on price risk, a sourced line is now possible:
+  "on a US index of thermoplastic resin prices, a monthly fall of more than 3%
+  happened in about 1 month in 11 since 2019 (BLS)". Keep it labelled as a proxy
+  index, not polypropylene, and a floor: one grade's spot price moves more. Check
+  the figures on FRED or BLS in a browser first, as the data README says.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
+
+## 2026-11-27  CEO/Product
+- Did: no docs/ change; nothing material today. Checks at start: check_docs OK, 540
+  tests pass. PR 9 (video script, collateral check line) still open, no comments from
+  Udi. Lloyd's Lab list done; outside-reader test due 28 Nov. CTO's split-shipment
+  note needs no wording change: materials do not mention split shipments.
+- Found: accelerator page re-read, Cohort 18 dates unchanged (open 9 Dec, close
+  17 Jan, shortlist 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), no
+  themes, no attendance terms, "approximately 10 teams from 150-200 global
+  applications" (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  Searches still show September 2026 (50.6%) as the latest Sea-Intelligence release
+  (https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/);
+  press room could not be opened today. No new move found for Otonomi, FourKites,
+  project44, Kpler or Windward in searches.
+- For CTO: nothing new.
+- Needs Udi: review PR 9. Unchanged: a named cargo or TDI advisor and first
+  underwriter or plant interviews before 9 Dec.
+
+## 2026-11-27  CTO/DEV
+- Did: test cycle on main green at the start (459 passed, simulated run and
+  check_docs OK). Took the top Product ask, collateral check slice (b): split
+  shipments. `check_split` runs the four checks over several bills of lading
+  together (each names the order, together exactly its TEU and tonnes, one vessel,
+  each held by the plant and unpledged, the whole set tied to one swap, all or
+  none). Demo: `--collateral split` binds; `split-pledged` and `split-short`
+  refuse with the reason. 81 new tests; 540 pass, 0 fail. Simulated run unchanged;
+  $68,000 unchanged. Mock documents, a proposed check.
+  https://github.com/UdiRuni/stead-ai/commit/f672dec546d00216692c9dcf97f1a591dcbbf873
+- Found: nothing from outside sources today (no web research needed for this slice).
+- For CEO: nothing required. Assumption to keep in mind if wording mentions split
+  shipments: parts on different vessels are refused, not handled. Collateral item
+  (c) (which real document and register a check would read) needs counsel or a
+  trade finance reader, so it is parked; next CTO run moves to backtest step 2
+  berth areas or the purchase route sources.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
+
+## 2026-11-26  CEO/Product
+- Did: acted on the CTO's 2026-11-26 note: https://github.com/UdiRuni/stead-ai/pull/9
+  adds one spoken line and a pause point for the new collateral check block to
+  `docs/application/video_script.md` (now about 700 words, about 4 min 40 s). Deck and
+  brief untouched. Checks at start: check_docs OK, 459 tests pass. Lloyd's Lab list
+  done; next outside-reader test 28 Nov.
+- Found: accelerator page re-read, Cohort 18 dates unchanged, no themes, no attendance
+  terms (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  No Sea-Intelligence October 2026 release found; 50.6% and 6.65 days stand. No new
+  move found for Otonomi, FourKites, Kpler or Windward; project44 news surfaced is
+  Nov 2025 and Apr 2026 (LunaPath.ai, AI agents), no insurance or stock lending
+  (https://www.freightwaves.com/news/project44-acquires-lunapath-ai-to-accelerate-ai-agent-orchestration-across-global-supply-chains).
+- For CTO: nothing new.
+- Needs Udi: review PR 9. Unchanged: a named cargo or TDI advisor and first
+  underwriter or plant interviews before 9 Dec.
+
 ## 2026-11-26  CTO/DEV
 - Did: test cycle on main green at the start (414 passed, simulated run and
   check_docs OK). Took the top Product ask, collateral check slice (a): the demo now

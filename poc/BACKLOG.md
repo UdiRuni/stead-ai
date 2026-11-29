@@ -10,11 +10,12 @@ will score.
 
 - [ ] Product: collateral check before a loan, next (asked by Udi, 2026-11-24;
       proposed in pull request 8). Slice 1 done 2026-11-25 (`steadpoc/collateral.py`,
-      see Done); (a) done 2026-11-26, the check on the demo (see Done). Still open:
-      (b) a shipment split across several bills of lading (today the document
-      must carry the whole order); (c) ask counsel or a trade finance reader which
-      document and register a real check would read (title transfer, pledge filing);
-      until then the rules stay assumptions. Mock data only.
+      see Done); (a) done 2026-11-26, the check on the demo; (b) done 2026-11-27,
+      split shipments (see Done). Still open: (c) ask counsel or a trade finance
+      reader which document and register a real check would read (title transfer,
+      pledge filing); until then the rules stay assumptions. Needs a person, so the
+      agent cannot close it; (d) a split shipment over several vessels (refused
+      today, needs partial repayment on different days). Mock data only.
 
 - [ ] Product: long stop, step 2. The first method is in `steadpoc/longstop.py`
       (2026-11-17). Still open: (1) replace the exponential tail with a tail fitted to
@@ -36,8 +37,24 @@ will score.
 - [ ] Product: purchase route, next. Slice 1 done 2026-11-22 (`steadpoc/purchase.py`)
       and (a) done 2026-11-23 (demo term sheet section), see Done. Still open:
       (b) replace the assumed 8% cost of capital and 30 holding days with
-      figures a plant or a public source gives; (c) a sourced polypropylene monthly
-      price move, so the 3 to 5% break-even can be set against how often it happens.
+      figures a plant or a public source gives; (c) first cut done 2026-11-28 on a
+      public proxy (see Done). Still open in (c): a polypropylene-only or European
+      spot series that may be stored in the repo, to replace the proxy; (d) show the
+      price-move shares on the demo term sheet, beside the break-evens.
+
+- [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
+      open: (a) a sourced figure for how many days a purchase from bonded stock takes
+      (order, payment, release); 3 days is an assumption; (b) let stock that frees
+      after T but before the line stops (T plus safety stock days) count, which would
+      help the short-warning columns; (c) show the warning in days on the demo, with
+      a `--warning` flag, so the video can show the purchase route at 3 days.
+
+- [ ] Product: how often a delay outruns stock (asked by CEO, 2026-11-28,
+      outside-reader question 2). From the public backtest, a small table of the share
+      of shipments that would stop the line at 5, 10, 15 and 30 days of safety stock,
+      per month and averaged. Simulated delay shape around the published means, so
+      label it; do not present as data. Why: the worked case assumes 5 days while the
+      brief says plants often hold about 30, and market size starts from this share.
 
 ## Engineering
 
@@ -76,6 +93,40 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-11-29 Product: warning lead time sensitivity (CEO ask, outside-reader
+      question 1). `(cd poc && python3 -m steadpoc.leadtime)` replays the 23 usable
+      public months; each delay that outruns stock is drawn once and judged at 3, 5,
+      8 and 12 days of warning. SIMULATED: 1,652 such delays. Loan binds: 0%, 0%,
+      78%, 85%. Only the purchase works: 69%, 78%, 0%, 0%. No stock free by T: 31%,
+      22%, 22%, 15%. Assumptions: loan bound by T-8 (brief), purchase needs 3 days
+      (not sourced; sensitivity rows for 1, 2, 3 and 5 days at 2, 3 and 5 days of
+      warning), plant has cash and room, stock free by T. With 2 days of warning
+      nothing works unless a purchase can close in 2 days. 68 new tests. $68,000
+      unchanged.
+
+- [x] 2026-11-28 Product: purchase route (c), first cut on public data.
+      `(cd poc && python3 -m steadpoc.pricemoves)` sets the purchase break-evens
+      against BLS PPI WPU06621201 (US thermoplastic resins, monthly, Jan 2019 to Oct
+      2026, public domain, via FRED, `poc/data/ppi_thermoplastic_resins_monthly.csv`).
+      30-day hold: the price fell more than the 3.0% break-even (through stead.ai) in
+      8 of 93 months (9%) and more than 5.0% (direct) in 3 of 93 (3%); worst -6.6%
+      (Jun to Jul 2026). 90-day hold: 32 of 91 (35%) and 19 of 91 (21%). A PROXY, not
+      polypropylene: an index of all thermoplastics moves less than one grade's spot
+      price, so the shares are a floor. Break-evens read from `purchase.py`, not
+      retyped. Series checks list every gap, duplicate, bad month or value. 54 new
+      tests. $68,000 unchanged.
+
+- [x] 2026-11-27 Product: collateral check, slice (b), split shipments.
+      `check_split` and `bind_split` in `steadpoc/collateral.py` run the four checks
+      over several bills of lading or delivery orders together: each names the
+      order; together they carry exactly its TEU and tonnes; all on one vessel
+      (assumption; more than one is refused, not handled); each held by the plant
+      and free of security; the whole set tied to one swap at once, all or none,
+      and freed together on repayment. One document gives exactly the single check.
+      Demo: `--collateral split` (binds), `split-pledged`, `split-short`. Five split
+      cases in `python3 -m steadpoc.collateral`. $68,000 unchanged. 81 new tests.
+      Mock documents, a proposed check.
 
 - [x] 2026-11-26 Product: collateral check on the demo, slice (a). The demo now runs
       the four checks at T-8, just before bind, as step 3 on screen and as a term
