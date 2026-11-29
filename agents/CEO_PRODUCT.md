@@ -72,6 +72,13 @@ the application answers and the video script. Do not drop them in a rewrite.
    - Open a pull request to `main`. Title: what changed, in plain words. Body: a table
      of each change (where, old text, new text, why, source link), then a one-line
      "Risk if we do not change it". Never merge it yourself.
+   - Product ideas from Udi (decided by Udi on 2026-11-29). When Udi raises a product
+     idea in a chat session, or a log entry marked "(Udi in chat)" records one that is
+     not yet in the materials, put it into your pull request yourself: the matching
+     wording in the deck, brief, answers or product framework, labelled as a proposal,
+     "not built" unless the POC shows it. This counts as material. All house rules
+     still apply, the change still waits for Udi's approval, and the matching
+     simulation goes into "Product asks" in `poc/BACKLOG.md`.
 7. Product steering: if research suggests the POC should prove something else or
    something more, add it to the "Product asks" section of `poc/BACKLOG.md` on `main`,
    with one sentence on why it matters for the pitch.
