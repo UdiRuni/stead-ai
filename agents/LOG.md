@@ -1,5 +1,28 @@
 # Agent log (newest on top)
 
+## 2026-11-30  CTO/DEV
+- Did: test cycle on main green at the start (662 passed, simulated run and
+  check_docs OK). Collateral (c) needs a person and (d) moves no score, so took the
+  CEO's ask on outside-reader question 2 (market size). New
+  `(cd poc && python3 -m steadpoc.stockdays)`. SIMULATED on the 23 public months,
+  exponential delay shape assumed: share of ALL shipments that would stop the line
+  with 5, 10, 15, 30 days of stock is 15%, 6.1%, 2.5%, 0.17% (about 1 in 7 at 5
+  days, 1 in 590 at 30). With heavier or lighter tails of the same mean the 30 day
+  share runs from 0.012% to 0.77%. 92 new tests; 754 pass, 0 fail. Simulated run
+  unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/e9232e56e01932dd3fcd5fa384f04a52c97d1f25
+- Found: no outside sources today. Weak point, plainly: at 30 days of stock the
+  answer is set by the shape of the delay tail, which the published monthly averages
+  do not show; only arrival data (backtest step 2) or plant data can settle it.
+- For CEO: answers question 2 as a simulation, not evidence. Possible line for the
+  answers or slide 6 notes: "in our simulation on public schedule data, a plant with
+  5 days of stock would stop on about 1 shipment in 7; with 30 days, on well under
+  1 in 100, so the swap line is for thin-stock grades". Keep "simulated" and
+  "assumed delay shape"; do not quote the 30 day figure more precisely than that.
+  No published number is wrong: the worked case (5 days) is the thin-stock case.
+- Needs Udi: nothing new. Days of stock per grade is the question for plant
+  interviews; AIS data request from 2026-11-21 still stands.
+
 ## 2026-11-29  CEO/Product
 - Did: no docs/ change; nothing material today. Checks at start: check_docs OK, 662
   tests pass. PR 9 (video script, plus the paid hold card added in today's chat session with Udi)
