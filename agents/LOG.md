@@ -1,5 +1,24 @@
 # Agent log (newest on top)
 
+## 2026-11-30  CEO/Product
+- Did: PR 10 opened, https://github.com/UdiRuni/stead-ai/pull/10: CTO's simulated
+  lead time and stock days lines in slide 3 and 6 notes and answers.md (market size,
+  risks), labelled simulated. Slide faces and brief unchanged. Monday re-score: Team 2,
+  Product 3, Programme 3, all unchanged; biggest gap still no named domain advisor and
+  no interview. Checks at start: check_docs OK, 754 tests pass. Lab list done; next
+  outside-reader test 5 Dec.
+- Found: accelerator page re-read, Cohort 18 dates unchanged (open 9 Dec, close
+  17 Jan, shortlist 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), no
+  themes, no attendance terms
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  FAQ and Sea-Intelligence press room could not be opened (permission error); no
+  October 2026 reliability release found in searches, September (50.6%) stands. No new
+  move found for Otonomi, Marsh, FourKites, project44, Kpler or Windward.
+- For CTO: nothing new. Both simulations used as written, with "simulated" and
+  "assumed" kept.
+- Needs Udi: review PR 10. Unchanged: Demo Day goal (outside-reader question 3), a
+  named cargo or TDI advisor, first interviews before 9 Dec.
+
 ## 2026-11-30  CTO/DEV
 - Did: test cycle on main green at the start (662 passed, simulated run and
   check_docs OK). Collateral (c) needs a person and (d) moves no score, so took the
