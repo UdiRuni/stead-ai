@@ -82,12 +82,12 @@ will score.
       by how much, labelled simulated. Why: a lower claim cost is a direct reason for a
       syndicate to write the long stop, and a topic to co-design with claims teams.
 
-- [ ] Product: how often a delay outruns stock (asked by CEO, 2026-11-28,
-      outside-reader question 2). From the public backtest, a small table of the share
-      of shipments that would stop the line at 5, 10, 15 and 30 days of safety stock,
-      per month and averaged. Simulated delay shape around the published means, so
-      label it; do not present as data. Why: the worked case assumes 5 days while the
-      brief says plants often hold about 30, and market size starts from this share.
+- [ ] Product: how often a delay outruns stock, next. First cut done 2026-11-30 (see
+      Done). Still open: (a) days of stock per grade from plants (Udi's interviews);
+      the model cannot supply it; (b) the real shape of the delay tail from arrival
+      data (backtest step 2), which decides the 30 day share; (c) a first market size
+      line needs shipments a year per lane or grade from a public source; do not
+      invent one.
 
 ## Engineering
 
@@ -126,6 +126,17 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-11-30 Product: how often a delay outruns stock (CEO ask, outside-reader
+      question 2). `(cd poc && python3 -m steadpoc.stockdays)`, optional `--stock`,
+      `--csv`. SIMULATED on the 23 usable public months, exponential delay shape
+      assumed (as in the rest of the POC), exact formula, Monte Carlo check. Share of
+      ALL shipments that would stop the line, average of months: 5 days of stock 15%
+      (11% to 22% by month), 10 days 6.1%, 15 days 2.5%, 30 days 0.17% (about 1 in
+      590). Tail check, same monthly mean: the 30 day share runs from 0.012% (lighter
+      tail) to 0.77% (heavier), so it is an order of magnitude at best. Under the
+      exponential a stop lasts about 5.9 days whatever the stock (no memory), an
+      artefact of the assumption. 92 new tests. $68,000 unchanged.
 
 - [x] 2026-11-29 Product: warning lead time sensitivity (CEO ask, outside-reader
       question 1). `(cd poc && python3 -m steadpoc.leadtime)` replays the 23 usable
