@@ -46,8 +46,8 @@ will score.
       open: (a) a sourced figure for how many days a purchase from bonded stock takes
       (order, payment, release); 3 days is an assumption; (b) let stock that frees
       after T but before the line stops (T plus safety stock days) count, which would
-      help the short-warning columns; (c) show the warning in days on the demo, with
-      a `--warning` flag, so the video can show the purchase route at 3 days.
+      help the short-warning columns; (c) done 2026-12-01, `--warning` on the demo
+      (see Done).
 
 - [ ] Product: paid hold on port stock (asked by Udi via CEO, 2026-11-29; proposed for
       slide 8 in pull request 9). When a delay looks likely but not certain, the plant
@@ -126,6 +126,20 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-01 Product: warning lead time (c), `--warning N` on the demo, for the
+      video. `(cd poc && python3 -m steadpoc.demo --warning 3)`. The decisive ETA
+      update comes N days before T. 8 days or more: the loan binds as before (match
+      and bind move up to the alert after T-12, bind never later than T-8; 12 gives
+      the published demo, byte for byte). 3 to 7 days: no loan; a purchase sheet
+      instead (same lots, free by T, no collateral check, no long stop, cost from
+      `purchase.py`, cash tied up shown). Under 3: nothing, the plant is told.
+      Thresholds come from `leadtime.Routes`, and a test checks the demo agrees with
+      the study at 0 to 14 days. Refusals: no cash, no room, dearer than the
+      stoppage, no stock free by T. With `--stock-feed` and `--arrival`, feed days
+      count from the alert day on short warning. The actual alert day decides: with
+      very thin stock an earlier update alerts first. ILLUSTRATIVE; 3 day purchase
+      time still an assumption. 85 new tests. $68,000 unchanged.
 
 - [x] 2026-11-30 Product: how often a delay outruns stock (CEO ask, outside-reader
       question 2). `(cd poc && python3 -m steadpoc.stockdays)`, optional `--stock`,

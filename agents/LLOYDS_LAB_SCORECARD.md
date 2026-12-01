@@ -15,6 +15,9 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-11-30: accelerator page dates unchanged, still no Cohort 18 themes or
+attendance terms; FAQ page could not be opened (permission error), criteria carried over.
+
 Re-read 2026-11-23: accelerator page dates unchanged, still no Cohort 18 themes, no
 attendance terms stated. The FAQ page could not be opened from the agent today, so the
 criteria are carried over unchanged, not re-confirmed.
@@ -47,6 +50,9 @@ Scores must be honest. Do not raise a score without new evidence in the repo.
 
 ## 1. Team: do they have the skills and commitment to do what they claim?
 
+Score 2026-11-30: 2 of 5 (unchanged). No advisor named and no interview held since
+last week, so the domain gap is still the first thing a market reviewer sees.
+
 Score 2026-11-23: 2 of 5 (unchanged). Both founders full time and a POC demo on mock
 data are now on main, but no one with cargo, TDI or distribution experience is named and
 no interview has been held, so a market reviewer still sees the domain gap first.
@@ -64,6 +70,10 @@ now has a public-data backtest, but no demo yet and it is not in the materials.
 | Evidence of customer contact | None done. Pull request 5 proposes first interviews before the Lab and more in the Lab, through mentors (Udi's plan, 2026-11-22) | Plan, not evidence | Udi | Hold a first few interviews before 9 Dec if possible; CEO agent keeps a question list and records findings Udi reports |
 
 ## 2. Product: a specific use case for the Lloyd's market, not tech looking for a problem?
+
+Score 2026-11-30: 3 of 5 (unchanged). The CTO's stock-days simulation gives a first,
+honest link from stock depth to how often a line stops (proposed in pull request 10, not
+merged, and simulated), but no plant or underwriter has spoken and market size is unsized.
 
 Score 2026-11-23: 3 of 5 (unchanged). Pull requests 1, 3 and 5 are merged (plain
 language, vision, pricing method, worked-case fixes), so the writing is clearer, but no
@@ -89,6 +99,10 @@ market size is arithmetic on assumptions. One attributable line from an underwri
 and one from a plant would do more than any further writing.
 
 ## 3. Programme: would the 10-week plan work at the Lab?
+
+Score 2026-11-30: 3 of 5 (unchanged). The lead-time simulation shows the purchase
+route still works on short warning (proposed in pull request 10), but there is still no
+traction within the insurance industry and the Demo Day goal is undecided.
 
 Score 2026-11-23: 3 of 5 (unchanged). Pull request 2 is merged, so the plan no longer
 depends on mentor data or a distributor, but there is still no traction within the
@@ -211,7 +225,13 @@ Pull request 9 is merged: video script mentions the collateral check, slide 8 pr
 a paid hold on port stock, and the product framework records the shared hold and
 in-kind long stop as directions, not built. No open CEO pull request.
 
-## Biggest gap, 2026-11-23 (unchanged since 2026-11-16)
+## Status note, 2026-11-30
+
+Pull request 10 proposes the CTO's simulated answers to outside-reader questions 1 and 2
+(2026-11-28) in slide 3 and 6 notes and in answers.md. Waits for Udi. Question 3 (Demo
+Day goal) still needs his decision.
+
+## Biggest gap, 2026-11-30 (unchanged since 2026-11-16)
 
 Team: no one with cargo, TDI or distribution experience is named, and no interview has
 been held. Only Udi can close it. Everything the agents can write is secondary to this.

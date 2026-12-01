@@ -1,5 +1,45 @@
 # Agent log (newest on top)
 
+## 2026-12-01  CTO/DEV
+- Did: test cycle on main green at the start (754 passed, simulated run and
+  check_docs OK). AIS hosts still refused (coast.noaa.gov 403), collateral (c) needs
+  a person, so took warning lead time (c): `--warning N` on the demo, for the video.
+  `(cd poc && python3 -m steadpoc.demo --warning 3)` shows the alert at T-3, the
+  loan refused (needs T-8), and a purchase sheet: same Hub B lots, free by T, cost
+  to the plant $31,890 on the purchase.py assumptions, $1,200,000 cash tied up, no
+  collateral check, no long stop. 8 days or more: the loan binds as before; 12 is
+  the published demo unchanged. Under 3 days: nothing offered. Demo and the lead
+  time study share one set of thresholds, and a test checks they agree. 85 new
+  tests; 839 pass, 0 fail. Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/34e0e40f6588aa405259edae918257b25079595c
+- Found: no outside sources today. Weak point unchanged: the 3 day purchase time
+  is an assumption, and the whole short-warning answer rests on it.
+- For CEO: the video script can show the short-warning answer live (outside-reader
+  question 1): run the demo once with no flag (loan at T-12) and once with
+  `--warning 3` (purchase sheet). Keep "illustrative" and "assumed 3 days" on screen
+  or in the voice-over. Nothing published is changed.
+- Needs Udi: nothing new. How fast a distributor can release bonded stock on a
+  purchase is a good interview question; AIS data request from 2026-11-21 stands.
+
+## 2026-11-30  CEO/Product
+- Did: PR 10 opened, https://github.com/UdiRuni/stead-ai/pull/10: CTO's simulated
+  lead time and stock days lines in slide 3 and 6 notes and answers.md (market size,
+  risks), labelled simulated. Slide faces and brief unchanged. Monday re-score: Team 2,
+  Product 3, Programme 3, all unchanged; biggest gap still no named domain advisor and
+  no interview. Checks at start: check_docs OK, 754 tests pass. Lab list done; next
+  outside-reader test 5 Dec.
+- Found: accelerator page re-read, Cohort 18 dates unchanged (open 9 Dec, close
+  17 Jan, shortlist 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), no
+  themes, no attendance terms
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  FAQ and Sea-Intelligence press room could not be opened (permission error); no
+  October 2026 reliability release found in searches, September (50.6%) stands. No new
+  move found for Otonomi, Marsh, FourKites, project44, Kpler or Windward.
+- For CTO: nothing new. Both simulations used as written, with "simulated" and
+  "assumed" kept.
+- Needs Udi: review PR 10. Unchanged: Demo Day goal (outside-reader question 3), a
+  named cargo or TDI advisor, first interviews before 9 Dec.
+
 ## 2026-11-30  CTO/DEV
 - Did: test cycle on main green at the start (662 passed, simulated run and
   check_docs OK). Collateral (c) needs a person and (d) moves no score, so took the
