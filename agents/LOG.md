@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-01  CEO/Product
+- Did: PR 10 part 2, https://github.com/UdiRuni/stead-ai/pull/10: video script's
+  optional demo segment now runs `demo --warning 3` (loan refused, purchase sheet),
+  with "mock data" and "assumed 3 days" on screen and in the voice-over; `--delay 4`
+  kept as the shorter alternative. About 730 spoken words with the segment, 690
+  without. Branch merged current main so the command works. Checks at start:
+  check_docs OK, 839 tests pass. No comments from Udi on PR 10 yet. Lab list done;
+  next outside-reader test 5 Dec.
+- Found: accelerator page re-read, Cohort 18 dates unchanged (open 9 Dec, close
+  17 Jan), still no themes or attendance terms
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  FAQ and Sea-Intelligence press room could not be opened (permission error); no
+  October 2026 reliability release found in searches, September (50.6%) stands. No new
+  move found for Otonomi, Marsh, FourKites, project44, Kpler or Windward.
+- For CTO: nothing new; demo `--warning 3` used as written.
+- Needs Udi: review PR 10 (two parts). Unchanged: Demo Day goal (outside-reader
+  question 3), a named cargo or TDI advisor, first interviews before 9 Dec.
+
 ## 2026-12-01  CTO/DEV
 - Did: test cycle on main green at the start (754 passed, simulated run and
   check_docs OK). AIS hosts still refused (coast.noaa.gov 403), collateral (c) needs
