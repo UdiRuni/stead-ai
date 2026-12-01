@@ -26,6 +26,7 @@ Run:  (cd poc && python3 -m steadpoc.demo)
       (cd poc && python3 -m steadpoc.demo --no-cash)          purchase route blocked
       (cd poc && python3 -m steadpoc.demo --price-change -0.05 --hold-days 60)
       (cd poc && python3 -m steadpoc.demo --collateral pledged)   loan does not bind
+      (cd poc && python3 -m steadpoc.demo --warning 3)        3 days of warning: purchase route
 
 Before the swap binds, the demo runs the collateral check of steadpoc.collateral
 on MOCK documents for the late boxes: the document matches the order, the plant
@@ -39,6 +40,17 @@ The term sheet also sets the loan against buying the same lots outright
 (steadpoc.purchase): cost to the plant, what stead.ai earns, and when the loan wins.
 Every purchase input (8% a year cost of capital, 30 days held, own room, no spot
 premium, no price move, 2% fee) is an assumption, not data.
+
+`--warning N` sets how many days before T the decisive ETA update arrives (default
+12, the brief's design target). The routes follow steadpoc.leadtime.Routes, so the
+demo and the lead time study agree: with 8 days or more the loan binds as before
+(match and bind move up to the alert when it comes later than T-12); with fewer
+than 8 the loan cannot bind, and if a purchase still fits (3 days, an assumption,
+not sourced) the demo shows a purchase sheet instead: the plant buys the same lots
+outright, needs no collateral check and no long stop, and the lots must be free by
+T. With less than 3 days nothing is offered. Earlier updates in the invented feed
+may alert first when the plant's stock is very thin; the actual alert day is what
+counts.
 """
 import argparse
 import sys
@@ -51,6 +63,7 @@ from .accumulation import Book, Decision, Limits, Swap
 from .collateral import (CollateralResult, LotRegister, Order, SecurityInterest, TransportDoc,
                          check_collateral, check_split)
 from .economics import SwapCase
+from .leadtime import Routes
 from .longstop import LongStop
 from .purchase import PURCHASE, PurchaseCase
 from .matching import Lot, Match, Need, find_match, why_not
@@ -65,6 +78,7 @@ TEMPORARY_STORAGE_LIMIT_DAYS = 90     # customs limit quoted in the brief
 VESSEL = "MV DEMO"                    # invented vessel carrying the late boxes
 NEED_GOODS = ("SABIC", "Geleen", "PP 575P", "Rotterdam")
 LONG_STOP_DAY = LongStop().long_stop_day   # T+30, assumption, as in longstop.py
+ROUTES = Routes()                     # loan binds by T-8; a purchase needs 3 days (ASSUMPTION)
 
 # ---------- collateral check before bind (MOCK documents, all invented) ----------
 
@@ -222,6 +236,48 @@ class Schedule:
             raise ValueError("schedule must run alert, match, bind, then release at T")
 
 
+def schedule_for(warning_days: int, base: Schedule = Schedule()) -> Schedule | None:
+    """Loan timeline for an alert this many days before T. With the base lead or more,
+    match and bind stay where the base puts them (T-10, T-8); with less, the match moves
+    up to the alert day and the bind stays. Below the bind lead no loan timeline exists
+    and None is returned."""
+    if isinstance(warning_days, bool) or not isinstance(warning_days, int) or warning_days < 0:
+        raise ValueError("warning_days must be a whole number of days, 0 or more")
+    if warning_days < -base.bind:
+        return None
+    alert = -warning_days
+    return Schedule(alert, max(alert, base.match), base.bind)
+
+
+def decision_day(warning_days: int | None = None) -> int:
+    """Day, relative to T, on which stock is matched: the brief's T-10, or the alert
+    day when the warning is shorter (a later match, or a purchase decided at the alert)."""
+    if warning_days is None:
+        return Schedule().match
+    schedule = schedule_for(warning_days)
+    return schedule.match if schedule else -warning_days
+
+
+@dataclass(frozen=True)
+class PurchaseSheet:
+    """The plant buys the matched lots outright because the warning is too short for
+    the loan. Assumptions throughout; the release time is not sourced."""
+    booking: str
+    seller: str
+    goods: str
+    port: str
+    teu: int
+    lots: tuple[Lot, ...]
+    purchase: PurchaseCase
+    warning_days: int          # days before T the alert came
+    loan_bind_days: int        # the loan needed this many days
+    purchase_days: int         # a purchase needs this many days (assumption)
+
+    @property
+    def case(self) -> SwapCase:
+        return self.purchase.swap
+
+
 @dataclass(frozen=True)
 class Feed:
     """One ETA update as the tracking provider would send it, plus a note for the screen."""
@@ -273,11 +329,14 @@ class Demo:
     outcome: str
     arrival: date | None = None
     collateral: CollateralResult | None = None   # set once the check has run (mock documents)
+    purchase_sheet: PurchaseSheet | None = None  # short warning: the lots bought outright
+    warning_days: int | None = None              # as asked; None = the brief's timeline
 
 
-def demo_feed(case: SwapCase, schedule: Schedule) -> tuple[Feed, ...]:
-    """Three invented ETA updates that end at the case's delay, known at the alert day."""
-    lead = -schedule.alert
+def demo_feed(case: SwapCase, schedule: Schedule, lead: int | None = None) -> tuple[Feed, ...]:
+    """Three invented ETA updates that end at the case's delay, known at the alert day
+    (or `lead` days before T, when given)."""
+    lead = -schedule.alert if lead is None else lead
     early, mid = min(2, case.delay_days), min(4, case.delay_days)
     return (
         Feed(EtaUpdate(BOOKING, lead + 8, early), "congestion at the transhipment port"),
@@ -319,11 +378,16 @@ def build_demo(case: SwapCase = SwapCase(), schedule: Schedule = Schedule(),
                arrival: date | None = None, long_stop_day: int = LONG_STOP_DAY,
                limits: Limits = Limits(), other_on_vessel_usd: float = 0.0,
                purchase: PurchaseCase | None = None,
-               collateral: CollateralCase = COLLATERAL_CASES["clean"]) -> Demo:
+               collateral: CollateralCase = COLLATERAL_CASES["clean"],
+               warning_days: int | None = None, routes: Routes = ROUTES) -> Demo:
     """`purchase` holds the purchase-route assumptions; its `swap` is always replaced
     by `case`, so both routes price the same shipment. `collateral` holds the mock
     documents for the late boxes; the check runs last, just before the swap would bind,
-    so a swap already refused for another reason is never checked."""
+    so a swap already refused for another reason is never checked.
+
+    `warning_days` puts the decisive ETA update that many days before T and sets the
+    loan timeline from the day the alert actually fires (`schedule_for`). An alert
+    later than the bind day falls to the purchase route when `routes` allows it."""
     if case.delay_days < 0 or case.safety_stock_days < 0:
         raise ValueError("delay_days and safety_stock_days must be non-negative")
     if case.teu <= 0:
@@ -332,11 +396,12 @@ def build_demo(case: SwapCase = SwapCase(), schedule: Schedule = Schedule(),
         raise ValueError("the long-stop date must fall after T")
     if other_on_vessel_usd < 0:
         raise ValueError("other exposure on the vessel cannot be negative")
+    if warning_days is not None:
+        schedule_for(warning_days)     # validates
     stock = demo_stock() if stock is None else stock
-    feed = demo_feed(case, schedule) if feed is None else feed
+    if feed is None:
+        feed = demo_feed(case, schedule, warning_days)
     producer, plant, grade, port = NEED_GOODS
-    # the match is made at schedule.match, so stock must be free within that many days
-    need = Need(producer, plant, grade, port, case.teu, days_until_needed=-schedule.match)
 
     steps, alert = [], None
     for item in feed:
@@ -346,15 +411,19 @@ def build_demo(case: SwapCase = SwapCase(), schedule: Schedule = Schedule(),
             alert = found
             break                      # the first alert starts the search; later updates wait
 
-    def done(outcome, verdicts=(), match=None, sheet=None, checked=None):
-        return Demo(case, schedule, need, tuple(steps), alert, tuple(verdicts), match, sheet,
-                    outcome, arrival, checked)
+    if warning_days is not None and alert is not None:
+        schedule = schedule_for(alert.lead_days, schedule) or schedule
+    # the match is made at schedule.match, so stock must be free within that many days
+    need = Need(producer, plant, grade, port, case.teu, days_until_needed=-schedule.match)
+
+    def done(outcome, verdicts=(), match=None, sheet=None, checked=None, bought=None, needed=None):
+        return Demo(case, schedule, needed or need, tuple(steps), alert, tuple(verdicts), match,
+                    sheet, outcome, arrival, checked, bought, warning_days)
 
     if alert is None:
         return done("No alert: the plant's stock covers the delay, so nothing is offered.")
     if alert.lead_days < -schedule.bind:
-        return done(f"Alert came {alert.lead_days} days before arrival, too late to bind a swap "
-                    f"by T{schedule.bind}. No swap is offered.")
+        return _short_warning(case, schedule, routes, alert, need, stock, purchase, done)
     match = find_match(need, stock)
     verdicts = [LotVerdict(lot, _verdict(lot, need, match, stock)) for lot in stock]
     if match is None:
@@ -381,6 +450,38 @@ def build_demo(case: SwapCase = SwapCase(), schedule: Schedule = Schedule(),
                       port, case.teu, match.lots, case, schedule, cover, purchase, checked)
     return done("Swap offered: the term sheet below goes to the plant, the distributor and "
                 "the underwriter.", verdicts, match, sheet, checked)
+
+
+def _short_warning(case, schedule, routes, alert, need, stock, purchase, done) -> Demo:
+    """The alert came after the loan's bind day. Buying the same lots outright may still
+    work: no loan agreement, no collateral check, no long stop; the lots must be free by T."""
+    lead = alert.lead_days
+    late = (f"Alert came {_days(lead)} before arrival, too late to bind a loan by T{schedule.bind}")
+    if lead < routes.purchase_min_lead_days:
+        return done(f"{late}, and too late to buy the stock outright (a purchase is assumed to need "
+                    f"{_days(routes.purchase_min_lead_days)}). No swap is offered; the plant is told at once.")
+    bought_need = replace(need, days_until_needed=lead)     # free by T
+    match = find_match(bought_need, stock)
+    verdicts = [LotVerdict(lot, _verdict(lot, bought_need, match, stock)) for lot in stock]
+    if match is None:
+        return done(f"{late}. Nothing to buy either: no single distributor holds enough identical "
+                    f"stock at the port free by T. The plant is told at once.", verdicts,
+                    needed=bought_need)
+    p = replace(purchase or PurchaseCase(), swap=case)
+    if p.purchase_blockers:
+        return done(f"{late}. Buying the lots outright would be in time, but "
+                    + "; ".join(p.purchase_blockers) + ". No swap is offered.", verdicts, match,
+                    needed=bought_need)
+    if p.purchase_cost_usd >= case.stoppage_cost_usd:
+        return done(f"{late}. Buying the lots outright would cost more than the stoppage it avoids. "
+                    f"No swap is offered.", verdicts, match, needed=bought_need)
+    producer, plant, grade, port = NEED_GOODS
+    sheet = PurchaseSheet(BOOKING, match.distributor, f"{producer} {grade}, produced at {plant}",
+                          port, case.teu, match.lots, p, lead, -schedule.bind,
+                          routes.purchase_min_lead_days)
+    return done(f"{late}. The purchase route still works: the plant buys the same lots outright, "
+                f"and the purchase sheet below goes to the plant and the distributor.", verdicts,
+                match, needed=bought_need, bought=sheet)
 
 
 # ---------- rendering ----------
@@ -420,19 +521,24 @@ def _when_loan_wins(p: PurchaseCase) -> str:
     return "If " + ", or ".join(parts) + " (other inputs held)"
 
 
-def purchase_rows(p: PurchaseCase) -> list[tuple[str, str]]:
-    """Rows comparing the loan with buying the same lots outright. Assumptions."""
-    if p.swap.downtime_days == 0:
-        return [("Route", "No action needed: the plant's stock covers the delay")]
+def purchase_cost_text(p: PurchaseCase) -> str:
+    """Cost to the plant of buying the lots outright, with each part. Assumptions."""
     move = (usd(p.price_loss_usd) if p.price_loss_usd >= 0
             else f"a gain of {usd(-p.price_loss_usd)}")
     total = (usd(p.purchase_cost_usd) if p.purchase_cost_usd >= 0
              else f"A net gain of {usd(-p.purchase_cost_usd)}")
-    cost = (f"{total}: capital on the extra lot at "
+    return (f"{total}: capital on the extra lot at "
             f"{p.cost_of_capital:.0%} a year for {_days(p.extra_holding_days)} ({usd(p.capital_usd)}), "
             f"storage {usd(p.storage_usd)}, spot premium {usd(p.spot_premium_usd)}, "
             f"price move {move}, stead.ai fee {p.purchase_fee_rate:.1%} "
             f"({usd(p.purchase_fee_usd)}). All assumptions")
+
+
+def purchase_rows(p: PurchaseCase) -> list[tuple[str, str]]:
+    """Rows comparing the loan with buying the same lots outright. Assumptions."""
+    if p.swap.downtime_days == 0:
+        return [("Route", "No action needed: the plant's stock covers the delay")]
+    cost = purchase_cost_text(p)
     if p.purchase_blockers:
         verdict = "Not possible: " + "; ".join(p.purchase_blockers) + ". The loan is the route"
     elif p.cheaper_route == PURCHASE:
@@ -545,6 +651,57 @@ def term_sheet_rows(sheet: TermSheet, arrival: date | None = None) -> list[tuple
     ]
 
 
+PURCHASE_SHEET_TITLE = "PURCHASE SHEET (too little warning for the loan)"
+
+
+def purchase_sheet_rows(sheet: PurchaseSheet, arrival: date | None = None) -> list[tuple[str, list[tuple[str, str]]]]:
+    """The purchase sheet as sections of (label, value) rows; text and HTML both render this."""
+    p, c, w = sheet.purchase, sheet.case, sheet.warning_days
+    lots = "; ".join(f"{lot.teu} TEU, " + ("in bond at the port now" if lot.days_until_available == 0
+                     else f"free in {lot.days_until_available} days") for lot in sheet.lots)
+    return [
+        ("Route", [
+            ("Why not the loan", f"The loan must bind by T-{sheet.loan_bind_days} (loan agreement, collateral "
+                                 f"check, long stop). The alert came at {day(-w, arrival)}, {_days(w)} before T"),
+            ("Instead", "The plant buys the same lots outright and keeps the late boxes as extra stock "
+                        "when they arrive. No loan, no collateral check, no long-stop cover"),
+        ]),
+        ("Parties", [
+            ("Seller", f"{sheet.seller}, a distributor holding bonded stock in {sheet.port}"),
+            ("Buyer", "The plant, which needs the cash and the room for double stock"),
+            ("Arranger", "stead.ai, paid a fee on the purchase"),
+        ]),
+        ("Goods", [
+            ("Stock bought", f"{sheet.teu} TEU of {sheet.goods}"),
+            ("Value", f"{usd(c.notional_usd)} (assumption)"),
+            ("Lots", lots),
+        ]),
+        ("Dates (T is the late shipment's scheduled arrival)", [
+            ("Alert and order", f"{day(-w, arrival)}: delay of {c.delay_days} days against "
+                                f"{c.safety_stock_days} days of stock"),
+            ("Stock released", f"{day(0, arrival)} at the latest: the plant clears it in its own name. "
+                               f"A purchase is assumed to need {_days(sheet.purchase_days)} from order "
+                               f"to release (not sourced; to ask a distributor)"),
+            ("Late boxes", f"{day(c.delay_days, arrival)}: cleared by the plant as extra stock, held about "
+                           f"{_days(p.extra_holding_days)} (assumption)"),
+        ]),
+        ("Cost to the plant (assumptions)", [
+            ("Purchase", purchase_cost_text(p)),
+            ("Cash tied up", f"{usd(c.notional_usd)} paid for the lots at {day(-w, arrival)}. It comes back "
+                             f"as stock: the extra lot is used up about {_days(p.extra_holding_days)} after "
+                             f"the late boxes arrive (assumption)"),
+            ("stead.ai earns", usd(p.stead_on_purchase_usd)),
+            ("Price risk", "The plant carries the price of the extra lot while it holds it"),
+        ]),
+        ("Against the alternatives", [
+            ("No action", f"Line stops {c.downtime_days} days: {usd(c.stoppage_cost_usd)} at "
+                          f"{usd(c.downtime_cost_per_day_usd)} a day (assumption)"),
+            ("The loan", f"Not possible with {_days(w)} of warning"),
+            ("Purchase", f"Line stops 0 days: {usd(p.purchase_cost_usd)}"),
+        ]),
+    ]
+
+
 def _lot_line(v: LotVerdict) -> tuple[str, str, str, str]:
     lot = v.lot
     when = "now" if lot.days_until_available == 0 else f"in {lot.days_until_available} days"
@@ -582,6 +739,13 @@ def render_text(d: Demo) -> str:
     if d.collateral:
         out += [""] + collateral_lines(d)
     out += ["", f"RESULT: {d.outcome}"]
+    if d.purchase_sheet:
+        out += ["", "3. " + PURCHASE_SHEET_TITLE, "=" * 78]
+        for title, rows in purchase_sheet_rows(d.purchase_sheet, d.arrival):
+            out.append(title.upper())
+            out += [f"   {label:<20} {value}" for label, value in rows]
+            out.append("")
+        out.append("=" * 78)
     if d.term_sheet:
         out += ["", "4. TERM SHEET", "=" * 78]
         for title, rows in term_sheet_rows(d.term_sheet, d.arrival):
@@ -645,6 +809,13 @@ def render_html(d: Demo) -> str:
                      f"<td>{e(f.detail)}</td></tr>")
         h.append("</table>")
     h.append(f'<p class="result">{e(d.outcome)}</p>')
+    if d.purchase_sheet:
+        h.append(f'<h2>3. {e(PURCHASE_SHEET_TITLE.capitalize())}</h2><div class="sheet">')
+        for title, rows in purchase_sheet_rows(d.purchase_sheet, d.arrival):
+            h.append(f"<h3>{e(title)}</h3><table>")
+            h += [f"<tr><td>{e(label)}</td><td>{e(value)}</td></tr>" for label, value in rows]
+            h.append("</table>")
+        h.append("</div>")
     if d.term_sheet:
         h.append('<h2>4. Term sheet</h2><div class="sheet">')
         for title, rows in term_sheet_rows(d.term_sheet, d.arrival):
@@ -669,7 +840,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="agreed value of other swaps already on the same vessel, USD (default: 0)")
     p.add_argument("--stock-feed", type=Path,
                    help="read distributor stock from this CSV (format: poc/STOCK_FEED.md); "
-                        "days are counted from the match day, T-10 of --arrival, else the feed's snapshot date")
+                        "days are counted from the match day of --arrival (T-10, or the alert day when "
+                        "--warning is under 10), else the feed's snapshot date")
     p.add_argument("--hold-days", type=int, default=30,
                    help="purchase route: days the extra lot is held (default: 30, an assumption)")
     p.add_argument("--price-change", type=float, default=0.0,
@@ -680,6 +852,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-room", action="store_true", help="purchase route: the plant has no room for double stock")
     p.add_argument("--collateral", choices=list(COLLATERAL_CASES), default="clean",
                    help="mock documents for the late boxes, checked before bind (default: clean)")
+    p.add_argument("--warning", type=int,
+                   help="days before arrival the decisive ETA update comes (default: 12, the brief's "
+                        "target); under 8 the loan cannot bind and the purchase route is tried")
     p.add_argument("--html", type=Path, help="also write a self-contained HTML page to this path")
     args = p.parse_args(argv)
     case = SwapCase()
@@ -689,7 +864,8 @@ def main(argv: list[str] | None = None) -> int:
         case = replace(case, safety_stock_days=args.stock_days)
     stock, feed_note = None, None
     if args.stock_feed:
-        match_date = args.arrival + timedelta(days=Schedule().match) if args.arrival else None
+        match_date = (args.arrival + timedelta(days=decision_day(args.warning))
+                      if args.arrival else None)
         try:
             report = load_feed(args.stock_feed, match_date)
         except FeedError as err:
@@ -711,7 +887,7 @@ def main(argv: list[str] | None = None) -> int:
                                 has_cash=not args.no_cash, has_room=not args.no_room)
         demo = build_demo(case, stock=stock, arrival=args.arrival, long_stop_day=args.long_stop,
                           other_on_vessel_usd=args.vessel_exposure, purchase=purchase,
-                          collateral=COLLATERAL_CASES[args.collateral])
+                          collateral=COLLATERAL_CASES[args.collateral], warning_days=args.warning)
     except ValueError as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
