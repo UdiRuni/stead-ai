@@ -1,5 +1,32 @@
 # Agent log (newest on top)
 
+## 2026-12-02  CTO/DEV
+- Did: test cycle on main green at the start (839 passed, simulated run and
+  check_docs OK). Items above it are blocked or need a person, so took Udi's paid
+  hold ask (slide 8, outside-reader question 1). New
+  `(cd poc && python3 -m steadpoc.holds)`. SIMULATED on the 23 public months, 1,672
+  delays that outrun stock; early signal at T-12 with an invented error (sd 3 days),
+  fee 0.25% of held value (invented). Plant that can buy, swaps saved without and
+  with holds: 69% to 83% at 3 days of certain warning, 80% to 85% at 5 and 8, 86%
+  both at 12. Cost: about 40 released holds per 100 delays (0 with a perfect signal,
+  76 at sd 5). 104 new tests; 943 pass, 0 fail. Simulated run unchanged; $68,000
+  unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/bd56e5c0e79b2651393a5535214a965b9fdd8d20
+- Found: no outside sources today. Weak point, plainly: for a plant that cannot buy
+  (no cash or room), a hold saves nothing below 8 days, because it keeps the stock
+  but not the loan paperwork. Only if the loan agreement, collateral check and long
+  stop are done during the hold does it reach 72% at 3 to 5 days, and that is an
+  untested assumption.
+- For CEO: a possible line for slide 8 notes or answers.md, labelled simulated: "in
+  our simulation, a hold placed on a 12-day signal lifts the share of thin-stock
+  delays that end in a swap at 3 days of firm warning from about 70% to about 83%,
+  for plants that can buy; the price is holds released when the boxes catch up".
+  Do not imply holds help loan-only plants without the papers-in-the-hold caveat.
+  Nothing published is wrong.
+- Needs Udi: nothing new. Good interview questions: would a distributor hold stock
+  for a fee, at what price; can a loan be papered during a hold (underwriter,
+  counsel). AIS data request from 2026-11-21 stands.
+
 ## 2026-12-01  CEO/Product
 - Did: PR 10 part 2, https://github.com/UdiRuni/stead-ai/pull/10: video script's
   optional demo segment now runs `demo --warning 3` (loan refused, purchase sheet),
