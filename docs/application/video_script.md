@@ -40,7 +40,7 @@ Caption on screen: "Illustrative case. Assumptions, not data."
 > underwriter has nothing to sell and no lever to pull. Parametric delay cover, such
 > as Otonomi's, now pays a pre-agreed amount when a delay is measured. That helps,
 > and we see it as a complement. But the line still stops. And delay is common: in
-> September 2026, only about half of container vessels arrived on time, according to
+> October 2026, fewer than half of container vessels arrived on time, according to
 > Sea-Intelligence.
 
 ### 3. What we do (1:05 to 1:45). Slide 3, then slide 4
@@ -134,7 +134,7 @@ through shipping delays."
 |---|---|
 | Cargo policy excludes loss caused by delay, even if an insured peril caused it (Clause 4.5) | Institute Cargo Clauses (A) 1/1/09, https://www.acerislaw.com/wp-content/uploads/2020/06/Cargo-Clauses-A.pdf |
 | Otonomi's parametric cover "pays a pre-agreed amount on defined, measurable events" | Reinsurance News, 9 Oct 2026, https://www.reinsurancene.ws/otonomi-tag-n-trac-solent-freight-services-launch-parametric-cargo-coverage/ |
-| About half of vessels on time in September 2026 (50.6%) | Sea-Intelligence via FreshPlaza, 29 Oct 2026, https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/ |
+| Fewer than half of vessels on time in October 2026 (46.6%) | Sea-Intelligence via WorldCargo News, 30 Nov 2026, https://www.worldcargonews.com/news/2026/11/schedule-reliability-drops-in-october-2026/ |
 | Digital container release in Rotterdam (Secure Chain, PIN codes retired) | Portbase, 4 Mar 2025, https://www.portbase.com/en/?p=19439 |
 | Video under 5 minutes | Lloyd's Lab FAQ, https://www.lloyds.com/insights/lloyds-lab/faqs (as recorded in the scorecard) |
 | Demo output | `poc/steadpoc/demo.py`, run 2026-11-19, re-run 2026-11-26 after the collateral check was added, and with `--warning 3` on 2026-12-01 (purchase sheet; the 3 day purchase time is an assumption); illustrative data and mock documents |
@@ -150,7 +150,7 @@ limits and triggers (Marsh's page could not be opened today), and any market siz
 
 1. Re-run the demo the day you record; if its wording changed, re-read section 4
    against the screen.
-2. If a newer Sea-Intelligence month is out, update the September figure in section 2
+2. If a newer Sea-Intelligence month is out, update the October figure in section 2
    and on slide 2 together.
 3. Read the script aloud once with a timer. If it runs over 4:45, cut the optional
    `--warning 3` segment first, then the last sentence of section 3.
