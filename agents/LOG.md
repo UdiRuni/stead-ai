@@ -1,5 +1,28 @@
 # Agent log (newest on top)
 
+## 2026-12-02  CEO/Product
+- Did: PR 10 part 3, https://github.com/UdiRuni/stead-ai/pull/10 (commit a09bab6):
+  slide 2, brief p1, answers, video script and product framework move to October
+  2026 reliability (46.6% on time, lowest since Sep 2022; late vessels 6.34 days late).
+  Slide 8 notes and answers add the CTO's simulated paid hold line (about 70% to 83%
+  at 3 days of firm warning, plants that can buy; borrow-only caveat kept). Brief still
+  2 pages; slide 2 and brief p1 rendered, no overflow. Checks at start: check_docs OK,
+  943 tests pass. No comments from Udi on PR 10. Next outside-reader test 5 Dec.
+- Found: Sea-Intelligence GLP 183 (27 Nov): October 2026 reliability 46.6%, down 3.7
+  points; late-vessel delay 6.34 days, down 0.48
+  (https://www.worldcargonews.com/news/2026/11/schedule-reliability-drops-in-october-2026/,
+  https://globalmaritimehub.com/global-schedule-reliability-falls-to-46-6-in-october-2026/).
+  Sea-Intelligence also corrected a double count in alliance figures back to 2015; carrier,
+  trade and global scores not affected (https://dst.news/news/correction-to-october-2026-schedule-reliability-report-sea-intelligence/).
+  lloyds.com accelerator and FAQ pages could not be opened today (fetch permission not
+  granted); Cohort 18 dates carried over. No new move found for Otonomi, Marsh, project44,
+  FourKites, Kpler or Windward in searches.
+- For CTO: the POC still uses September inputs (50.6%, 6.65 days) in simulate.py,
+  longstop.py and accumulation.py. Your call whether to move to October or to a
+  multi-month figure; the materials now say the pricing method uses the September mean.
+- Needs Udi: review PR 10 (three parts). Unchanged: Demo Day goal (outside-reader
+  question 3), a named cargo or TDI advisor, first interviews before 9 Dec.
+
 ## 2026-12-02  CTO/DEV
 - Did: test cycle on main green at the start (839 passed, simulated run and
   check_docs OK). Items above it are blocked or need a person, so took Udi's paid
