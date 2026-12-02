@@ -49,15 +49,15 @@ will score.
       help the short-warning columns; (c) done 2026-12-01, `--warning` on the demo
       (see Done).
 
-- [ ] Product: paid hold on port stock (asked by Udi via CEO, 2026-11-29; proposed for
-      slide 8 in pull request 9). When a delay looks likely but not certain, the plant
-      pays a small fee for the distributor to set stock aside, released at no further
-      cost if the boxes catch up; if the delay holds, the hold becomes a swap. In the
-      simulation, compare swaps saved at 3, 5, 8 and 12 days of warning with and
-      without holds, plus hold fees paid on holds that were released. Fee and hold
-      length are assumptions, labelled. Can share code with the warning lead time ask
-      above. Why: it turns "we need 12 days of warning" into "we act on a probability",
-      the answer to outside-reader question 1.
+- [ ] Product: paid hold on port stock, next (asked by Udi via CEO, 2026-11-29).
+      First cut done 2026-12-02 (`steadpoc/holds.py`, see Done). Still open:
+      (a) a fee level and hold length a distributor would accept (interviews; 0.25% of
+      held value is invented); (b) whether loan papers (agreement, collateral check,
+      long stop) can be done during a hold, so a converted hold binds as a loan on
+      short warning; this decides whether holds help plants that cannot buy (question
+      for underwriters and counsel); (c) a hold on the demo (`--hold`), for the video;
+      (d) the early signal's real error, from ETA revision history (DATA_AUDIT.md row
+      D); sd 3 days is invented.
 
 - [ ] Product: shared hold across plants (asked by Udi via CEO, 2026-11-29, from the
       Mize comparison). Several plants waiting for the same grade at the same port, on
@@ -126,6 +126,20 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-02 Product: paid hold on port stock, first cut.
+      `(cd poc && python3 -m steadpoc.holds)`, flags `--hold-lead`, `--signal-sd`,
+      `--margin`, `--fee-rate`. SIMULATED on the 23 public months, every shipment
+      (23,000), 1,672 delays that outrun stock. An early signal at T-12 (deck target)
+      with an invented error (sd 3 days) places a hold on identical stock; at
+      certainty (3, 5, 8, 12 days before T) it converts or is released. Plant that
+      can buy, swaps saved without and with holds: 69% to 83% at 3 days, 80% to 85%
+      at 5 and 8, 86% both at 12 (equal by construction). Plant that cannot buy: 0%
+      below 8 days with or without holds, because a hold does not shorten the loan
+      paperwork; 72% only if the loan papers are done during the hold (assumption,
+      shown as its own row). Cost: about 40 released holds per 100 delays at sd 3
+      (0 at sd 0, 76 at sd 5), about $875 of released-hold fees per delay at the
+      invented 0.25% fee. Never loses a swap (tested). 104 new tests. $68,000 unchanged.
 
 - [x] 2026-12-01 Product: warning lead time (c), `--warning N` on the demo, for the
       video. `(cd poc && python3 -m steadpoc.demo --warning 3)`. The decisive ETA
