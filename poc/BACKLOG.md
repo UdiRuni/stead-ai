@@ -39,8 +39,10 @@ will score.
       (b) replace the assumed 8% cost of capital and 30 holding days with
       figures a plant or a public source gives; (c) first cut done 2026-11-28 on a
       public proxy (see Done). Still open in (c): a polypropylene-only or European
-      spot series that may be stored in the repo, to replace the proxy; (d) show the
-      price-move shares on the demo term sheet, beside the break-evens.
+      spot series that may be stored in the repo, to replace the proxy; (d) done
+      2026-12-03, price-move shares on the demo term sheet (see Done). New:
+      (e) the same proxy line on the short-warning purchase sheet, as the plant's
+      price risk (that sheet has no loan to compare, so it needs its own wording).
 
 - [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
       open: (a) a sourced figure for how many days a purchase from bonded stock takes
@@ -126,6 +128,18 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-03 Product: purchase route (d), past price falls on the demo term
+      sheet. New row "Past price falls" right after "The loan wins": on the public
+      proxy (BLS PPI WPU06621201, 2019-01 to 2026-10) the index fell more than the
+      3.0% break-even in 8 of 93 1-month periods (9%), largest fall 6.6%; with
+      `--hold-days 90`, 32 of 91 3-month periods (35%) past 1.7%. Counts come from
+      `pricemoves.py`, break-even from the same PurchaseCase as the row above, so
+      flags (`--hold-days`, fee) move both. Wording keeps "floor" and "Not a
+      forecast". No row when buying is not possible or no stoppage; "not needed"
+      when the loan is cheaper with no price move; a missing, broken or too-short
+      series gives "Not available" and the demo carries on. Short-warning purchase
+      sheet unchanged. 28 new tests. $68,000 unchanged.
 
 - [x] 2026-12-02 Product: paid hold on port stock, first cut.
       `(cd poc && python3 -m steadpoc.holds)`, flags `--hold-lead`, `--signal-sd`,

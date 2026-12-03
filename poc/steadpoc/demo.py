@@ -39,7 +39,11 @@ proposed check, and no register, bank or document system is connected.
 The term sheet also sets the loan against buying the same lots outright
 (steadpoc.purchase): cost to the plant, what stead.ai earns, and when the loan wins.
 Every purchase input (8% a year cost of capital, 30 days held, own room, no spot
-premium, no price move, 2% fee) is an assumption, not data.
+premium, no price move, 2% fee) is an assumption, not data. Beside the break-evens,
+the row "Past price falls" says how often a public resin price index
+(steadpoc.pricemoves, BLS PPI WPU06621201) fell past the price break-even over the
+same holding period. It is a proxy for one grade's spot price and a floor, not a
+forecast; if the series cannot be read, the row says so and the demo carries on.
 
 `--warning N` sets how many days before T the decisive ETA update arrives (default
 12, the brief's design target). The routes follow steadpoc.leadtime.Routes, so the
@@ -66,6 +70,7 @@ from .economics import SwapCase
 from .leadtime import Routes
 from .longstop import LongStop
 from .purchase import PURCHASE, PurchaseCase
+from . import pricemoves
 from .matching import Lot, Match, Need, find_match, why_not
 from .stockfeed import FeedError, load_feed
 from .warning import Alert, EtaUpdate, evaluate
@@ -521,6 +526,51 @@ def _when_loan_wins(p: PurchaseCase) -> str:
     return "If " + ", or ".join(parts) + " (other inputs held)"
 
 
+PRICE_HISTORY_LABEL = "Past price falls"
+_PRICE_SERIES_CACHE: dict = {}
+
+
+def _price_series():
+    """The public resin price series, read once. Returns (points, None) or (None, reason)."""
+    if "v" not in _PRICE_SERIES_CACHE:
+        try:
+            _PRICE_SERIES_CACHE["v"] = (pricemoves.load_series(), None)
+        except (OSError, ValueError) as e:
+            _PRICE_SERIES_CACHE["v"] = (None, str(e) or type(e).__name__)
+    return _PRICE_SERIES_CACHE["v"]
+
+
+def price_history_text(p: PurchaseCase, points=None) -> str | None:
+    """How often the public proxy index fell past this case's price break-even over the
+    same holding period. None when it does not apply (no stoppage, buying not possible).
+    `points` replaces the stored series (tests); otherwise the repo's file is read."""
+    if p.swap.downtime_days == 0 or p.purchase_blockers:
+        return None
+    fall = p.breakeven_price_fall
+    if fall <= 0:
+        return ("Not needed here: the loan is cheaper even with no price move, "
+                "so a price fall only widens the gap")
+    if points is None:
+        points, why = _price_series()
+        if points is None:
+            return f"Not available: the public price series could not be read ({why})"
+    try:
+        months = pricemoves.months_for_days(p.extra_holding_days)
+        ms = pricemoves.moves(points, months)
+    except ValueError as e:
+        return f"Not available: {e}"
+    if not ms:
+        return (f"Not available: the series ({len(points)} months) is too short for a "
+                f"{_days(p.extra_holding_days)} hold")
+    hit = pricemoves.falls_beyond(ms, fall)
+    worst = min(ms, key=lambda m: m.change)
+    return (f"US thermoplastic resin price index (BLS PPI WPU06621201), "
+            f"{points[0].month} to {points[-1].month}: fell more than the {fall:.1%} break-even "
+            f"in {len(hit)} of {len(ms)} {months}-month periods ({pricemoves.share(hit, ms):.0%}); "
+            f"largest fall {-worst.change:.1%} ({worst.start} to {worst.end}). "
+            f"One grade's spot price swings more, so read this as a floor. Not a forecast")
+
+
 def purchase_cost_text(p: PurchaseCase) -> str:
     """Cost to the plant of buying the lots outright, with each part. Assumptions."""
     move = (usd(p.price_loss_usd) if p.price_loss_usd >= 0
@@ -552,6 +602,7 @@ def purchase_rows(p: PurchaseCase) -> list[tuple[str, str]]:
         ("Cost to the plant", cost),
         ("Against the loan", verdict),
         ("The loan wins", _when_loan_wins(p)),
+    ] + ([(PRICE_HISTORY_LABEL, history)] if (history := price_history_text(p)) else []) + [
         ("stead.ai earns", f"{usd(p.stead_on_loan_usd)} on the loan, {usd(p.stead_on_purchase_usd)} on the purchase"),
     ]
 
