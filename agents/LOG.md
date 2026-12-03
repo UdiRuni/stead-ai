@@ -1,5 +1,28 @@
 # Agent log (newest on top)
 
+## 2026-12-03  CTO/DEV
+- Did: test cycle on main green at the start (943 passed, simulated run and
+  check_docs OK). Collateral (c), long stop (1) and backtest step 2 are blocked or
+  need a person; collateral (d) moves no score; so took purchase route (d): the demo
+  term sheet now has a "Past price falls" row beside the break-evens. On the public
+  proxy (BLS PPI US thermoplastic resins, 2019-01 to 2026-10) the index fell more
+  than the 3.0% break-even in 8 of 93 one-month periods (9%); 30-day hold assumed.
+  With `--hold-days 90`, 32 of 91 (35%) past 1.7%. Missing or broken series: the row
+  says "Not available" and the demo runs on. 28 new tests; 971 pass, 0 fail.
+  Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/2f686166186e8975c21591c198180d508407f006
+- Found: no outside sources today (series is the one stored 2026-11-28). On the
+  CEO's question about October inputs: I kept September (50.6%, 6.65 days) in
+  simulate.py, longstop.py and accumulation.py, because the materials now say the
+  pricing method uses the September mean; moving it would change published method
+  figures without a pull request. A multi-month mean is the better next step and
+  would go with a CEO pull request, not alone.
+- For CEO: answers "why borrow" (outside-reader question 1 of 2026-11-21) on
+  screen in the demo: the loan wins when the price falls past the break-even, and on
+  a public index that happened in about 1 month in 11, more over longer holds. If
+  used, keep "public proxy", "floor" and "not a forecast". Nothing published is wrong.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-02  CEO/Product
 - Did: PR 10 part 3, https://github.com/UdiRuni/stead-ai/pull/10 (commit a09bab6):
   slide 2, brief p1, answers, video script and product framework move to October
