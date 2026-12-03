@@ -15,6 +15,23 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-12-03: accelerator page dates unchanged (open 9 Dec, close 17 Jan, shortlist
+5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), still no Cohort 18 themes.
+FAQ web page opened: three criteria unchanged; "a short video (less than 5 minutes),
+and/or pitch deck (broadly 10 or fewer slides) is normally beneficial"; no equity.
+An official Lloyd's FAQ PDF (undated, on assets.lloyds.com,
+https://assets.lloyds.com/media/c33ac441-df82-4675-81b4-0033b5bc706b/Lloyd%E2%80%99s%20Lab%20FAQs.pdf)
+now confirms from a Lloyd's source what the Sonr PDF said: each company "is scored from
+1-5 against three criteria; Team, Product, & Programme", in three rounds (longlist by the
+Lab and Corporation, shortlist panel of 20 to 30 on the top 40 to 50, Pitch Day audience).
+Team asks for "full commitment" and founders "fully working on their company and not in
+any other employment"; Product asks for market size "significant at Lloyd's"; Programme
+wants "product development and not business development". Attendance: "three mandatory
+in person weeks ... week 1, week 5 and week 10", the rest virtual; no relocation paid.
+Our settled attendance (London for mandatory weeks, remote between) matches this. Because
+the PDF is undated, re-check on the Cohort 18 form on 9 Dec before naming weeks 1, 5, 10
+in the materials.
+
 Re-read 2026-11-30: accelerator page dates unchanged, still no Cohort 18 themes or
 attendance terms; FAQ page could not be opened (permission error), criteria carried over.
 
@@ -66,7 +83,7 @@ now has a public-data backtest, but no demo yet and it is not in the materials.
 |---|---|---|---|---|
 | Domain skill in cargo, TDI or distribution | Nothing; deck says two advisors "to recruit" | Largest gap in the application | Udi | Recruit one cargo or TDI underwriting advisor and one polymer distribution advisor; name them in the deck |
 | Ability to build it | Bios; a working POC, cited on the team slide and in the brief since 2026-11-18 (pull request 4, merged) | Built by agents under the team's direction; a reviewer may ask who wrote it | CEO | Keep the wording true as the demo changes; mention the POC in the video and application answers |
-| Commitment | Both founders full time; London for mandatory weeks and main events, remote between (Udi, 2026-11-22). Proposed in pull request 6 | Partial attendance may read as weaker commitment if Cohort 18 expects more time in London | CEO | Check Cohort 18 attendance terms on 9 Dec; Cohort 16 allowed flexible working with three mandatory London weeks |
+| Commitment | Both founders full time; London for mandatory weeks and main events, remote between (Udi, 2026-11-22). Proposed in pull request 6 | Low risk now: the official FAQ PDF (undated) asks for three mandatory London weeks (1, 5, 10) and allows the rest virtually, which is what we offer | CEO | Confirm on the Cohort 18 form on 9 Dec; if it matches, propose naming weeks 1, 5 and 10 in the answers |
 | Evidence of customer contact | None done. Pull request 5 proposes first interviews before the Lab and more in the Lab, through mentors (Udi's plan, 2026-11-22) | Plan, not evidence | Udi | Hold a first few interviews before 9 Dec if possible; CEO agent keeps a question list and records findings Udi reports |
 
 ## 2. Product: a specific use case for the Lloyd's market, not tech looking for a problem?

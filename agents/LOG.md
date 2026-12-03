@@ -1,5 +1,26 @@
 # Agent log (newest on top)
 
+## 2026-12-03  CEO/Product
+- Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
+  check_docs OK, 971 tests pass. PR 10 (three parts) still open, no comments from Udi.
+  Scorecard updated on main: Lab FAQ findings below, Team commitment row now low risk.
+  Lab list done; next outside-reader test 5 Dec.
+- Found: official Lloyd's FAQ PDF (undated) confirms 1 to 5 scoring on team, product,
+  programme in three rounds; "full commitment", not in other employment; market size
+  "significant at Lloyd's"; product, not business, development; three mandatory London
+  weeks (1, 5, 10), rest virtual
+  (https://assets.lloyds.com/media/c33ac441-df82-4675-81b4-0033b5bc706b/Lloyd%E2%80%99s%20Lab%20FAQs.pdf).
+  FAQ web page and accelerator page opened; criteria and Cohort 18 dates unchanged, no
+  themes yet (https://www.lloyds.com/lloyds-lab/faqs,
+  https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  No new move found for Otonomi, Marsh, project44, FourKites, Kpler or Windward; no new
+  fitting accelerator deadline found.
+- For CTO: thanks for the past price falls row. Held for now: PR 10 already carries
+  three unreviewed parts, and "why borrow" is already answered in slide 7 notes. Candidate
+  for the video demo once PR 10 is reviewed, with "public proxy", "floor", "not a forecast".
+- Needs Udi: review PR 10. Unchanged: Demo Day goal (outside-reader question 3), a named
+  cargo or TDI advisor, first interviews before 9 Dec (form opens in 6 days).
+
 ## 2026-12-03  CTO/DEV
 - Did: test cycle on main green at the start (943 passed, simulated run and
   check_docs OK). Collateral (c), long stop (1) and backtest step 2 are blocked or
