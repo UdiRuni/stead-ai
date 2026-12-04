@@ -98,14 +98,14 @@ gap, with active loss mitigation for trade disruption books as a second use.
 A standard cargo policy pays nothing for delay: Institute Cargo Clauses, Clause 4.5,
 excludes it even when an insured peril caused it. Trade Disruption Insurance starts
 after a delay deductible of typically 30 days, reducible to 14, on named perils only.
-In September 2026 only 50.6% of vessels arrived on time, and late vessels were 6.65
-days late on average (Sea-Intelligence). So a plant with five days of stock and a
+In October 2026 only 46.6% of vessels arrived on time, the lowest since September 2022,
+and late vessels were 6.34 days late on average (Sea-Intelligence). So a plant with five days of stock and a
 shipment 11 days late carries the whole stoppage itself. Parametric delay cover now
 exists (Marsh, built with Lab alumnus Otonomi, up to $250,000), but it pays cash after
 the line stops. Nothing keeps the line running, and below the deductible an
 underwriter has nothing to sell that does.
 
-Sources: as in the brief (ICC (A); Miller; Sea-Intelligence via FreshPlaza; Marsh;
+Sources: as in the brief (ICC (A); Miller; Sea-Intelligence via WorldCargo News; Marsh;
 Lloyd's Lab alumni page).
 
 **Q. What is your product and how does it work?** (Product)
@@ -154,8 +154,11 @@ imports into Europe through Rotterdam and Antwerp, projected above 2 million ton
 worked-case-sized shipments becoming a swap is about 40 swaps a year, about $640,000 of
 premium. That is a pilot-sized book. The larger case is the standing swap line (a
 proposed yearly add-on to the plant's cargo policy) and other graded inputs, and
-neither is proven. Finding how many thin-stock importers exist is a goal of our
-interviews. `[Udi: replace with interview findings or a broker's view if you have one]`
+neither is proven. Stock depth decides it: in our simulation on public schedule data,
+with an assumed delay shape, a plant holding 5 days of stock would stop on about 1
+shipment in 7, and one holding 30 days on well under 1 in 100. So the swap line is for
+thin-stock grades. These are simulated shares, not a market size; finding how many
+thin-stock importers exist is a goal of our interviews. `[Udi: replace with interview findings or a broker's view if you have one]`
 
 **Q. What is the business model?** (Product)
 
@@ -240,7 +243,12 @@ walked end to end, and a scoped facility or MGA binder. No capacity is committed
 **Q. What are the biggest risks?** (all three)
 
 Demand is unproven: plants often hold about 30 days of stock, and sellers carry delays
-on delivered terms. Stock depth at the port is unmeasured until a distributor opens its
+on delivered terms. Warning may be shorter than our 12-day target. In our simulation the loan needs about 8 days of warning to bind;
+with 3 days, buying the same stock outright still covers about two thirds of thin-stock
+delays, if a bonded purchase can close in 3 days (an assumption to test). A paid hold on
+port stock, placed on an early signal, lifts that share at 3 days of firm warning from
+about 70% to about 83% in our simulation, for plants that can buy; the cost is holds
+released when the boxes catch up, and the signal error and fee are assumed. Stock depth at the port is unmeasured until a distributor opens its
 data. Quality approval, tax and legal form vary by plant and country. Systemic events,
 when the lender's boxes are late too, are out of scope. Accumulation behind one vessel
 or event is real; our proof of concept caps exposure per vessel and per event and shows

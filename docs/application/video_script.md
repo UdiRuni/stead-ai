@@ -2,8 +2,9 @@
 
 Draft by the CEO agent, 2026-11-19, for Udi's approval. Udi records it; the agents do
 not produce video. Target: under 5 minutes (the Lab's FAQ asks for a video under 5
-minutes). The spoken text below is about 700 words, which runs about 4 minutes 40
-seconds at a calm 150 words a minute, leaving room for pauses on the demo.
+minutes). The spoken text below is about 690 words without the optional demo segment
+(about 4 minutes 35 seconds at a calm 150 words a minute) and about 730 words with it
+(about 4 minutes 50 seconds), leaving little room for pauses: time it before recording.
 
 Serves all three criteria: Team (two founders on camera, a working proof of concept
 shown, not described), Product (one concrete swap, the Lloyd's use case in plain
@@ -39,7 +40,7 @@ Caption on screen: "Illustrative case. Assumptions, not data."
 > underwriter has nothing to sell and no lever to pull. Parametric delay cover, such
 > as Otonomi's, now pays a pre-agreed amount when a delay is measured. That helps,
 > and we see it as a complement. But the line still stops. And delay is common: in
-> September 2026, only about half of container vessels arrived on time, according to
+> October 2026, fewer than half of container vessels arrived on time, according to
 > Sea-Intelligence.
 
 ### 3. What we do (1:05 to 1:45). Slide 3, then slide 4
@@ -78,9 +79,19 @@ two seconds. Pause on each point below.
 Pause points on screen: the ALERT line; the line ending "chosen" among the refused
 lots; the "3. COLLATERAL CHECK" block (four pass lines); the term sheet sections "COST OF THE SWAP" and "WHAT MAKES THE RETURN LEG SAFE".
 
-Optional 10 seconds, if time allows: run `python3 -m steadpoc.demo --delay 4`.
+Optional 15 to 20 seconds, if time allows: run `python3 -m steadpoc.demo --warning 3`.
+It answers the reviewer question "what if the warning comes late?" (outside-reader
+test, 2026-11-28). Pause on the RESULT line and the "Why not the loan" line of the
+purchase sheet. Caption on screen: "Mock data. The 3 days a purchase needs is an
+assumption, not sourced."
 
-> And when stock covers the delay, it stays silent. No alert, no cost.
+> And if the warning comes late? Here the alert comes three days out. Too late to
+> bind a loan, so the engine offers the purchase instead: the same lots, bought
+> outright. That three-day purchase time is our assumption.
+
+If there is no time for this, `python3 -m steadpoc.demo --delay 4` is the shorter
+alternative (10 seconds): "And when stock covers the delay, it stays silent. No
+alert, no cost."
 
 ### 5. What is in it for syndicates (3:00 to 3:35). Slide 5, then slide 6
 
@@ -123,10 +134,10 @@ through shipping delays."
 |---|---|
 | Cargo policy excludes loss caused by delay, even if an insured peril caused it (Clause 4.5) | Institute Cargo Clauses (A) 1/1/09, https://www.acerislaw.com/wp-content/uploads/2020/06/Cargo-Clauses-A.pdf |
 | Otonomi's parametric cover "pays a pre-agreed amount on defined, measurable events" | Reinsurance News, 9 Oct 2026, https://www.reinsurancene.ws/otonomi-tag-n-trac-solent-freight-services-launch-parametric-cargo-coverage/ |
-| About half of vessels on time in September 2026 (50.6%) | Sea-Intelligence via FreshPlaza, 29 Oct 2026, https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/ |
+| Fewer than half of vessels on time in October 2026 (46.6%) | Sea-Intelligence via WorldCargo News, 30 Nov 2026, https://www.worldcargonews.com/news/2026/11/schedule-reliability-drops-in-october-2026/ |
 | Digital container release in Rotterdam (Secure Chain, PIN codes retired) | Portbase, 4 Mar 2025, https://www.portbase.com/en/?p=19439 |
 | Video under 5 minutes | Lloyd's Lab FAQ, https://www.lloyds.com/insights/lloyds-lab/faqs (as recorded in the scorecard) |
-| Demo output | `poc/steadpoc/demo.py`, run 2026-11-19, re-run 2026-11-26 after the collateral check was added; illustrative data and mock documents |
+| Demo output | `poc/steadpoc/demo.py`, run 2026-11-19, re-run 2026-11-26 after the collateral check was added, and with `--warning 3` on 2026-12-01 (purchase sheet; the 3 day purchase time is an assumption); illustrative data and mock documents |
 | Worked case ($68,000, over $1M) | Slide 6 and `poc/steadpoc/economics.py`; assumptions |
 | Team lines | Slide 9, as Udi supplied them |
 
@@ -139,7 +150,7 @@ limits and triggers (Marsh's page could not be opened today), and any market siz
 
 1. Re-run the demo the day you record; if its wording changed, re-read section 4
    against the screen.
-2. If a newer Sea-Intelligence month is out, update the September figure in section 2
+2. If a newer Sea-Intelligence month is out, update the October figure in section 2
    and on slide 2 together.
 3. Read the script aloud once with a timer. If it runs over 4:45, cut the optional
-   `--delay 4` segment first, then the last sentence of section 3.
+   `--warning 3` segment first, then the last sentence of section 3.
