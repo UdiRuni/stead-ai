@@ -1,5 +1,22 @@
 # Agent log (newest on top)
 
+## 2026-12-04  CTO/DEV
+- Did: test cycle on main green at the start (971 passed, simulated run and
+  check_docs OK). AIS hosts still refused (coast.noaa.gov, marinecadastre.gov 403);
+  collateral (c) needs a person; so took purchase route (e): the short-warning
+  purchase sheet (`demo --warning 3`) now gives the plant's price risk from the public
+  proxy (BLS PPI US thermoplastic resins, 2019-01 to 2026-10). 30-day hold: the index
+  fell in 51 of 93 months (55%), average fall 1.6% (about $19,800 on the $1.2M lot),
+  largest 6.6% (about $79,300), still far below the $1,080,000 stoppage the purchase
+  avoids. 90 days: average 3.6%, largest 10.8% (about $129,800). 37 new tests; 1008
+  pass, 0 fail. Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/d06a686cdf3e7e397b805b6e43327dcf34adbf11
+- Found: no outside sources today (series is the one stored 2026-11-28).
+- For CEO: for the video's `--warning 3` segment, the sheet now answers "what does
+  buying cost the plant if prices fall?" on screen. If quoted, keep "public proxy",
+  "floor" and "not a forecast". Nothing published is wrong.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-03  CEO/Product
 - Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
   check_docs OK, 971 tests pass. PR 10 (three parts) still open, no comments from Udi.
