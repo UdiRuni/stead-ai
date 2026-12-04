@@ -44,6 +44,10 @@ the row "Past price falls" says how often a public resin price index
 (steadpoc.pricemoves, BLS PPI WPU06621201) fell past the price break-even over the
 same holding period. It is a proxy for one grade's spot price and a floor, not a
 forecast; if the series cannot be read, the row says so and the demo carries on.
+On the short-warning purchase sheet there is no loan to compare, so the row
+"Price risk" says how often the same index fell over the holding period, and what
+the average and the largest past fall would cost on this lot, set against the
+stoppage the purchase avoids. Same proxy, same floor, not a forecast.
 
 `--warning N` sets how many days before T the decisive ETA update arrives (default
 12, the brief's design target). The routes follow steadpoc.leadtime.Routes, so the
@@ -571,6 +575,52 @@ def price_history_text(p: PurchaseCase, points=None) -> str | None:
             f"One grade's spot price swings more, so read this as a floor. Not a forecast")
 
 
+PRICE_RISK_LABEL = "Price risk"
+
+
+def price_risk_text(p: PurchaseCase, points=None) -> str:
+    """The plant's price risk on the extra lot when it must buy (short warning, no loan
+    to compare): how the public proxy index moved over the same holding period, and what
+    the average and the largest past fall would cost on this lot. `points` replaces the
+    stored series (tests). Never raises on a missing or broken series."""
+    base = "The plant carries the price of the extra lot while it holds it"
+    days = p.extra_holding_days
+    if days == 0:
+        return base + ": none here, the extra lot is assumed to be used at once (0 holding days)"
+    base += f" (about {_days(days)}, assumption)"
+    if points is None:
+        points, why = _price_series()
+        if points is None:
+            return f"{base}. Past price moves not available: the public price series could not be read ({why})"
+    try:
+        months = pricemoves.months_for_days(days)
+        ms = pricemoves.moves(points, months)
+    except ValueError as e:
+        return f"{base}. Past price moves not available: {e}"
+    if not ms:
+        return (f"{base}. Past price moves not available: the series ({len(points)} months) "
+                f"is too short for a {_days(days)} hold")
+    lot = p.swap.notional_usd
+    head = (f"{base}. US thermoplastic resin price index (BLS PPI WPU06621201), "
+            f"{points[0].month} to {points[-1].month}, {months}-month periods: ")
+    tail = ". One grade's spot price swings more, so read this as a floor. Not a forecast"
+    falls = pricemoves.falls_beyond(ms, 0.0)
+    if not falls:
+        return head + f"it did not fall in any of {len(ms)} periods" + tail
+    avg = sum(-m.change for m in falls) / len(falls)
+    worst = min(falls, key=lambda m: m.change)
+    worst_usd = lot * -worst.change
+    stop = p.swap.stoppage_cost_usd
+    if worst_usd < stop:
+        against = f"Even the largest is less than the {usd(stop)} stoppage the purchase avoids"
+    else:
+        against = f"The largest would cost more than the {usd(stop)} stoppage the purchase avoids"
+    return (head + f"it fell in {len(falls)} of {len(ms)} ({pricemoves.share(falls, ms):.0%}); "
+            f"the average fall was {avg:.1%} (about {usd(lot * avg)} on this {usd(lot)} lot), "
+            f"the largest {-worst.change:.1%} ({worst.start} to {worst.end}, about {usd(worst_usd)}). "
+            + against + tail)
+
+
 def purchase_cost_text(p: PurchaseCase) -> str:
     """Cost to the plant of buying the lots outright, with each part. Assumptions."""
     move = (usd(p.price_loss_usd) if p.price_loss_usd >= 0
@@ -742,7 +792,7 @@ def purchase_sheet_rows(sheet: PurchaseSheet, arrival: date | None = None) -> li
                              f"as stock: the extra lot is used up about {_days(p.extra_holding_days)} after "
                              f"the late boxes arrive (assumption)"),
             ("stead.ai earns", usd(p.stead_on_purchase_usd)),
-            ("Price risk", "The plant carries the price of the extra lot while it holds it"),
+            (PRICE_RISK_LABEL, price_risk_text(p)),
         ]),
         ("Against the alternatives", [
             ("No action", f"Line stops {c.downtime_days} days: {usd(c.stoppage_cost_usd)} at "

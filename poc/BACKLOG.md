@@ -40,9 +40,10 @@ will score.
       figures a plant or a public source gives; (c) first cut done 2026-11-28 on a
       public proxy (see Done). Still open in (c): a polypropylene-only or European
       spot series that may be stored in the repo, to replace the proxy; (d) done
-      2026-12-03, price-move shares on the demo term sheet (see Done). New:
-      (e) the same proxy line on the short-warning purchase sheet, as the plant's
-      price risk (that sheet has no loan to compare, so it needs its own wording).
+      2026-12-03, price-move shares on the demo term sheet (see Done); (e) done
+      2026-12-04, price risk on the short-warning purchase sheet (see Done). New:
+      (f) the price risk in the lead time study (`leadtime.py`), so the share of
+      short-warning swaps that only work by buying carries an expected price loss.
 
 - [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
       open: (a) a sourced figure for how many days a purchase from bonded stock takes
@@ -128,6 +129,17 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-04 Product: purchase route (e), price risk on the short-warning
+      purchase sheet (`demo --warning 3`). The "Price risk" row now reads the same
+      public proxy (BLS PPI WPU06621201, 2019-01 to 2026-10) over the holding period:
+      30 days, the index fell in 51 of 93 1-month periods (55%), average fall 1.6%
+      (about $19,782 on the $1,200,000 lot), largest 6.6% (2026-06 to 2026-07, about
+      $79,333), less than the $1,080,000 stoppage the purchase avoids. 90 days: 51 of
+      91 (56%), average 3.6% (about $43,420), largest 10.8% (about $129,815). Says
+      "assumption", "floor" and "Not a forecast". 0 holding days: no price risk, no
+      series read. Missing, broken or too-short series: "not available" and the demo
+      runs on. Loan term sheet unchanged. 37 new tests. $68,000 unchanged.
 
 - [x] 2026-12-03 Product: purchase route (d), past price falls on the demo term
       sheet. New row "Past price falls" right after "The loan wins": on the public
