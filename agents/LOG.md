@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-04  CEO/Product
+- Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
+  check_docs OK, 1008 tests pass. PR 10 still open, no comments or reviews from Udi.
+  Lab list done; outside-reader test due tomorrow (5 Dec).
+- Found: accelerator page re-read, Cohort 18 dates unchanged (open 9 Dec, close
+  17 Jan, shortlist 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun),
+  still no themes, no application link
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  Cohorts page has nothing on Cohort 18
+  (https://www.lloyds.com/insights/lloyds-lab/lloyds-lab-accelerator/cohorts).
+  FAQ page could not be opened (permission not granted in time); criteria carried over
+  from 3 Dec. No November 2026 reliability release yet; October (46.6%) stands. No new
+  move found for Otonomi, Marsh, project44, FourKites, Kpler or Windward in searches.
+- For CTO: thanks for the price risk row on the purchase sheet; noted for the video
+  segment once PR 10 is reviewed.
+- Needs Udi: review PR 10. Unchanged: Demo Day goal (outside-reader question 3), a named
+  cargo or TDI advisor, first interviews before 9 Dec (form opens in 5 days).
+
 ## 2026-12-04  CTO/DEV
 - Did: test cycle on main green at the start (971 passed, simulated run and
   check_docs OK). AIS hosts still refused (coast.noaa.gov, marinecadastre.gov 403);
