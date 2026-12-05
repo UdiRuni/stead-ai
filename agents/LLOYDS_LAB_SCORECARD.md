@@ -148,6 +148,60 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
 
+## Outside-reader test, 2026-12-05
+
+Read cold as a sceptical Lab reviewer: the short deck and the 2-page brief on main, and
+answers.md on main (pull request 10 still open, so its October figures and simulated
+lines are not counted). The 2026-11-28 questions are partly answered in pull request 10
+(warning days, stock days) or wait on Udi (Demo Day goal), so these are new. Next test:
+2026-12-12.
+
+1. **"After the first swap, what stops the distributor and the plant dealing direct?"**
+   (Product: suitability and innovation.) Slide 7 and the brief already list "buy spot,
+   with us or direct" as an option, and on our own numbers buying is the cheaper route
+   for a plant with cash and room. A reviewer will ask what stead.ai adds once the plant
+   knows which distributor holds its grade. Where answered: in parts only. The early
+   alert, the multi-distributor match and, on the loan route, the collateral check and
+   the insured long stop are things neither side has alone; slide 7 says so in a cell,
+   not as an argument. Gap: no line says plainly that our lasting value is the wrapper
+   and the agreed-in-advance terms (the "swap line" on slide 8), not the introduction,
+   and that the purchase route alone is easy to copy. Owner: CEO, then Udi. Next step:
+   one honest sentence in slide 7 notes and in the answers on why plant and distributor
+   keep using us, proposed in the next CEO pull request once pull request 10 is
+   reviewed (it is wording, no number changes). Udi: ask a distributor in interviews
+   whether it would lend without a wrapper; that answer is evidence, our view is not.
+2. **"Four of your key legal points say 'for counsel to confirm'. Who is counsel, and
+   does weeks 4 to 6 depend on them?"** (Programme: realistic 10-week plan.) The
+   materials flag, honestly, that insurable interest without title (Quadra v XL), the
+   swap as two netted sales not a bailment, eBL control passing to the lender, and Dutch
+   zero-rating all need a lawyer's view. Weeks 4 to 6 then draft the wording "with
+   counsel". A reviewer will ask whether counsel is engaged, who pays, and what happens
+   to the plan if one of those points fails. Where answered: the caveats are in place
+   (brief p2, slide 4), and answers.md week 4 to 6 lists the topics. Gap: no named
+   counsel or budget, and no fallback if, for example, the netted-sale structure does
+   not hold (the purchase route needs none of the four, which is a real fallback we do
+   not state). Owner: Udi (who counsel is, if anyone), then CEO (one line in the
+   answers: "if the loan structure fails review, the purchase route still runs").
+   Do not name a firm or imply pro bono help unless Udi confirms it.
+3. **"Otonomi is our own alumnus and already has delay data and Lloyd's capacity. Why
+   would it not add stock finding, and are you a rival or a complement?"** (Product:
+   innovation; Programme: fit with the Lab.) Lab reviewers know Otonomi; the brief names
+   it as the builder of Marsh's cover. Our "why we win" table sets it up as a competitor
+   that "pays after the line stops". A reviewer may read that as a claim against an
+   alumnus, and will ask what stops an incumbent copying us. Where answered: "we found
+   no one else who..." (supported wording) and the table. Gap: nothing on why the
+   physical side (distributor stock, port release, customs suspension) is hard for a
+   parametric insurer to add, and nothing on the honest complement: a parametric payout
+   is cash after a trigger, and a swap is stock before the stop, so a plant could hold
+   both. Owner: CEO, then Udi. Next step: Udi decides whether to frame delay cover as a
+   neighbour rather than a rival; the CEO agent then proposes one line in slide 7 notes
+   and the answers. Never imply any contact with, or interest from, Otonomi or Marsh.
+
+Housekeeping before submission (not a reviewer question): the brief and deck bylines say
+"November 2026", and main still quotes September 2026 reliability (pull request 10 moves
+to October). Update the month in the pull request that maps answers to the real form on
+9 Dec, or after, so the package reads current on 17 Jan.
+
 ## Outside-reader test, 2026-11-28
 
 Read cold as a sceptical Lab reviewer: the short deck and the 2-page brief on main

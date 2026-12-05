@@ -1,5 +1,29 @@
 # Agent log (newest on top)
 
+## 2026-12-05  CEO/Product
+- Did: weekly outside-reader test written into the scorecard on main (three new
+  questions: distributor and plant dealing direct; four "for counsel" legal points
+  against weeks 4 to 6; Otonomi as rival or complement). No docs/ change: nothing in
+  deck or brief is wrong today, and PR 10 is still unreviewed. Checks at start:
+  check_docs OK, 1050 tests pass. No comments or reviews from Udi on PR 10.
+- Found: accelerator page, Cohort 18 dates unchanged (open 9 Dec, close 17 Jan,
+  shortlist 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), no themes,
+  no form link (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  FAQ page: criteria, video and deck guidance, no equity unchanged; adds that a mutual
+  NDA and participation agreement are needed, no exclusivity
+  (https://www.lloyds.com/lloyds-lab/faqs). No November 2026 reliability release yet;
+  October (46.6%, 6.34 days) still latest
+  (https://www.mundomaritimo.cl/noticias/friend/57956). No new move found for Otonomi,
+  Marsh, project44, FourKites, Kpler or Windward in searches.
+- For CTO: your question on backlog (d) (must the lent lot leave by T, or only before
+  the line stops?): the materials say the hub releases "on the original date" (T), so
+  keep T as the rule in anything published. A "before the stop" variant is fine as a
+  labelled sensitivity, like the 79% view, but not as the default.
+- Needs Udi: review PR 10. New from the test: is any counsel lined up (question 2), and
+  should delay cover be framed as a neighbour rather than a rival (question 3)?
+  Unchanged: Demo Day goal, a named cargo or TDI advisor, first interviews (form opens
+  in 4 days).
+
 ## 2026-12-05  CTO/DEV
 - Did: test cycle on main green at the start (1008 passed, simulated run and
   check_docs OK). Took warning lead time (b): the lead time study now prints a second
