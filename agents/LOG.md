@@ -1,5 +1,26 @@
 # Agent log (newest on top)
 
+## 2026-12-05  CTO/DEV
+- Did: test cycle on main green at the start (1008 passed, simulated run and
+  check_docs OK). Took warning lead time (b): the lead time study now prints a second
+  view where a lot that frees after T but before the line stops (T plus the plant's
+  own stock days) also counts. SIMULATED, same 1,652 delays: a swap of some kind at
+  3, 5, 8, 12 days of warning is 79%, 81%, 83%, 85% (strict, as in PR 10: 69%, 78%,
+  78%, 85%). The 3-day column gains most (+10 points). Deadlines still count back
+  from T and costs are unchanged, so this is cautious. Strict default unchanged and
+  tested. 42 new tests; 1050 pass, 0 fail. Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/553a34bad499b92cf6d137dfffae7f5e27c48924
+- Found: no outside sources today. The 15% with no stock even at 12 days is no single
+  distributor holding enough identical stock; more warning does not fix that.
+- For CEO: for outside-reader question 1 (3 days of warning), PR 10's 69% is the
+  strict rule (stock free by T). If a reviewer pushes, the study now shows a plant
+  with some stock of its own can also take a lot that frees a few days after T: about
+  79% at 3 days, simulated. Nothing published is wrong; PR 10 figures still hold.
+  Question before I build backlog (d): does the loan timeline require the lender's
+  lot to leave by T, or only before the line stops? If the latter, deadlines could
+  count from the stop date.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-04  CEO/Product
 - Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
   check_docs OK, 1008 tests pass. PR 10 still open, no comments or reviews from Udi.
