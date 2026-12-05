@@ -29,6 +29,14 @@ ASSUMPTIONS that drive the answer, not data:
 - stock must be free by T, the original arrival date (as in `simulate.py`); a lot
   that frees later is "available too late". This is strict: a plant with 5 days of
   stock could take a lot a few days after T.
+- second view (backlog item "warning lead time (b)", 2026-12-05): a lot that frees
+  after T but no later than the day the line would stop (T plus the plant's safety
+  stock days) also counts, because the plant runs on its own stock until then. The
+  route deadlines still count back from T (loan bound by T-8, purchase 3 days before
+  T), which is cautious: the plant really has until the stop date. The swap and
+  purchase costs are kept as in the strict view (a later lot means a shorter loan,
+  so this does not flatter the cost). Lots free on the stop date itself count; the
+  handover on that day is assumed to be in time.
 
 Each delay is drawn once (delay, stock days, grade, port, distributor snapshot) and
 then judged at every amount of warning, so the columns differ only by the warning.
@@ -52,7 +60,7 @@ SENSITIVITY_WARNINGS = (2, 3, 5)      # 48 to 72 hours is 2 to 3 days
 LOAN_BINDS = "loan binds"
 PURCHASE_ONLY = "purchase only"
 TOO_LITTLE_WARNING = "too little warning for either route"
-NO_STOCK = "no identical stock free by T"
+NO_STOCK = "no identical stock free in time"
 NOT_WORTH_IT = "costs more than the stoppage"
 OUTCOMES = (LOAN_BINDS, PURCHASE_ONLY, TOO_LITTLE_WARNING, NO_STOCK, NOT_WORTH_IT)
 LABELS = {LOAN_BINDS: "loan binds", PURCHASE_ONLY: "only the purchase works",
@@ -85,16 +93,31 @@ class Delay:
         return self.delay_days - self.safety_stock_days
 
 
+def days_stock_may_free(d: Delay, warning_days: int, until_stop: bool = False) -> int:
+    """Latest day, counted from the alert, on which a lot may free and still count.
+
+    Strict view: T, the original arrival date (warning_days). With until_stop, the
+    day the line would stop: T plus the plant's safety stock days."""
+    return warning_days + (d.safety_stock_days if until_stop else 0)
+
+
 def classify(d: Delay, warning_days: int, routes: Routes = Routes(),
-             swap: SwapCase = SwapCase(), purchase: PurchaseCase = PurchaseCase()) -> str:
-    """Which route still works for this delay with this many days of warning."""
+             swap: SwapCase = SwapCase(), purchase: PurchaseCase = PurchaseCase(),
+             until_stop: bool = False) -> str:
+    """Which route still works for this delay with this many days of warning.
+
+    until_stop=False (default, as published): stock must be free by T.
+    until_stop=True: stock that frees before the line stops also counts."""
     if not isinstance(warning_days, int) or isinstance(warning_days, bool) or warning_days < 0:
         raise ValueError("warning_days must be a whole number of days, 0 or more")
+    if not isinstance(until_stop, bool):
+        raise ValueError("until_stop must be True or False")
     if d.stockout_days <= 0:
         raise ValueError("only delays that outrun the stock are classified")
     if warning_days < min(routes.loan_min_lead_days, routes.purchase_min_lead_days):
         return TOO_LITTLE_WARNING
-    match = find_match(replace(d.need, days_until_needed=warning_days), list(d.stock))
+    match = find_match(replace(d.need, days_until_needed=days_stock_may_free(d, warning_days, until_stop)),
+                       list(d.stock))
     if match is None:
         return NO_STOCK
     case = replace(swap, delay_days=d.delay_days, safety_stock_days=d.safety_stock_days)
@@ -143,6 +166,7 @@ class Study:
     skipped: tuple
     routes: Routes
     warnings: tuple
+    until_stop: bool = False
 
     @property
     def delays(self) -> int:
@@ -161,20 +185,23 @@ class Study:
 
 
 def count(delays, warnings=WARNINGS, routes: Routes = Routes(), swap: SwapCase = SwapCase(),
-          purchase: PurchaseCase = PurchaseCase()) -> dict:
+          purchase: PurchaseCase = PurchaseCase(), until_stop: bool = False) -> dict:
     out = {}
     for w in warnings:
         c = dict.fromkeys(OUTCOMES, 0)
         for d in delays:
-            c[classify(d, w, routes, swap, purchase)] += 1
+            c[classify(d, w, routes, swap, purchase, until_stop)] += 1
         out[w] = c
     return out
 
 
 def study(months, base: Assumptions = Assumptions(), routes: Routes = Routes(),
           warnings=WARNINGS, swap: SwapCase = SwapCase(),
-          purchase: PurchaseCase = PurchaseCase()) -> Study:
-    """Replay each usable public month (same seeds as backtest.py)."""
+          purchase: PurchaseCase = PurchaseCase(), until_stop: bool = False) -> Study:
+    """Replay each usable public month (same seeds as backtest.py).
+
+    until_stop=True judges the same draws, but lets stock that frees before the line
+    stops count (see the module notes)."""
     warnings = tuple(warnings)
     if not warnings:
         raise ValueError("give at least one amount of warning")
@@ -188,8 +215,9 @@ def study(months, base: Assumptions = Assumptions(), routes: Routes = Routes(),
         a = replace(base, on_time_share=m.on_time_share,
                     mean_lateness_days=m.mean_lateness_days, seed=base.seed + index)
         delays = draw_delays(a)
-        done.append(MonthCounts(m.month, len(delays), count(delays, warnings, routes, swap, purchase)))
-    return Study(tuple(done), tuple(skipped), routes, warnings)
+        done.append(MonthCounts(m.month, len(delays),
+                                count(delays, warnings, routes, swap, purchase, until_stop)))
+    return Study(tuple(done), tuple(skipped), routes, warnings, until_stop)
 
 
 def _pct(x):
@@ -203,7 +231,43 @@ def _range(lo_hi):
     return f"{100 * lo:.0f}-{100 * hi:.0f}%"
 
 
-def report(s: Study, base: Assumptions = Assumptions(), sensitivity: dict | None = None) -> str:
+def _swap_share(s: Study, w: int) -> float | None:
+    if not s.delays:
+        return None
+    return s.share(w, LOAN_BINDS) + s.share(w, PURCHASE_ONLY)
+
+
+def until_stop_lines(strict: Study, late: Study) -> list:
+    """Second view: the same delays, with stock that frees before the line stops."""
+    if strict.warnings != late.warnings or strict.delays != late.delays or strict.routes != late.routes:
+        raise ValueError("compare two studies of the same delays, routes and warnings")
+    if strict.until_stop or not late.until_stop:
+        raise ValueError("first study must be strict (free by T), second must count stock until the stop")
+    lines = ["", "if a lot that frees after T but before the line stops also counts",
+             "(T plus the plant's own stock days; deadlines still count back from T):",
+             "share of those delays    " + "".join(f"  {w:>2d} days" for w in late.warnings)]
+    if not late.delays:
+        return lines + ["(no delays that outrun stock in the months replayed)"]
+    for outcome, label in ((LOAN_BINDS, "loan binds"), (PURCHASE_ONLY, "only the purchase works"),
+                           (NO_STOCK, "no stock before the stop")):
+        lines.append(f"{label:<24} " + "".join(f"  {_pct(late.share(w, outcome)):>7}"
+                                               for w in late.warnings))
+    lines.append(f"{'a swap of some kind':<24} " + "".join(
+        f"  {_pct(_swap_share(late, w)):>7}" for w in late.warnings))
+    lines.append(f"{'gain over free by T':<24} " + "".join(
+        f"  {_points(_swap_share(late, w) - _swap_share(strict, w)):>7}" for w in late.warnings))
+    lines += ["The gain is lots that were only late for the strict rule. What is left under",
+              "\"no stock\" is no single distributor holding enough of the identical grade at",
+              "the port in time; more warning helps that only while lots are still freeing."]
+    return lines
+
+
+def _points(x: float) -> str:
+    return f"{100 * x:+.0f} pt"
+
+
+def report(s: Study, base: Assumptions = Assumptions(), sensitivity: dict | None = None,
+           until_stop: Study | None = None) -> str:
     r = s.routes
     lines = [
         "SIMULATED. Warning lead time: what still works with less notice?",
@@ -232,7 +296,7 @@ def report(s: Study, base: Assumptions = Assumptions(), sensitivity: dict | None
                                                        for w in s.warnings))
     lines.append("")
     lines.append(f"{'a swap of some kind':<24} " + "".join(
-        f"  {_pct(s.share(w, LOAN_BINDS) + s.share(w, PURCHASE_ONLY)):>7}" for w in s.warnings))
+        f"  {_pct(_swap_share(s, w)):>7}" for w in s.warnings))
     lines.append(f"{'loan binds, by month':<24} " + "".join(
         f"  {_range(s.month_range(w, LOAN_BINDS)):>7}" for w in s.warnings))
     if sensitivity:
@@ -243,6 +307,8 @@ def report(s: Study, base: Assumptions = Assumptions(), sensitivity: dict | None
             label = f"purchase needs {days} day{'s' if days != 1 else ''}"
             lines.append(f"{label:<24} " + "".join(
                 f"  {_pct(st.share(w, PURCHASE_ONLY)):>7}" for w in st.warnings))
+    if until_stop is not None:
+        lines += until_stop_lines(s, until_stop)
     lines += [
         "",
         "Read: with less than 8 days of warning the loan cannot bind, so only the purchase",
@@ -270,7 +336,8 @@ def main(argv=None) -> int:
     sens = {d: study(months, routes=replace(routes, purchase_min_lead_days=d),
                      warnings=SENSITIVITY_WARNINGS)
             for d in PURCHASE_MIN_SENSITIVITY}
-    print(report(s, sensitivity=sens))
+    late = study(months, routes=routes, until_stop=True)
+    print(report(s, sensitivity=sens, until_stop=late))
     return 0
 
 

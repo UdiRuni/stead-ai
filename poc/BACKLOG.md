@@ -47,10 +47,14 @@ will score.
 
 - [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
       open: (a) a sourced figure for how many days a purchase from bonded stock takes
-      (order, payment, release); 3 days is an assumption; (b) let stock that frees
-      after T but before the line stops (T plus safety stock days) count, which would
-      help the short-warning columns; (c) done 2026-12-01, `--warning` on the demo
-      (see Done).
+      (order, payment, release); 3 days is an assumption; (b) done 2026-12-05, stock
+      that frees before the line stops, as a second view in the study (see Done);
+      (c) done 2026-12-01, `--warning` on the demo (see Done). New: (d) count the
+      route deadlines back from the stop date, not from T (a plant with 5 days of
+      stock and 3 days of warning really has 8 days); this needs the loan timeline
+      (alert, match, bind, release) to say whether the lender's lot can leave after
+      T, so check the brief's wording with the CEO first; (e) the same second view
+      on the demo (`--warning 3` with a lot freeing after T), only if the video needs it.
 
 - [ ] Product: paid hold on port stock, next (asked by Udi via CEO, 2026-11-29).
       First cut done 2026-12-02 (`steadpoc/holds.py`, see Done). Still open:
@@ -129,6 +133,18 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-05 Product: warning lead time (b), stock that frees before the line
+      stops. `(cd poc && python3 -m steadpoc.leadtime)` now prints a second view under
+      the published table: the same 1,652 simulated delays, but a lot that frees after
+      T and no later than T plus the plant's own stock days also counts. Deadlines
+      still count back from T; costs as in the strict view. SIMULATED. A swap of some
+      kind at 3, 5, 8, 12 days: 79%, 81%, 83%, 85% (strict: 69%, 78%, 78%, 85%), so
+      +10, +4, +5, +0 points. No stock in time: 21%, 19%, 17%, 15%. At 12 days nothing
+      changes because every invented lot frees by day 12; the 15% left is no single
+      distributor holding enough identical stock. Strict default unchanged, so the
+      figures in pull request 10 stay right (tested). `classify`, `count` and `study`
+      take `until_stop=True`. 42 new tests. $68,000 unchanged.
 
 - [x] 2026-12-04 Product: purchase route (e), price risk on the short-warning
       purchase sheet (`demo --warning 3`). The "Price risk" row now reads the same
