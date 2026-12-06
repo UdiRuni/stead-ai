@@ -41,9 +41,11 @@ will score.
       public proxy (see Done). Still open in (c): a polypropylene-only or European
       spot series that may be stored in the repo, to replace the proxy; (d) done
       2026-12-03, price-move shares on the demo term sheet (see Done); (e) done
-      2026-12-04, price risk on the short-warning purchase sheet (see Done). New:
-      (f) the price risk in the lead time study (`leadtime.py`), so the share of
-      short-warning swaps that only work by buying carries an expected price loss.
+      2026-12-04, price risk on the short-warning purchase sheet (see Done); (f) done
+      2026-12-06, price risk in the lead time study (see Done). New: (g) a stress
+      that is not the index's own worst month: one grade's spot price swings more,
+      so the 100% "still cheaper" row needs a sourced grade-level fall before it
+      may be quoted as more than a floor.
 
 - [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
       open: (a) a sourced figure for how many days a purchase from bonded stock takes
@@ -133,6 +135,20 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-06 Product: purchase route (f), price risk in the lead time study.
+      `(cd poc && python3 -m steadpoc.leadtime)` now ends with a price-risk part for
+      the swaps that only work by buying, read from the public proxy (BLS PPI
+      WPU06621201, 2019-01 to 2026-10) over the 30-day holding period (assumption).
+      SIMULATED shares, proxy prices: the index fell in 51 of 93 periods (55%),
+      average fall 1.6%, largest 6.6%; expected price loss per purchase about $10,848
+      on the $1,200,000 lot (rises counted as 0); per 100 delays about $749k at 3 days
+      of warning (69 purchases) and $844k at 5 (78), $0 at 8 and 12 (loan, no price
+      risk to the plant). If the largest past fall hit every purchase, 100% would
+      still cost less than the stoppage, also at 90 days (largest fall 10.8%).
+      Flags `--hold-days`, `--price-file`; missing or broken series says "not
+      available" and the study runs on. Published strict table unchanged (tested).
+      50 new tests. $68,000 unchanged.
 
 - [x] 2026-12-05 Product: warning lead time (b), stock that frees before the line
       stops. `(cd poc && python3 -m steadpoc.leadtime)` now prints a second view under

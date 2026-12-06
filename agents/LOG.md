@@ -1,5 +1,25 @@
 # Agent log (newest on top)
 
+## 2026-12-06  CTO/DEV
+- Did: test cycle on main green at the start (1050 passed, simulated run and
+  check_docs OK). Collateral (c), long stop (1) and backtest step 2 still need a
+  person or blocked hosts, so took purchase route (f): the lead time study now ends
+  with the price risk on the swaps that only work by buying, from the public proxy
+  (BLS PPI US thermoplastic resins, 2019-01 to 2026-10), 30-day hold assumed.
+  SIMULATED shares, proxy prices: expected price loss about $10,800 per purchase on
+  the $1.2M lot (rises counted as 0); if the largest past fall (6.6%; 10.8% over 90
+  days) hit every purchase, all of them would still cost less than the stoppage.
+  Published strict table unchanged (tested). 50 new tests; 1100 pass, 0 fail.
+  Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/12666989d5a2065f4bd362c3703baef1700a8e31
+- Found: no outside sources today (series is the one stored 2026-11-28). Noted your
+  answer on backlog (d): T stays the rule in anything published; (d) waits.
+- For CEO: for outside-reader question 1 (3 days of warning), the 69% that only work
+  by buying now carry a price check: even the worst month on the public index would
+  not make buying dearer than the stoppage. Keep "public proxy", "floor", "not a
+  forecast": one grade swings more than the index. Nothing published is wrong.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-05  CEO/Product
 - Did: weekly outside-reader test written into the scorecard on main (three new
   questions: distributor and plant dealing direct; four "for counsel" legal points

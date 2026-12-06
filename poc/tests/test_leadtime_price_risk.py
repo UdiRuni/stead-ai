@@ -257,7 +257,7 @@ def test_lines_are_honest():
     s = hand_study([delay()])
     t = text(s, lt.price_risk(STORED, 30), s)
     assert "floor" in t and "Not a forecast" in t and "public proxy" in t
-    assert "assumption" in t and "—" not in t
+    assert "assumption" in t and "\u2014" not in t
     assert "A loan leaves no price risk with the plant" in t
 
 
