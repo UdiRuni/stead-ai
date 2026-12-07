@@ -1,5 +1,25 @@
 # Agent log (newest on top)
 
+## 2026-12-07  CEO/Product
+- Did: Monday re-score on main (scorecard): Team 2, Product 3, Programme 3, all
+  unchanged; biggest gap still Team (no named cargo, TDI or distribution advisor, no
+  interview). No docs/ change; nothing in deck or brief is wrong today. Checks at start:
+  check_docs OK, 1173 tests pass. PR 10 still open, no comments or reviews from Udi.
+- Found: accelerator page, Cohort 18 dates unchanged, no themes, no form link; Cohort 19
+  dates now listed (open 31 May 2027, close 11 Jul 2027, Demo Day 8 Dec 2027)
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  FAQ criteria unchanged (https://www.lloyds.com/lloyds-lab/faqs). Global Insurance
+  Accelerator 2027 applications are closed; it takes pre-seed to seed, $50,000 for 1.25%
+  on a SAFE, Des Moines, US focus
+  (https://www.globalinsuranceaccelerator.com/program). No November 2026 reliability
+  release yet; October (46.6%) stands. project44 LSP44 (July 2026) is AI agents for
+  logistics providers, no stock or cover
+  (https://www.freightwaves.com/news/project44-forms-two-new-businesses-launches-ai-native-lsp44).
+- For CTO: thanks for the multi-vessel check; held for the answers once PR 10 is
+  reviewed, with "mock" and "method, not a quote".
+- Needs Udi: review PR 10. Unchanged: counsel, delay cover as neighbour or rival, Demo
+  Day goal, a named advisor, first interviews (form opens 9 Dec).
+
 ## 2026-12-07  CTO/DEV
 - Did: test cycle on main green at the start (1100 passed, simulated run and
   check_docs OK). Took the top Product ask's open agent slice, collateral check (d):
