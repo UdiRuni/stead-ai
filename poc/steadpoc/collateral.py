@@ -33,7 +33,8 @@ carry exactly the order's TEU and its tonnes (within the tolerance); every one
 must be held by the plant and free of security; and the whole set is tied to one
 swap at once, so no part of it can back another. Assumption: all documents must
 name the same vessel, because boxes on different vessels may arrive, and so
-repay the loan, on different days; that case is refused, not handled.
+repay the loan, on different days; that case is refused here and handled in
+`multivessel.py` (each vessel repays its own share).
 
 Limits: names are compared ignoring case and outer spaces only; real documents
 need a stricter party identifier.
@@ -218,6 +219,21 @@ class LotRegister:
         docs = self.release_all(swap_id)
         return docs[0] if docs else None
 
+    def release_some(self, swap_id: str, doc_refs) -> tuple[str, ...]:
+        """Free only these documents of a swap (one vessel's part has repaid).
+
+        All or none: raises if any of them is not tied to this swap."""
+        doc_refs = tuple(dict.fromkeys(doc_refs))
+        _need_text(swap_id=swap_id)
+        if not doc_refs:
+            raise ValueError("at least one document must be given")
+        wrong = [d for d in doc_refs if self._by_doc.get(d) != swap_id]
+        if wrong:
+            raise ValueError(f"{', '.join(wrong)} not tied to swap {swap_id}")
+        for doc_ref in doc_refs:
+            del self._by_doc[doc_ref]
+        return doc_refs
+
     def release_all(self, swap_id: str) -> tuple[str, ...]:
         docs = self.docs_for(swap_id)
         for doc_ref in docs:
@@ -293,7 +309,7 @@ def _same(a: str, b: str) -> bool:
     return a.strip().casefold() == b.strip().casefold()
 
 
-def _split_match(order: Order, docs, tonnes_tolerance: float) -> list[str]:
+def _split_match(order: Order, docs, tonnes_tolerance: float, one_vessel: bool = True) -> list[str]:
     gaps = []
     seen = set()
     for doc in docs:
@@ -308,7 +324,7 @@ def _split_match(order: Order, docs, tonnes_tolerance: float) -> list[str]:
     for doc in docs:
         if doc.vessel.strip():
             vessels.setdefault(doc.vessel.strip().casefold(), doc.vessel.strip())
-    if len(vessels) > 1:
+    if one_vessel and len(vessels) > 1:
         gaps.append(f"documents name more than one vessel ({', '.join(sorted(vessels.values()))}); "
                     "boxes on different vessels may repay on different days, not handled")
     teu = sum(d.teu for d in docs)

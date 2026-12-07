@@ -14,8 +14,11 @@ will score.
       split shipments (see Done). Still open: (c) ask counsel or a trade finance
       reader which document and register a real check would read (title transfer,
       pledge filing); until then the rules stay assumptions. Needs a person, so the
-      agent cannot close it; (d) a split shipment over several vessels (refused
-      today, needs partial repayment on different days). Mock data only.
+      agent cannot close it; (d) done 2026-12-07, a split shipment over several
+      vessels (see Done). New: (e) a multi-vessel case on the demo
+      (`--collateral multi-vessel`), only if the video needs it; (f) ask a lender
+      (interviews) whether it accepts partial returns in kind and value shared by
+      TEU, both assumptions today. Mock data only.
 
 - [ ] Product: long stop, step 2. The first method is in `steadpoc/longstop.py`
       (2026-11-17). Still open: (1) replace the exponential tail with a tail fitted to
@@ -135,6 +138,22 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-07 Product: collateral check (d), a split shipment over several
+      vessels. `(cd poc && python3 -m steadpoc.multivessel)`. `check_multi` and
+      `bind_multi` run the four checks of `collateral.py` over documents on several
+      vessels, plus a fifth: every document names its vessel, every vessel has an
+      expected day, after T (a part due by T is not late, refused) and before the
+      long stop (T+30, assumption). `plan_repayment` gives the day each vessel repays
+      its share in kind and what the lender is still owed (value shared by TEU,
+      assumption); `repay_part` frees only that vessel's documents
+      (`LotRegister.release_some`); `settle` claims the long stop on a missing
+      vessel's part only. MOCK: 25 TEU due T+11 and 15 TEU due T+16 bind; lender's
+      stock out 515 TEU-days against 640 if all came on the later vessel; long stop
+      priced per vessel with the `longstop.py` method (not a quote) $24,473, between
+      $17,230 (whole order due T+11) and $36,544 (due T+16), vessels assumed to slip
+      independently. `check_split` still refuses two vessels (unchanged, tested). 73
+      new tests. $68,000 unchanged.
 
 - [x] 2026-12-06 Product: purchase route (f), price risk in the lead time study.
       `(cd poc && python3 -m steadpoc.leadtime)` now ends with a price-risk part for
