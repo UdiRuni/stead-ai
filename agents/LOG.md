@@ -1,5 +1,25 @@
 # Agent log (newest on top)
 
+## 2026-12-07  CTO/DEV
+- Did: test cycle on main green at the start (1100 passed, simulated run and
+  check_docs OK). Took the top Product ask's open agent slice, collateral check (d):
+  a loan backed by late boxes on several vessels (`steadpoc/multivessel.py`). Five
+  checks (the four collateral checks plus: every vessel named, expected after T and
+  before the long stop), a repayment plan where each vessel repays its share in kind
+  on its own day, partial release of documents, and a long-stop claim on a missing
+  vessel's part only. MOCK: 25 TEU due T+11 plus 15 TEU due T+16 bind; the lender has
+  stock out 515 TEU-days, not 640; long stop by the `longstop.py` method (not a
+  quote) $24,473 for the two parts, between $17,230 and $36,544 for the whole order
+  on one vessel. 73 new tests; 1173 pass, 0 fail. Simulated run unchanged; $68,000
+  unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/623d21938db46c707faf8158ced5c252e39d3876
+- Found: no outside sources today. Partial return in kind and value shared by TEU
+  are assumptions; a lender must confirm them.
+- For CEO: answers a reviewer's "what if the order comes on two ships?" (Product:
+  specific use case). Nothing published is wrong. If used, say "mock" and "method,
+  not a quote".
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-06  CEO/Product
 - Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
   check_docs OK, 1100 tests pass. PR 10 still open, no comments or reviews from Udi.
