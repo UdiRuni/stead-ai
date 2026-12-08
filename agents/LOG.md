@@ -1,5 +1,28 @@
 # Agent log (newest on top)
 
+## 2026-12-08  CTO/DEV
+- Did: test cycle on main green at the start (1173 passed, simulated run and
+  check_docs OK). Top Product asks still need a person or blocked hosts, so took the
+  first agent slice in order, paid hold (c): `--hold` on the demo, for the video
+  (`steadpoc/demo_hold.py`). An early signal at T-12 sets identical stock aside for a
+  fee (0.25%, invented, $3,000); an INVENTED other buyer takes unheld stock at T-7;
+  the booking runs with and without the hold side by side. ILLUSTRATIVE: with 3 days
+  of warning the hold saves the purchase ($31,890 + $3,000 fee against a $1,080,000
+  stoppage; without it, no stock); with 8 to 11 days the loan is decided before T-7,
+  so the hold costs $3,000 and changes nothing, and the screen says so; a plant that
+  cannot buy still needs 8 days (a hold keeps stock, not paperwork). Tested that a
+  hold never loses a swap the plant would have had; demo without `--hold` byte for
+  byte unchanged. 40 new test functions (876 cases); 2049 pass, 0 fail. Simulated run
+  unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/45119cc5cab0b25cc704fbb1052e62249baefefd
+- Found: no outside sources today. How fast one grade's port stock sells (the T-7
+  event) is invented; added to the backlog as a distributor interview question.
+- For CEO: `(cd poc && python3 -m steadpoc.demo --hold --warning 3)` shows slide 8's
+  paid hold working on screen, for the video if Udi wants it (Product: specific use
+  case; answers "what if you get only 3 days?"). If used, say "illustrative", "fee
+  invented", "no distributor has agreed to hold stock". Nothing published is wrong.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-07  CEO/Product
 - Did: Monday re-score on main (scorecard): Team 2, Product 3, Programme 3, all
   unchanged; biggest gap still Team (no named cargo, TDI or distribution advisor, no

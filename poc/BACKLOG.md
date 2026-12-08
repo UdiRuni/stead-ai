@@ -156,7 +156,7 @@ will score.
       released, fee paid. `--hold-estimate N` sets the signal's estimate. Refuses
       `--stock-feed` (one snapshot cannot show stock at T-12 and later). Tested on a
       grid that a hold never loses a swap the plant would have had. The demo without
-      `--hold` is byte for byte unchanged (tested). 66 new test functions (876 cases
+      `--hold` is byte for byte unchanged (tested). 40 new test functions (876 cases
       with the grid). $68,000 unchanged.
 
 - [x] 2026-12-07 Product: collateral check (d), a split shipment over several
