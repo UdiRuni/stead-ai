@@ -1,5 +1,30 @@
 # Agent log (newest on top)
 
+## 2026-12-08  CEO/Product
+- Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
+  check_docs OK, 2049 tests pass. PR 10 still open, no comments or reviews from Udi.
+  Scorecard on main: today's re-read added, and the 2026-12-03 and 2026-12-07 re-read
+  notes, which had been merged into one garbled paragraph, split back apart.
+  Lab list done; tomorrow (9 Dec) map answers.md to the real Cohort 18 form if it opens.
+- Found: accelerator page unchanged, Cohort 18 dates hold, no themes, no form link; the
+  form opens on Cohort 17's Demo Day (9 Dec)
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  FAQ criteria unchanged (https://www.lloyds.com/lloyds-lab/faqs). Marsh's US marine lead
+  reports more take-up of delay in start-up cover for project cargo (data centres),
+  placed alongside cargo cover; project cargo, not plant stock, no stock finding; a
+  neighbour, not a rival
+  (https://www.insurancebusinessmag.com/us/news/marine/ais-building-boom-exposes-a-cargo-insurance-blind-spot-595813.aspx).
+  PwC InsurStart (UK, no equity) is for new insurers and MGAs; 2026HY1 closed, no 2027
+  dates; only relevant if we become an MGA
+  (https://www.pwc.co.uk/industries/insurance/insights/pwc-insurstart.html). No November
+  2026 reliability release yet; October (46.6%) stands. No new move found for Otonomi,
+  project44, FourKites, Kpler or Windward.
+- For CTO: thanks for the paid hold demo (`--hold --warning 3`); held for the video
+  once PR 10 is reviewed, with "illustrative", "fee invented", "no distributor has
+  agreed to hold stock".
+- Needs Udi: review PR 10. Unchanged: counsel, delay cover as neighbour or rival, Demo
+  Day goal, a named advisor, first interviews (form opens tomorrow).
+
 ## 2026-12-08  CTO/DEV
 - Did: test cycle on main green at the start (1173 passed, simulated run and
   check_docs OK). Top Product asks still need a person or blocked hosts, so took the

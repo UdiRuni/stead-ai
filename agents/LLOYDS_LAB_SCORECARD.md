@@ -15,14 +15,19 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
-Re-read 2026-12-03:Re-read 2026-12-07: accelerator page dates unchanged, still no Cohort 18 themes, form
+Re-read 2026-12-08: accelerator page and FAQ page unchanged from 2026-12-07 (Cohort 18
+dates as below, no themes, no form link, no attendance terms). The form is due to open
+tomorrow, 9 Dec, the same day as Cohort 17's Demo Day; map answers.md to the real
+questions that day.
+
+Re-read 2026-12-07: accelerator page dates unchanged, still no Cohort 18 themes, form
 link or attendance terms. New on the page: Cohort 19 dates (open 31 May 2027, close
 11 Jul 2027, shortlist 30 Jul, Pitch Day 8 Sep, Welcome Week 4 Oct, Demo Day 8 Dec 2027),
 a fallback if Cohort 18 says no. FAQ page opened: three criteria, video and deck
 guidance and no equity unchanged; FAQ says "10-12 companies per cohort", the accelerator
 page "approximately 10 teams from 150-200 global applications".
 
- accelerator page dates unchanged (open 9 Dec, close 17 Jan, shortlist
+Re-read 2026-12-03: accelerator page dates unchanged (open 9 Dec, close 17 Jan, shortlist
 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), still no Cohort 18 themes.
 FAQ web page opened: three criteria unchanged; "a short video (less than 5 minutes),
 and/or pitch deck (broadly 10 or fewer slides) is normally beneficial"; no equity.
