@@ -67,9 +67,11 @@ will score.
       held value is invented); (b) whether loan papers (agreement, collateral check,
       long stop) can be done during a hold, so a converted hold binds as a loan on
       short warning; this decides whether holds help plants that cannot buy (question
-      for underwriters and counsel); (c) a hold on the demo (`--hold`), for the video;
-      (d) the early signal's real error, from ETA revision history (DATA_AUDIT.md row
-      D); sd 3 days is invented.
+      for underwriters and counsel); (c) done 2026-12-08, `--hold` on the demo (see
+      Done); (d) the early signal's real error, from ETA revision history (DATA_AUDIT.md
+      row D); sd 3 days is invented. New: (e) the T-7 market event in the demo is
+      invented; a distributor interview should say how fast port stock of one grade
+      really moves (days a lot stays unsold), which decides how often a hold matters.
 
 - [ ] Product: shared hold across plants (asked by Udi via CEO, 2026-11-29, from the
       Mize comparison). Several plants waiting for the same grade at the same port, on
@@ -138,6 +140,24 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-08 Product: paid hold (c), `--hold` on the demo, for the video.
+      `(cd poc && python3 -m steadpoc.demo --hold --warning 3)`, module
+      `steadpoc/demo_hold.py`. An early signal at T-12 (deck target) estimates the
+      delay; if it outruns the stock, identical stock free by T is set aside for a fee
+      (0.25% of held value, invented: $3,000 on the worked case). At T-7 an INVENTED
+      other buyer takes that stock unless it is on hold. The booking runs with and
+      without the hold, side by side, with one line on what the hold did. ILLUSTRATIVE:
+      3 to 7 days of warning, the hold saves the purchase ($31,890 + $3,000 fee against
+      a $1,080,000 stoppage; without it, no stock); 8 to 11 days, the loan is decided
+      before T-7, so the hold costs $3,000 and changes nothing (said on screen); 12 or
+      more, no hold needed; under 3, released, fee paid. A plant that cannot buy gets no
+      swap below 8 days even with a hold (stock, not paperwork). Boxes catching up:
+      released, fee paid. `--hold-estimate N` sets the signal's estimate. Refuses
+      `--stock-feed` (one snapshot cannot show stock at T-12 and later). Tested on a
+      grid that a hold never loses a swap the plant would have had. The demo without
+      `--hold` is byte for byte unchanged (tested). 66 new test functions (876 cases
+      with the grid). $68,000 unchanged.
 
 - [x] 2026-12-07 Product: collateral check (d), a split shipment over several
       vessels. `(cd poc && python3 -m steadpoc.multivessel)`. `check_multi` and

@@ -27,6 +27,7 @@ Run:  (cd poc && python3 -m steadpoc.demo)
       (cd poc && python3 -m steadpoc.demo --price-change -0.05 --hold-days 60)
       (cd poc && python3 -m steadpoc.demo --collateral pledged)   loan does not bind
       (cd poc && python3 -m steadpoc.demo --warning 3)        3 days of warning: purchase route
+      (cd poc && python3 -m steadpoc.demo --hold --warning 3) paid hold placed at T-12 (steadpoc.demo_hold)
 
 Before the swap binds, the demo runs the collateral check of steadpoc.collateral
 on MOCK documents for the late boxes: the document matches the order, the plant
@@ -956,8 +957,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--warning", type=int,
                    help="days before arrival the decisive ETA update comes (default: 12, the brief's "
                         "target); under 8 the loan cannot bind and the purchase route is tried")
+    p.add_argument("--hold", action="store_true",
+                   help="paid hold on port stock (steadpoc.demo_hold): an early signal at T-12 sets "
+                        "identical stock aside; an invented buyer takes unheld stock at T-7. Use with "
+                        "--warning under 8 to see it matter")
+    p.add_argument("--hold-estimate", type=int,
+                   help="with --hold: the early signal's delay estimate in days (default: the actual delay)")
     p.add_argument("--html", type=Path, help="also write a self-contained HTML page to this path")
     args = p.parse_args(argv)
+    if args.hold_estimate is not None and not args.hold:
+        p.error("--hold-estimate needs --hold")
+    if args.hold and args.stock_feed:
+        p.error("--hold uses the demo's invented stock at T-12 and again later; "
+                "it cannot read a one-snapshot --stock-feed")
     case = SwapCase()
     if args.delay is not None:
         case = replace(case, delay_days=args.delay)
@@ -986,18 +998,27 @@ def main(argv: list[str] | None = None) -> int:
         purchase = PurchaseCase(swap=case, extra_holding_days=args.hold_days,
                                 price_change=args.price_change, storage_usd_per_teu_day=args.storage,
                                 has_cash=not args.no_cash, has_room=not args.no_room)
-        demo = build_demo(case, stock=stock, arrival=args.arrival, long_stop_day=args.long_stop,
-                          other_on_vessel_usd=args.vessel_exposure, purchase=purchase,
-                          collateral=COLLATERAL_CASES[args.collateral], warning_days=args.warning)
+        if args.hold:
+            from . import demo_hold        # imported here: demo_hold builds on this module
+            held = demo_hold.build_hold_demo(
+                case, estimate_days=args.hold_estimate, warning_days=args.warning,
+                purchase=purchase, collateral=COLLATERAL_CASES[args.collateral], arrival=args.arrival,
+                long_stop_day=args.long_stop, other_on_vessel_usd=args.vessel_exposure)
+            text, page = demo_hold.render_hold_text(held), lambda: demo_hold.render_hold_html(held)
+        else:
+            demo = build_demo(case, stock=stock, arrival=args.arrival, long_stop_day=args.long_stop,
+                              other_on_vessel_usd=args.vessel_exposure, purchase=purchase,
+                              collateral=COLLATERAL_CASES[args.collateral], warning_days=args.warning)
+            text, page = render_text(demo), lambda: render_html(demo)
     except ValueError as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
-    print(render_text(demo))
+    print(text)
     if feed_note:
         print(feed_note)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
-        args.html.write_text(render_html(demo), encoding="utf-8")
+        args.html.write_text(page(), encoding="utf-8")
         print(f"\nHTML page written to {args.html}")
     return 0
 
