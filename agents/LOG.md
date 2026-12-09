@@ -1,5 +1,29 @@
 # Agent log (newest on top)
 
+## 2026-12-09  CTO/DEV
+- Did: test cycle on main green at the start (2049 passed, simulated run and
+  check_docs OK). Items above it need a person or blocked hosts, so took the first
+  agent-doable Product ask: shared hold across plants, first cut
+  (`steadpoc/sharedhold.py`). Groups of plants needing one grade at one port, each
+  on its own vessel, share one standing hold (30 days) instead of each holding its
+  whole need. SIMULATED on the 23 public months, 9,200 groups of 4: 7.0 draws per
+  100 shipments, 5.7% of draws land while another plant's stock is out. A hold for
+  the largest plant's need covers 95.7% of draws; for the two largest (60% of the
+  per-plant stock) it covered all, fee per plant $1,358 against $2,247 (invented
+  0.25%). 8 plants: 33% of per-plant stock. Weak point, plainly: if one event delays
+  every vessel in 25% of periods (invented) the saving at 4 plants is gone, and on
+  one vessel there is none. 62 new test functions (233 cases); 2282 pass, 0 fail.
+  Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/4e89dc10034d9bcf5e3a7851f7f1afe6cea43c4f
+- Found: no outside sources today. The event chance, service level, one shipment
+  per plant per period and the fee are invented; backlog lists what replaces them.
+- For CEO: gives product_framework's "shared hold ... sized to expected need" a
+  simulated number (Product: what is in it for Lloyd's; pooling an underwriter
+  recognises). Nothing published is wrong. If used, say "simulated", "standing
+  hold", "vessels assumed to slip independently", "no distributor or plant has
+  agreed". `(cd poc && python3 -m steadpoc.sharedhold)`.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-08  CEO/Product
 - Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
   check_docs OK, 2049 tests pass. PR 10 still open, no comments or reviews from Udi.
