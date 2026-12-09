@@ -73,14 +73,16 @@ will score.
       invented; a distributor interview should say how fast port stock of one grade
       really moves (days a lot stays unsold), which decides how often a hold matters.
 
-- [ ] Product: shared hold across plants (asked by Udi via CEO, 2026-11-29, from the
-      Mize comparison). Several plants waiting for the same grade at the same port, on
-      different vessels, share one hold sized to expected need, not the sum of maximum
-      needs. In the simulation, compare stock held and swaps saved with one shared hold
-      against one hold per plant; count the cases where two delays land together and
-      the shared hold runs short. Plants on the same vessel never share (their delays
-      move together; see the accumulation item). Why: it makes the hold cheap enough to
-      sell, and it is pooling an underwriter will recognise.
+- [ ] Product: shared hold across plants, next (asked by Udi via CEO, 2026-11-29,
+      from the Mize comparison). First cut done 2026-12-09 (`steadpoc/sharedhold.py`,
+      see Done). Still open: (a) a shared hold placed on the early signal (the
+      triggered hold of `holds.py`), not only a standing one; (b) the real chance that
+      one event delays every vessel of a group, from arrival data (backtest step 2);
+      10% and 25% are invented; (c) a plant short on the shared hold falls back on
+      open-market stock (the no-hold route in `holds.py`); not counted yet, so the
+      short rows are a worst case for the hold alone; (d) whether plants would share a
+      hold and a distributor would sell one, and at what fee (interviews). Plants on
+      the same vessel never share (shown in the study).
 
 - [ ] Product: re-shop the hold before the bind (asked by Udi via CEO, 2026-11-29).
       After a hold is placed, keep checking other mock distributors' bonded stock and
@@ -140,6 +142,25 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-09 Product: shared hold across plants, first cut.
+      `(cd poc && python3 -m steadpoc.sharedhold)`, flags `--plants`, `--window`,
+      `--fee-rate`, `--target`, `--common-shock`, `--stock`, `--groups`, `--no-grid`.
+      SIMULATED on the 23 public months, 9,200 groups of 4 plants (one grade, one
+      port, each plant on its own vessel, one shipment per 30-day standing hold).
+      A plant whose delay outruns its stock takes its whole need at T; its late
+      boxes put it back at T plus the delay; first come, first served; need never
+      split. 7.0 draws per 100 plant shipments; 5.7% of draws land while another
+      plant's stock is out. A shared hold covering the largest plant's need (39 TEU
+      on average) covers 95.7% of draws; covering the two largest (72 TEU, 60% of the
+      120 TEU one hold per plant sets aside) covered all of them, so it is the
+      smallest meeting the invented 1% service level; fee per plant $1,358 against
+      $2,247 at the invented 0.25%. Grid: 8 plants need 33% of per-plant stock;
+      purchase route (no refill) 49% at 8 plants; one event delaying every vessel in
+      25% of periods (invented) pushes 4 plants back to 100% and 8 plants to 83%; all
+      on one vessel, 100% everywhere (why plants on one vessel never share). Standing
+      hold, not the triggered hold of `holds.py`; covered means stock was there, not
+      a swap bound. 62 new test functions (233 cases). $68,000 unchanged.
 
 - [x] 2026-12-08 Product: paid hold (c), `--hold` on the demo, for the video.
       `(cd poc && python3 -m steadpoc.demo --hold --warning 3)`, module
