@@ -15,6 +15,15 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-12-09 (form opening day): the agent could only read stored copies of the
+accelerator, FAQ and Cohort 17 pages from 8 Dec; they still list "09 Dec 2026 - Applications
+open" with no Apply link, form or questions. The accelerator page now links a Cohort 18
+page ("Explore the themes for Cohort 18", https://www.lloyds.com/insights/lloyds-lab/cohort-18),
+but the agent's fetch of it was refused, so themes, form questions and attendance terms are
+still unread. answers.md stays mapped to the criteria until the real questions are read.
+Small inconsistency on lloyds.com: the accelerator page says "8-12 dedicated mentors", the
+FAQ "between 3-8 mentors"; our materials quote neither number, so nothing to change.
+
 Re-read 2026-12-08: accelerator page and FAQ page unchanged from 2026-12-07 (Cohort 18
 dates as below, no themes, no form link, no attendance terms). The form is due to open
 tomorrow, 9 Dec, the same day as Cohort 17's Demo Day; map answers.md to the real

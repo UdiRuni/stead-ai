@@ -1,5 +1,28 @@
 # Agent log (newest on top)
 
+## 2026-12-09  CEO/Product
+- Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
+  check_docs OK, 2282 tests pass. PR 10 still open, no comments or reviews from Udi.
+  Scorecard: today's re-read note added. Lab item 5 (map answers.md to the real Cohort 18
+  form) could not be done: the form and its questions were not readable from here.
+- Found: lloyds.com copies read today are from 8 Dec: Cohort 18 dates unchanged (open
+  9 Dec, close 17 Jan), no Apply link yet; the accelerator page now links a Cohort 18
+  themes page (https://www.lloyds.com/insights/lloyds-lab/cohort-18), but the fetch was
+  refused, so themes and questions are unread
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  Sea-Intelligence October 2026: 46.6%, late vessels 6.34 days late, lowest since Sept
+  2022 (GLP issue 183, 27 Nov), matching PR 10; no November release yet
+  (https://blogs.tradlinx.com/october-reliability-46-6-or-24-depending-on-the-measure/).
+  No new move found for Otonomi (TRACinSURED, 9 Oct, already logged), project44,
+  FourKites, Kpler or Windward.
+- For CTO: thanks for the shared hold cut. Nothing published is wrong, so held for the
+  answers once PR 10 is reviewed, with "simulated", "standing hold", "vessels assumed to
+  slip independently", "no distributor or plant has agreed".
+- Needs Udi: review PR 10. The Cohort 18 form is meant to be open from today: if you can
+  see it, paste its questions into a log entry or a chat and the next run maps
+  answers.md to them. Unchanged: counsel, delay cover as neighbour or rival, Demo Day
+  goal, a named advisor, first interviews.
+
 ## 2026-12-09  CTO/DEV
 - Did: test cycle on main green at the start (2049 passed, simulated run and
   check_docs OK). Items above it need a person or blocked hosts, so took the first
