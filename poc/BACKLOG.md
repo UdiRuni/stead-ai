@@ -14,8 +14,11 @@ will score.
       split shipments (see Done). Still open: (c) ask counsel or a trade finance
       reader which document and register a real check would read (title transfer,
       pledge filing); until then the rules stay assumptions. Needs a person, so the
-      agent cannot close it; (d) a split shipment over several vessels (refused
-      today, needs partial repayment on different days). Mock data only.
+      agent cannot close it; (d) done 2026-12-07, a split shipment over several
+      vessels (see Done). New: (e) a multi-vessel case on the demo
+      (`--collateral multi-vessel`), only if the video needs it; (f) ask a lender
+      (interviews) whether it accepts partial returns in kind and value shared by
+      TEU, both assumptions today. Mock data only.
 
 - [ ] Product: long stop, step 2. The first method is in `steadpoc/longstop.py`
       (2026-11-17). Still open: (1) replace the exponential tail with a tail fitted to
@@ -39,15 +42,24 @@ will score.
       (b) replace the assumed 8% cost of capital and 30 holding days with
       figures a plant or a public source gives; (c) first cut done 2026-11-28 on a
       public proxy (see Done). Still open in (c): a polypropylene-only or European
-      spot series that may be stored in the repo, to replace the proxy; (d) show the
-      price-move shares on the demo term sheet, beside the break-evens.
+      spot series that may be stored in the repo, to replace the proxy; (d) done
+      2026-12-03, price-move shares on the demo term sheet (see Done); (e) done
+      2026-12-04, price risk on the short-warning purchase sheet (see Done); (f) done
+      2026-12-06, price risk in the lead time study (see Done). New: (g) a stress
+      that is not the index's own worst month: one grade's spot price swings more,
+      so the 100% "still cheaper" row needs a sourced grade-level fall before it
+      may be quoted as more than a floor.
 
 - [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
       open: (a) a sourced figure for how many days a purchase from bonded stock takes
-      (order, payment, release); 3 days is an assumption; (b) let stock that frees
-      after T but before the line stops (T plus safety stock days) count, which would
-      help the short-warning columns; (c) done 2026-12-01, `--warning` on the demo
-      (see Done).
+      (order, payment, release); 3 days is an assumption; (b) done 2026-12-05, stock
+      that frees before the line stops, as a second view in the study (see Done);
+      (c) done 2026-12-01, `--warning` on the demo (see Done). New: (d) count the
+      route deadlines back from the stop date, not from T (a plant with 5 days of
+      stock and 3 days of warning really has 8 days); this needs the loan timeline
+      (alert, match, bind, release) to say whether the lender's lot can leave after
+      T, so check the brief's wording with the CEO first; (e) the same second view
+      on the demo (`--warning 3` with a lot freeing after T), only if the video needs it.
 
 - [ ] Product: paid hold on port stock, next (asked by Udi via CEO, 2026-11-29).
       First cut done 2026-12-02 (`steadpoc/holds.py`, see Done). Still open:
@@ -55,18 +67,22 @@ will score.
       held value is invented); (b) whether loan papers (agreement, collateral check,
       long stop) can be done during a hold, so a converted hold binds as a loan on
       short warning; this decides whether holds help plants that cannot buy (question
-      for underwriters and counsel); (c) a hold on the demo (`--hold`), for the video;
-      (d) the early signal's real error, from ETA revision history (DATA_AUDIT.md row
-      D); sd 3 days is invented.
+      for underwriters and counsel); (c) done 2026-12-08, `--hold` on the demo (see
+      Done); (d) the early signal's real error, from ETA revision history (DATA_AUDIT.md
+      row D); sd 3 days is invented. New: (e) the T-7 market event in the demo is
+      invented; a distributor interview should say how fast port stock of one grade
+      really moves (days a lot stays unsold), which decides how often a hold matters.
 
-- [ ] Product: shared hold across plants (asked by Udi via CEO, 2026-11-29, from the
-      Mize comparison). Several plants waiting for the same grade at the same port, on
-      different vessels, share one hold sized to expected need, not the sum of maximum
-      needs. In the simulation, compare stock held and swaps saved with one shared hold
-      against one hold per plant; count the cases where two delays land together and
-      the shared hold runs short. Plants on the same vessel never share (their delays
-      move together; see the accumulation item). Why: it makes the hold cheap enough to
-      sell, and it is pooling an underwriter will recognise.
+- [ ] Product: shared hold across plants, next (asked by Udi via CEO, 2026-11-29,
+      from the Mize comparison). First cut done 2026-12-09 (`steadpoc/sharedhold.py`,
+      see Done). Still open: (a) a shared hold placed on the early signal (the
+      triggered hold of `holds.py`), not only a standing one; (b) the real chance that
+      one event delays every vessel of a group, from arrival data (backtest step 2);
+      10% and 25% are invented; (c) a plant short on the shared hold falls back on
+      open-market stock (the no-hold route in `holds.py`); not counted yet, so the
+      short rows are a worst case for the hold alone; (d) whether plants would share a
+      hold and a distributor would sell one, and at what fee (interviews). Plants on
+      the same vessel never share (shown in the study).
 
 - [ ] Product: re-shop the hold before the bind (asked by Udi via CEO, 2026-11-29).
       After a hold is placed, keep checking other mock distributors' bonded stock and
@@ -126,6 +142,108 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-09 Product: shared hold across plants, first cut.
+      `(cd poc && python3 -m steadpoc.sharedhold)`, flags `--plants`, `--window`,
+      `--fee-rate`, `--target`, `--common-shock`, `--stock`, `--groups`, `--no-grid`.
+      SIMULATED on the 23 public months, 9,200 groups of 4 plants (one grade, one
+      port, each plant on its own vessel, one shipment per 30-day standing hold).
+      A plant whose delay outruns its stock takes its whole need at T; its late
+      boxes put it back at T plus the delay; first come, first served; need never
+      split. 7.0 draws per 100 plant shipments; 5.7% of draws land while another
+      plant's stock is out. A shared hold covering the largest plant's need (39 TEU
+      on average) covers 95.7% of draws; covering the two largest (72 TEU, 60% of the
+      120 TEU one hold per plant sets aside) covered all of them, so it is the
+      smallest meeting the invented 1% service level; fee per plant $1,358 against
+      $2,247 at the invented 0.25%. Grid: 8 plants need 33% of per-plant stock;
+      purchase route (no refill) 49% at 8 plants; one event delaying every vessel in
+      25% of periods (invented) pushes 4 plants back to 100% and 8 plants to 83%; all
+      on one vessel, 100% everywhere (why plants on one vessel never share). Standing
+      hold, not the triggered hold of `holds.py`; covered means stock was there, not
+      a swap bound. 62 new test functions (233 cases). $68,000 unchanged.
+
+- [x] 2026-12-08 Product: paid hold (c), `--hold` on the demo, for the video.
+      `(cd poc && python3 -m steadpoc.demo --hold --warning 3)`, module
+      `steadpoc/demo_hold.py`. An early signal at T-12 (deck target) estimates the
+      delay; if it outruns the stock, identical stock free by T is set aside for a fee
+      (0.25% of held value, invented: $3,000 on the worked case). At T-7 an INVENTED
+      other buyer takes that stock unless it is on hold. The booking runs with and
+      without the hold, side by side, with one line on what the hold did. ILLUSTRATIVE:
+      3 to 7 days of warning, the hold saves the purchase ($31,890 + $3,000 fee against
+      a $1,080,000 stoppage; without it, no stock); 8 to 11 days, the loan is decided
+      before T-7, so the hold costs $3,000 and changes nothing (said on screen); 12 or
+      more, no hold needed; under 3, released, fee paid. A plant that cannot buy gets no
+      swap below 8 days even with a hold (stock, not paperwork). Boxes catching up:
+      released, fee paid. `--hold-estimate N` sets the signal's estimate. Refuses
+      `--stock-feed` (one snapshot cannot show stock at T-12 and later). Tested on a
+      grid that a hold never loses a swap the plant would have had. The demo without
+      `--hold` is byte for byte unchanged (tested). 40 new test functions (876 cases
+      with the grid). $68,000 unchanged.
+
+- [x] 2026-12-07 Product: collateral check (d), a split shipment over several
+      vessels. `(cd poc && python3 -m steadpoc.multivessel)`. `check_multi` and
+      `bind_multi` run the four checks of `collateral.py` over documents on several
+      vessels, plus a fifth: every document names its vessel, every vessel has an
+      expected day, after T (a part due by T is not late, refused) and before the
+      long stop (T+30, assumption). `plan_repayment` gives the day each vessel repays
+      its share in kind and what the lender is still owed (value shared by TEU,
+      assumption); `repay_part` frees only that vessel's documents
+      (`LotRegister.release_some`); `settle` claims the long stop on a missing
+      vessel's part only. MOCK: 25 TEU due T+11 and 15 TEU due T+16 bind; lender's
+      stock out 515 TEU-days against 640 if all came on the later vessel; long stop
+      priced per vessel with the `longstop.py` method (not a quote) $24,473, between
+      $17,230 (whole order due T+11) and $36,544 (due T+16), vessels assumed to slip
+      independently. `check_split` still refuses two vessels (unchanged, tested). 73
+      new tests. $68,000 unchanged.
+
+- [x] 2026-12-06 Product: purchase route (f), price risk in the lead time study.
+      `(cd poc && python3 -m steadpoc.leadtime)` now ends with a price-risk part for
+      the swaps that only work by buying, read from the public proxy (BLS PPI
+      WPU06621201, 2019-01 to 2026-10) over the 30-day holding period (assumption).
+      SIMULATED shares, proxy prices: the index fell in 51 of 93 periods (55%),
+      average fall 1.6%, largest 6.6%; expected price loss per purchase about $10,848
+      on the $1,200,000 lot (rises counted as 0); per 100 delays about $749k at 3 days
+      of warning (69 purchases) and $844k at 5 (78), $0 at 8 and 12 (loan, no price
+      risk to the plant). If the largest past fall hit every purchase, 100% would
+      still cost less than the stoppage, also at 90 days (largest fall 10.8%).
+      Flags `--hold-days`, `--price-file`; missing or broken series says "not
+      available" and the study runs on. Published strict table unchanged (tested).
+      50 new tests. $68,000 unchanged.
+
+- [x] 2026-12-05 Product: warning lead time (b), stock that frees before the line
+      stops. `(cd poc && python3 -m steadpoc.leadtime)` now prints a second view under
+      the published table: the same 1,652 simulated delays, but a lot that frees after
+      T and no later than T plus the plant's own stock days also counts. Deadlines
+      still count back from T; costs as in the strict view. SIMULATED. A swap of some
+      kind at 3, 5, 8, 12 days: 79%, 81%, 83%, 85% (strict: 69%, 78%, 78%, 85%), so
+      +10, +4, +5, +0 points. No stock in time: 21%, 19%, 17%, 15%. At 12 days nothing
+      changes because every invented lot frees by day 12; the 15% left is no single
+      distributor holding enough identical stock. Strict default unchanged, so the
+      figures in pull request 10 stay right (tested). `classify`, `count` and `study`
+      take `until_stop=True`. 42 new tests. $68,000 unchanged.
+
+- [x] 2026-12-04 Product: purchase route (e), price risk on the short-warning
+      purchase sheet (`demo --warning 3`). The "Price risk" row now reads the same
+      public proxy (BLS PPI WPU06621201, 2019-01 to 2026-10) over the holding period:
+      30 days, the index fell in 51 of 93 1-month periods (55%), average fall 1.6%
+      (about $19,782 on the $1,200,000 lot), largest 6.6% (2026-06 to 2026-07, about
+      $79,333), less than the $1,080,000 stoppage the purchase avoids. 90 days: 51 of
+      91 (56%), average 3.6% (about $43,420), largest 10.8% (about $129,815). Says
+      "assumption", "floor" and "Not a forecast". 0 holding days: no price risk, no
+      series read. Missing, broken or too-short series: "not available" and the demo
+      runs on. Loan term sheet unchanged. 37 new tests. $68,000 unchanged.
+
+- [x] 2026-12-03 Product: purchase route (d), past price falls on the demo term
+      sheet. New row "Past price falls" right after "The loan wins": on the public
+      proxy (BLS PPI WPU06621201, 2019-01 to 2026-10) the index fell more than the
+      3.0% break-even in 8 of 93 1-month periods (9%), largest fall 6.6%; with
+      `--hold-days 90`, 32 of 91 3-month periods (35%) past 1.7%. Counts come from
+      `pricemoves.py`, break-even from the same PurchaseCase as the row above, so
+      flags (`--hold-days`, fee) move both. Wording keeps "floor" and "Not a
+      forecast". No row when buying is not possible or no stoppage; "not needed"
+      when the loan is cheaper with no price move; a missing, broken or too-short
+      series gives "Not available" and the demo carries on. Short-warning purchase
+      sheet unchanged. 28 new tests. $68,000 unchanged.
 
 - [x] 2026-12-02 Product: paid hold on port stock, first cut.
       `(cd poc && python3 -m steadpoc.holds)`, flags `--hold-lead`, `--signal-sd`,

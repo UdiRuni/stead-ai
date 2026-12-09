@@ -15,6 +15,44 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-12-09 (form opening day): the agent could only read stored copies of the
+accelerator, FAQ and Cohort 17 pages from 8 Dec; they still list "09 Dec 2026 - Applications
+open" with no Apply link, form or questions. The accelerator page now links a Cohort 18
+page ("Explore the themes for Cohort 18", https://www.lloyds.com/insights/lloyds-lab/cohort-18),
+but the agent's fetch of it was refused, so themes, form questions and attendance terms are
+still unread. answers.md stays mapped to the criteria until the real questions are read.
+Small inconsistency on lloyds.com: the accelerator page says "8-12 dedicated mentors", the
+FAQ "between 3-8 mentors"; our materials quote neither number, so nothing to change.
+
+Re-read 2026-12-08: accelerator page and FAQ page unchanged from 2026-12-07 (Cohort 18
+dates as below, no themes, no form link, no attendance terms). The form is due to open
+tomorrow, 9 Dec, the same day as Cohort 17's Demo Day; map answers.md to the real
+questions that day.
+
+Re-read 2026-12-07: accelerator page dates unchanged, still no Cohort 18 themes, form
+link or attendance terms. New on the page: Cohort 19 dates (open 31 May 2027, close
+11 Jul 2027, shortlist 30 Jul, Pitch Day 8 Sep, Welcome Week 4 Oct, Demo Day 8 Dec 2027),
+a fallback if Cohort 18 says no. FAQ page opened: three criteria, video and deck
+guidance and no equity unchanged; FAQ says "10-12 companies per cohort", the accelerator
+page "approximately 10 teams from 150-200 global applications".
+
+Re-read 2026-12-03: accelerator page dates unchanged (open 9 Dec, close 17 Jan, shortlist
+5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), still no Cohort 18 themes.
+FAQ web page opened: three criteria unchanged; "a short video (less than 5 minutes),
+and/or pitch deck (broadly 10 or fewer slides) is normally beneficial"; no equity.
+An official Lloyd's FAQ PDF (undated, on assets.lloyds.com,
+https://assets.lloyds.com/media/c33ac441-df82-4675-81b4-0033b5bc706b/Lloyd%E2%80%99s%20Lab%20FAQs.pdf)
+now confirms from a Lloyd's source what the Sonr PDF said: each company "is scored from
+1-5 against three criteria; Team, Product, & Programme", in three rounds (longlist by the
+Lab and Corporation, shortlist panel of 20 to 30 on the top 40 to 50, Pitch Day audience).
+Team asks for "full commitment" and founders "fully working on their company and not in
+any other employment"; Product asks for market size "significant at Lloyd's"; Programme
+wants "product development and not business development". Attendance: "three mandatory
+in person weeks ... week 1, week 5 and week 10", the rest virtual; no relocation paid.
+Our settled attendance (London for mandatory weeks, remote between) matches this. Because
+the PDF is undated, re-check on the Cohort 18 form on 9 Dec before naming weeks 1, 5, 10
+in the materials.
+
 Re-read 2026-11-30: accelerator page dates unchanged, still no Cohort 18 themes or
 attendance terms; FAQ page could not be opened (permission error), criteria carried over.
 
@@ -50,6 +88,9 @@ Scores must be honest. Do not raise a score without new evidence in the repo.
 
 ## 1. Team: do they have the skills and commitment to do what they claim?
 
+Score 2026-12-07: 2 of 5 (unchanged). Still no named cargo, TDI or distribution advisor
+and no interview held, with the form opening in two days.
+
 Score 2026-11-30: 2 of 5 (unchanged). No advisor named and no interview held since
 last week, so the domain gap is still the first thing a market reviewer sees.
 
@@ -66,10 +107,14 @@ now has a public-data backtest, but no demo yet and it is not in the materials.
 |---|---|---|---|---|
 | Domain skill in cargo, TDI or distribution | Nothing; deck says two advisors "to recruit" | Largest gap in the application | Udi | Recruit one cargo or TDI underwriting advisor and one polymer distribution advisor; name them in the deck |
 | Ability to build it | Bios; a working POC, cited on the team slide and in the brief since 2026-11-18 (pull request 4, merged) | Built by agents under the team's direction; a reviewer may ask who wrote it | CEO | Keep the wording true as the demo changes; mention the POC in the video and application answers |
-| Commitment | Both founders full time; London for mandatory weeks and main events, remote between (Udi, 2026-11-22). Proposed in pull request 6 | Partial attendance may read as weaker commitment if Cohort 18 expects more time in London | CEO | Check Cohort 18 attendance terms on 9 Dec; Cohort 16 allowed flexible working with three mandatory London weeks |
+| Commitment | Both founders full time; London for mandatory weeks and main events, remote between (Udi, 2026-11-22). Proposed in pull request 6 | Low risk now: the official FAQ PDF (undated) asks for three mandatory London weeks (1, 5, 10) and allows the rest virtually, which is what we offer | CEO | Confirm on the Cohort 18 form on 9 Dec; if it matches, propose naming weeks 1, 5 and 10 in the answers |
 | Evidence of customer contact | None done. Pull request 5 proposes first interviews before the Lab and more in the Lab, through mentors (Udi's plan, 2026-11-22) | Plan, not evidence | Udi | Hold a first few interviews before 9 Dec if possible; CEO agent keeps a question list and records findings Udi reports |
 
 ## 2. Product: a specific use case for the Lloyd's market, not tech looking for a problem?
+
+Score 2026-12-07: 3 of 5 (unchanged). The CTO's new multi-vessel loan check (mock) answers
+"what if the order comes on two ships?", but pull request 10 is still unmerged and no
+plant or underwriter has spoken; market size is still unsized.
 
 Score 2026-11-30: 3 of 5 (unchanged). The CTO's stock-days simulation gives a first,
 honest link from stock depth to how often a line stops (proposed in pull request 10, not
@@ -99,6 +144,9 @@ market size is arithmetic on assumptions. One attributable line from an underwri
 and one from a plant would do more than any further writing.
 
 ## 3. Programme: would the 10-week plan work at the Lab?
+
+Score 2026-12-07: 3 of 5 (unchanged). No traction within the insurance industry yet, the
+Demo Day goal is undecided and no counsel is named for the weeks 4 to 6 legal points.
 
 Score 2026-11-30: 3 of 5 (unchanged). The lead-time simulation shows the purchase
 route still works on short warning (proposed in pull request 10), but there is still no
@@ -130,6 +178,60 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Clear writing | First outside-reader test 2026-11-21 (section below); plain-language pass still waits in pull request 1 | CEO |
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
+
+## Outside-reader test, 2026-12-05
+
+Read cold as a sceptical Lab reviewer: the short deck and the 2-page brief on main, and
+answers.md on main (pull request 10 still open, so its October figures and simulated
+lines are not counted). The 2026-11-28 questions are partly answered in pull request 10
+(warning days, stock days) or wait on Udi (Demo Day goal), so these are new. Next test:
+2026-12-12.
+
+1. **"After the first swap, what stops the distributor and the plant dealing direct?"**
+   (Product: suitability and innovation.) Slide 7 and the brief already list "buy spot,
+   with us or direct" as an option, and on our own numbers buying is the cheaper route
+   for a plant with cash and room. A reviewer will ask what stead.ai adds once the plant
+   knows which distributor holds its grade. Where answered: in parts only. The early
+   alert, the multi-distributor match and, on the loan route, the collateral check and
+   the insured long stop are things neither side has alone; slide 7 says so in a cell,
+   not as an argument. Gap: no line says plainly that our lasting value is the wrapper
+   and the agreed-in-advance terms (the "swap line" on slide 8), not the introduction,
+   and that the purchase route alone is easy to copy. Owner: CEO, then Udi. Next step:
+   one honest sentence in slide 7 notes and in the answers on why plant and distributor
+   keep using us, proposed in the next CEO pull request once pull request 10 is
+   reviewed (it is wording, no number changes). Udi: ask a distributor in interviews
+   whether it would lend without a wrapper; that answer is evidence, our view is not.
+2. **"Four of your key legal points say 'for counsel to confirm'. Who is counsel, and
+   does weeks 4 to 6 depend on them?"** (Programme: realistic 10-week plan.) The
+   materials flag, honestly, that insurable interest without title (Quadra v XL), the
+   swap as two netted sales not a bailment, eBL control passing to the lender, and Dutch
+   zero-rating all need a lawyer's view. Weeks 4 to 6 then draft the wording "with
+   counsel". A reviewer will ask whether counsel is engaged, who pays, and what happens
+   to the plan if one of those points fails. Where answered: the caveats are in place
+   (brief p2, slide 4), and answers.md week 4 to 6 lists the topics. Gap: no named
+   counsel or budget, and no fallback if, for example, the netted-sale structure does
+   not hold (the purchase route needs none of the four, which is a real fallback we do
+   not state). Owner: Udi (who counsel is, if anyone), then CEO (one line in the
+   answers: "if the loan structure fails review, the purchase route still runs").
+   Do not name a firm or imply pro bono help unless Udi confirms it.
+3. **"Otonomi is our own alumnus and already has delay data and Lloyd's capacity. Why
+   would it not add stock finding, and are you a rival or a complement?"** (Product:
+   innovation; Programme: fit with the Lab.) Lab reviewers know Otonomi; the brief names
+   it as the builder of Marsh's cover. Our "why we win" table sets it up as a competitor
+   that "pays after the line stops". A reviewer may read that as a claim against an
+   alumnus, and will ask what stops an incumbent copying us. Where answered: "we found
+   no one else who..." (supported wording) and the table. Gap: nothing on why the
+   physical side (distributor stock, port release, customs suspension) is hard for a
+   parametric insurer to add, and nothing on the honest complement: a parametric payout
+   is cash after a trigger, and a swap is stock before the stop, so a plant could hold
+   both. Owner: CEO, then Udi. Next step: Udi decides whether to frame delay cover as a
+   neighbour rather than a rival; the CEO agent then proposes one line in slide 7 notes
+   and the answers. Never imply any contact with, or interest from, Otonomi or Marsh.
+
+Housekeeping before submission (not a reviewer question): the brief and deck bylines say
+"November 2026", and main still quotes September 2026 reliability (pull request 10 moves
+to October). Update the month in the pull request that maps answers to the real form on
+9 Dec, or after, so the package reads current on 17 Jan.
 
 ## Outside-reader test, 2026-11-28
 
@@ -231,7 +333,7 @@ Pull request 10 proposes the CTO's simulated answers to outside-reader questions
 (2026-11-28) in slide 3 and 6 notes and in answers.md. Waits for Udi. Question 3 (Demo
 Day goal) still needs his decision.
 
-## Biggest gap, 2026-11-30 (unchanged since 2026-11-16)
+## Biggest gap, 2026-12-07 (unchanged since 2026-11-16)
 
 Team: no one with cargo, TDI or distribution experience is named, and no interview has
 been held. Only Udi can close it. Everything the agents can write is secondary to this.

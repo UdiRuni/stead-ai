@@ -27,6 +27,7 @@ Run:  (cd poc && python3 -m steadpoc.demo)
       (cd poc && python3 -m steadpoc.demo --price-change -0.05 --hold-days 60)
       (cd poc && python3 -m steadpoc.demo --collateral pledged)   loan does not bind
       (cd poc && python3 -m steadpoc.demo --warning 3)        3 days of warning: purchase route
+      (cd poc && python3 -m steadpoc.demo --hold --warning 3) paid hold placed at T-12 (steadpoc.demo_hold)
 
 Before the swap binds, the demo runs the collateral check of steadpoc.collateral
 on MOCK documents for the late boxes: the document matches the order, the plant
@@ -39,7 +40,15 @@ proposed check, and no register, bank or document system is connected.
 The term sheet also sets the loan against buying the same lots outright
 (steadpoc.purchase): cost to the plant, what stead.ai earns, and when the loan wins.
 Every purchase input (8% a year cost of capital, 30 days held, own room, no spot
-premium, no price move, 2% fee) is an assumption, not data.
+premium, no price move, 2% fee) is an assumption, not data. Beside the break-evens,
+the row "Past price falls" says how often a public resin price index
+(steadpoc.pricemoves, BLS PPI WPU06621201) fell past the price break-even over the
+same holding period. It is a proxy for one grade's spot price and a floor, not a
+forecast; if the series cannot be read, the row says so and the demo carries on.
+On the short-warning purchase sheet there is no loan to compare, so the row
+"Price risk" says how often the same index fell over the holding period, and what
+the average and the largest past fall would cost on this lot, set against the
+stoppage the purchase avoids. Same proxy, same floor, not a forecast.
 
 `--warning N` sets how many days before T the decisive ETA update arrives (default
 12, the brief's design target). The routes follow steadpoc.leadtime.Routes, so the
@@ -66,6 +75,7 @@ from .economics import SwapCase
 from .leadtime import Routes
 from .longstop import LongStop
 from .purchase import PURCHASE, PurchaseCase
+from . import pricemoves
 from .matching import Lot, Match, Need, find_match, why_not
 from .stockfeed import FeedError, load_feed
 from .warning import Alert, EtaUpdate, evaluate
@@ -521,6 +531,97 @@ def _when_loan_wins(p: PurchaseCase) -> str:
     return "If " + ", or ".join(parts) + " (other inputs held)"
 
 
+PRICE_HISTORY_LABEL = "Past price falls"
+_PRICE_SERIES_CACHE: dict = {}
+
+
+def _price_series():
+    """The public resin price series, read once. Returns (points, None) or (None, reason)."""
+    if "v" not in _PRICE_SERIES_CACHE:
+        try:
+            _PRICE_SERIES_CACHE["v"] = (pricemoves.load_series(), None)
+        except (OSError, ValueError) as e:
+            _PRICE_SERIES_CACHE["v"] = (None, str(e) or type(e).__name__)
+    return _PRICE_SERIES_CACHE["v"]
+
+
+def price_history_text(p: PurchaseCase, points=None) -> str | None:
+    """How often the public proxy index fell past this case's price break-even over the
+    same holding period. None when it does not apply (no stoppage, buying not possible).
+    `points` replaces the stored series (tests); otherwise the repo's file is read."""
+    if p.swap.downtime_days == 0 or p.purchase_blockers:
+        return None
+    fall = p.breakeven_price_fall
+    if fall <= 0:
+        return ("Not needed here: the loan is cheaper even with no price move, "
+                "so a price fall only widens the gap")
+    if points is None:
+        points, why = _price_series()
+        if points is None:
+            return f"Not available: the public price series could not be read ({why})"
+    try:
+        months = pricemoves.months_for_days(p.extra_holding_days)
+        ms = pricemoves.moves(points, months)
+    except ValueError as e:
+        return f"Not available: {e}"
+    if not ms:
+        return (f"Not available: the series ({len(points)} months) is too short for a "
+                f"{_days(p.extra_holding_days)} hold")
+    hit = pricemoves.falls_beyond(ms, fall)
+    worst = min(ms, key=lambda m: m.change)
+    return (f"US thermoplastic resin price index (BLS PPI WPU06621201), "
+            f"{points[0].month} to {points[-1].month}: fell more than the {fall:.1%} break-even "
+            f"in {len(hit)} of {len(ms)} {months}-month periods ({pricemoves.share(hit, ms):.0%}); "
+            f"largest fall {-worst.change:.1%} ({worst.start} to {worst.end}). "
+            f"One grade's spot price swings more, so read this as a floor. Not a forecast")
+
+
+PRICE_RISK_LABEL = "Price risk"
+
+
+def price_risk_text(p: PurchaseCase, points=None) -> str:
+    """The plant's price risk on the extra lot when it must buy (short warning, no loan
+    to compare): how the public proxy index moved over the same holding period, and what
+    the average and the largest past fall would cost on this lot. `points` replaces the
+    stored series (tests). Never raises on a missing or broken series."""
+    base = "The plant carries the price of the extra lot while it holds it"
+    days = p.extra_holding_days
+    if days == 0:
+        return base + ": none here, the extra lot is assumed to be used at once (0 holding days)"
+    base += f" (about {_days(days)}, assumption)"
+    if points is None:
+        points, why = _price_series()
+        if points is None:
+            return f"{base}. Past price moves not available: the public price series could not be read ({why})"
+    try:
+        months = pricemoves.months_for_days(days)
+        ms = pricemoves.moves(points, months)
+    except ValueError as e:
+        return f"{base}. Past price moves not available: {e}"
+    if not ms:
+        return (f"{base}. Past price moves not available: the series ({len(points)} months) "
+                f"is too short for a {_days(days)} hold")
+    lot = p.swap.notional_usd
+    head = (f"{base}. US thermoplastic resin price index (BLS PPI WPU06621201), "
+            f"{points[0].month} to {points[-1].month}, {months}-month periods: ")
+    tail = ". One grade's spot price swings more, so read this as a floor. Not a forecast"
+    falls = pricemoves.falls_beyond(ms, 0.0)
+    if not falls:
+        return head + f"it did not fall in any of {len(ms)} periods" + tail
+    avg = sum(-m.change for m in falls) / len(falls)
+    worst = min(falls, key=lambda m: m.change)
+    worst_usd = lot * -worst.change
+    stop = p.swap.stoppage_cost_usd
+    if worst_usd < stop:
+        against = f"Even the largest is less than the {usd(stop)} stoppage the purchase avoids"
+    else:
+        against = f"The largest would cost more than the {usd(stop)} stoppage the purchase avoids"
+    return (head + f"it fell in {len(falls)} of {len(ms)} ({pricemoves.share(falls, ms):.0%}); "
+            f"the average fall was {avg:.1%} (about {usd(lot * avg)} on this {usd(lot)} lot), "
+            f"the largest {-worst.change:.1%} ({worst.start} to {worst.end}, about {usd(worst_usd)}). "
+            + against + tail)
+
+
 def purchase_cost_text(p: PurchaseCase) -> str:
     """Cost to the plant of buying the lots outright, with each part. Assumptions."""
     move = (usd(p.price_loss_usd) if p.price_loss_usd >= 0
@@ -552,6 +653,7 @@ def purchase_rows(p: PurchaseCase) -> list[tuple[str, str]]:
         ("Cost to the plant", cost),
         ("Against the loan", verdict),
         ("The loan wins", _when_loan_wins(p)),
+    ] + ([(PRICE_HISTORY_LABEL, history)] if (history := price_history_text(p)) else []) + [
         ("stead.ai earns", f"{usd(p.stead_on_loan_usd)} on the loan, {usd(p.stead_on_purchase_usd)} on the purchase"),
     ]
 
@@ -691,7 +793,7 @@ def purchase_sheet_rows(sheet: PurchaseSheet, arrival: date | None = None) -> li
                              f"as stock: the extra lot is used up about {_days(p.extra_holding_days)} after "
                              f"the late boxes arrive (assumption)"),
             ("stead.ai earns", usd(p.stead_on_purchase_usd)),
-            ("Price risk", "The plant carries the price of the extra lot while it holds it"),
+            (PRICE_RISK_LABEL, price_risk_text(p)),
         ]),
         ("Against the alternatives", [
             ("No action", f"Line stops {c.downtime_days} days: {usd(c.stoppage_cost_usd)} at "
@@ -855,8 +957,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--warning", type=int,
                    help="days before arrival the decisive ETA update comes (default: 12, the brief's "
                         "target); under 8 the loan cannot bind and the purchase route is tried")
+    p.add_argument("--hold", action="store_true",
+                   help="paid hold on port stock (steadpoc.demo_hold): an early signal at T-12 sets "
+                        "identical stock aside; an invented buyer takes unheld stock at T-7. Use with "
+                        "--warning under 8 to see it matter")
+    p.add_argument("--hold-estimate", type=int,
+                   help="with --hold: the early signal's delay estimate in days (default: the actual delay)")
     p.add_argument("--html", type=Path, help="also write a self-contained HTML page to this path")
     args = p.parse_args(argv)
+    if args.hold_estimate is not None and not args.hold:
+        p.error("--hold-estimate needs --hold")
+    if args.hold and args.stock_feed:
+        p.error("--hold uses the demo's invented stock at T-12 and again later; "
+                "it cannot read a one-snapshot --stock-feed")
     case = SwapCase()
     if args.delay is not None:
         case = replace(case, delay_days=args.delay)
@@ -885,18 +998,27 @@ def main(argv: list[str] | None = None) -> int:
         purchase = PurchaseCase(swap=case, extra_holding_days=args.hold_days,
                                 price_change=args.price_change, storage_usd_per_teu_day=args.storage,
                                 has_cash=not args.no_cash, has_room=not args.no_room)
-        demo = build_demo(case, stock=stock, arrival=args.arrival, long_stop_day=args.long_stop,
-                          other_on_vessel_usd=args.vessel_exposure, purchase=purchase,
-                          collateral=COLLATERAL_CASES[args.collateral], warning_days=args.warning)
+        if args.hold:
+            from . import demo_hold        # imported here: demo_hold builds on this module
+            held = demo_hold.build_hold_demo(
+                case, estimate_days=args.hold_estimate, warning_days=args.warning,
+                purchase=purchase, collateral=COLLATERAL_CASES[args.collateral], arrival=args.arrival,
+                long_stop_day=args.long_stop, other_on_vessel_usd=args.vessel_exposure)
+            text, page = demo_hold.render_hold_text(held), lambda: demo_hold.render_hold_html(held)
+        else:
+            demo = build_demo(case, stock=stock, arrival=args.arrival, long_stop_day=args.long_stop,
+                              other_on_vessel_usd=args.vessel_exposure, purchase=purchase,
+                              collateral=COLLATERAL_CASES[args.collateral], warning_days=args.warning)
+            text, page = render_text(demo), lambda: render_html(demo)
     except ValueError as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
-    print(render_text(demo))
+    print(text)
     if feed_note:
         print(feed_note)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
-        args.html.write_text(render_html(demo), encoding="utf-8")
+        args.html.write_text(page(), encoding="utf-8")
         print(f"\nHTML page written to {args.html}")
     return 0
 
