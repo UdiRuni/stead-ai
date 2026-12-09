@@ -5,14 +5,14 @@
     [
       {
         "type": "header",
-        "kicker": "LLOYD’S LAB  ·  COHORT 18 APPLICATION BRIEF",
+        "kicker": "LLOYD’S LAB  ·  COHORT 18  ·  THEME 1: RESILIENCE IN AN INTERCONNECTED WORLD",
         "title": "stead.ai",
-        "subtitle": "Insured stock swaps that keep factories running through shipping delays.",
-        "byline": "UDI BAHAT, CEO  ·  RONIT OREN, PHD, CTO  ·  NOVEMBER 2026"
+        "subtitle": "Predict and prevent: insured stock swaps that keep factories running when ships run late.",
+        "byline": "UDI BAHAT, CEO  ·  RONIT OREN, PHD, CTO  ·  DECEMBER 2026"
       },
       {
         "type": "lead",
-        "text": "**Our mission:** keep factories running when shipping runs late. We spot the delay early, find identical stock at the destination port, and make the deal safe: the plant buys it, or borrows it and the late boxes repay it. In our thin-stock case, a stoppage of up to $1.08M becomes a $68,000 swap. **Our vision:** stock on call at the port, on terms agreed before the delay."
+        "text": "**Our mission:** keep factories running when shipping runs late. Delay cover pays after the line stops; we act before. We spot the delay early, find identical stock at the port, and make the deal safe: the plant buys it, or borrows it and the late boxes repay it. In our thin-stock case, a stoppage of up to $1.08M becomes a $68,000 swap. **Our vision:** stock on call at the port, on terms agreed before the delay."
       },
       {
         "type": "stats",
@@ -41,7 +41,7 @@
       },
       {
         "type": "para",
-        "text": "An 11-day delay stays with the factory: the cargo policy excludes it, and it falls inside the TDI deductible. In systemic events, like the 2026 war that [lifted European polypropylene about 115% in ten weeks](https://www.chemorbis.com/en/premium-plastics-news/European-PP-market-slips-from-4-year-highs-as-buyer-resistance-and-imports-trigger-correction/2026/05/13/971616), lenders’ boxes are late too, so we target single-shipment delays. [Marsh](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)’s parametric cover, built by Lloyd’s Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays up to $250,000, but no cover keeps the line running."
+        "text": "An 11-day delay stays with the factory: the cargo policy excludes it, and it falls inside the TDI deductible. In systemic events, like the 2026 war that [lifted European polypropylene about 115% in ten weeks](https://www.chemorbis.com/en/premium-plastics-news/European-PP-market-slips-from-4-year-highs-as-buyer-resistance-and-imports-trigger-correction/2026/05/13/971616), lenders’ boxes are late too, so we bind only single-shipment delays with stock at the port. That limits correlated losses; a book limit is not built yet. [Marsh](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)’s parametric cover, built by Lloyd’s Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays up to $250,000, after the line stops."
       },
       {
         "type": "section",
@@ -155,7 +155,7 @@
       },
       {
         "type": "para",
-        "text": "Plant default is credit risk, so it needs a pledge over the trailing cargo or trade credit cover. Before a loan binds, we propose to check that the late boxes’ title is clear and that no bank or other lender already holds them as security, and to tie each lot to one swap so it cannot back two. [Arranging cover is regulated](https://handbook.fca.org.uk/handbook/perg5), so stead.ai would act under a broker or coverholder. No Lloyd’s capacity is committed today."
+        "text": "If the long stop pays, the insurer would take the late boxes, so its loss is price and carry, not $1.2M. Plant default is credit risk: it needs trade credit cover or a pledge over the trailing cargo. We propose to exclude delay the plant causes, time the trigger from port records, and check before each loan that the late boxes’ title is clear and unpledged, one lot per swap. [Arranging cover is regulated](https://handbook.fca.org.uk/handbook/perg5), so we would act under a broker or coverholder. No Lloyd’s capacity is committed today."
       },
       {
         "type": "section",
@@ -190,7 +190,7 @@
       },
       {
         "type": "para",
-        "text": "**For the syndicate.** A new short delay line, about $1.6M of premium per 100 swaps, plus smaller TDI claims: above the deductible, the swap is a [TDI mitigation expense](https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance); [ICC Clause 16 cannot fund it](https://www.irishstatutebook.ie/1906/en/act/pub/0041/sec0078.html), because sue and labour reaches only loss the policy covers."
+        "text": "**For carriers and brokers.** A prevention service to compete on more than price. A new short delay line, about $1.6M of premium per 100 swaps, plus smaller TDI claims: above the deductible, the swap is a [TDI mitigation expense](https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance); [ICC Clause 16 cannot fund it](https://www.irishstatutebook.ie/1906/en/act/pub/0041/sec0078.html), because sue and labour reaches only loss the policy covers."
       },
       {
         "type": "section",
@@ -200,8 +200,8 @@
       {
         "type": "bullets",
         "items": [
-          "**Demand is unproven.** Plants often hold [about 30 days of inventory](https://www.insurancebusinessmag.com/uk/news/sme/businesses-are-carrying-supply-chain-risk-brokers-could-insure-589617.aspx), and sellers carry delays on delivered terms.",
-          "**Stock depth and lead time are unmeasured** until a distributor opens its data. Customer interviews come first.",
+          "**Demand is unproven.** We target mid-sized European plants on thin stock, whose delays fall inside the TDI deductible; many hold [about 30 days of inventory](https://www.insurancebusinessmag.com/uk/news/sme/businesses-are-carrying-supply-chain-risk-brokers-could-insure-589617.aspx), and sellers carry delays on delivered terms.",
+          "**Stock depth and lead time are unmeasured** until a distributor opens its data. Interviews with plants, distributors and underwriters come first.",
           "**QA, tax and form vary.** [Some programs need formal approval](https://www.marvalindustries.com/color-compounding-blogs/plastic-resin-suppliers/plastic-resin-suppliers-oems-materials-mid-program.html); [Dutch zero-rating needs proof](https://www.bdo.nl/en-gb/insights/application-of-0-vat-on-goods-not-yet-imported); the swap is two netted sales."
         ]
       },

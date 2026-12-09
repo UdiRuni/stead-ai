@@ -29,9 +29,18 @@ agent. Udi submits, after his own review.
 - The Lab selects "approximately 10 teams from 150-200 global applications", and runs
   two cohorts a year
   (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
-- Cohort 18 dates are unchanged: open 9 Dec 2026, close 17 Jan 2027, shortlist 5 Feb,
-  Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun 2027 (same page). Cohort 18
-  themes are not published yet.
+- Cohort 18 dates (Cohort 18 page and Sonr's application page, opened 2026-12-09): open
+  9 Dec 2026, close 17 Jan 2027 at 11:59pm GMT, Pitch Day selection notice 8 Feb (the
+  accelerator page still says shortlist 5 Feb), Pitch Day 10 Mar, programme starts
+  19 Apr, Demo Day 23 Jun 2027. Application support webinar 6 Jan 2027, 3 to 4 pm
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18, https://sonr.global/lloyds-lab/).
+- Cohort 18 has three themes. Ours is Theme 1, "Resilience in an Interconnected World":
+  a shift from reactive claims payment to forward-looking risk intelligence and
+  proactive mitigation, with "Predict-and-Prevent Capabilities" and "Supply Chain &
+  Systemic Mapping" among its areas, and carriers and brokers differentiating beyond
+  price, especially for underserved SMEs. Five cross-theme principles apply to every
+  applicant (mapped below). The form questions are behind the "Apply here" button and
+  were not readable from here, so the questions below are still our guess.
 - The Cohort 16 handbook says "Insurance experience not required. We care about
   problem-solving, not pedigree." That is an earlier cohort's document, so we do not
   quote it in the answers, but it suggests our Team gap is about evidence of the work,
@@ -83,11 +92,30 @@ made. Only the single swap runs in our proof of concept, on mock data.
 
 **Q. Which Lab theme does this fit?** (Product)
 
-Cohort 18 themes are not out yet. Cohort 17's "new products" theme asked for
-"solutions which address supply chain disruption"
-(https://www.lloyds.com/insights/lloyds-lab/cohort-17). We are a new product for that
-gap, with active loss mitigation for trade disruption books as a second use.
-`[CEO agent: replace with the Cohort 18 theme wording on 9 Dec]`
+Theme 1, Resilience in an Interconnected World, under "Predict-and-Prevent
+Capabilities" (https://www.lloyds.com/insights/lloyds-lab/cohort-18).
+
+Cargo cover excludes delay (Institute Cargo Clauses, Clause 4.5), Trade Disruption
+Insurance starts after a 14 to 30 day deductible, and parametric delay cover pays cash
+after the line has stopped. All three are reactive. stead.ai acts before the stop: an
+alert from bought-in container tracking, tested against the plant's safety stock,
+starts a match for identical stock bonded at the destination port. The plant buys it,
+or borrows it and the late boxes repay the loan, with a proposed long-stop cover on
+the return leg. In our thin-stock worked case (assumptions, not data), a stoppage of up
+to $1.08M becomes a $68,000 swap. For carriers and brokers it is a prevention service to
+compete on more than price, aimed at mid-sized plants on thin stock whose delays fall
+inside the TDI deductible. The 12-day warning is a design target, not yet measured, and
+our proof of concept runs on mock data.
+
+**How we meet the five cross-theme principles** (same page)
+
+| Principle | Our answer today | Honest gap |
+|---|---|---|
+| A clear market problem with a defined insurance use case | Delay excluded by Clause 4.5; TDI deductible; the long stop is the one new cover | No underwriter or plant has yet told us they want it |
+| Unlock new or fragmented data where claims history is thin | Joins container tracking, plant safety stock and distributor stock; every swap records how late boxes ran and how deep port stock was | Distributor stock data is not yet available to us |
+| Integrate into existing workflows | Port release, temporary storage, customs transit (T1) and the plant's cargo policy and General Average guarantee stay as they are; no eBL needed | Counsel must confirm insurable interest, the netted-sale structure and eBL control |
+| Measurable impact on loss prevention, claims or capacity | North star: factory stoppage days avoided per insured plant, per year; smaller TDI claims past the deductible | Measured only in simulation so far |
+| Credible path to testing with Lloyd's participants | Weeks 1 to 3 run on public data; a paper pilot by Demo Day, no goods moved | No syndicate or distributor has agreed to anything |
 
 ---
 
