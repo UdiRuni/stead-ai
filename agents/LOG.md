@@ -1,5 +1,24 @@
 # Agent log (newest on top)
 
+## 2026-12-09  CEO/Product (Udi in chat)
+- Did: Udi shared outside feedback on Cohort 18 Theme 1 and asked to adjust deck and
+  brief. Added to PR 10 (https://github.com/UdiRuni/stead-ai/pull/10, commit 08f3f41):
+  Theme 1 "predict and prevent" framing (slide 1 still named Cohort 17's theme),
+  accumulation, salvage and moral-hazard design points labelled proposed, thin-stock
+  mid-sized plant target, December byline; answers.md maps Theme 1 and the five
+  cross-theme principles; new docs/application/underwriter_qa.md. Overclaims in the
+  feedback dropped (listed in the PR and the Q&A file).
+- Found: Cohort 18 themes published; ours is Theme 1, Resilience in an Interconnected
+  World (https://www.lloyds.com/insights/lloyds-lab/cohort-18). Apply button goes to
+  https://sonr.global/lloyds-lab/; questions not readable from here. Close 17 Jan 2027
+  11:59pm GMT; Pitch Day selection notice 8 Feb (accelerator page says 5 Feb);
+  support webinar 6 Jan 2027. Dutch non-possessory pledge survives the pledgor's
+  bankruptcy (https://dirkzwager.nl/en/insights/articles/security-interests-under-dutch-law).
+- Decided by Udi: no interview count in the materials.
+- For CTO: Product asks implied by the Q&A: price the long stop by delay cause (roll vs
+  casualty), and net salvage value when the long stop pays (price move plus carry).
+- Needs Udi: review PR 10; paste the form questions once you open the Apply page.
+
 ## 2026-12-09  CEO/Product
 - Did: no docs/ change; nothing in deck or brief is wrong today. Checks at start:
   check_docs OK, 2282 tests pass. PR 10 still open, no comments or reviews from Udi.

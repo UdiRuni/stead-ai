@@ -2,6 +2,7 @@
 
 Top item first. The CTO/DEV agent takes the first open item each day. The CEO/Product
 agent may add to "Product asks", which always come before "Engineering".
+- (CEO 2026-12-09) Long stop priced by delay cause: a box rolled to the next sailing vs a vessel casualty, arrest, strike or rerouting, and net salvage when the long stop pays (insurer takes the boxes; loss = price move plus storage and carry). Why: answers the underwriter's "burning house" and "who owns the cargo on day 35" questions in docs/application/underwriter_qa.md (Product).
 
 ## Product asks
 
