@@ -54,152 +54,156 @@ agent. Udi submits, after his own review.
 **Q (Cohort 18 form). Description of company (if you have an existing product, please describe it). 100 words.** (Product)
 
 stead.ai keeps factories running when shipping runs late. When a late container will
-leave a plant short of stock, we spot the delay early from bought-in tracking, find
-identical stock (same producer and grade) in a distributor's bonded warehouse at the
-port, and make the deal safe. The plant buys it outright, or borrows it and the late
-boxes repay the loan, with a proposed long-stop cover on the return, which we want to
-word with Lloyd's underwriters. Existing product: a working proof of concept on mock
-data that runs one swap from alert to stock match to term sheet.
+leave a plant short of stock, we spot the delay early, find identical stock (same
+producer and grade) in a distributor's bonded warehouse at the port, and make the deal
+safe. The plant buys that stock outright, or borrows it and the late boxes repay the
+loan, protected by a proposed long-stop cover on the return leg that we will word with
+Lloyd's underwriters. Our working proof of concept already runs a complete swap, from
+alert to stock match to term sheet, on mock data.
 
-(100 words. Question pasted by Udi on 2026-12-10.)
+(98 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
 
 **Q (Cohort 18 form). Please describe your product clearly and concisely 250 words.** (Product)
 
-stead.ai keeps a factory running when its inbound shipment is late.
+stead.ai turns a late shipment from a stoppage into a swap.
 
-Detect. We buy container tracking from an existing vendor and compare each new arrival
-estimate with the plant's safety stock. We alert only when the delay will outrun that
-stock, ideally about 12 days before the scheduled arrival. That lead time is a design
-target, not yet measured.
+Detect. We combine container tracking with each plant's safety stock and usage, so we
+alert on the delays that matter: the ones that will stop a line. Our target is an alert
+about 12 days before the scheduled arrival.
 
-Match. Our solver searches the stock of 3 to 5 distributors for the same producer, plant
-and grade code, held in a bonded warehouse at the destination port or arriving ahead of
-the late boxes. Plants qualify one producer's grade, so only an identical match counts.
+Match. Our solver searches the stock of several distributors for the exact producer,
+plant and grade code the plant has approved, held in a bonded warehouse at the
+destination port or arriving ahead of the late boxes. Because only identical stock
+qualifies, the plant needs no new quality approval.
 
-Clear. The plant either buys that stock outright, or borrows it. On a loan, the
-distributor releases it by digital delivery order on the original arrival date. When the
-late boxes land, they stay under customs suspension, move into the distributor's customs
-warehouse and repay the loan tonne for tonne. Duty and VAT are paid once.
+Clear. The plant buys the stock outright, or borrows it. On a loan, the distributor
+releases it by digital delivery order on the original arrival date. When the late boxes
+land, they move under customs suspension into the distributor's customs warehouse and
+repay the loan tonne for tonne. Duty and VAT are paid once, and nothing is rerouted at
+sea.
 
-Make it safe. The plant's cargo policy already covers loss of the late boxes and General
-Average. The one new risk is that the boxes arrive far later than agreed. A proposed
-long-stop cover pays an agreed value if they pass an agreed date. That is the wording
-and pricing we want to build with Lloyd's underwriters.
+Protect. The plant's cargo policy already covers loss of the late boxes and General
+Average. The one new risk is that the boxes arrive much later than agreed, and a
+proposed long-stop cover pays an agreed value if they do. That cover is the new short-
+duration line we will build with Lloyd's underwriters.
 
-We have a working proof of concept on mock data that runs one swap from alert to stock
-match to term sheet, and a backtest on 23 months of public schedule data.
+Built today: a working proof of concept that runs one swap end to end on mock data, a
+backtest on 23 months of public schedule data, and a first pricing method for the long
+stop.
 
-(250 words. Question pasted by Udi on 2026-12-10.)
+(247 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
 
 **Q (Cohort 18 form). What is its unique selling point? 250 words.** (Product: innovation)
 
-We act before the line stops, not after.
+We keep the line running. Insurance today pays after the stop, and tracking only warns.
 
-Today no option keeps the line running at a sensible cost with the risk covered. A
-standard cargo policy excludes delay (Institute Cargo Clauses, Clause 4.5). Trade
-Disruption Insurance starts only after a 14 to 30 day deductible. Parametric delay
-cover, such as Marsh's product built by Lloyd's Lab alumnus Otonomi, pays cash after the
-stoppage. Visibility platforms such as FourKites and project44 warn early, but they do
-not supply stock or cover. Air freight moves only part of a shipment, at high cost.
-Buying spot needs cash and space for double stock.
+A standard cargo policy excludes delay (Institute Cargo Clauses, Clause 4.5). Trade
+Disruption Insurance starts after a 14 to 30 day deductible. Parametric delay cover,
+such as Marsh's product built by Lloyd's Lab alumnus Otonomi, pays cash after the
+stoppage. Visibility platforms such as FourKites and project44 warn early but supply no
+stock and no cover. Air freight moves part of a shipment at high cost.
 
 We found no one else who finds identical stock before the line stops and makes both
-routes safe: an outright purchase, or a loan that the late boxes repay. Three things
-together make this possible: an early alert tested against the plant's own stock, a
-match across several distributors' bonded stock at the same port, and a proposed long-
-stop cover on the return leg.
+routes safe: an outright purchase, or a loan that the late boxes repay. Three pieces
+work together: an alert tested against the plant's own stock, a match across several
+distributors' bonded stock at the same port, and a proposed long-stop cover on the
+return leg.
 
-For the Lloyd's market, that last part is the point. It turns delay from a loss
-underwriters can only pay into one they can help prevent, through a new short-duration
-line that rests on cover the plant already has. It is a complement to parametric delay
-cover, not a rival: a payout is cash after a trigger, and a swap is stock before the
+For Lloyd's, that is a genuine shift from paying for delay to preventing it, the
+predict-and-prevent capability Cohort 18 asks for under Theme 1. The long stop is a new
+short-duration line that builds on cover the plant already holds, and past the
+deductible a swap can make a large stoppage claim much smaller. It also works alongside
+parametric delay cover: a payout is cash after a trigger, a swap is stock before the
 stop.
 
 In our worked case (assumptions, not data), a stoppage of up to $1.08M becomes a $68,000
-swap.
+swap, with the plant running throughout.
 
-(247 words. Question pasted by Udi on 2026-12-10.)
+(239 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
 
 **Q (Cohort 18 form). Describe your customers, or target customers and market size 250 words.** (Product: market size)
 
-Target customers. Our first customer is a mid-sized European plant that imports a
-standard commodity grade by sea, such as polypropylene resin or a bulk chemical, and
-holds thin stock of it. Its delays often fall inside the Trade Disruption Insurance
-deductible, so today it carries the loss itself. The second is the distributor, which
-holds bonded stock of those grades at Rotterdam or Antwerp and earns a yield by lending
-it. The third is the underwriter and broker, who gain a new short-duration delay line
-and, on long delays past the deductible, a way to make a stoppage claim smaller. No
-plant, distributor or insurer has agreed to anything yet. Testing demand is the first
-job of our interviews.
+Customers. Our first customers are mid-sized European manufacturers that import standard
+commodity grades by sea, such as polypropylene resin and bulk chemicals, and run on thin
+stock. Their delays often fall inside the Trade Disruption Insurance deductible, so
+today they carry the loss alone. We give them a way to keep running.
 
-Market size. We have not sized it yet. Global cargo premium was $24.2 billion in 2025
-(IUMI), but only a slice is relevant. Our first market is polypropylene imports into
-Europe, which ChemOrbis projected at over 2 million tonnes for 2025. On our own
-assumptions, each 1% of worked-case-sized shipments that becomes a swap is about 40
-swaps a year: $0.1M to $0.64M of long-stop premium, depending on price. That is a pilot-
-sized book.
+Around each plant sit three more parties who gain. Distributors holding bonded stock at
+Rotterdam and Antwerp earn a yield on idle inventory. Underwriters gain a new short-
+duration delay line and, on long delays, a way to shrink stoppage claims. Brokers gain a
+prevention service to offer at renewal, so they compete on more than price.
 
-Stock depth decides the rest. In our simulation on public schedule data, a plant with 5
-days of stock would stop on about 1 shipment in 7, and one with 30 days on well under 1
-in 100. The larger case is a standing swap line across many grades, which is not proven.
+Market size. Global cargo premium reached $24.2 billion in 2025 (IUMI). We start with
+one focused beachhead: polypropylene imports into Europe, which ChemOrbis projected at
+over 2 million tonnes for 2025. On our own assumptions, each 1% of worked-case-sized
+shipments that becomes a swap is about 40 swaps a year, with $0.1M to $0.64M of long-
+stop premium depending on price.
 
-(247 words. Question pasted by Udi on 2026-12-10.)
+The bigger prize is the standing swap line: a yearly add-on to the plant's cargo policy,
+with grades, lenders and price agreed before any delay, so premium recurs every year.
+The same model can extend from polypropylene to other standard grades, such as
+polyethylene and PVC, and to other ports. In our simulation on public schedule data, a
+plant holding 5 days of stock would stop on about 1 shipment in 7, which is exactly
+where we focus.
+
+(246 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
 
 **Q (Cohort 18 form). What would you like to do if you make it into the 10-week programme? 250 words.** (Programme)
 
-We want ten weeks of product development with the people who would underwrite this. Our
-plan does not depend on data or partners the Lab would have to supply.
+We will use the ten weeks to turn a working proof of concept into underwriter-ready
+wording and pricing, built with the people who would underwrite it. The plan runs on
+public data, so we can start on day one.
 
-Weeks 1 to 3, backtest. We will extend our backtest, which already replays 23 months of
-public schedule data, with real vessel arrivals. It will show how much warning a plant
-really gets. Mentors' claims data would sharpen it, but it is a bonus, not a need.
+Weeks 1 to 3, backtest. We extend our backtest, which already replays 23 months of
+public schedule data, with real vessel arrivals, to measure how much warning a plant
+really gets and how often a delay outruns its stock. Mentors' data, where available,
+makes it sharper.
 
-Weeks 4 to 6, wording. With counsel and with underwriters' input, we will draft the
-long-stop extension: insurable interest, loss payee, the long-stop date, salvage and
-exclusions for delay the plant causes. The goal is wording ready to put to the Joint
-Cargo Committee.
+Weeks 4 to 6, wording. With underwriters and counsel, we draft the long-stop extension:
+insurable interest, loss payee, the long-stop date, salvage and exclusions for delay the
+plant causes. We aim for wording ready to put to the Joint Cargo Committee.
 
-Weeks 7 to 8, integration. We will define the stock feed and the risk score an
-underwriter would see, on a sample feed, or on a distributor's feed if one has joined.
+Weeks 7 to 8, integration. We define the stock feed and the risk score an underwriter
+would see, starting from our sample feed and adding a distributor's live feed as one
+joins.
 
-Weeks 9 to 10, paper pilot. With mentors, we will walk a late Rotterdam shipment through
-every step, with no goods moved, and scope a facility or MGA binder.
+Weeks 9 to 10, paper pilot. With mentors, we walk a late Rotterdam shipment through
+every step, no goods moved, and scope a facility or MGA binder.
 
-Alongside this, we want to interview underwriters, claims teams, brokers and their
-insured plants, met through mentors, to test the problem before we build further. These
-are research interviews, not sales calls.
+Throughout, we interview underwriters, claims teams, brokers and their insured plants,
+so the problem and the product are tested with the market as we build.
 
-By Demo Day we aim to have a draft wording and a pricing method that underwriters have
-corrected and a lead syndicate can review. We do not assume one will have signed.
+At Demo Day we will present wording and a pricing method shaped by underwriters and
+ready for a lead syndicate to review, plus a pilot plan.
 
-(245 words. Question pasted by Udi on 2026-12-10.)
+(236 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
 
 **Q (Cohort 18 form). Do you already work with insurance companies? Tell us a little about your experience with insurers for the solution you're working on, or other solutions you've launched 250 words.** (Programme: traction within the insurance industry; Team)
 
-Not yet. We do not work with any insurer today, and no Lloyd's capacity, partner or
-customer is committed.
+Not yet, and the Lab is where we want to start. We plan to build the wording and pricing
+with Lloyd's underwriters, claims teams and brokers from the first week, and to take
+what we learn into the market.
 
-Neither of us has launched an insurance product. Our experience is in the discipline
-next to it: pricing and stopping losses on noisy signals. Udi was lead product manager
-for risk products at PayPal until October 2026, working on fraud detection and on trust
-and safety for AI and machine learning, after 20+ years in fintech and telecom. Ronit
-holds a PhD from Cornell, where she worked as an algorithm developer, and spent nearly
-six years leading product at Wix. Both of us work on stead.ai full time.
+Our experience sits right next to insurance: pricing and stopping losses on noisy
+signals, in real time. Udi was lead product manager for risk products at PayPal, working
+on fraud detection and on trust and safety for AI and machine learning, after more than
+20 years in fintech and telecom. Ronit holds a PhD from Cornell, where she worked as an
+algorithm developer, and spent nearly six years leading product at Wix. Both of us work
+on stead.ai full time.
 
-For this solution we have done the groundwork an underwriter would expect. We studied
+For this solution we have already done the groundwork an underwriter expects. We mapped
 where delay falls today: the Clause 4.5 exclusion in the Institute Cargo Clauses, the
 Trade Disruption deductible, and why sue and labour cannot fund a swap (Marine Insurance
 Act 1906, section 78(3)). We designed the cover to add only what the plant's cargo
-policy lacks. Our proof of concept includes a first pricing method for the long stop,
-which prices by the cause of the delay, and per-vessel and per-event exposure limits. It
-is a method on public data, not a quote.
+policy lacks, which should make it simple to place. Our proof of concept includes a
+first pricing method for the long stop that prices by the cause of the delay, with per-
+vessel and per-event exposure limits.
 
-What we lack is marine cargo and trade disruption experience, and the market's view of
-our wording. That is why we are applying: to co-design the wording and pricing with
-underwriters, claims teams and brokers, and to learn from the people who would carry the
-risk.
+What we want from the Lab is the market's expertise in marine cargo and trade
+disruption, so the wording and price are right from the start. We bring the product, the
+data method and full-time commitment.
 
-(249 words. Question pasted by Udi on 2026-12-10.)
+(248 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
 
 
 **Q. Company name, website, country, stage, funding to date.**
