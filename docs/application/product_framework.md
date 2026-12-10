@@ -90,7 +90,7 @@ For the underwriter (group 4):
 | # | Pain point | How often | How painful | Evidence |
 |---|---|---|---|---|
 | 1 | Past the deductible, a delay claim cannot be made smaller. There is no physical lever | Rare | High: a stopped large plant is costly. Siemens puts unplanned downtime at $36,000 an hour in consumer goods and $2.3 million an hour at a large car plant (True Cost of Downtime 2024, https://assets.new.siemens.com/siemens/assets/api/uuid:1b43afb5-2d07-47f7-9eb7-893fe7d0bc59/TCOD-2024_original.pdf). Those are general downtime figures, not delay claims | No underwriter has told us this yet |
-| 2 | Below the deductible there is nothing to sell that keeps the line running. Parametric delay cover pays cash after the stop | Frequent: about half of vessels were late in September 2026 (Sea-Intelligence, in the brief) | Medium per event | Published policy terms, in the brief |
+| 2 | Below the deductible there is nothing to sell that keeps the line running. Parametric delay cover pays cash after the stop | Frequent: more than half of vessels were late in October 2026 (Sea-Intelligence, in the brief) | Medium per event | Published policy terms, in the brief |
 | 3 | Delay cannot be priced well: shipment-level delay history is not for sale at a published price | Constant | Medium | `poc/DATA_AUDIT.md` |
 | 4 | Accumulation: many insureds behind one late vessel or one event | Rare | High | Our own reasoning; not yet modelled |
 
@@ -156,7 +156,7 @@ on invented data: `(cd poc && python3 -m steadpoc.demo)`.
 What the syndicate would underwrite: `(cd poc && python3 -m steadpoc.longstop)` shows
 a first pricing method. If the boxes pass the long-stop date the cover pays the agreed
 value and the insurer takes over the boxes, so its net loss is a share of the value,
-not all of it. On an exponential delay tail around the public 6.65 days, a long stop
+not all of it. On an exponential delay tail around the public September 2026 mean of 6.65 days, a long stop
 at T+30 and a 15% net loss (assumptions), the method gives about $17,000 against our
 $16,000 placeholder. It also shows how fragile that is: from under $2,000 with a long
 stop at T+45 to over $100,000 at T+21 with a fatter tail. That spread is the point:

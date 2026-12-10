@@ -29,9 +29,18 @@ agent. Udi submits, after his own review.
 - The Lab selects "approximately 10 teams from 150-200 global applications", and runs
   two cohorts a year
   (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
-- Cohort 18 dates are unchanged: open 9 Dec 2026, close 17 Jan 2027, shortlist 5 Feb,
-  Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun 2027 (same page). Cohort 18
-  themes are not published yet.
+- Cohort 18 dates (Cohort 18 page and Sonr's application page, opened 2026-12-09): open
+  9 Dec 2026, close 17 Jan 2027 at 11:59pm GMT, Pitch Day selection notice 8 Feb (the
+  accelerator page still says shortlist 5 Feb), Pitch Day 10 Mar, programme starts
+  19 Apr, Demo Day 23 Jun 2027. Application support webinar 6 Jan 2027, 3 to 4 pm
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18, https://sonr.global/lloyds-lab/).
+- Cohort 18 has three themes. Ours is Theme 1, "Resilience in an Interconnected World":
+  a shift from reactive claims payment to forward-looking risk intelligence and
+  proactive mitigation, with "Predict-and-Prevent Capabilities" and "Supply Chain &
+  Systemic Mapping" among its areas, and carriers and brokers differentiating beyond
+  price, especially for underserved SMEs. Five cross-theme principles apply to every
+  applicant (mapped below). The form questions are behind the "Apply here" button and
+  were not readable from here, so the questions below are still our guess.
 - The Cohort 16 handbook says "Insurance experience not required. We care about
   problem-solving, not pedigree." That is an earlier cohort's document, so we do not
   quote it in the answers, but it suggests our Team gap is about evidence of the work,
@@ -83,11 +92,30 @@ made. Only the single swap runs in our proof of concept, on mock data.
 
 **Q. Which Lab theme does this fit?** (Product)
 
-Cohort 18 themes are not out yet. Cohort 17's "new products" theme asked for
-"solutions which address supply chain disruption"
-(https://www.lloyds.com/insights/lloyds-lab/cohort-17). We are a new product for that
-gap, with active loss mitigation for trade disruption books as a second use.
-`[CEO agent: replace with the Cohort 18 theme wording on 9 Dec]`
+Theme 1, Resilience in an Interconnected World, under "Predict-and-Prevent
+Capabilities" (https://www.lloyds.com/insights/lloyds-lab/cohort-18).
+
+Cargo cover excludes delay (Institute Cargo Clauses, Clause 4.5), Trade Disruption
+Insurance starts after a 14 to 30 day deductible, and parametric delay cover pays cash
+after the line has stopped. All three are reactive. stead.ai acts before the stop: an
+alert from bought-in container tracking, tested against the plant's safety stock,
+starts a match for identical stock bonded at the destination port. The plant buys it,
+or borrows it and the late boxes repay the loan, with a proposed long-stop cover on
+the return leg. In our thin-stock worked case (assumptions, not data), a stoppage of up
+to $1.08M becomes a $68,000 swap. For carriers and brokers it is a prevention service to
+compete on more than price, aimed at mid-sized plants on thin stock whose delays fall
+inside the TDI deductible. The 12-day warning is a design target, not yet measured, and
+our proof of concept runs on mock data.
+
+**How we meet the five cross-theme principles** (same page)
+
+| Principle | Our answer today | Honest gap |
+|---|---|---|
+| A clear market problem with a defined insurance use case | Delay excluded by Clause 4.5; TDI deductible; the long stop is the one new cover | No underwriter or plant has yet told us they want it |
+| Unlock new or fragmented data where claims history is thin | Joins container tracking, plant safety stock and distributor stock; every swap records how late boxes ran and how deep port stock was | Distributor stock data is not yet available to us |
+| Integrate into existing workflows | Port release, temporary storage, customs transit (T1) and the plant's cargo policy and General Average guarantee stay as they are; no eBL needed | Counsel must confirm insurable interest, the netted-sale structure and eBL control |
+| Measurable impact on loss prevention, claims or capacity | North star: factory stoppage days avoided per insured plant, per year; smaller TDI claims past the deductible | Measured only in simulation so far |
+| Credible path to testing with Lloyd's participants | Weeks 1 to 3 run on public data; a paper pilot by Demo Day, no goods moved | No syndicate or distributor has agreed to anything |
 
 ---
 
@@ -98,14 +126,14 @@ gap, with active loss mitigation for trade disruption books as a second use.
 A standard cargo policy pays nothing for delay: Institute Cargo Clauses, Clause 4.5,
 excludes it even when an insured peril caused it. Trade Disruption Insurance starts
 after a delay deductible of typically 30 days, reducible to 14, on named perils only.
-In September 2026 only 50.6% of vessels arrived on time, and late vessels were 6.65
-days late on average (Sea-Intelligence). So a plant with five days of stock and a
+In October 2026 only 46.6% of vessels arrived on time, the lowest since September 2022,
+and late vessels were 6.34 days late on average (Sea-Intelligence). So a plant with five days of stock and a
 shipment 11 days late carries the whole stoppage itself. Parametric delay cover now
 exists (Marsh, built with Lab alumnus Otonomi, up to $250,000), but it pays cash after
 the line stops. Nothing keeps the line running, and below the deductible an
 underwriter has nothing to sell that does.
 
-Sources: as in the brief (ICC (A); Miller; Sea-Intelligence via FreshPlaza; Marsh;
+Sources: as in the brief (ICC (A); Miller; Sea-Intelligence via WorldCargo News; Marsh;
 Lloyd's Lab alumni page).
 
 **Q. What is your product and how does it work?** (Product)
@@ -154,8 +182,11 @@ imports into Europe through Rotterdam and Antwerp, projected above 2 million ton
 worked-case-sized shipments becoming a swap is about 40 swaps a year, about $640,000 of
 premium. That is a pilot-sized book. The larger case is the standing swap line (a
 proposed yearly add-on to the plant's cargo policy) and other graded inputs, and
-neither is proven. Finding how many thin-stock importers exist is a goal of our
-interviews. `[Udi: replace with interview findings or a broker's view if you have one]`
+neither is proven. Stock depth decides it: in our simulation on public schedule data,
+with an assumed delay shape, a plant holding 5 days of stock would stop on about 1
+shipment in 7, and one holding 30 days on well under 1 in 100. So the swap line is for
+thin-stock grades. These are simulated shares, not a market size; finding how many
+thin-stock importers exist is a goal of our interviews. `[Udi: replace with interview findings or a broker's view if you have one]`
 
 **Q. What is the business model?** (Product)
 
@@ -240,7 +271,12 @@ walked end to end, and a scoped facility or MGA binder. No capacity is committed
 **Q. What are the biggest risks?** (all three)
 
 Demand is unproven: plants often hold about 30 days of stock, and sellers carry delays
-on delivered terms. Stock depth at the port is unmeasured until a distributor opens its
+on delivered terms. Warning may be shorter than our 12-day target. In our simulation the loan needs about 8 days of warning to bind;
+with 3 days, buying the same stock outright still covers about two thirds of thin-stock
+delays, if a bonded purchase can close in 3 days (an assumption to test). A paid hold on
+port stock, placed on an early signal, lifts that share at 3 days of firm warning from
+about 70% to about 83% in our simulation, for plants that can buy; the cost is holds
+released when the boxes catch up, and the signal error and fee are assumed. Stock depth at the port is unmeasured until a distributor opens its
 data. Quality approval, tax and legal form vary by plant and country. Systemic events,
 when the lender's boxes are late too, are out of scope. Accumulation behind one vessel
 or event is real; our proof of concept caps exposure per vessel and per event and shows
