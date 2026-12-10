@@ -16,7 +16,8 @@
   No full-year 2025 Europe PP import actual found.
 - For CTO: if Udi wants the worked case premium moved off $16,000, that is a change to
   economics.py, its test and the demos together; not requested yet.
-- Needs Udi: review PR 11; attendance wording; Cohort 18 form questions.
+- Update: Udi merged PR 11 the same morning.
+- Needs Udi: attendance wording; Cohort 18 form questions.
 
 ## 2026-12-10  CEO/Product
 - Did: added to PR 10 (https://github.com/UdiRuni/stead-ai/pull/10, commit ec128a1):
