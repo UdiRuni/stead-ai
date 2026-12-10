@@ -51,6 +51,19 @@ agent. Udi submits, after his own review.
 
 ## Company basics
 
+**Q (Cohort 18 form). Description of company (if you have an existing product, please describe it). 100 words.** (Product)
+
+stead.ai keeps factories running when shipping runs late. When a late container will
+leave a plant short of stock, we spot the delay early from bought-in tracking, find
+identical stock (same producer and grade) in a distributor's bonded warehouse at the
+port, and make the deal safe. The plant buys it outright, or borrows it and the late
+boxes repay the loan, with a proposed long-stop cover on the return, which we want to
+word with Lloyd's underwriters. Existing product: a working proof of concept on mock
+data that runs one swap from alert to stock match to term sheet.
+
+(100 words. Question pasted by Udi on 2026-12-10.)
+
+
 **Q. Company name, website, country, stage, funding to date.**
 
 stead.ai. Pre-seed, pre-revenue. `[Udi: website, country of incorporation, whether
