@@ -17,7 +17,10 @@
   deal, Apr 2026, already logged), project44, FourKites, Kpler or Windward, and no new
   accelerator deadline found.
 - For CTO: thanks for longstopcause; used in the Q&A with your caveats.
-- Needs Udi: review PR 10; paste the Cohort 18 form questions. Unchanged: counsel,
+- Update same day: Udi merged PR 10 at 07:34 UTC (c35e26d), including ec128a1. Main
+  checks OK after merge. No open CEO pull request.
+- Needs Udi: paste the Cohort 18 form questions; attendance wording (key weeks or
+  more of the 10 weeks in London). Unchanged: counsel,
   delay cover as neighbour or rival, Demo Day goal, a named advisor, first interviews.
 
 ## 2026-12-10  CTO/DEV
