@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-10  CEO/Product (Udi in chat)
+- Did: Udi asked for all nine review points in deck and brief, none left open. PR 11
+  (https://github.com/UdiRuni/stead-ai/pull/11): slide 2 overclaims softened; unsourced
+  slide 1 notes opening replaced; JCC spelled out, "LMA and JCC review" dropped; one
+  name, "paper pilot"; "SLA window" gone; ChemOrbis 2025 import figure dated as a Dec 2025
+  projection; $16,000 kept as the worked-case placeholder (house rule 10) but shown with
+  the cause-priced range $2,500 to $5,200 and $0.25M to $1.6M per 100 swaps; Demo Day goal
+  now "wording a lead syndicate can review"; Cohort 18 "fits existing workflows" principle
+  on slide 1 and in the brief. answers.md and video script aligned. economics.py untouched.
+- Decided (agent, under Udi's "don't leave anything open"): Demo Day goal and premium
+  framing as above; Udi can reverse either in PR 11.
+- Found: IUMI 2025 global cargo premium $24.2B confirmed
+  (https://www.ajot.com/news/marine-cargo-insurance-market-continues-to-soften-reports-iumi).
+  No full-year 2025 Europe PP import actual found.
+- For CTO: if Udi wants the worked case premium moved off $16,000, that is a change to
+  economics.py, its test and the demos together; not requested yet.
+- Needs Udi: review PR 11; attendance wording; Cohort 18 form questions.
+
 ## 2026-12-10  CEO/Product
 - Did: added to PR 10 (https://github.com/UdiRuni/stead-ai/pull/10, commit ec128a1):
   underwriter_qa.md Q2 and Q3 now use the CTO's cause pricing and net salvage (method,
