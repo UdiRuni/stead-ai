@@ -63,6 +63,144 @@ data that runs one swap from alert to stock match to term sheet.
 
 (100 words. Question pasted by Udi on 2026-12-10.)
 
+**Q (Cohort 18 form). Please describe your product clearly and concisely 250 words.** (Product)
+
+stead.ai keeps a factory running when its inbound shipment is late.
+
+Detect. We buy container tracking from an existing vendor and compare each new arrival
+estimate with the plant's safety stock. We alert only when the delay will outrun that
+stock, ideally about 12 days before the scheduled arrival. That lead time is a design
+target, not yet measured.
+
+Match. Our solver searches the stock of 3 to 5 distributors for the same producer, plant
+and grade code, held in a bonded warehouse at the destination port or arriving ahead of
+the late boxes. Plants qualify one producer's grade, so only an identical match counts.
+
+Clear. The plant either buys that stock outright, or borrows it. On a loan, the
+distributor releases it by digital delivery order on the original arrival date. When the
+late boxes land, they stay under customs suspension, move into the distributor's customs
+warehouse and repay the loan tonne for tonne. Duty and VAT are paid once.
+
+Make it safe. The plant's cargo policy already covers loss of the late boxes and General
+Average. The one new risk is that the boxes arrive far later than agreed. A proposed
+long-stop cover pays an agreed value if they pass an agreed date. That is the wording
+and pricing we want to build with Lloyd's underwriters.
+
+We have a working proof of concept on mock data that runs one swap from alert to stock
+match to term sheet, and a backtest on 23 months of public schedule data.
+
+(250 words. Question pasted by Udi on 2026-12-10.)
+
+**Q (Cohort 18 form). What is its unique selling point? 250 words.** (Product: innovation)
+
+We act before the line stops, not after.
+
+Today no option keeps the line running at a sensible cost with the risk covered. A
+standard cargo policy excludes delay (Institute Cargo Clauses, Clause 4.5). Trade
+Disruption Insurance starts only after a 14 to 30 day deductible. Parametric delay
+cover, such as Marsh's product built by Lloyd's Lab alumnus Otonomi, pays cash after the
+stoppage. Visibility platforms such as FourKites and project44 warn early, but they do
+not supply stock or cover. Air freight moves only part of a shipment, at high cost.
+Buying spot needs cash and space for double stock.
+
+We found no one else who finds identical stock before the line stops and makes both
+routes safe: an outright purchase, or a loan that the late boxes repay. Three things
+together make this possible: an early alert tested against the plant's own stock, a
+match across several distributors' bonded stock at the same port, and a proposed long-
+stop cover on the return leg.
+
+For the Lloyd's market, that last part is the point. It turns delay from a loss
+underwriters can only pay into one they can help prevent, through a new short-duration
+line that rests on cover the plant already has. It is a complement to parametric delay
+cover, not a rival: a payout is cash after a trigger, and a swap is stock before the
+stop.
+
+In our worked case (assumptions, not data), a stoppage of up to $1.08M becomes a $68,000
+swap.
+
+(247 words. Question pasted by Udi on 2026-12-10.)
+
+**Q (Cohort 18 form). Describe your customers, or target customers and market size 250 words.** (Product: market size)
+
+Target customers. Our first customer is a mid-sized European plant that imports a
+standard commodity grade by sea, such as polypropylene resin or a bulk chemical, and
+holds thin stock of it. Its delays often fall inside the Trade Disruption Insurance
+deductible, so today it carries the loss itself. The second is the distributor, which
+holds bonded stock of those grades at Rotterdam or Antwerp and earns a yield by lending
+it. The third is the underwriter and broker, who gain a new short-duration delay line
+and, on long delays past the deductible, a way to make a stoppage claim smaller. No
+plant, distributor or insurer has agreed to anything yet. Testing demand is the first
+job of our interviews.
+
+Market size. We have not sized it yet. Global cargo premium was $24.2 billion in 2025
+(IUMI), but only a slice is relevant. Our first market is polypropylene imports into
+Europe, which ChemOrbis projected at over 2 million tonnes for 2025. On our own
+assumptions, each 1% of worked-case-sized shipments that becomes a swap is about 40
+swaps a year: $0.1M to $0.64M of long-stop premium, depending on price. That is a pilot-
+sized book.
+
+Stock depth decides the rest. In our simulation on public schedule data, a plant with 5
+days of stock would stop on about 1 shipment in 7, and one with 30 days on well under 1
+in 100. The larger case is a standing swap line across many grades, which is not proven.
+
+(247 words. Question pasted by Udi on 2026-12-10.)
+
+**Q (Cohort 18 form). What would you like to do if you make it into the 10-week programme? 250 words.** (Programme)
+
+We want ten weeks of product development with the people who would underwrite this. Our
+plan does not depend on data or partners the Lab would have to supply.
+
+Weeks 1 to 3, backtest. We will extend our backtest, which already replays 23 months of
+public schedule data, with real vessel arrivals. It will show how much warning a plant
+really gets. Mentors' claims data would sharpen it, but it is a bonus, not a need.
+
+Weeks 4 to 6, wording. With counsel and with underwriters' input, we will draft the
+long-stop extension: insurable interest, loss payee, the long-stop date, salvage and
+exclusions for delay the plant causes. The goal is wording ready to put to the Joint
+Cargo Committee.
+
+Weeks 7 to 8, integration. We will define the stock feed and the risk score an
+underwriter would see, on a sample feed, or on a distributor's feed if one has joined.
+
+Weeks 9 to 10, paper pilot. With mentors, we will walk a late Rotterdam shipment through
+every step, with no goods moved, and scope a facility or MGA binder.
+
+Alongside this, we want to interview underwriters, claims teams, brokers and their
+insured plants, met through mentors, to test the problem before we build further. These
+are research interviews, not sales calls.
+
+By Demo Day we aim to have a draft wording and a pricing method that underwriters have
+corrected and a lead syndicate can review. We do not assume one will have signed.
+
+(245 words. Question pasted by Udi on 2026-12-10.)
+
+**Q (Cohort 18 form). Do you already work with insurance companies? Tell us a little about your experience with insurers for the solution you're working on, or other solutions you've launched 250 words.** (Programme: traction within the insurance industry; Team)
+
+Not yet. We do not work with any insurer today, and no Lloyd's capacity, partner or
+customer is committed.
+
+Neither of us has launched an insurance product. Our experience is in the discipline
+next to it: pricing and stopping losses on noisy signals. Udi was lead product manager
+for risk products at PayPal until October 2026, working on fraud detection and on trust
+and safety for AI and machine learning, after 20+ years in fintech and telecom. Ronit
+holds a PhD from Cornell, where she worked as an algorithm developer, and spent nearly
+six years leading product at Wix. Both of us work on stead.ai full time.
+
+For this solution we have done the groundwork an underwriter would expect. We studied
+where delay falls today: the Clause 4.5 exclusion in the Institute Cargo Clauses, the
+Trade Disruption deductible, and why sue and labour cannot fund a swap (Marine Insurance
+Act 1906, section 78(3)). We designed the cover to add only what the plant's cargo
+policy lacks. Our proof of concept includes a first pricing method for the long stop,
+which prices by the cause of the delay, and per-vessel and per-event exposure limits. It
+is a method on public data, not a quote.
+
+What we lack is marine cargo and trade disruption experience, and the market's view of
+our wording. That is why we are applying: to co-design the wording and pricing with
+underwriters, claims teams and brokers, and to learn from the people who would carry the
+risk.
+
+(249 words. Question pasted by Udi on 2026-12-10.)
+
 
 **Q. Company name, website, country, stage, funding to date.**
 
@@ -178,10 +316,10 @@ not build the warning; our part is the match and the safe deal.
 
 Two things, both proposed, neither committed. First, a new short-duration delay line:
 the long-stop cover on the return leg. In our illustrative case the premium is a
-$16,000 placeholder on a $1.2M swap; our proof of concept shows a first pricing method
-that lands near it in the base case but ranges from under $2,000 to over $100,000 as
-the long-stop date and the delay tail change, which is exactly what we want to set with
-underwriters. Second, smaller trade disruption claims: on delays that run past the
+$16,000 placeholder on a $1.2M swap; our first pricing method, which prices by delay
+cause, gives about $2,500 to $5,200 and declines a major disruption (method, not a
+quote), and the price moves widely with the long-stop date and the delay tail, which is
+exactly what we want to set with underwriters. Second, smaller trade disruption claims: on delays that run past the
 deductible, the syndicate could fund a swap as a mitigation expense instead of paying a
 stoppage claim. Our illustrative 11-day case sits inside a typical deductible, so there
 the plant pays the $68,000 itself, against a loss of up to $1.08M. All figures are
@@ -192,8 +330,8 @@ assumptions, not data.
 We have not sized it, and we will not pretend to. Our first market is polypropylene
 imports into Europe through Rotterdam and Antwerp, projected above 2 million tonnes for
 2025 (ChemOrbis, in the product case). On our own assumptions, each 1% of
-worked-case-sized shipments becoming a swap is about 40 swaps a year, about $640,000 of
-premium. That is a pilot-sized book. The larger case is the standing swap line (a
+worked-case-sized shipments becoming a swap is about 40 swaps a year, $0.1M to $0.64M of
+premium, depending on price. That is a pilot-sized book. The larger case is the standing swap line (a
 proposed yearly add-on to the plant's cargo policy) and other graded inputs, and
 neither is proven. Stock depth decides it: in our simulation on public schedule data,
 with an assumed delay shape, a plant holding 5 days of stock would stop on about 1
