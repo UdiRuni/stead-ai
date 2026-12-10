@@ -8,6 +8,19 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
+- [ ] Product: long stop priced by delay cause, and net salvage when it pays (CEO,
+      2026-12-09, from underwriter_qa.md questions 2 and 3 in PR 10). First cut done
+      2026-12-10 (`steadpoc/longstopcause.py`, see Done). Still open: (a) a sourced
+      spread of disruption delays (casualty, arrest, strike, rerouting), or the real
+      arrival tail from backtest step 2; the Lomax shape and mean are invented;
+      (b) the October 2026 reliability row (46.6%, 6.34 days, logged by the CEO on
+      2026-12-09) is not in `data/schedule_reliability_monthly.csv`; add it once the
+      Sea-Intelligence release is opened and read; (c) resale discount, sale lag and
+      storage rate from a distributor interview (all invented); (d) who keeps a price
+      rise on salvage (counsel and underwriters; default credits none); (e) how a
+      cause is declared and checked at bind from tracking data; (f) settle in kind
+      (the item below) can reuse `net_loss` for the cash side.
+
 - [ ] Product: collateral check before a loan, next (asked by Udi, 2026-11-24;
       proposed in pull request 8). Slice 1 done 2026-11-25 (`steadpoc/collateral.py`,
       see Done); (a) done 2026-11-26, the check on the demo; (b) done 2026-11-27,
@@ -142,6 +155,27 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-10 Product: long stop priced by delay cause, with net salvage.
+      `(cd poc && python3 -m steadpoc.longstopcause)`, flags `--long-stop`, `--delay`,
+      `--shape`, `--mean-extra`, `--sale-lag`, `--storage`, `--discount`,
+      `--credit-rises`, `--max-chance`, `--price-file`. Boxes expected at T+11, long
+      stop T+30: the cover pays only on a further 19-day slip. Chance of that, by
+      cause: rolled to the next sailing (public 2026-09: on time 50.6%, else
+      exponential with 6.65 days) 2.8%, median of the 23 public months 1.2%
+      (0.6% to 3.1%); cause unknown (`longstop.py` method) 5.7%; disruption (Lomax,
+      INVENTED shape 2, mean +14 days) 18.0%, grid 6% to 42%. Net salvage, proposed
+      design: insurer pays at the long stop, takes the boxes, sells 14 days after
+      arrival (invented) at a 2% discount (invented), $10/TEU/day storage (invented),
+      8% carry; price move from bind (T-8) to sale on the BLS resin proxy, rises not
+      credited. Expected net loss 4.5% of value for a roll, 5.2% for a disruption
+      (boxes come later: +31 days against +7), against the 15% `longstop.py`
+      assumes; largest past index fall gives about 13%. Premium at 60% loss ratio:
+      roll $2,544, cause unknown $5,150, disruption $18,854 and DECLINED by an
+      invented 10% appetite (a T+42 long stop would bring it within). Charging every
+      cause the cause-unknown price undercharges a disruption 3.7x: cause must be
+      declared at bind. Method, not a quote. 59 new test functions (120 cases).
+      $68,000 and $16,000 unchanged.
 
 - [x] 2026-12-09 Product: shared hold across plants, first cut.
       `(cd poc && python3 -m steadpoc.sharedhold)`, flags `--plants`, `--window`,

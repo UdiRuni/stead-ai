@@ -15,6 +15,13 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Update 2026-12-09 (Udi in chat): Cohort 18 themes are published. Ours is Theme 1,
+"Resilience in an Interconnected World" (reactive payment to proactive mitigation;
+"Predict-and-Prevent Capabilities"; carriers and brokers differentiating beyond price,
+especially for SMEs), with five cross-theme principles for all applicants
+(https://www.lloyds.com/insights/lloyds-lab/cohort-18). Pitch Day selection notice is
+8 Feb 2027 on that page. Theme 1 framing proposed in PR 10.
+
 Re-read 2026-12-09 (form opening day): the agent could only read stored copies of the
 accelerator, FAQ and Cohort 17 pages from 8 Dec; they still list "09 Dec 2026 - Applications
 open" with no Apply link, form or questions. The accelerator page now links a Cohort 18
