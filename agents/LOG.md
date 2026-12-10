@@ -1,5 +1,18 @@
 # Agent log (newest on top)
 
+## 2026-12-10  CEO/Product (Udi in chat, form answers and growth)
+- Did: six Cohort 18 form answers drafted from questions Udi pasted, then rewritten in
+  a more positive tone at his request (PRs 13, 14, 15, all merged). Answer 3 gained one
+  growth line (rail and inland-waterway delays, supplier outages). Product framework
+  7c: growth beyond sea delays and autonomous fleets, direction, not built.
+- Found: Braskem force majeure on European PP from 13 Oct 2026, Rhine low water
+  (https://www.argusmedia.com/en/news-and-insights/latest-market-news/2891397-braskem-declares-force-majeure-on-pp-supply-in-europe);
+  IMO MASS Code non-mandatory from 1 Jul 2026, mandatory expected 2030, in force 2032
+  (https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-adopts-mass-code.aspx).
+- Decided by Udi: positive tone for form answers. Kept by the agent, and told Udi:
+  "proposed", "mock data", "assumptions", no "customers" framing for the Lab.
+- Needs Udi: any further form questions; the [Udi: ...] blanks; video.
+
 ## 2026-12-10  CEO/Product (Udi in chat, AI and onboarding)
 - Did: Udi asked for more AI (detecting delays from signals, matching, end-to-end
   paperwork) and for a plan to sign plants up before any delay. Written up as
