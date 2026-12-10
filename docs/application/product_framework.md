@@ -163,6 +163,52 @@ stop at T+45 to over $100,000 at T+21 with a fatter tail. That spread is the poi
 the long-stop date and the tail are what we ask underwriters to set with us. It is a
 method, not a quote, and accumulation is not in it yet.
 
+## 7b. AI across the swap, and signing plants up before the delay
+
+Proposed by Udi on 2026-12-10. **Direction, not built**, except where a line says the
+proof of concept already does part of it. All of it runs on mock or public data today.
+
+**Where AI earns its place, and where it must not decide**
+
+| Step | What AI would do (proposed) | What stays a rule or a person | In the POC today |
+|---|---|---|---|
+| Detect | Turn many signals into one number per plant and grade: the chance the delay outruns that plant's stock, and by how many days. Inputs: the vendor's arrival estimates and their revisions, vessel positions (AIS), transshipment-hub and berth congestion, and news of strikes, closures or casualties read by a language model. We do not compete on arrival estimates, which tracking vendors already sell; our model sits on top of them and adds the plant's consumption and stock | The alert threshold and the paid-hold trigger are set with the plant and the underwriter | A rule (`warning.py`): alert when the delay outruns safety stock. A probability model needs ETA revision history (`poc/DATA_AUDIT.md`, row D) |
+| Match | Read messy distributor stock lists, certificates of analysis and the plant's approved-materials list, and turn them into clean records; rank candidate lots by release date, cost and counterparty | Identity is never loosened: producer, plant and grade code must match exactly, checked by a rule, and the plant's quality team approves the grade once, at onboarding | Exact-match rules on a strict CSV feed (`matching.py`, `stockfeed.py`) |
+| Clear and paperwork | Fill a deal pack from one bound term sheet: delivery order request, customs transit (T1) and customs-warehouse data, loss payee endorsement, loan and netted-sale documents, collateral check on the late boxes, bind request to the broker or coverholder; track each step and chase what is late | Templates are written and approved by counsel; customs filings go through a licensed declarant or forwarder; cover is arranged under a broker or coverholder ([arranging cover is regulated](https://handbook.fca.org.uk/handbook/perg5)); a person signs | A one-page term sheet and a collateral check (`demo.py`, `collateral.py`) |
+| Learn | Every alert, match and swap is logged with what happened, which becomes the delay and stock history solution C sells to underwriters | | Not built |
+
+Why it matters for the pitch: AI is what can move a swap from 8 or more days of
+paperwork to hours, which is what makes the standing swap line (solution B) possible,
+and it is where delay data that underwriters lack gets made. What it does not do:
+find stock that is not at the port, or replace the plant's quality approval.
+
+**Onboarding: how a plant signs up before any delay (proposed)**
+
+The product only works if the slow steps happen before the boxes are late. So a plant
+joins once, ahead of time, and a swap later binds in hours.
+
+1. **Way in.** A free stoppage-risk check: the plant (or its broker) shares an export
+   of open purchase orders and its approved-materials list; we return which grades and
+   lanes would stop the line, how often (simulated from public schedule data) and
+   which distributors at the port hold those grades. AI does the reading and mapping.
+2. **Channels.** The plant's broker at cargo-policy renewal, where the pre-agreed loss
+   payee clause and long stop are added; distributors, who already sell to these plants
+   and gain a yield; and forwarders who already handle the plant's port release.
+   Which channel works is a question for interviews; none has agreed.
+3. **One-time setup.** Master swap agreement signed once; approved grades and
+   distributors fixed; safety stock and usage per grade; a booking or bill of lading
+   feed from the plant's ERP or forwarder; credit and identity checks; forwarder
+   enrolled for digital port release; customs authorisations in place.
+4. **Why sign early.** Speed (binds in hours, not 8 days), price agreed before any
+   delay, access to a paid hold on port stock when a delay only looks likely, and
+   first claim on scarce stock. Pricing would be a small yearly fee plus a fee per swap
+   (to test; no price is set).
+5. **Start small.** One port, one grade family, 3 to 5 distributors, so that a matched
+   lot exists when the first alert fires.
+
+Open questions for interviews: will a plant share purchase orders and stock levels,
+will a distributor share its stock list, and who in the plant signs.
+
 ## 8. Tradeoffs
 
 | Tradeoff | Workaround |
@@ -173,7 +219,7 @@ method, not a quote, and accumulation is not in it yet.
 | Accumulation and systemic events | Single-shipment delays only; per-vessel and per-event limits; systemic events excluded. To be worded with underwriters |
 | Quality approval can block a swap | Same producer, plant and grade only; approval done in advance under B |
 | Arranging cover is regulated | stead.ai would act under a broker or coverholder |
-| The warning is bought in, so it is not ours to defend | Our part is the match and the safe deal; any tracking vendor can feed it |
+| The warning is bought in, so it is not ours to defend | Our part is the match and the safe deal; any tracking vendor can feed it. Proposed (section 7b): our own model sits on top of the vendor's estimate and predicts the plant's stockout, not the ship's arrival |
 
 ## 9. Metrics
 
