@@ -20,7 +20,10 @@
 - Decided by Udi: attendance stays "London for the key weeks, remote between". Proposed in
   PR 12 (https://github.com/UdiRuni/stead-ai/pull/12), cited to the Cohort 18 page; the
   interview blank no longer asks for a count.
-- Needs Udi: review PR 12; Cohort 18 form questions; the four [Udi: ...] blanks in answers.md.
+- Update: Udi merged PR 12 and PR 13 (first real Cohort 18 form answer, "Description of
+  company", 100 words, in answers.md). Udi is pasting form questions in chat; next CEO
+  run adds any new ones to answers.md.
+- Needs Udi: the remaining Cohort 18 form questions; the four [Udi: ...] blanks in answers.md.
 
 ## 2026-12-10  CEO/Product
 - Did: added to PR 10 (https://github.com/UdiRuni/stead-ai/pull/10, commit ec128a1):
