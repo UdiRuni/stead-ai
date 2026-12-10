@@ -8,6 +8,24 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
+- [ ] Product: AI across the swap and onboarding (Udi in chat, 2026-12-10; written up in
+      `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
+      how a swap moves from 8 days of paperwork to hours, and how plants sign up before
+      any delay. Slices, mock or public data only, each labelled simulated:
+      (a) stockout probability per plant and grade from arrival-estimate revisions plus
+      safety stock, compared with today's rule in `warning.py` (needs ETA revision
+      history; until then a synthetic history, labelled invented);
+      (b) feed normaliser: read a messy distributor stock list into `stockfeed` lots,
+      flag anything uncertain for a person, never loosen the exact producer, plant and
+      grade match;
+      (c) deal pack: from one bound term sheet, fill mock templates for the delivery
+      order request, T1 and customs-warehouse data, loss payee endorsement and bind
+      request, with each step's status; templates are placeholders until counsel
+      writes them;
+      (d) onboarding: from a mock purchase-order export and approved-materials list,
+      produce a stoppage-risk report (grades, lanes, simulated stop frequency,
+      distributors holding the grade).
+
 - [ ] Product: long stop priced by delay cause, and net salvage when it pays (CEO,
       2026-12-09, from underwriter_qa.md questions 2 and 3 in PR 10). First cut done
       2026-12-10 (`steadpoc/longstopcause.py`, see Done). Still open: (a) a sourced

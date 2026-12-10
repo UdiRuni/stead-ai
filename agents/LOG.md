@@ -1,5 +1,16 @@
 # Agent log (newest on top)
 
+## 2026-12-10  CEO/Product (Udi in chat, AI and onboarding)
+- Did: Udi asked for more AI (detecting delays from signals, matching, end-to-end
+  paperwork) and for a plan to sign plants up before any delay. Written up as
+  proposed, not built, in product_framework.md section 7b, added to PR 14
+  (https://github.com/UdiRuni/stead-ai/pull/14). New Product ask on main in
+  poc/BACKLOG.md (top), four slices.
+- For CTO: take the new top Product ask; mock or public data only, labelled simulated;
+  never loosen the exact producer, plant and grade match.
+- Needs Udi: whether to add a line on AI to the deck, brief or form answers (not done:
+  answers 1 and 5 are at the word limit, and nothing is built yet).
+
 ## 2026-12-10  CEO/Product (Udi in chat)
 - Did: Udi asked for all nine review points in deck and brief, none left open. PR 11
   (https://github.com/UdiRuni/stead-ai/pull/11): slide 2 overclaims softened; unsourced
