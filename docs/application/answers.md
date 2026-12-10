@@ -245,7 +245,8 @@ product development focus)
 - Weeks 1 to 3, backtest: extend our backtest, which replays 23 months of public
   schedule data today, with real vessel arrivals. Mentor data is a bonus, not a need.
 - Weeks 4 to 6, wording: draft the long-stop extension with counsel (insurable
-  interest, loss payee, long-stop date, eBL control) for LMA and JCC review.
+  interest, loss payee, long-stop date, eBL control), ready to put to the Joint Cargo
+  Committee (JCC).
 - Weeks 7 to 8, integration: define the stock feed and the risk score API underwriters
   would use. A proposed stock feed format and a sample feed (invented data) exist
   today; a distributor's real feed is an upgrade if one joins.
