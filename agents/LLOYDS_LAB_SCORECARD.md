@@ -15,6 +15,18 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-12-10 (Cohort 18 page opened by the agent for the first time, stored copy
+of 10 Dec, https://www.lloyds.com/insights/lloyds-lab/cohort-18): three themes (1
+Resilience in an Interconnected World; 2 Powering the Transition; 3 Emerging Liability
+and Frontier Risk, with a wildcard). Ours is Theme 1, areas "Predict-and-Prevent
+Capabilities" and "Supply Chain & Systemic Mapping", both already cited in PR 10. Close
+17 Jan 2027 11:59pm GMT; Pitch Day notice 8 Feb; Pitch Day 10 Mar; programme starts
+19 Apr; Demo Day 23 Jun; support webinar 6 Jan 2027, 3 to 4 pm (no time zone given).
+Attendance: teams are "encouraged to spend the 10-weeks working from Lloyd's in London",
+with flexibility; the page names no mandatory weeks, so our "mandatory weeks" wording
+rests on the Cohort 16 handbook and the undated FAQ PDF, not on this page. The page also
+says insurance experience is not required. Apply link still goes to Sonr; questions unread.
+
 Update 2026-12-09 (Udi in chat): Cohort 18 themes are published. Ours is Theme 1,
 "Resilience in an Interconnected World" (reactive payment to proactive mitigation;
 "Predict-and-Prevent Capabilities"; carriers and brokers differentiating beyond price,
