@@ -220,20 +220,18 @@ agreed]`
 **Q. How committed are you to the programme?** (Team: commitment)
 
 Both founders work on stead.ai full time: Udi Bahat, CEO, and Ronit Oren, PhD, CTO.
-We will be in London for the programme's mandatory weeks and main events, and work
-remotely between them. Earlier cohorts worked this way: the Cohort 16 handbook says
-teams "can work flexibly, either from Lloyd's in London or wherever best suits their
-business needs", with three mandatory weeks in London
-(https://www.enterprise-ireland.com/documents/lloyd-s-lab-accelerator-cohort-16-information-handbook-pdf-en-172386.pdf).
-`[CEO agent: check the Cohort 18 attendance terms when the form opens on 9 Dec]`
+We will be in London for the programme's in-person weeks and main events, and work
+remotely between them. The Cohort 18 page encourages teams to spend the ten weeks
+working from Lloyd's in London, with flexibility to suit their business needs
+(https://www.lloyds.com/insights/lloyds-lab/cohort-18).
 
 **Q. Have you spoken to customers or the market?** (Programme: traction within the
 insurance industry)
 
 Not yet. In the Lab we plan more interviews with underwriters, brokers and insured plants
-met through mentors. `[Udi: number of interviews held by submission, with whom by role (plant,
-distributor, underwriter, broker), and one finding each. If none, say "planned: 12 to
-15 interviews" and the date of the first.]`
+met through mentors. `[Udi: if you hold interviews before submission, add each by role
+(plant, distributor, underwriter, broker) with one finding. No count, per your
+2026-12-09 decision. If none, keep "Not yet."]`
 
 ---
 
