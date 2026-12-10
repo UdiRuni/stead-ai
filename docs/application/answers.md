@@ -129,24 +129,24 @@ stock. Their delays often fall inside the Trade Disruption Insurance deductible,
 today they carry the loss alone. We give them a way to keep running.
 
 Around each plant sit three more parties who gain. Distributors holding bonded stock at
-Rotterdam and Antwerp earn a yield on idle inventory. Underwriters gain a new short-
-duration delay line and, on long delays, a way to shrink stoppage claims. Brokers gain a
-prevention service to offer at renewal, so they compete on more than price.
+Rotterdam and Antwerp earn a yield on idle inventory. Underwriters gain a new
+short-duration delay line and, on long delays, a way to shrink stoppage claims. Brokers
+gain a prevention service to offer at renewal, so they compete on more than price.
 
 Market size. Global cargo premium reached $24.2 billion in 2025 (IUMI). We start with
 one focused beachhead: polypropylene imports into Europe, which ChemOrbis projected at
 over 2 million tonnes for 2025. On our own assumptions, each 1% of worked-case-sized
-shipments that becomes a swap is about 40 swaps a year, with $0.1M to $0.64M of long-
-stop premium depending on price.
+shipments that becomes a swap is about 40 swaps a year, with $0.1M to $0.64M of
+long-stop premium depending on price.
 
 The bigger prize is the standing swap line: a yearly add-on to the plant's cargo policy,
 with grades, lenders and price agreed before any delay, so premium recurs every year.
-The same model can extend from polypropylene to other standard grades, such as
-polyethylene and PVC, and to other ports. In our simulation on public schedule data, a
-plant holding 5 days of stock would stop on about 1 shipment in 7, which is exactly
-where we focus.
+The same engine extends to other grades, such as polyethylene and PVC, other ports, rail
+and inland-waterway delays, and supplier outages. In our simulation on public schedule
+data, a plant holding 5 days of stock would stop on about 1 shipment in 7, which is
+exactly where we focus.
 
-(246 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
+(247 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
 
 **Q (Cohort 18 form). What would you like to do if you make it into the 10-week programme? 250 words.** (Programme)
 
