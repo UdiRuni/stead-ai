@@ -209,6 +209,55 @@ joins once, ahead of time, and a swap later binds in hours.
 Open questions for interviews: will a plant share purchase orders and stock levels,
 will a distributor share its stock list, and who in the plant signs.
 
+## 7c. Growth beyond sea delays, and autonomous fleets
+
+Discussed with Udi on 2026-12-10. **Direction, not built.** For the Lab we stay on sea
+delays, polymers, Rotterdam and Antwerp.
+
+The engine travels wherever four things hold: the input is bought by spec code, a third
+party holds identical stock near the plant, there is a predictable way to repay a loan,
+and a stop costs far more than the swap.
+
+| Next step | Why it fits | What changes |
+|---|---|---|
+| Supplier outages (contingent business interruption) | Braskem declared force majeure on European PP from 13 Oct 2026, Rhine low water cutting feedstock to Cologne and Schkopau, no end date ([Argus, 15 Oct 2026](https://www.argusmedia.com/en/news-and-insights/latest-market-news/2891397-braskem-declares-force-majeure-on-pp-supply-in-europe)): our customer and grade, no ship involved | No late boxes repay the loan, so the purchase route and paid hold lead; a loan's tenor is longer and less certain |
+| Rail and inland-waterway delays | One crossing, Malaszewicze, carries an estimated 85% to 90% of China-Europe rail; its September 2025 closure left more than 130 trains stuck ([UIRR, 24 Sep 2025](https://www.uirr.com/web-news/data-week-how-important-malaszewicze-china-europe-trade); [Table.Media, 23 Sep 2025](https://table.media/en/china/feature/border-closure-poland-blocks-chinas-most-important-rail-route)) | Same mechanism; a new tracking feed |
+| Customs holds | 16,755 shipments, nearly $3.7 billion, detained under the US forced-labour law by August 2025, some "held for months", automotive parts among them ([CSIS, 29 Aug 2025](https://www.csis.org/analysis/assessing-impact-uyghur-forced-labor-prevention-act-after-three-years)) | Goods may never be released, so purchase route only |
+| Other polymers and bulk chemicals | Same distributors, ports and plants | Plain expansion |
+| Automotive parts and electronics | Highest downtime cost; identical by part number | Stock sits with carmakers and their suppliers, not distributors; counterfeit risk from brokers. Later |
+
+Precedents, not markets: airlines pool and exchange spare parts (118 airline members
+in the International Airlines Technical Pool in 2020,
+[Aviation Week](https://aviationweek.com/mro/pooling-options-beyond-parts-are-expanding)),
+and LNG traders swap cargoes by location to save shipping
+([Poten](https://www.poten.com/?p=14236)).
+
+**Autonomous fleets.** Where they stand: IMO adopted a non-mandatory MASS Code for
+autonomous ships, effective 1 July 2026, with a mandatory code expected to be adopted by
+1 July 2030 and in force on 1 January 2032
+([IMO](https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-adopts-mass-code.aspx)).
+Aurora runs driverless trucks on US Sun Belt routes, more than 250,000 driverless miles
+by January 2026
+([Truckinginfo, 13 Feb 2026](https://www.truckinginfo.com/news/aurora-adds-1000-mile-driverless-run-from-fort-worth-to-phoenix)).
+Germany issued its first permit for a cab-less Level 4 truck on public roads, Einride
+for Lidl, in September 2026
+([tech.eu, 15 Sep 2026](https://tech.eu/2026/09/15/einride-and-lidl-deploy-germanys-first-driverless-cab-less-truck-on-public-roads/)).
+What it means for us, all proposed:
+
+1. The need stays. Deep-sea delay comes from congestion, missed connections, weather
+   and conflict, and ocean fleets stay crewed at least until the mandatory code.
+2. Better signals. Autonomous ships and trucks stream position and planned route; that
+   feeds the stockout model in section 7b and could add days of warning.
+3. A faster last leg. Driverless hub-to-hub trucks between the port warehouse and the
+   plant could run around the clock, cutting the time a swap needs after the alert.
+4. New, correlated delay. A software fault, lost remote link or regulatory grounding can
+   stop a whole autonomous fleet at once. That is an accumulation risk underwriters will
+   price, and a case where stock on call matters more, not less.
+
+Roadmap: nothing in the Lab. From 2027, read autonomous fleet data as a signal where
+pilots run; around 2030 to 2032, as the mandatory code arrives, dispatch the last leg by
+autonomous haulage and price fleet-wide outages with underwriters.
+
 ## 8. Tradeoffs
 
 | Tradeoff | Workaround |
