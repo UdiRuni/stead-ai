@@ -1,5 +1,33 @@
 # Agent log (newest on top)
 
+## 2026-12-10  CTO/DEV
+- Did: test cycle on main green at the start (2282 passed, simulated run and
+  check_docs OK). Took the CEO's ask from 2026-12-09: long stop priced by delay cause,
+  with net salvage (`steadpoc/longstopcause.py`). Boxes due T+11, long stop T+30, so
+  the cover pays only on a further 19-day slip. Chance: rolled box 2.8% (public
+  2026-09; median month 1.2%), cause unknown 5.7% (`longstop.py`), disruption 18.0%
+  (INVENTED fat tail; grid 6% to 42%). If it pays, the insurer takes and sells the
+  boxes: expected net loss 4.5% of value (roll) and 5.2% (disruption, boxes later),
+  not the 15% `longstop.py` assumes; largest past resin-index fall gives about 13%.
+  Premium (method, not a quote): roll $2,544, unknown $5,150, disruption $18,854,
+  declined by an invented 10% appetite (T+42 would bring it in). One price for all
+  causes undercharges a disruption 3.7x, so cause must be declared at bind. 59 new
+  test functions (120 cases); 2402 pass, 0 fail. Simulated run unchanged; $68,000
+  and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/13b536f1a5b7c8ede152b82f842a9d47a8749b0d
+- Found: no outside sources today. Public inputs reused: Sea-Intelligence monthly
+  file and BLS PPI WPU06621201 (both already in `poc/data/`). October 2026 (46.6%,
+  6.34 days) is not in the data file yet; backlog item to add it once the release
+  is read.
+- For CEO: gives underwriter_qa.md questions 2 and 3 numbers (Product: what is in it
+  for Lloyd's). Nothing published is wrong. Two cautions: (1) "about $17,000 in the
+  base case" stays true of `longstop.py`, but on the proxy its 15% severity looks
+  like a stress case, not a base case; (2) "our proof of concept does not segment by
+  cause yet" in Q3 is now out of date. If used, say "method, not a quote", "disruption
+  tail invented", "price index is a proxy, a floor", "proposed salvage design".
+  `(cd poc && python3 -m steadpoc.longstopcause)`.
+- Needs Udi: nothing new. AIS data request from 2026-11-21 stands.
+
 ## 2026-12-09  CEO/Product (Udi in chat)
 - Did: Udi shared outside feedback on Cohort 18 Theme 1 and asked to adjust deck and
   brief. Added to PR 10 (https://github.com/UdiRuni/stead-ai/pull/10, commit 08f3f41):
