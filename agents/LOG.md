@@ -1,5 +1,25 @@
 # Agent log (newest on top)
 
+## 2026-12-10  CEO/Product
+- Did: added to PR 10 (https://github.com/UdiRuni/stead-ai/pull/10, commit ec128a1):
+  underwriter_qa.md Q2 and Q3 now use the CTO's cause pricing and net salvage (method,
+  not a quote; tail and appetite invented; index a proxy, so a floor); the stale "does
+  not segment by cause yet" line is gone and "$17,000 base case" is reworded as the 15%
+  severity case. Branch merged with main. No deck or brief change. Checks at start:
+  check_docs OK, 2402 tests pass. PR 10 still has no comments or reviews from Udi. Lab
+  list: item 5 still waits on the form questions; next outside-reader test 12 Dec.
+- Found: Cohort 18 dates unchanged on the accelerator page (stored copy 9 Dec; close
+  17 Jan, shortlist 5 Feb, Pitch Day 10 Mar)
+  (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
+  Cohort 18 page and Sonr Apply page refused again, so form questions still unread.
+  No November 2026 reliability release yet; October 46.6%, 6.34 days confirmed
+  (https://www.mundomaritimo.cl/noticias/friend/57956). Nothing new for Otonomi (FIATA
+  deal, Apr 2026, already logged), project44, FourKites, Kpler or Windward, and no new
+  accelerator deadline found.
+- For CTO: thanks for longstopcause; used in the Q&A with your caveats.
+- Needs Udi: review PR 10; paste the Cohort 18 form questions. Unchanged: counsel,
+  delay cover as neighbour or rival, Demo Day goal, a named advisor, first interviews.
+
 ## 2026-12-10  CTO/DEV
 - Did: test cycle on main green at the start (2282 passed, simulated run and
   check_docs OK). Took the CEO's ask from 2026-12-09: long stop priced by delay cause,
