@@ -40,7 +40,11 @@ What we changed from the feedback, and why, is at the end.
 - **Salvage, proposed:** when the long stop pays, title to the late boxes and the
   lender's rights pass to the insurer. The boxes hold a fungible grade at a liquid port,
   so the insurer's loss is the price move plus storage and carrying cost, not the full
-  $1.2M. How large that loss is in practice is a pricing question for the backtest.
+  $1.2M. A first estimate in our proof of concept (`poc/steadpoc/longstopcause.py`;
+  method, not a quote) puts it at about 5% of value, and about 13% at the largest past
+  fall of a public resin price index. That index is a proxy that moves less than one
+  grade's spot price, so these are floors, and the resale discount, storage and sale lag
+  are assumptions. The backtest must confirm it.
 - **Moral hazard, proposed:** exclude delay the plant causes (late customs filings,
   unpaid freight, a T1 transfer it does not start). Time the trigger from neutral port
   records rather than emails. Rotterdam's port community system, Portbase, connects
@@ -55,10 +59,17 @@ What we changed from the feedback, and why, is at the end.
   boxes are worth if it does. That is conditional tail underwriting.
 - **Price by cause, proposed.** A box rolled to next week's ship has a narrow arrival
   range. A vessel casualty, arrest, strike or rerouting has a fat tail and is priced
-  higher or declined. Our proof of concept does not segment by cause yet.
+  higher or declined. A first method in our proof of concept now prices by cause
+  (`poc/steadpoc/longstopcause.py`; method, not a quote). With the boxes due at T+11 and
+  the long stop at T+30: about $2,500 for a rolled box, about $5,200 when the cause is
+  unknown, and about $18,900 for a disruption, which an assumed 10% risk appetite
+  declines. The disruption tail and the appetite are invented. One price for every cause
+  would undercharge a disruption about 3.7 times, so the cause would be declared at bind
+  (proposed) and checked against tracking data.
 - **$16,000 is a placeholder** (1.33% of $1.2M). Our first pricing method gives about
-  $17,000 in the base case, but $2,000 to over $100,000 as the long-stop date and tail
-  change (`poc/steadpoc/longstop.py`; method, not a quote). Weeks 1 to 3 extend the
+  $17,000 when it assumes the insurer loses 15% of the boxes' value (the estimate in
+  question 2 suggests that is closer to a stress case), but $2,000 to over $100,000 as
+  the long-stop date and tail change (`poc/steadpoc/longstop.py`; method, not a quote). Weeks 1 to 3 extend the
   backtest on public data. Syndicate claims data would sharpen it but is a bonus, not a
   need.
 
