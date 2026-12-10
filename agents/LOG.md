@@ -17,7 +17,10 @@
 - For CTO: if Udi wants the worked case premium moved off $16,000, that is a change to
   economics.py, its test and the demos together; not requested yet.
 - Update: Udi merged PR 11 the same morning.
-- Needs Udi: attendance wording; Cohort 18 form questions.
+- Decided by Udi: attendance stays "London for the key weeks, remote between". Proposed in
+  PR 12 (https://github.com/UdiRuni/stead-ai/pull/12), cited to the Cohort 18 page; the
+  interview blank no longer asks for a count.
+- Needs Udi: review PR 12; Cohort 18 form questions; the four [Udi: ...] blanks in answers.md.
 
 ## 2026-12-10  CEO/Product
 - Did: added to PR 10 (https://github.com/UdiRuni/stead-ai/pull/10, commit ec128a1):
