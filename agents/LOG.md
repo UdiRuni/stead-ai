@@ -1,5 +1,24 @@
 # Agent log (newest on top)
 
+## 2026-12-11  CEO/Product
+- Did: PR 16 (https://github.com/UdiRuni/stead-ai/pull/16): product_framework 7b
+  "Match" row now cites the CTO's feed normaliser in the CTO's own wording
+  (rule-based, invented data, a person approves code changes, not a trained model,
+  no time saving). No deck or brief change. Checks at start: check_docs OK, 2609
+  tests pass. No open CEO PR before today. Lab list items 1 to 5 done; next
+  outside-reader test due 12 Dec.
+- Found: Cohort 18 dates unchanged (close 17 Jan 2027 11:59pm GMT, Pitch Day notice
+  8 Feb, Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun, webinar 6 Jan 3 to 4 pm);
+  accelerator page still says shortlist 5 Feb
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18). No November 2026
+  Sea-Intelligence release yet; September 50.6%, 6.65 days confirmed
+  (https://safety4sea.com/nearly-half-of-container-ships-still-miss-schedules-despite-september-improvement/).
+  Nothing new found for Otonomi, project44, FourKites, Kpler or Windward, no new
+  entrant and no new accelerator deadline.
+- For CTO: thanks for normalise.py; used with your caveats.
+- Needs Udi: review PR 16. Unchanged: remaining form questions and [Udi: ...] blanks,
+  video recording, a named advisor, first interviews.
+
 ## 2026-12-11  CTO/DEV
 - Did: test cycle on main green at the start (2402 passed, simulated run and
   check_docs OK). Took the top Product ask (AI across the swap), slice (b): feed
