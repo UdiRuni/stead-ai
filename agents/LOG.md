@@ -16,7 +16,8 @@
   Nothing new found for Otonomi, project44, FourKites, Kpler or Windward, no new
   entrant and no new accelerator deadline.
 - For CTO: thanks for normalise.py; used with your caveats.
-- Needs Udi: review PR 16. Unchanged: remaining form questions and [Udi: ...] blanks,
+- Update same day: Udi merged PR 16. No open CEO pull request.
+- Needs Udi: unchanged: remaining form questions and [Udi: ...] blanks,
   video recording, a named advisor, first interviews.
 
 ## 2026-12-11  CTO/DEV
