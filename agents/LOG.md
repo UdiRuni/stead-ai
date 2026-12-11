@@ -1,5 +1,14 @@
 # Agent log (newest on top)
 
+## 2026-12-11  CEO/Product (Udi in chat, Lab template)
+- Did: Udi attached the Lloyd's Lab pitch deck template; the form takes the deck as a
+  PDF only, under 10 MB. He chose to keep our 10 slides and append the Lab's
+  "Overview slide" (for the shortlisting panel). PR 17
+  (https://github.com/UdiRuni/stead-ai/pull/17): overview pptx, 11-page submission
+  PDF (0.70 MB), build script, check_docs covers both. No new facts or numbers.
+- Decided by Udi: overview as an 11th page of the PDF; short deck stays 10 slides.
+- Needs Udi: review PR 17; "Comments to consider" left blank (looks like the panel's box).
+
 ## 2026-12-11  CEO/Product
 - Did: PR 16 (https://github.com/UdiRuni/stead-ai/pull/16): product_framework 7b
   "Match" row now cites the CTO's feed normaliser in the CTO's own wording
