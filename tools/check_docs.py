@@ -86,8 +86,20 @@ SUBMISSION_PDF = ROOT / "docs/deck/stead.ai_Lloyds_Lab_Pitch_Deck.pdf"
 if OVERVIEW.exists():
     for slide in Presentation(str(OVERVIEW)).slides:
         scan("overview slide", "\n".join(s.text_frame.text for s in slide.shapes if s.has_text_frame))
-if SUBMISSION_PDF.exists() and SUBMISSION_PDF.stat().st_size >= 10 * 1024 * 1024:
-    errors.append("submission PDF is 10 MB or more; the Lab's upload limit is under 10 MB")
+# Simple (KISS) deck: same text rules, at most 10 slides
+SIMPLE = ROOT / "docs/deck/stead.ai_Pitch_Deck_Simple.pptx"
+if SIMPLE.exists():
+    simple = list(Presentation(str(SIMPLE)).slides)
+    if len(simple) > MAX_SLIDES:
+        errors.append(f"simple deck has {len(simple)} slides, limit is {MAX_SLIDES}")
+    for number, slide in enumerate(simple, 1):
+        parts = [s.text_frame.text for s in slide.shapes if s.has_text_frame]
+        if slide.has_notes_slide:
+            parts.append(slide.notes_slide.notes_text_frame.text)
+        scan(f"simple deck slide {number}", "\n".join(parts))
+for pdf in (SUBMISSION_PDF, SIMPLE.with_suffix(".pdf")):
+    if pdf.exists() and pdf.stat().st_size >= 10 * 1024 * 1024:
+        errors.append(f"{pdf.name} is 10 MB or more; the Lab's upload limit is under 10 MB")
 
 if errors:
     print("\n".join("FAIL " + e for e in errors))
