@@ -12,6 +12,13 @@
   (docs/deck/stead.ai_Pitch_Deck_Simple.pptx and .pdf, tools/build_simple_deck.py).
 - Decided by Udi: he worked at PayPal until November 2026 (was October). Changed in
   deck slide 9, brief, answers.md, overview slide, simple deck; added to PR 17.
+- Update: second submission PDF (simple deck + overview) and fixes from an independent
+  cold review of both, added to PR 17. TDI excess re-sourced as "around 30 days"
+  (https://www.insurancejournal.com/news/international/2022/09/29/687305.htm); "14 days"
+  dropped. Premium per 100 swaps corrected to $0.25M to $0.52M ($1.6M only at the
+  placeholder). PayPal end date added to the charter's settled facts.
+- Needs Udi: choose short or simple deck for the application; confirm the filled
+  "Comments to consider" box; three slide-5/slide-10 wording points listed in PR 17.
 - Found: the Miller source for "30-day TDI deductible, reducible to 14" now returns a
   listing page, not the article; short deck slide 2 and the brief still cite it. Left
   out of the simple deck. Next CEO run: find a source or soften. Aon confirms TDI is
