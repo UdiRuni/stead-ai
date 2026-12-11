@@ -28,6 +28,15 @@ invented: the same seven lots as the demo's built-in stock, so the demo gives th
 match when it reads this file. It is not stock of any real distributor. Written by us,
 free to share.
 
+## sample_messy_feed.csv, sample_catalogue.csv, sample_aliases.csv
+
+ILLUSTRATIVE inputs for `steadpoc.normalise` (the feed normaliser, 2026-12-11). The
+messy list imitates the style of a spreadsheet export (semicolons, decimal commas,
+tonnes, day-first dates, port codes, a title line, statuses, a total line); its lots,
+the approved-materials catalogue and the approved aliases (approver "A. Reviewer") are
+all invented. Not stock, approvals or staff of any real company. Written by us, free
+to share.
+
 ## ports/los_angeles_long_beach.json
 
 Port areas for `steadpoc.portcalls`: the six commercial anchorages of Los Angeles and

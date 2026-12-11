@@ -68,3 +68,42 @@ match day is T-10 of that date; without it, the feed's snapshot date.
   rule for each case.
 - Lots already promised to a customer: does the feed leave them out, or flag them?
 - How often a feed can be sent (daily, or on request when an alert fires).
+
+## When a distributor sends its own list instead (feed normaliser)
+
+Built 2026-12-11, `steadpoc/normalise.py`. ILLUSTRATIVE inputs only.
+
+```
+(cd poc && python3 -m steadpoc.normalise data/sample_messy_feed.csv \
+    --catalogue data/sample_catalogue.csv --aliases data/sample_aliases.csv \
+    --distributor "Hub E" --port Rotterdam --port Antwerp [--out clean.csv])
+```
+
+A distributor will send its usual export before it sends this format. The normaliser
+reads that export and writes a feed in the format above, then runs the strict parser
+on it as the last gate.
+
+It reads the structure on its own: delimiter, title lines, column names (common
+synonyms, unit in the name), numbers with thousands separators or decimal commas,
+dates in several forms (day-month order from the caller or from a date in the list
+that can only be read one way), status words, total lines.
+
+It never changes what the matcher compares on its own. A producer, plant, grade or
+port is used exactly as written, or through an alias a named person approved (limited
+to one distributor if needed, and only to a code in the approved-materials catalogue).
+A near miss of an approved code ("PP575P", "Sabic", "PP 757P") is held for a person
+with the candidate codes, and its row is left out. A clean value close to nothing in
+the catalogue passes through unchanged: the exact matcher can never match it wrongly.
+
+Every row ends in exactly one of three places: ready, held for a person (with the
+reason and suggestions), or left out (reserved, on hold, in transit, under one TEU,
+a total line). Rows are never merged or invented, and quantities round down to whole
+TEU, so every failure undercounts stock and none overcounts it.
+
+Assumptions (invented): 24 t of resin per TEU (the mock order in `collateral.py`,
+40 TEU and 960 t) and 25 kg bags. "Tons" (metric or short) and "containers" (20 or
+40 foot) are never converted; those rows are held.
+
+On the sample: 11 rows, 3 lots ready (80 TEU), 3 held (a spacing variant of PP 575P, a
+likely typo PP 757P, a "TBA" release date), 5 left out. Approving one alias for the
+spacing variant adds its 40 TEU.

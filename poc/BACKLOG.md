@@ -15,9 +15,14 @@ will score.
       (a) stockout probability per plant and grade from arrival-estimate revisions plus
       safety stock, compared with today's rule in `warning.py` (needs ETA revision
       history; until then a synthetic history, labelled invented);
-      (b) feed normaliser: read a messy distributor stock list into `stockfeed` lots,
-      flag anything uncertain for a person, never loosen the exact producer, plant and
-      grade match;
+      (b) DONE 2026-12-11, feed normaliser (`steadpoc/normalise.py`, see Done). Open
+      from it: (b1) a real export from a distributor interview, to replace the invented
+      sample and check the column synonyms; (b2) tonnes per TEU per grade and packing
+      (24 t is invented), and big bags or octabins; (b3) a customs status column
+      (bonded or duty paid) once the matcher needs it; (b4) a small step that writes a
+      person's decision on a held row into the aliases file, with name and date;
+      (b5) the strict feed wants lot ids unique across the file, so a list holding
+      several distributors with the same lot id is refused there (kept, by design);
       (c) deal pack: from one bound term sheet, fill mock templates for the delivery
       order request, T1 and customs-warehouse data, loss payee endorsement and bind
       request, with each step's status; templates are placeholders until counsel
@@ -173,6 +178,25 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-11 Product: AI across the swap, slice (b), feed normaliser.
+      `(cd poc && python3 -m steadpoc.normalise data/sample_messy_feed.csv --catalogue
+      data/sample_catalogue.csv --aliases data/sample_aliases.csv --distributor "Hub E"
+      --port Rotterdam --port Antwerp [--out clean.csv] [--match-date D])`. Reads a
+      distributor's own export (delimiter, title lines, column synonyms, unit in the
+      name, cell or a unit column, thousands separators and decimal commas, several
+      date forms with day-month order from the caller or from one unambiguous date,
+      status words, total lines) into the strict feed, then runs `stockfeed.parse_feed`
+      on it. Never changes a producer, plant, grade or port on its own: exact text, or
+      an alias a named person approved (optionally for one distributor, only to a
+      catalogue code). Near misses are held with candidate codes; clean unrelated
+      values pass unchanged (exact matching cannot misuse them). Rows only ever left
+      out, never merged; quantities round down; so every failure undercounts. Each
+      row ends ready, held or left out, never two. Assumptions (invented): 24 t per
+      TEU (as the mock order in `collateral.py`), 25 kg bags; "tons" and "containers"
+      never converted. ILLUSTRATIVE sample: 11 rows, 3 lots ready (80 TEU), 3 held,
+      5 left out; one approved alias adds 40 TEU. Rule-based reading with similarity
+      suggestions, not a trained model. 207 new tests. Simulated run unchanged.
 
 - [x] 2026-12-10 Product: long stop priced by delay cause, with net salvage.
       `(cd poc && python3 -m steadpoc.longstopcause)`, flags `--long-stop`, `--delay`,

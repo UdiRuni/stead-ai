@@ -1,0 +1,19 @@
+# ILLUSTRATIVE messy stock list: invented lots in the style of a distributor's own
+# spreadsheet export (semicolons, decimal commas, tonnes, day-first dates, port codes,
+# a title line, a status column, a total line). Not real stock of any company.
+# Read it with: (cd poc && python3 -m steadpoc.normalise data/sample_messy_feed.csv \
+#   --catalogue data/sample_catalogue.csv --aliases data/sample_aliases.csv \
+#   --distributor "Hub E" --port Rotterdam --port Antwerp)
+Hub E stock report;;;;;;;;
+Batch No;Manufacturer;Production site;Product code;Location;Qty (MT);Free from;Stock status;As of
+E-501;SABIC;Geleen;PP 575P;NLRTM;960,0;;Available;19.02.2027
+E-502;Sabic Europe;Geleen;PP 575P;Rotterdam;480;24.02.2027;Available;19.02.2027
+E-503;SABIC;Geleen;PP575P;Rotterdam;960;;Available;19.02.2027
+E-504;SABIC;Geleen;PP 575P;Rotterdam;1.200,5;;Reserved;19.02.2027
+E-505;SABIC;Geleen;PP 757P;NLRTM;240;;Available;19.02.2027
+E-506;SABIC;Geleen;PP 575P;BEANR;500;;Available;19.02.2027
+E-507;SABIC;Geleen;PP 575P;Rotterdam;20;;Available;19.02.2027
+E-508;SABIC;Geleen;PP 575P;Rotterdam;960;TBA;Available;19.02.2027
+E-509;SABIC;Geleen;PP 575P;Rotterdam;480;;QC hold;19.02.2027
+E-510;SABIC;Al Jubail;PP 575P;NLRTM;720;;In transit;19.02.2027
+Total;;;;;6.520,5;;;

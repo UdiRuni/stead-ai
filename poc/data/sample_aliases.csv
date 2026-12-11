@@ -1,0 +1,7 @@
+# ILLUSTRATIVE aliases: each line is a spelling a person checked and approved as one
+# catalogue code. Invented; "A. Reviewer" is not a real person. An alias may be limited
+# to one distributor, because the same short code can mean different grades elsewhere.
+field,raw,canonical,approved_by,approved_on,distributor
+port,NLRTM,Rotterdam,A. Reviewer,2027-02-18,
+port,BEANR,Antwerp,A. Reviewer,2027-02-18,
+producer,Sabic Europe,SABIC,A. Reviewer,2027-02-18,Hub E

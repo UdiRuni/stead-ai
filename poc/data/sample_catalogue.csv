@@ -1,0 +1,7 @@
+# ILLUSTRATIVE approved-materials list: invented, not any plant's real QA approvals.
+# Producer, producing plant and grade code exactly as a plant's QA would approve them.
+# The grades are the ones the demo uses (poc/steadpoc/demo.py).
+producer,plant,grade
+SABIC,Geleen,PP 575P
+SABIC,Geleen,PP 571P
+SABIC,Al Jubail,PP 575P
