@@ -80,6 +80,15 @@ for number, slide in enumerate(slides, 1):
         parts.append(slide.notes_slide.notes_text_frame.text)
     scan(f"deck slide {number}", "\n".join(parts))
 
+# Lloyd's Lab overview slide (template page 10), appended to the submission PDF only
+OVERVIEW = ROOT / "docs/deck/stead.ai_Lloyds_Lab_Overview_Slide.pptx"
+SUBMISSION_PDF = ROOT / "docs/deck/stead.ai_Lloyds_Lab_Pitch_Deck.pdf"
+if OVERVIEW.exists():
+    for slide in Presentation(str(OVERVIEW)).slides:
+        scan("overview slide", "\n".join(s.text_frame.text for s in slide.shapes if s.has_text_frame))
+if SUBMISSION_PDF.exists() and SUBMISSION_PDF.stat().st_size >= 10 * 1024 * 1024:
+    errors.append("submission PDF is 10 MB or more; the Lab's upload limit is under 10 MB")
+
 if errors:
     print("\n".join("FAIL " + e for e in errors))
     sys.exit(1)
