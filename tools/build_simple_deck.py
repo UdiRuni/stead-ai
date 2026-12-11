@@ -355,7 +355,7 @@ text(s, 0.6, 5.95, 12.1, 0.6, [[("We found no one else ", True, NAVY),
 
 # 9. Team ---------------------------------------------------------------------------
 s = page(9, "TEAM", "Two founders, both full time",
-         "Udi led product for risk at PayPal: fraud detection, and trust and safety on AI "
+         "Udi led product for risk at PayPal until November 2026: fraud detection, and trust and safety on AI "
          "and machine learning, after more than 20 years in fintech, telecom, mobile security "
          "and retail. Ronit holds a PhD from Cornell, where she worked as an algorithm "
          "developer, and spent nearly six years leading product at Wix. So far we have built "
@@ -364,7 +364,8 @@ s = page(9, "TEAM", "Two founders, both full time",
          "distribution.",
          sources="Advisors to recruit: cargo underwriting, polymer distribution.")
 people = [("udi_bahat.jpg", "Udi Bahat", "CEO", PINK,
-           ["Lead PM for risk products at PayPal: fraud, and trust and safety on AI/ML.",
+           ["Lead PM for risk products at PayPal until November 2026: fraud, and trust "
+            "and safety on AI/ML.",
             "20+ years in fintech, telecom, mobile security and retail."]),
           ("ronit_oren.jpg", "Ronit Oren, PhD", "CTO", MINT,
            ["PhD from Cornell; algorithm developer there.",

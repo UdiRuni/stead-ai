@@ -357,7 +357,7 @@ stead.ai would act under a broker or coverholder.
 **Q. Who is on the team and why are you the people to build this?** (Team: relevant
 experience, quality of work)
 
-Udi Bahat, CEO: lead PM for risk products at PayPal until October 2026 (fraud detection,
+Udi Bahat, CEO: lead PM for risk products at PayPal until November 2026 (fraud detection,
 trust and safety on AI and ML), over 20 years in fintech, telecom, mobile security and
 retail, M.Sc. Computer Science, Reichman University, cum laude. Ronit Oren, PhD, CTO:
 Cornell PhD and algorithm developer there, then nearly six years leading product at

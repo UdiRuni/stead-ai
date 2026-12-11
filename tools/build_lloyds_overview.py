@@ -37,7 +37,7 @@ COMPANY = [
          "Pre-seed. Cohort 18 Theme 1: predict and prevent."),
 ]
 TEAM = [
-    ("Udi Bahat, CEO, full time. ", "Lead PM for risk products at PayPal until October "
+    ("Udi Bahat, CEO, full time. ", "Lead PM for risk products at PayPal until November "
      "2026: fraud detection, and trust and safety on AI/ML. Over 20 years in fintech, "
      "telecom, mobile security and retail. M.Sc. Computer Science, Reichman University."),
     ("Ronit Oren, PhD, CTO, full time. ", "PhD from Cornell, where she also worked as an "
