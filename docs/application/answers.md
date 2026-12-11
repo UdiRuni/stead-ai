@@ -98,7 +98,7 @@ stop.
 We keep the line running. Insurance today pays after the stop, and tracking only warns.
 
 A standard cargo policy excludes delay (Institute Cargo Clauses, Clause 4.5). Trade
-Disruption Insurance starts after a 14 to 30 day deductible. Parametric delay cover,
+Disruption Insurance typically starts only after around 30 days of delay. Parametric delay cover,
 such as Marsh's product built by Lloyd's Lab alumnus Otonomi, pays cash after the
 stoppage. Visibility platforms such as FourKites and project44 warn early but supply no
 stock and no cover. Air freight moves part of a shipment at high cost.
@@ -136,8 +136,8 @@ gain a prevention service to offer at renewal, so they compete on more than pric
 Market size. Global cargo premium reached $24.2 billion in 2025 (IUMI). We start with
 one focused beachhead: polypropylene imports into Europe, which ChemOrbis projected at
 over 2 million tonnes for 2025. On our own assumptions, each 1% of worked-case-sized
-shipments that becomes a swap is about 40 swaps a year, with $0.1M to $0.64M of
-long-stop premium depending on price.
+shipments that becomes a swap is about 40 swaps a year, with $0.1M to $0.21M of
+long-stop premium on our first pricing method.
 
 The bigger prize is the standing swap line: a yearly add-on to the plant's cargo policy,
 with grades, lenders and price agreed before any delay, so premium recurs every year.
@@ -251,7 +251,7 @@ Theme 1, Resilience in an Interconnected World, under "Predict-and-Prevent
 Capabilities" (https://www.lloyds.com/insights/lloyds-lab/cohort-18).
 
 Cargo cover excludes delay (Institute Cargo Clauses, Clause 4.5), Trade Disruption
-Insurance starts after a 14 to 30 day deductible, and parametric delay cover pays cash
+Insurance typically starts only after around 30 days of delay, and parametric delay cover pays cash
 after the line has stopped. All three are reactive. stead.ai acts before the stop: an
 alert from bought-in container tracking, tested against the plant's safety stock,
 starts a match for identical stock bonded at the destination port. The plant buys it,
@@ -280,7 +280,7 @@ our proof of concept runs on mock data.
 
 A standard cargo policy pays nothing for delay: Institute Cargo Clauses, Clause 4.5,
 excludes it even when an insured peril caused it. Trade Disruption Insurance starts
-after a delay deductible of typically 30 days, reducible to 14, on named perils only.
+only after a time excess of typically around 30 days, on named perils only.
 In October 2026 only 46.6% of vessels arrived on time, the lowest since September 2022,
 and late vessels were 6.34 days late on average (Sea-Intelligence). So a plant with five days of stock and a
 shipment 11 days late carries the whole stoppage itself. Parametric delay cover now
@@ -288,7 +288,7 @@ exists (Marsh, built with Lab alumnus Otonomi, up to $250,000), but it pays cash
 the line stops. Nothing keeps the line running, and below the deductible an
 underwriter has nothing to sell that does.
 
-Sources: as in the brief (ICC (A); Miller; Sea-Intelligence via WorldCargo News; Marsh;
+Sources: as in the brief (ICC (A); Insurance Journal and Aon on TDI; Sea-Intelligence via WorldCargo News; Marsh;
 Lloyd's Lab alumni page).
 
 **Q. What is your product and how does it work?** (Product)
@@ -334,8 +334,8 @@ assumptions, not data.
 We have not sized it, and we will not pretend to. Our first market is polypropylene
 imports into Europe through Rotterdam and Antwerp, projected above 2 million tonnes for
 2025 (ChemOrbis, in the product case). On our own assumptions, each 1% of
-worked-case-sized shipments becoming a swap is about 40 swaps a year, $0.1M to $0.64M of
-premium, depending on price. That is a pilot-sized book. The larger case is the standing swap line (a
+worked-case-sized shipments becoming a swap is about 40 swaps a year, $0.1M to $0.21M of
+premium on our first pricing method ($0.64M at the $16,000 placeholder). That is a pilot-sized book. The larger case is the standing swap line (a
 proposed yearly add-on to the plant's cargo policy) and other graded inputs, and
 neither is proven. Stock depth decides it: in our simulation on public schedule data,
 with an assumed delay shape, a plant holding 5 days of stock would stop on about 1

@@ -8,7 +8,8 @@ page of the submission PDF. The short deck itself stays at 10 slides.
 
 Usage:
   python3 tools/build_lloyds_overview.py TEMPLATE.pptx   # writes the overview slide pptx
-  python3 tools/build_lloyds_overview.py --pdf           # deck + overview -> PDF (< 10 MB)
+  python3 tools/build_lloyds_overview.py --pdf           # both submission PDFs (< 10 MB each):
+                                                          #   short deck + overview, simple deck + overview
 """
 import subprocess
 import sys
@@ -22,6 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DECK = ROOT / "docs/deck/stead.ai_Stock_Swap_Pitch_Deck_Short.pptx"
 OVERVIEW = ROOT / "docs/deck/stead.ai_Lloyds_Lab_Overview_Slide.pptx"
 PDF = ROOT / "docs/deck/stead.ai_Lloyds_Lab_Pitch_Deck.pdf"
+SIMPLE_DECK = ROOT / "docs/deck/stead.ai_Pitch_Deck_Simple.pptx"
+SIMPLE_PDF = ROOT / "docs/deck/stead.ai_Lloyds_Lab_Pitch_Deck_Simple.pdf"
 MAX_BYTES = 10 * 1024 * 1024
 OVERVIEW_TEMPLATE_INDEX = 9  # 10th slide of the Lab template: "shortlisting - white"
 
@@ -46,6 +49,11 @@ TEAM = [
      "alert to stock match to term sheet, and a backtest on 23 months of public schedule "
      "data."),
     ("Attendance: ", "London for the key weeks, remote between."),
+]
+COMMENTS = [
+    ("Our limits, stated plainly: ", "no Lloyd's capacity, partner or customer is committed; "
+     "figures are assumptions; the proof of concept runs on mock data; stock depth at the "
+     "port is not yet measured."),
 ]
 PRODUCT = [
     ("Detect: ", "alert when a delay will outrun the plant's own stock (target: about "
@@ -101,7 +109,8 @@ def build_overview(template):
     slide = prs.slides[0]
     by_name = {s.name: s for s in slide.shapes}
     by_name["Title 5"].text_frame.text = TITLE
-    fill(by_name["Text Placeholder 1"], COMPANY, 13)
+    fill(by_name["Text Placeholder 1"], COMPANY, 14)
+    fill(by_name["TextBox 8"], COMMENTS, 11)
     fill(by_name["Text Placeholder 2"], TEAM, 12)
     fill(by_name["Text Placeholder 3"], PRODUCT, 12)
     fill(by_name["Text Placeholder 4"], PLAN, 12)
@@ -115,28 +124,29 @@ def to_pdf(pptx, outdir):
     return Path(outdir) / (pptx.stem + ".pdf")
 
 
-def build_pdf():
+def build_pdf(deck=DECK, out=PDF):
     from pypdf import PdfReader, PdfWriter
     with tempfile.TemporaryDirectory() as tmp:
         writer = PdfWriter()
-        for src in (DECK, OVERVIEW):
+        for src in (deck, OVERVIEW):
             for page in PdfReader(str(to_pdf(src, tmp))).pages:
                 writer.add_page(page)
         writer.add_metadata({"/Title": "stead.ai, Lloyd's Lab Cohort 18 pitch deck",
                              "/Author": "Udi Bahat, Ronit Oren"})
         writer.compress_identical_objects()
-        with open(PDF, "wb") as f:
+        with open(out, "wb") as f:
             writer.write(f)
-    size = PDF.stat().st_size
-    pages = len(PdfReader(str(PDF)).pages)
-    print(f"wrote {PDF.relative_to(ROOT)}: {pages} pages, {size / 1e6:.2f} MB")
+    size = out.stat().st_size
+    pages = len(PdfReader(str(out)).pages)
+    print(f"wrote {out.relative_to(ROOT)}: {pages} pages, {size / 1e6:.2f} MB")
     if size >= MAX_BYTES:
         sys.exit(f"PDF is {size} bytes; the Lab's upload limit is under 10 MB")
 
 
 if __name__ == "__main__":
     if len(sys.argv) == 2 and sys.argv[1] == "--pdf":
-        build_pdf()
+        build_pdf(DECK, PDF)
+        build_pdf(SIMPLE_DECK, SIMPLE_PDF)
     elif len(sys.argv) == 2:
         build_overview(Path(sys.argv[1]))
     else:

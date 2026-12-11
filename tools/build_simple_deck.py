@@ -135,7 +135,7 @@ def page(number, kicker, title, notes, sources=None):
     text(s, 0.6, 7.05, 6, 0.3, "stead.ai · Lloyd's Lab Cohort 18", size=10, color=GREY)
     text(s, 11.73, 7.05, 1, 0.3, str(number), size=10, color=GREY, align=PP_ALIGN.RIGHT)
     if sources:
-        text(s, 0.6, 6.62, 12.1, 0.35, sources, size=9, color=GREY)
+        text(s, 0.6, 6.52, 12.1, 0.45, sources, size=11, color=GREY)
     s.notes_slide.notes_text_frame.text = notes
     return s
 
@@ -151,7 +151,7 @@ text(s, 0.8, 3.3, 11.5, 1.0, "When the ship is late, the factory keeps running."
      font=HEAD, color=TEAL)
 text(s, 0.8, 4.35, 11.5, 0.6, "Insured stock swaps for manufacturers that import by sea.",
      size=20, color=WHITE)
-text(s, 0.8, 5.6, 11.5, 0.4, "Theme 1: predict and prevent", size=14, color=AMBER, bold=True)
+text(s, 0.8, 5.6, 11.5, 0.4, "Lloyd's Lab Theme 1: predict and prevent", size=14, color=AMBER, bold=True)
 text(s, 0.8, 6.1, 11.5, 0.4, "Udi Bahat, CEO  ·  Ronit Oren, PhD, CTO  ·  December 2026",
      size=14, color=WHITE)
 s.notes_slide.notes_text_frame.text = (
@@ -187,15 +187,17 @@ text(s, 0.9, 5.35, 11.5, 0.95, "A plant with a few days of stock stops its line,
 
 # 3. Our answer ---------------------------------------------------------------------
 s = page(3, "OUR ANSWER", "Use the same stock that is already waiting at the port",
-         "The idea is simple. The plant's boxes are late at sea, but the same product, from "
+         "The idea is simple. The plant's containers are late at sea, but the same product, from "
          "the same producer and grade, often sits in a distributor's bonded warehouse at the "
          "port. We get that stock to the plant on time. Because it is identical, the plant "
-         "needs no new quality approval.")
+         "needs no new approval of the grade. How much stock sits at each port is not yet "
+         "measured; our first distributor's data will show it.",
+         sources="How much stock sits at each port is not yet measured; our first distributor's data will show it.")
 flow = [
-    (PINK, CORAL, "1", "The ship is late", "The plant's boxes will arrive after its stock "
-                                            "runs out."),
-    (MINT, TEAL, "2", "Stock at the port", "A distributor holds the exact same "
-                                                        "product in a warehouse at the port."),
+    (PINK, CORAL, "1", "The ship is late", "The plant's containers will arrive after its "
+                                            "stock runs out."),
+    (MINT, TEAL, "2", "Stock at the port", "A distributor often holds the exact "
+                                                        "same product in a warehouse at the port."),
     (CREAM, AMBER, "3", "No line stop", "The plant gets that stock on time and keeps running."),
 ]
 for i, (fill, accent, n, head, body) in enumerate(flow):
@@ -208,7 +210,7 @@ for i, (fill, accent, n, head, body) in enumerate(flow):
         arrow(s, x + 3.65, 3.3)
 card(s, 0.6, 5.4, 12.1, 0.9, PALE)
 text(s, 0.9, 5.4, 11.5, 0.9, [[("Same producer, same grade: ", True, NAVY),
-                              ("the plant needs no new quality approval.", False, NAVY)]],
+                              ("no new approval of the grade for the plant.", False, NAVY)]],
      size=20, anchor=MSO_ANCHOR.MIDDLE)
 
 # 4. How it works -------------------------------------------------------------------
@@ -217,15 +219,16 @@ s = page(4, "HOW IT WORKS", "Three steps, before the line stops",
          "only alert on delays that would stop the line. About 12 days of warning is our "
          "design target, not yet measured. Find: we search several distributors at the port "
          "for the exact same product. Swap: the plant buys the stock, or borrows it, and the "
-         "late boxes repay the loan when they land. Nothing is rerouted at sea.",
-         sources="About 12 days of warning is a design target, not yet measured.")
+         "late containers repay the loan when they land. Nothing is rerouted at sea, and duty "
+         "and VAT are paid once.",
+         sources="Nothing is rerouted at sea; duty and VAT are paid once. About 12 days of warning is a design target, not yet measured.")
 steps = [
     (CORAL, PINK, "Spot", "We see the delay early and check it against the plant's own "
                           "stock. We alert only if the line would stop."),
     (TEAL, MINT, "Find", "We search the stock of several distributors at the port for the "
                          "exact same product."),
-    (AMBER, CREAM, "Swap", "The plant buys the stock, or borrows it. When the late boxes "
-                           "land, they pay the loan back."),
+    (AMBER, CREAM, "Swap", "The plant buys the stock, or borrows it. When the late "
+                           "containers land, they pay the loan back."),
 ]
 for i, (accent, fill, head, body) in enumerate(steps):
     x = 0.6 + i * 4.15
@@ -235,29 +238,32 @@ for i, (accent, fill, head, body) in enumerate(steps):
     text(s, x + 0.3, 3.15, 3.1, 2.0, body, size=18)
     if i < 2:
         arrow(s, x + 3.65, 3.45)
-text(s, 0.6, 5.65, 12.1, 0.5, [[("Nothing is rerouted at sea. ", True, NAVY),
-                               ("Duty and VAT are paid once.", False, NAVY)]], size=18)
+card(s, 0.6, 5.5, 12.1, 0.9, PALE)
+text(s, 0.9, 5.5, 11.5, 0.9, [[("Buy or borrow? ", True, NAVY),
+                              ("Buy if the plant has the cash and the room. If not, the "
+                               "distributor lends the stock and the late containers pay it "
+                               "back.", False, NAVY)]], size=18, anchor=MSO_ANCHOR.MIDDLE)
 
 # 5. Safe ---------------------------------------------------------------------------
 s = page(5, "MAKING IT SAFE", "Most of the cover already exists.\nWe add one piece.",
-         "On a loan, the lender worries about one thing: what if the late boxes never come "
-         "back in time? Loss of or damage to the late boxes is already covered by the "
-         "plant's cargo policy, with the lender named as loss payee. The one new risk is "
-         "that the boxes come back far later than agreed. A proposed long-stop cover pays "
-         "the lender an agreed value if that happens. That cover is a new, short delay line "
-         "we want to write with Lloyd's underwriters. No capacity is committed today.")
+         "On a loan, the distributor worries about one thing: what if the late containers do "
+         "not come back in time? Loss of or damage to them is already covered by the plant's "
+         "cargo policy; on a loan the distributor is added as loss payee. The one new risk is "
+         "that the containers come back far later than agreed. A proposed long-stop cover "
+         "pays the distributor an agreed value if that happens. It is a new, short delay line "
+         "we want to design with Lloyd's underwriters. No capacity is committed today.")
 card(s, 0.6, 2.15, 5.9, 3.2, MINT)
-text(s, 0.95, 2.4, 5.3, 0.5, "ALREADY COVERED", size=13, color=TEAL, bold=True)
+text(s, 0.95, 2.4, 5.3, 0.5, "ALREADY IN PLACE", size=13, color=TEAL, bold=True)
 text(s, 0.95, 2.9, 5.3, 0.7, "The plant's cargo policy", size=24, font=HEAD, bold=True)
-text(s, 0.95, 3.65, 5.3, 1.6, "If the late boxes are lost or damaged, the plant's existing "
-     "policy pays, with the lender named to receive the payment.", size=17)
+text(s, 0.95, 3.65, 5.3, 1.6, "If the late containers are lost or damaged, the plant's existing "
+     "policy pays. On a loan, the distributor is added to receive that payment.", size=17)
 card(s, 6.8, 2.15, 5.9, 3.2, PINK)
 text(s, 7.15, 2.4, 5.3, 0.5, "NEW (PROPOSED)", size=13, color=CORAL, bold=True)
 text(s, 7.15, 2.9, 5.3, 0.7, "Long-stop cover", size=24, font=HEAD, bold=True)
-text(s, 7.15, 3.65, 5.3, 1.6, "If the late boxes arrive far later than agreed, it pays the "
-     "lender an agreed value.", size=17)
+text(s, 7.15, 3.65, 5.3, 1.6, "If the late containers arrive far later than agreed, it pays "
+     "the distributor an agreed value.", size=17)
 card(s, 0.6, 5.6, 12.1, 0.85, NAVY)
-text(s, 0.9, 5.6, 11.5, 0.85, "A new, short delay line for Lloyd's, written with "
+text(s, 0.9, 5.6, 11.5, 0.85, "A new, short delay line for Lloyd's, to be designed with "
      "underwriters. No capacity is committed today.", size=19, color=WHITE, bold=True,
      anchor=MSO_ANCHOR.MIDDLE)
 
@@ -278,14 +284,15 @@ card(s, 0.6, 2.05, 5.9, 4.3, PINK)
 text(s, 0.95, 2.3, 5.3, 0.5, "WITHOUT STEAD.AI", size=13, color=CORAL, bold=True)
 text(s, 0.95, 2.8, 5.3, 1.0, f"up to {money(STOP_COST)}", size=44, font=HEAD, bold=True,
      color=CORAL)
-text(s, 0.95, 3.9, 5.3, 2.2, [f"The line stops for {STOP_DAYS} days.",
-                              "Staff wait, orders slip."], size=19)
+text(s, 0.95, 3.9, 5.3, 2.3, [f"The containers are {W.delay_days} days late.",
+                              f"The plant has {W.safety_stock_days} days of stock.",
+                              f"So the line stops for {STOP_DAYS} days."], size=19)
 card(s, 6.8, 2.05, 5.9, 4.3, MINT)
 text(s, 7.15, 2.3, 5.3, 0.5, "WITH STEAD.AI", size=13, color=TEAL, bold=True)
 text(s, 7.15, 2.8, 5.3, 1.0, money(SWAP), size=44, font=HEAD, bold=True, color=TEAL)
 text(s, 7.15, 3.9, 5.3, 0.5, "The line keeps running. The swap cost splits:", size=19)
-split = [(W.lender_yield_usd, "to the distributor", NAVY),
-         (W.premium_usd, "long-stop premium", GREY),
+split = [(W.lender_yield_usd, "to the distributor, for lending", NAVY),
+         (W.premium_usd, "long-stop premium (placeholder)", GREY),
          (FEE, "stead.ai fee", TEAL)]
 for i, (amt, label, c) in enumerate(split):
     y = 4.6 + i * 0.52
@@ -293,7 +300,7 @@ for i, (amt, label, c) in enumerate(split):
     text(s, 7.6, y, 4.9, 0.45, [[(money(amt) + "  ", True, NAVY), (label, False, NAVY)]], size=18)
 
 # 7. Who gains ----------------------------------------------------------------------
-s = page(7, "WHO GAINS", "Good for everyone around the plant",
+s = page(7, "WHO GAINS", "What each party gains",
          "The plant keeps its line running. The distributor earns money on stock that would "
          "otherwise sit idle. Underwriters get a new short delay line, and when a delay runs "
          "long, a swap can make a large stoppage claim much smaller. Brokers get a prevention "
@@ -304,7 +311,7 @@ s = page(7, "WHO GAINS", "Good for everyone around the plant",
 gains = [(CORAL, PINK, "Plant", "Keeps the line running."),
          (TEAL, MINT, "Distributor", "Earns money on stock that would sit idle."),
          (AMBER, CREAM, "Underwriter", "A new short delay line, and smaller claims when a "
-                                       "delay runs long."),
+                                       "delay runs past the deductible."),
          (PURPLE, LILAC, "Broker", "Something to offer beyond price.")]
 for i, (accent, fill, head, body) in enumerate(gains):
     x = 0.6 + i * 3.06
@@ -324,32 +331,32 @@ s = page(8, "WHO ELSE", "Others warn, or pay after.\nWe bring the stock.",
          "Tracking platforms such as FourKites and project44 warn early but do not supply "
          "stock. Marsh's parametric delay cover, built with Lloyd's Lab alumnus Otonomi, pays "
          "cash once a delay passes a trigger of 6, 8 or 10 days. Air freight is fast but "
-         "costly and moves only part of an order. We found no one else who finds identical "
+         "costly and moves only part of an order. A plant can buy spot from a distributor if "
+         "it finds the stock in time and has the cash and room. We found no one else who finds identical "
          "stock before the line stops and makes the deal safe. A plant could hold both: "
          "delay cover pays cash after, a swap brings stock before.",
          sources="Sources: Marsh, Parametric coverage for cargo delay (trigger of 6, 8 or 10 "
                  "days, developed by Otonomi); company websites.")
 rows = [("Tracking", "FourKites, project44", "Warns early", "No stock, no cover"),
+        ("Buy spot", "Distributors", "Sells stock, if found in time", "Cash and room for double stock"),
         ("Delay cover", "Marsh, built by Otonomi", "Pays cash after a 6 to 10 day delay",
          "The line has already stopped"),
         ("Air freight", "Forwarders", "Fast", "Costly; moves only part"),
-        ("stead.ai", "", "Brings the same stock before the line stops", "")]
+        ("stead.ai", "Us", "Finds the same stock before the line stops", "Stock at the port not yet measured")]
 cols = [(0.6, 2.3), (2.9, 3.3), (6.2, 3.6), (9.8, 2.9)]
 heads = ["Option", "Who", "What it does", "What is missing"]
 y0 = 2.05
 for (x, w), h in zip(cols, heads):
     text(s, x + 0.15, y0, w - 0.2, 0.4, h.upper(), size=12, color=GREY, bold=True)
 for r, row in enumerate(rows):
-    y = y0 + 0.5 + r * 0.82
+    y = y0 + 0.42 + r * 0.69
     last = r == len(rows) - 1
-    card(s, 0.6, y, 12.1, 0.72, MINT if last else PALE)
+    card(s, 0.6, y, 12.1, 0.62, MINT if last else PALE)
     for c, ((x, w), val) in enumerate(zip(cols, row)):
-        if last and c == 2:
-            w = 6.5
-        text(s, x + 0.15, y, w - 0.25, 0.72, val, size=17 if c else 18,
+        text(s, x + 0.15, y, w - 0.25, 0.62, val, size=16 if c else 18,
              bold=(c == 0 or last), color=TEAL if last and c == 0 else NAVY,
              anchor=MSO_ANCHOR.MIDDLE, font=HEAD if c == 0 else BODY)
-text(s, 0.6, 5.95, 12.1, 0.6, [[("We found no one else ", True, NAVY),
+text(s, 0.6, 6.06, 12.1, 0.45, [[("We found no one else ", True, NAVY),
                                ("who finds identical stock before the line stops and makes "
                                 "the deal safe.", False, NAVY)]], size=17)
 
@@ -364,9 +371,9 @@ s = page(9, "TEAM", "Two founders, both full time",
          "distribution.",
          sources="Advisors to recruit: cargo underwriting, polymer distribution.")
 people = [("udi_bahat.jpg", "Udi Bahat", "CEO", PINK,
-           ["Lead PM for risk products at PayPal until November 2026: fraud, and trust "
-            "and safety on AI/ML.",
-            "20+ years in fintech, telecom, mobile security and retail."]),
+           ["Lead PM for risk products at PayPal until November 2026: fraud "
+            "detection, and trust and safety on AI/ML.",
+            "Over 20 years in fintech, telecom, mobile security and retail."]),
           ("ronit_oren.jpg", "Ronit Oren, PhD", "CTO", MINT,
            ["PhD from Cornell; algorithm developer there.",
             "Nearly six years leading product at Wix."])]
@@ -397,12 +404,12 @@ s = page(10, "OUR 10 WEEKS AT THE LAB", "What we will build with the market",
          "teams and brokers to co-design the wording and pricing. Not sales. No capacity is "
          "committed. Goal for Demo Day: wording a lead syndicate can review.",
          sources="Welcome Week 19 Apr 2027 · Demo Day 23 Jun 2027 (Lloyd's Lab Cohort 18 page).")
-plan = [(CORAL, PINK, "Weeks 1 to 3", "Test", "Replay public shipping data: how much "
-                                              "warning, how often stock runs out."),
+plan = [(CORAL, PINK, "Weeks 1 to 3", "Test", "Extend our backtest on public data: how "
+                                              "much warning, how often a delay outruns stock."),
         (TEAL, MINT, "Weeks 4 to 6", "Write", "Draft the long-stop wording with "
                                               "underwriters and counsel."),
         (AMBER, CREAM, "Weeks 7 to 8", "Connect", "Define the stock feed and the risk "
-                                                  "score underwriters see."),
+                                                  "score underwriters would see."),
         (PURPLE, LILAC, "Weeks 9 to 10", "Rehearse", "Paper pilot: one late Rotterdam "
                                                      "shipment, no goods moved.")]
 for i, (accent, fill, weeks, head, body) in enumerate(plan):

@@ -97,7 +97,8 @@ if SIMPLE.exists():
         if slide.has_notes_slide:
             parts.append(slide.notes_slide.notes_text_frame.text)
         scan(f"simple deck slide {number}", "\n".join(parts))
-for pdf in (SUBMISSION_PDF, SIMPLE.with_suffix(".pdf")):
+for pdf in (SUBMISSION_PDF, SIMPLE.with_suffix(".pdf"),
+            ROOT / "docs/deck/stead.ai_Lloyds_Lab_Pitch_Deck_Simple.pdf"):
     if pdf.exists() and pdf.stat().st_size >= 10 * 1024 * 1024:
         errors.append(f"{pdf.name} is 10 MB or more; the Lab's upload limit is under 10 MB")
 
