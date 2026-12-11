@@ -10,6 +10,8 @@
 - Needs Udi: review PR 17; "Comments to consider" left blank (looks like the panel's box).
 - Update: Udi asked for a simple (KISS) 10-slide deck; added to PR 17
   (docs/deck/stead.ai_Pitch_Deck_Simple.pptx and .pdf, tools/build_simple_deck.py).
+- Decided by Udi: he worked at PayPal until November 2026 (was October). Changed in
+  deck slide 9, brief, answers.md, overview slide, simple deck; added to PR 17.
 - Found: the Miller source for "30-day TDI deductible, reducible to 14" now returns a
   listing page, not the article; short deck slide 2 and the brief still cite it. Left
   out of the simple deck. Next CEO run: find a source or soften. Aon confirms TDI is
