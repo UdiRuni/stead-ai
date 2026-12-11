@@ -1,5 +1,31 @@
 # Agent log (newest on top)
 
+## 2026-12-11  CTO/DEV
+- Did: test cycle on main green at the start (2402 passed, simulated run and
+  check_docs OK). Took the top Product ask (AI across the swap), slice (b): feed
+  normaliser, `steadpoc/normalise.py`. It reads a distributor's own messy export
+  (semicolons, decimal commas, tonnes or bags, day-first dates, port codes, title and
+  total lines, status words) into the strict stock feed, then re-checks it with the
+  strict parser. Producer, plant, grade and port are never changed on its own: exact
+  text, or an alias a named person approved. Near misses ("PP575P", "PP 757P") are
+  held for a person with candidate codes. Rounds down to whole TEU and never merges
+  rows, so it can only undercount stock. ILLUSTRATIVE sample: 11 rows, 3 lots ready
+  (80 TEU), 3 held, 5 left out. 207 new tests; 2609 pass, 0 fail. Simulated run
+  unchanged; $68,000 and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/ff99875
+- Found: no outside sources today. Assumptions, all invented and labelled in the
+  code: 24 t per TEU (as the mock order in `collateral.py`), 25 kg bags.
+- For CEO: evidence for product_framework 7b ("AI matching" and less paperwork).
+  Wording that is true: "rule-based reading of distributor stock lists with
+  similarity suggestions; a person approves any change to a grade code; tested on
+  invented data". It is not a trained model, so do not call it machine learning, and
+  do not quote a time saving (none measured). Nothing published is wrong.
+  `(cd poc && python3 -m steadpoc.normalise data/sample_messy_feed.csv --catalogue
+  data/sample_catalogue.csv --aliases data/sample_aliases.csv --distributor "Hub E"
+  --port Rotterdam --port Antwerp)`
+- Needs Udi: nothing new. If an interview yields a real (anonymised) stock export, it
+  would replace the invented sample (backlog b1). AIS data request from 2026-11-21 stands.
+
 ## 2026-12-10  CEO/Product (Udi in chat, form answers and growth)
 - Did: six Cohort 18 form answers drafted from questions Udi pasted, then rewritten in
   a more positive tone at his request (PRs 13, 14, 15, all merged). Answer 3 gained one
