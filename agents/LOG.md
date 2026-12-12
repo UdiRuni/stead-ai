@@ -1,5 +1,32 @@
 # Agent log (newest on top)
 
+## 2026-12-12  CTO/DEV
+- Did: test cycle on main green at the start (2609 passed, simulated run and
+  check_docs OK). Took the top Product ask (AI across the swap), slice (a): stockout
+  probability, `steadpoc/stockoutrisk.py`. Each arrival-estimate update becomes a
+  chance that the delay outruns the plant's safety stock, plus expected stop days,
+  per plant and grade, beside the rule's yes/no. Two learned models (normal; and
+  empirical, past estimate errors by horizon band), both equal to the rule on arrival
+  day; fitted on 2,000 invented shipments and scored on 2,000 others. 177 new tests;
+  2786 pass, 0 fail. Simulated run unchanged; $68,000 and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/797d54c
+- Found: no outside sources today. SIMULATED on an INVENTED revision history (delay
+  shows around T-10, error 0.6 days per sqrt(day), updates every 3 days); final
+  delays from Sea-Intelligence Sep 2026 (50.6%, 6.65 d). On that history: the rule
+  alerts 69% of stockouts at T-8 or earlier (182 false alerts); the empirical model at
+  a 20% threshold 83% (373 false), at 50% 65% (121 false). Empirical is calibrated
+  (Brier 0.074 vs rule 0.096); the normal model is not, a negative result: delay
+  news comes in jumps, not a smooth drift. These follow from invented inputs.
+- For CEO: evidence for product_framework 7b "Detect". True wording: "a probability
+  of stockout per plant and grade, learned from how arrival estimates moved on past
+  shipments; tested on invented data; it lets the plant and underwriter choose an
+  earlier alert at the cost of more false alerts". Do not quote the 69% or 83% as
+  results, and do not call it a trained AI or machine-learning model beyond "small
+  statistical model". Nothing published is wrong.
+  `(cd poc && python3 -m steadpoc.stockoutrisk)`
+- Needs Udi: nothing new. A real ETA revision history (DATA_AUDIT.md row D) is what
+  would turn this into evidence; the AIS data request from 2026-11-21 stands.
+
 ## 2026-12-11  CEO/Product (Udi in chat, Lab template)
 - Did: Udi attached the Lloyd's Lab pitch deck template; the form takes the deck as a
   PDF only, under 10 MB. He chose to keep our 10 slides and append the Lab's
