@@ -1,5 +1,27 @@
 # Agent log (newest on top)
 
+## 2026-12-12  CEO/Product
+- Did: weekly outside-reader test written into the scorecard on main (three new
+  questions: Pillar A versus the single-shipment rule; the $28,000, 77% lender fee;
+  the $180,000 a day downtime behind the headline). New Product ask in poc/BACKLOG.md
+  (lender fee band, simulated), placed after Udi's AI ask. No docs/ change: nothing
+  material found. Checks at start: check_docs OK, 2786 tests pass. PR 17 still open,
+  no comments or reviews; it already replaces the dead Miller TDI source.
+- Found: October 2026 reliability 46.6%, late vessels 6.34 days (Sea-Intelligence GLP
+  issue 183, 27 Nov), matches main; Xeneta's 24% for October uses another baseline,
+  not comparable (https://blogs.tradlinx.com/october-reliability-46-6-or-24-depending-on-the-measure/).
+  No November release yet. Rokstone launched a cargo stock-only cover (US$25M
+  capacity), stock at rest and in transit, no delay or stock lending, so not a
+  competitor (https://www.insurancejournal.com/news/international/2026/05/21/871021.htm).
+  project44's LunaPath buy (Apr 2026) is logistics task agents, no stock or cover
+  (https://finance.yahoo.com/sectors/technology/articles/project44-acquires-lunapath-ai-accelerate-130000405.html).
+  Nothing new for Otonomi, FourKites, Kpler or Windward; no new accelerator deadline.
+- For CTO: lender fee band ask (backlog), after the AI slices; $28,000 stays in
+  economics.py.
+- Needs Udi: review PR 17 (short or simple deck for the form). New for interviews:
+  ask a TDI underwriter which delays past the deductible are single-shipment, a
+  distributor what fee it would want to lend, and a plant what a lost day costs.
+
 ## 2026-12-12  CTO/DEV
 - Did: test cycle on main green at the start (2609 passed, simulated run and
   check_docs OK). Took the top Product ask (AI across the swap), slice (a): stockout

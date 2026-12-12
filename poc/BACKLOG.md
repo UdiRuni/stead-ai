@@ -36,6 +36,17 @@ will score.
       produce a stoppage-risk report (grades, lanes, simulated stop frequency,
       distributors holding the grade).
 
+- [ ] Product: lender fee band (CEO, 2026-12-12, outside-reader question 2). Why: slide 6
+      shows the distributor earning $28,000, about 77% a year, as a fixed assumption; a
+      trade-finance reviewer will ask whether that price clears. Show, simulated and
+      labelled, the band of lender fees where both sides gain: the plant's ceiling
+      (versus buying spot and carrying it, `purchase.py`, and versus the stoppage at
+      $30,000 and $180,000 a day) and the distributor's floor (its cost of capital, lost
+      margin on stock it cannot sell for the loan days, handling, and price risk on the
+      returned boxes, using the resin index already in `poc/data/`). All floor inputs
+      not in the repo are invented and must say so. Do not change the worked case
+      ($28,000 stays in `economics.py` and its test).
+
 - [ ] Product: long stop priced by delay cause, and net salvage when it pays (CEO,
       2026-12-09, from underwriter_qa.md questions 2 and 3 in PR 10). First cut done
       2026-12-10 (`steadpoc/longstopcause.py`, see Done). Still open: (a) a sourced
