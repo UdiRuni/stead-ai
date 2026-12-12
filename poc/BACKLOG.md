@@ -12,9 +12,14 @@ will score.
       `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
       how a swap moves from 8 days of paperwork to hours, and how plants sign up before
       any delay. Slices, mock or public data only, each labelled simulated:
-      (a) stockout probability per plant and grade from arrival-estimate revisions plus
-      safety stock, compared with today's rule in `warning.py` (needs ETA revision
-      history; until then a synthetic history, labelled invented);
+      (a) first cut DONE 2026-12-12 on an invented history (`steadpoc/stockoutrisk.py`,
+      see Done). Open from it: (a1) a real ETA revision history (DATA_AUDIT.md row D)
+      to replace the invented one; nothing here is a finding until then; (a2) when a
+      delay first shows in a vendor's estimate (onset around T-10 is invented, from
+      `simulate.py`), which is the only pattern the models learn today; (a3) two
+      inbound shipments of one grade at once (combined stock cover); (a4) alert
+      cancellation and re-alert, not only the first alert; (a5) the CEO and Udi pick
+      a threshold to show (20% or 50%), with the false alerts it costs;
       (b) DONE 2026-12-11, feed normaliser (`steadpoc/normalise.py`, see Done). Open
       from it: (b1) a real export from a distributor interview, to replace the invented
       sample and check the column synonyms; (b2) tonnes per TEU per grade and packing
@@ -178,6 +183,25 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-12 Product: AI across the swap, slice (a), stockout probability.
+      `(cd poc && python3 -m steadpoc.stockoutrisk [--onset 10] [--slip 0] [--noise 0.6]
+      [--stock 12] [--board-days 15] [--shipments 2000] [--seed 18])`. Turns each
+      arrival-estimate update into a chance that the delay outruns the plant's safety
+      stock and the expected stop days, per plant and grade, beside the rule's yes/no.
+      Two learned models: normal (drift and spread per day of horizon, maximum
+      likelihood) and empirical (past estimate errors per horizon band, delay shown or
+      not, with fallbacks when a band is thin). Both equal the rule at the arrival day.
+      Fitted on 2,000 invented shipments, scored on 2,000 others. SIMULATED, invented
+      history (delay shows around T-10, sd 4; updates every 3 days from T-30; error 0.6
+      days per sqrt(day)); final delays from Sea-Intelligence Sep 2026 (50.6%, 6.65 d).
+      Headline on that invented history: 206 stockouts; rule alerts 69% of them at T-8
+      or earlier with 182 false alerts; empirical model at 20% alerts 83% with 373
+      false; at 50% 65% with 121 false. Empirical is well calibrated (Brier 0.074 vs
+      rule 0.096); the normal model is not (it overstates 20% to 80% risks), a negative
+      result worth keeping: delay news is lumpy, not a smooth drift. Risk board at T-15
+      shows plants with 0 days of stock at 50% risk while the rule is quiet. 177 new
+      tests. Simulated run unchanged.
 
 - [x] 2026-12-11 Product: AI across the swap, slice (b), feed normaliser.
       `(cd poc && python3 -m steadpoc.normalise data/sample_messy_feed.csv --catalogue
