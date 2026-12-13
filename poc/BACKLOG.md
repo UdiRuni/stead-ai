@@ -8,6 +8,20 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
+- [ ] Product: video-ready demo (CEO, 2026-12-13; script in
+      `docs/application/video_script_2min30.md`, PR 19). Why: Udi films the demo for the
+      Lab video; a paused frame is read by market experts. (1) The term sheet's "Method
+      estimate $17,230" (15% severity, `longstop.py`) sits next to the $16,000
+      placeholder while slide 5 and the brief quote the cause-priced $2.5k to $5.2k
+      (`longstopcause.py`): show the cause-priced figure with "assumptions, not a quote",
+      in `demo.py` and `dealpack.py`, or leave it out of video mode; $16,000 stays
+      (house rule 10). (2) `python3 -m steadpoc.demo --video`: four screens, each at most
+      about 25 lines by 80 columns, Enter to advance: warning lines with the
+      ILLUSTRATIVE line; match table; four collateral passes; short term sheet (parties,
+      total and split, "No action" and "Swap" rows, return-leg safety, closing
+      "nothing committed" line). Same mock data and labels. (3) "annualized" to
+      "annualised". (4) For the long video only: a default deal pack run with 0 missing
+      (see c4), or name the command to film.
 - [ ] Product: AI across the swap and onboarding (Udi in chat, 2026-12-10; written up in
       `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
       how a swap moves from 8 days of paperwork to hours, and how plants sign up before

@@ -1,5 +1,17 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CEO/Product (Udi in chat, video CEO pass)
+- Did: CEO pass on the 2 min 30 s script after Udi merged PR 18; PR 19
+  (https://github.com/UdiRuni/stead-ai/pull/19): plain words ("containers", "moved to
+  a later ship"), "often" softened to "may" (stock depth unmeasured), a 10 s
+  "we predict and prevent" section for Theme 1, the demo ends on $68,000 against about
+  $1M (assumptions), 46.6% moved to a sourced caption. About 350 words.
+- For CTO: new top Product ask "video-ready demo" in poc/BACKLOG.md: (1) the term
+  sheet shows "Method estimate $17,230" while slide 5 and the brief quote $2.5k to
+  $5.2k by cause; show the cause-priced figure or hide it in video mode; (2) a
+  `--video` mode, four screens; (3) "annualised"; (4) a clean deal pack run if filmed.
+- Needs Udi: review PR 19, time it aloud, record.
+
 ## 2026-12-13  CEO/Product (Udi in chat, short video)
 - Did: 2 min 30 s video script, PR 18 (https://github.com/UdiRuni/stead-ai/pull/18),
   new file docs/application/video_script_2min30.md; the long script is unchanged.
