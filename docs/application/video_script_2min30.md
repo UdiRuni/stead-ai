@@ -9,7 +9,7 @@ records; the agents do not produce video.
 already at the port; we find it before the line stops and make the swap safe, and the
 one new risk in it is a cover we want to build with Lloyd's.
 
-Spoken text: about 350 words, about 2 min 20 s at a calm 150 words a minute, which
+Spoken text: about 350 words, about 2 min 21 s at a calm 150 words a minute, which
 leaves about 10 seconds for the pauses on the demo screen. Time it aloud. If it runs
 over 2:30, cut the sentence marked [cut first] (21 words, about 8 seconds).
 
@@ -33,8 +33,7 @@ Caption: "Illustrative case. Assumptions, not data."
 
 ## 2. The gap (0:22 to 0:40). Slide 2, voice-over
 
-> Insurance today does not stop that line. A standard cargo policy excludes loss
-> caused by delay. Parametric delay cover pays an agreed amount, but the line still
+> A standard cargo policy excludes loss caused by delay. Parametric delay cover pays an agreed amount, but the line still
 > stops. And delay is common: in October, fewer than half of container ships arrived
 > on time.
 
@@ -42,8 +41,9 @@ Caption: "Sea-Intelligence, October 2026: 46.6% on time."
 
 ## 3. What we do (0:40 to 0:50). Slide 3, voice-over
 
-> We predict and prevent. We spot the delay that will stop the line, find the same
-> stock at the port, and make the swap safe.
+> Swaps exist between producers; we bring them to plants, insured. We predict and
+> prevent: we spot the delay that will stop the line, find the same stock at the port,
+> and make the swap safe.
 
 ## 4. The demo (0:50 to 1:55). Screen recording
 
@@ -55,13 +55,13 @@ asked for below, once it exists). Large terminal font.
 > days.
 >
 > Next, it checks the distributors' stock at the port and rejects every lot that is
-> not an exact match, with the reason on screen. One lot fits.
+> not an exact match. One lot fits, so the plant needs no new quality approval.
 >
 > Before the loan binds, it checks that the late containers belong to the plant and are
 > pledged to no one else. [cut first]
 >
 > Then a one-page term sheet. The plant borrows the stock and the late containers repay
-> it, or the plant simply buys it. In this example the swap costs sixty-eight thousand
+> it, or the plant buys it. The swap costs sixty-eight thousand
 > dollars, against about a million dollars of stopped production.
 
 Pause on: the ALERT line; the "chosen" line among the refused lots; the four collateral
@@ -89,6 +89,7 @@ shipping runs late."
 
 | Change | Why |
 |---|---|
+| 2026-12-13, after the USP rewrite: "Swaps exist between producers; we bring them to plants, insured." opens section 3; the match line ends "so the plant needs no new quality approval"; "Insurance today does not stop that line", "with the reason on screen" and "In this example" cut to pay for it | Says the same four USPs as the form answer and the deck: stock before the stop, no new approval, safe for the lender (the [cut first] sentence), nothing moves at sea |
 | "Boxes rolled" and "boxes" became "moved to a later ship" and "containers" | Shipping slang; a Lab reviewer may not know it |
 | "Often the same resin ... is already in a warehouse" became "may already be sitting" | How much stock sits at each port is not yet measured; "often" was a claim we cannot back |
 | New 10-second section 3, "We predict and prevent", with the three steps | Says Cohort 18 Theme 1 in the Lab's own words and gives the viewer a frame before the demo |
