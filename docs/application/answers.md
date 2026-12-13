@@ -103,7 +103,7 @@ such as Marsh's product built by Lloyd's Lab alumnus Otonomi, pays cash after th
 stoppage. Visibility platforms such as FourKites and project44 warn early but supply no
 stock and no cover. Air freight moves part of a shipment at high cost.
 
-Producers already swap volumes; we bring insured swaps to plants. We found no one
+Swaps exist between producers; we bring them to plants, insured. We found no one
 else who finds identical stock before the line stops and makes both routes safe: an
 outright purchase, or a loan that the late boxes repay. Three pieces
 work together: an alert tested against the plant's own stock, a match across several
