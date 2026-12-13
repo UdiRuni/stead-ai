@@ -7,7 +7,8 @@
 - Found: sources re-opened today: ICC (A) Clause 4.5; October 2026 reliability 46.6%
   (https://www.worldcargonews.com/news/2026/11/schedule-reliability-drops-in-october-2026/),
   no November figure yet; Otonomi parametric wording (Reinsurance News, 9 Oct 2026).
-- Needs Udi: review PR 18, time it aloud, record.
+- Update same day: Udi merged PR 18.
+- Needs Udi: time it aloud, record.
 
 ## 2026-12-13  CEO/Product
 - Did: added to PR 17 (https://github.com/UdiRuni/stead-ai/pull/17), after merging
