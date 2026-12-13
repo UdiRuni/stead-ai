@@ -23,13 +23,13 @@ long-stop cover "proposed". The demo runs on mock data; keep its first line,
 
 ## 1. Hook (0:00 to 0:22). Udi on camera
 
-> A factory in Europe is waiting for forty containers of plastic resin. Twelve days
-> before they are due, they are moved to a later ship. They will arrive eleven days
-> late, and the plant has five days of stock. Yet the same resin, from the same
+> A car-parts factory in Europe is waiting for forty containers of plastic pellets.
+> Twelve days before they are due, they are moved to a later ship. They will arrive eleven days
+> late, and the plant has five days of stock. Yet the same pellets, from the same
 > producer, may already be sitting in a warehouse at the port. I'm Udi Bahat, CEO of
 > stead.ai. We keep factories running when shipping runs late.
 
-Caption: "Illustrative case. Assumptions, not data."
+Caption: "Illustrative case: polypropylene pellets for car parts. Assumptions, not data."
 
 ## 2. The gap (0:22 to 0:40). Slide 2, voice-over
 
@@ -89,6 +89,7 @@ shipping runs late."
 
 | Change | Why |
 |---|---|
+| 2026-12-13: "plastic resin" became "a car-parts factory ... plastic pellets" | Udi asked for a more familiar example. Same product (polypropylene, as in the demo, deck, brief and `economics.py`), told in words anyone knows; car parts are one of its main uses in Europe (ICIS) |
 | 2026-12-13, after the USP rewrite: "Swaps exist between producers; we bring them to plants, insured." opens section 3; the match line ends "so the plant needs no new quality approval"; "Insurance today does not stop that line", "with the reason on screen" and "In this example" cut to pay for it | Says the same four USPs as the form answer and the deck: stock before the stop, no new approval, safe for the lender (the [cut first] sentence), nothing moves at sea |
 | "Boxes rolled" and "boxes" became "moved to a later ship" and "containers" | Shipping slang; a Lab reviewer may not know it |
 | "Often the same resin ... is already in a warehouse" became "may already be sitting" | How much stock sits at each port is not yet measured; "often" was a claim we cannot back |
@@ -133,6 +134,7 @@ shipping runs late."
 | Parametric delay cover pays an agreed amount on a defined event | Reinsurance News, 9 Oct 2026, https://www.reinsurancene.ws/otonomi-tag-n-trac-solent-freight-services-launch-parametric-cargo-coverage/ ; Marsh, triggers of 6, 8 or 10 days of delay (opened 2026-12-11), https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html |
 | Fewer than half of ships on time in October 2026 (46.6%) | WorldCargo News, 30 Nov 2026, https://www.worldcargonews.com/news/2026/11/schedule-reliability-drops-in-october-2026/ ; no November figure found on 2026-12-13 |
 | $68,000 swap; about $1 million stopped (6 days at an assumed $180,000 a day) | `poc/steadpoc/economics.py`, tested in `poc/tests/test_worked_case.py`; assumptions, not data |
+| Polypropylene is used for cars and car parts, and in food packaging | ICIS, 30 Mar 2020: "about 1.1m tonnes of polypropylene (PP) used for manufacturing of cars and car parts", about 11% of European PP use, https://www.icis.com/explore/resources/news/2020/03/30/10488057/europe-pp-consumption-for-automotive-set-to-be-gloomy-for-2020 |
 | Demo output | `poc/steadpoc/demo.py`, re-run 2026-12-13; mock data and mock documents |
 | Team lines | Slide 9 (Udi: lead PM for risk products at PayPal until November 2026; Ronit: PhD from Cornell, nearly six years leading product at Wix) |
 

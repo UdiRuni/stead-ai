@@ -269,14 +269,14 @@ text(s, 0.9, 5.6, 11.5, 0.85, "A new, short delay line for Lloyd's, to be design
 
 # 6. Worked example -----------------------------------------------------------------
 s = page(6, "ONE EXAMPLE (ILLUSTRATIVE)", f"{money(SWAP)} instead of a {STOP_DAYS}-day stop",
-         f"An illustrative case built on assumptions, not data. 40 containers of resin worth "
+         f"An illustrative case built on assumptions, not data. A car-parts plant waits for 40 containers of plastic pellets (polypropylene) worth "
          f"{money(W.notional_usd)} arrive {W.delay_days} days late. The plant holds "
          f"{W.safety_stock_days} days of stock, so its line would stop for {STOP_DAYS} days. "
          f"At an assumed {money(W.downtime_cost_per_day_usd)} a day, that is up to "
          f"{money(STOP_COST)}. A swap costs {money(SWAP)}: {money(W.lender_yield_usd)} to "
          f"the distributor, {money(W.premium_usd)} placeholder long-stop premium and "
          f"{money(FEE)} to stead.ai. The plant keeps running.",
-         sources=f"Assumptions, not data: 40 containers of resin worth {money(W.notional_usd)}, "
+         sources=f"Assumptions, not data: a car-parts plant; 40 containers of plastic pellets worth {money(W.notional_usd)}, "
                  f"{W.delay_days} days late; the plant holds {W.safety_stock_days} days of "
                  f"stock; a stop costs {money(W.downtime_cost_per_day_usd)} a day. "
                  f"The {money(W.premium_usd)} premium is a placeholder, not a quote.")
@@ -305,9 +305,9 @@ s = page(7, "WHO GAINS", "What each party gains",
          "otherwise sit idle. Underwriters get a new short delay line, and when a delay runs "
          "long, a swap can make a large stoppage claim much smaller. Brokers get a prevention "
          "service to offer at renewal, so they compete on more than price. Global cargo "
-         "premium was $24.2 billion in 2025, per IUMI. We start small: polypropylene resin "
+         "premium was $24.2 billion in 2025, per IUMI. We start small: polypropylene, the plastic in car parts and packaging, "
          "into Rotterdam and Antwerp, for mid-sized plants on thin stock.",
-         sources="Source: IUMI via AJOT, 22 Sep 2026 (global cargo premium 2025).")
+         sources="Sources: IUMI via AJOT, 22 Sep 2026 (global cargo premium 2025); ICIS, 30 Mar 2020 (polypropylene in car parts and packaging).")
 gains = [(CORAL, PINK, "Plant", "Keeps the line running."),
          (TEAL, MINT, "Distributor", "Earns money on stock that would sit idle."),
          (AMBER, CREAM, "Underwriter", "A new short delay line, and smaller claims when a "
@@ -323,7 +323,7 @@ text(s, 0.9, 4.95, 5.4, 0.6, "$24.2B", size=34, font=HEAD, bold=True, color=TEAL
 text(s, 0.9, 5.65, 5.4, 0.7, "global cargo insurance premium in 2025", size=16)
 card(s, 6.8, 4.85, 5.9, 1.6, PALE)
 text(s, 7.1, 4.95, 5.4, 0.5, "WHERE WE START", size=13, color=TEAL, bold=True)
-text(s, 7.1, 5.4, 5.4, 1.0, "Polypropylene resin into Rotterdam and Antwerp, for "
+text(s, 7.1, 5.4, 5.4, 1.0, "Polypropylene, the plastic in car parts and packaging, into Rotterdam and Antwerp, for "
      "mid-sized plants on thin stock.", size=17)
 
 # 8. Others -------------------------------------------------------------------------
