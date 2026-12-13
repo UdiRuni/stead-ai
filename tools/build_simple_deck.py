@@ -331,12 +331,14 @@ s = page(8, "WHO ELSE", "Others warn, or pay after.\nWe bring the stock.",
          "Tracking platforms such as FourKites and project44 warn early but do not supply "
          "stock. Marsh's parametric delay cover, built with Lloyd's Lab alumnus Otonomi, pays "
          "cash once a delay passes a trigger of 6, 8 or 10 days. Air freight is fast but "
-         "costly and moves only part of an order. A plant can buy spot from a distributor if "
+         "costly and moves only part of an order. Swaps themselves exist between producers, "
+         "in petroleum and chemicals; we bring them to plants, insured. A plant can buy spot from a distributor if "
          "it finds the stock in time and has the cash and room. We found no one else who finds identical "
-         "stock before the line stops and makes the deal safe. A plant could hold both: "
+         "stock before the line stops and makes the deal safe. Four things set us apart: stock before the stop, not cash after; no new quality approval, because only the exact producer, plant and grade code qualifies; safe for the lender, with a collateral check before bind and a proposed long-stop cover; and nothing moves at sea, because the swap happens in port. A plant could hold both: "
          "delay cover pays cash after, a swap brings stock before.",
-         sources="Sources: Marsh, Parametric coverage for cargo delay (trigger of 6, 8 or 10 "
-                 "days, developed by Otonomi); company websites.")
+         sources="Sources: Marsh, Parametric coverage for cargo delay (6, 8 or 10 day triggers, "
+                 "developed by Otonomi); FTC working paper 147 (producer exchange agreements); "
+                 "company websites.")
 rows = [("Tracking", "FourKites, project44", "Warns early", "No stock, no cover"),
         ("Buy spot", "Distributors", "Sells stock, if found in time", "Cash and room for double stock"),
         ("Delay cover", "Marsh, built by Otonomi", "Pays cash after a 6 to 10 day delay",
@@ -356,9 +358,9 @@ for r, row in enumerate(rows):
         text(s, x + 0.15, y, w - 0.25, 0.62, val, size=16 if c else 18,
              bold=(c == 0 or last), color=TEAL if last and c == 0 else NAVY,
              anchor=MSO_ANCHOR.MIDDLE, font=HEAD if c == 0 else BODY)
-text(s, 0.6, 6.06, 12.1, 0.45, [[("We found no one else ", True, NAVY),
-                               ("who finds identical stock before the line stops and makes "
-                                "the deal safe.", False, NAVY)]], size=17)
+text(s, 0.6, 6.06, 12.1, 0.45, [[("Swaps exist between producers; we bring them to plants, "
+                                "insured. ", True, NAVY),
+                               ("We found no one else who does that.", False, NAVY)]], size=17)
 
 # 9. Team ---------------------------------------------------------------------------
 s = page(9, "TEAM", "Two founders, both full time",

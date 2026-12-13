@@ -1,7 +1,7 @@
 # Underwriter questions: prep for Pitch Day and weeks 4 to 6
 
 Draft by the CEO agent, 2026-12-09, for Udi's approval. Built from outside feedback Udi
-shared on 2026-12-09 and checked against our house rules. These are the five questions a
+shared on 2026-12-09 and checked against our house rules. These are the six questions a
 marine cargo underwriter, a TDI underwriter, a claims lead and coverage counsel are most
 likely to ask. Every answer is a **proposed design for the Lab to test**, not something
 built or agreed. Nothing here is a commitment by any insurer, distributor or plant.
@@ -100,6 +100,24 @@ What we changed from the feedback, and why, is at the end.
   hold unallocated bonded stock of standard grades, and plants telling us how many days
   of stock they hold per grade. Interviews run from now to Pitch Day; we set no target
   number.
+
+## 6. "Producers swap product all the time. What is new here?"
+
+- **Swaps are not new, and we say so.** Producers have long exchanged equal volumes by
+  time or place; an FTC paper calls such exchange agreements "common in markets for
+  petroleum and many chemical and paper products" (Holt and Scheffman, FTC working
+  paper 147, 1986, https://www.ftc.gov/sites/default/files/documents/reports/theory-input-exchange-agreements/wp147.pdf).
+- **What we found no one else doing** is a swap for the plant that uses the product: a
+  loan of identical stock from a distributor at the destination port, started by a
+  delay alert tested against the plant's own stock, repaid by the late boxes, with a
+  proposed long-stop cover on the return leg.
+- **Why that needs an insurer and exchange agreements do not:** producers swap with
+  producers they know, over months, on balanced books. A plant borrowing once, for
+  days, against boxes still at sea, gives the lender a one-way risk: the boxes come
+  back late. That is the risk the proposed long stop prices.
+- **What would test it:** asking distributors in interviews whether they already lend
+  to customers in a pinch, and on what terms. If they do, that is demand evidence, and
+  the cover is what makes it repeatable.
 
 ## What we changed from the feedback, and why
 
