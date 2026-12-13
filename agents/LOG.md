@@ -20,7 +20,11 @@
   no consignment or emergency stock offer.
 - Update: Udi said yes; PR 20 adds the line to the USP answer (248 words), a paragraph
   to the competitor answer, and underwriter Q&A question 6.
-- Needs Udi: review PR 20.
+- Update: PR 20 grew (USPs rewritten as four value-led points, 250 words; producer
+  swaps on deck slides 7 and 8; TDI 30 days narrowed to 'a leading policy'). Udi
+  merged it. No open CEO pull request.
+- Needs Udi: whether the brief should say Marsh's cover 'pays cash once a delay passes
+  its trigger' (now 'pays up to $250,000 after the line stops').
 
 ## 2026-12-13  CEO/Product (Udi in chat, video CEO pass)
 - Did: CEO pass on the 2 min 30 s script after Udi merged PR 18; PR 19
