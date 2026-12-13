@@ -103,13 +103,14 @@ such as Marsh's product built by Lloyd's Lab alumnus Otonomi, pays cash after th
 stoppage. Visibility platforms such as FourKites and project44 warn early but supply no
 stock and no cover. Air freight moves part of a shipment at high cost.
 
-We found no one else who finds identical stock before the line stops and makes both
-routes safe: an outright purchase, or a loan that the late boxes repay. Three pieces
+Producers already swap volumes; we bring insured swaps to plants. We found no one
+else who finds identical stock before the line stops and makes both routes safe: an
+outright purchase, or a loan that the late boxes repay. Three pieces
 work together: an alert tested against the plant's own stock, a match across several
 distributors' bonded stock at the same port, and a proposed long-stop cover on the
 return leg.
 
-For Lloyd's, that is a genuine shift from paying for delay to preventing it, the
+For Lloyd's, this shifts cover from paying for delay to preventing it, the
 predict-and-prevent capability Cohort 18 asks for under Theme 1. The long stop is a new
 short-duration line that builds on cover the plant already holds, and past the
 deductible a swap can make a large stoppage claim much smaller. It also works alongside
@@ -119,7 +120,7 @@ stop.
 In our worked case (assumptions, not data), a stoppage of up to $1.08M becomes a $68,000
 swap, with the plant running throughout.
 
-(239 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
+(248 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request; exchange-agreement line added 2026-12-13.)
 
 **Q (Cohort 18 form). Describe your customers, or target customers and market size 250 words.** (Product: market size)
 
@@ -315,6 +316,13 @@ cover. Marsh and Otonomi pay after the line stops. Air freight moves only part o
 for double stock. We found no one else who finds identical stock before the line stops
 and makes both routes safe: an outright purchase, or a loan the late boxes repay. We do
 not build the warning; our part is the match and the safe deal.
+
+Swaps themselves are not new. Producers have long exchanged equal volumes by time or
+place; a US Federal Trade Commission paper calls such exchange agreements "common in
+markets for petroleum and many chemical and paper products" (Holt and Scheffman, FTC
+working paper 147, 1986, https://www.ftc.gov/sites/default/files/documents/reports/theory-input-exchange-agreements/wp147.pdf). What we add is a swap for the plant: stock lent by a
+distributor at the port, started by a delay alert, with a proposed cover on the
+return leg.
 
 **Q. What is in it for the Lloyd's market?** (Product)
 
