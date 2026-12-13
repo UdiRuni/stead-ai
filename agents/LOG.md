@@ -1,5 +1,26 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CEO/Product (Udi in chat, competitor search)
+- Did: full search for anyone offering the same service. None found that finds stock
+  for a late shipment, lends it, and insures the return. No docs/ change.
+- Found (opened today): parametric delay cover pays after the delay: TRACinSURED
+  (Otonomi, Tag-N-Trac, Solent, 6 Oct 2026, https://www.prnewswire.com/news-releases/tracinsured-launches-parametric-cargo-insurance-that-pays-on-verified-sensor-data-not-paperwork-302899339.html),
+  Otonomi "paid within seven days" (https://reinasia.com/supply-chain-shifts-create-opening-for-parametric-insurance-otonomi/).
+  FourKites Inventory Twin moves surplus between the customer's own sites only
+  (https://www.businesswire.com/news/home/20260505928982/en/). Surplus exchanges sell
+  excess stock, mostly electronics, no urgency, no cover (StockCQ
+  https://www.electronics.org/blog/calcuquote-collaboration-ipc-launches-community-exchanging-inventory-stockcq;
+  Make-Tronics, 10 Oct 2026). Partner-held stock: GEP "Buy-Hold-Sell", Jul 2026
+  (https://www.gep.com/blog/strategy/buy-hold-sell-inventory-model); StoneX inventory
+  repo for commodities. Producer exchange agreements (time and location swaps) are
+  "common in markets for petroleum and many chemical and paper products" (FTC working
+  paper 147, 1986, https://www.ftc.gov/sites/default/files/documents/reports/theory-input-exchange-agreements/wp147.pdf):
+  the swap idea is old between producers; new is a plant borrowing from a distributor
+  at the port, on a delay alert, with an insured return. Ravago and Resinex pages show
+  no consignment or emergency stock offer.
+- Needs Udi: whether to add one honest line on producer exchange agreements to the
+  underwriter Q&A and answers ("swaps exist between producers; we bring them to plants").
+
 ## 2026-12-13  CEO/Product (Udi in chat, video CEO pass)
 - Did: CEO pass on the 2 min 30 s script after Udi merged PR 18; PR 19
   (https://github.com/UdiRuni/stead-ai/pull/19): plain words ("containers", "moved to
