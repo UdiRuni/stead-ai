@@ -18,8 +18,9 @@
   the swap idea is old between producers; new is a plant borrowing from a distributor
   at the port, on a delay alert, with an insured return. Ravago and Resinex pages show
   no consignment or emergency stock offer.
-- Needs Udi: whether to add one honest line on producer exchange agreements to the
-  underwriter Q&A and answers ("swaps exist between producers; we bring them to plants").
+- Update: Udi said yes; PR 20 adds the line to the USP answer (248 words), a paragraph
+  to the competitor answer, and underwriter Q&A question 6.
+- Needs Udi: review PR 20.
 
 ## 2026-12-13  CEO/Product (Udi in chat, video CEO pass)
 - Did: CEO pass on the 2 min 30 s script after Udi merged PR 18; PR 19
