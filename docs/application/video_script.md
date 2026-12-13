@@ -1,9 +1,10 @@
 # stead.ai video for the Lloyd's Lab Cohort 18 application
 
-Draft by the CEO agent, 2026-11-19, for Udi's approval. Udi records it; the agents do
+Draft by the CEO agent, 2026-11-19, for Udi's approval. Synced 2026-12-13 with the four USPs
+(producer-swap line, no new quality approval, "may" not "often"; Rotterdam detail cut for time). Udi records it; the agents do
 not produce video. Target: under 5 minutes (the Lab's FAQ asks for a video under 5
-minutes). The spoken text below is about 690 words without the optional demo segment
-(about 4 minutes 35 seconds at a calm 150 words a minute) and about 730 words with it
+minutes). The spoken text below is about 680 words without the optional demo segment
+(about 4 minutes 34 seconds at a calm 150 words a minute) and about 720 words with it
 (about 4 minutes 50 seconds), leaving little room for pauses: time it before recording.
 
 Serves all three criteria: Team (two founders on camera, a working proof of concept
@@ -25,8 +26,8 @@ Timings are cumulative and approximate. "Slide N" means the short deck,
 
 > A factory in Europe is waiting for forty containers of plastic resin. Twelve days
 > before they are due, the boxes are moved to a later ship. They will now arrive eleven
-> days late, and the plant holds five days of stock. Often, the same resin, same
-> producer, same grade, is already sitting in a warehouse at the destination port.
+> days late, and the plant holds five days of stock. Yet the same resin, same
+> producer, same grade, may already be sitting in a warehouse at the destination port.
 > I'm Udi Bahat, CEO of stead.ai. Our mission is to keep factories running when
 > shipping runs late.
 
@@ -34,7 +35,7 @@ Caption on screen: "Illustrative case. Assumptions, not data."
 
 ### 2. The gap for the market (0:25 to 1:05). Slide 2 full screen, Udi in voice-over
 
-> Here is the gap for the insurance market. A standard cargo policy excludes loss
+> A standard cargo policy excludes loss
 > caused by delay, even when an insured peril caused the delay. That is Clause 4.5 of
 > the Institute Cargo Clauses. So the factory carries the loss, and the cargo
 > underwriter has nothing to sell and no lever to pull. Parametric delay cover, such
@@ -45,13 +46,14 @@ Caption on screen: "Illustrative case. Assumptions, not data."
 
 ### 3. What we do (1:05 to 1:45). Slide 3, then slide 4
 
-> stead.ai does three things. We detect: we buy in container tracking and alert only
+> Swaps exist between producers; we bring them to plants, insured. stead.ai does
+> three things. We detect: we buy in container tracking and alert only
 > when a new arrival date outruns the plant's safety stock. We match: we look for
-> identical stock held by a distributor at the port. And we make the deal safe. The
+> identical stock held by a distributor at the port, so the plant needs no new quality
+> approval. And we make the deal safe. The
 > plant can buy that stock outright, or borrow it, and when the late boxes land they
 > go to the distributor to repay the loan. Nothing is turned around at sea. Everything
-> happens in port, with procedures that run today, such as digital container release
-> in Rotterdam.
+> happens in port.
 
 ### 4. The demo (1:45 to 3:00). Screen recording of the proof of concept
 
