@@ -334,7 +334,7 @@ s = page(8, "WHO ELSE", "Others warn, or pay after.\nWe bring the stock.",
          "costly and moves only part of an order. Swaps themselves exist between producers, "
          "in petroleum and chemicals; we bring them to plants, insured. A plant can buy spot from a distributor if "
          "it finds the stock in time and has the cash and room. We found no one else who finds identical "
-         "stock before the line stops and makes the deal safe. A plant could hold both: "
+         "stock before the line stops and makes the deal safe. Four things set us apart: stock before the stop, not cash after; no new quality approval, because only the exact producer, plant and grade code qualifies; safe for the lender, with a collateral check before bind and a proposed long-stop cover; and nothing moves at sea, because the swap happens in port. A plant could hold both: "
          "delay cover pays cash after, a swap brings stock before.",
          sources="Sources: Marsh, Parametric coverage for cargo delay (6, 8 or 10 day triggers, "
                  "developed by Otonomi); FTC working paper 147 (producer exchange agreements); "

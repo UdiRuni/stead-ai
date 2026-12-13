@@ -95,32 +95,33 @@ stop.
 
 **Q (Cohort 18 form). What is its unique selling point? 250 words.** (Product: innovation)
 
-We keep the line running. Insurance today pays after the stop, and tracking only warns.
+We keep the line running. Others warn or pay after the stop; we bring stock
+before it. Swaps exist between producers; we bring them to plants, insured. We found no
+one else doing this. Four things set us apart:
 
-A standard cargo policy excludes delay (Institute Cargo Clauses, Clause 4.5). Trade
-Disruption Insurance typically starts only after around 30 days of delay. Parametric delay cover,
-such as Marsh's product built by Lloyd's Lab alumnus Otonomi, pays cash after the
-stoppage. Visibility platforms such as FourKites and project44 warn early but supply no
-stock and no cover. Air freight moves part of a shipment at high cost.
+1. Stock before the stop, not cash after. A standard cargo policy excludes delay
+(Clause 4.5). A leading trade disruption policy typically starts after around 30 days.
+Parametric cover, such as Marsh's, built by Lab alumnus Otonomi,
+triggers at 6 to 10 days of delay. We act on the alert, before the plant runs out. In
+our worked case (assumptions, not data), a stop of up to $1.08M becomes a $68,000 swap.
 
-Swaps exist between producers; we bring them to plants, insured. We found no one
-else who finds identical stock before the line stops and makes both routes safe: an
-outright purchase, or a loan that the late boxes repay. Three pieces
-work together: an alert tested against the plant's own stock, a match across several
-distributors' bonded stock at the same port, and a proposed long-stop cover on the
-return leg.
+2. No new approval. We match only the exact producer, plant and grade code the plant
+approved, so its quality sign-off holds and the stock goes straight onto the
+line.
 
-For Lloyd's, this shifts cover from paying for delay to preventing it, the
-predict-and-prevent capability Cohort 18 asks for under Theme 1. The long stop is a new
-short-duration line that builds on cover the plant already holds, and past the
-deductible a swap can make a large stoppage claim much smaller. It also works alongside
-parametric delay cover: a payout is cash after a trigger, a swap is stock before the
-stop.
+3. Safe for the lender. Before a loan binds, we check the late containers belong
+to the plant and are pledged to no one. A proposed long-stop cover pays an agreed
+value if they come back far later than agreed. The distributor earns a yield on idle
+stock.
 
-In our worked case (assumptions, not data), a stoppage of up to $1.08M becomes a $68,000
-swap, with the plant running throughout.
+4. Nothing moves at sea. The swap happens in port: no ship is rerouted, and the late
+containers repay the loan when they land. Or the plant just buys it.
 
-(248 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request; exchange-agreement line added 2026-12-13.)
+For Lloyd's, this is predict-and-prevent under Theme 1: a new short-duration line on one
+narrow risk, built on the plant's existing cargo policy. It complements parametric
+cover: cash after, stock before.
+
+(250 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request; rewritten as four value-led USPs at his request on 2026-12-13.)
 
 **Q (Cohort 18 form). Describe your customers, or target customers and market size 250 words.** (Product: market size)
 
