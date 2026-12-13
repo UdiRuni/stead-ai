@@ -24,8 +24,8 @@
           },
           {
             "big": "30 days",
-            "text": "typical delay deductible on Trade Disruption Insurance (TDI), reducible to 14, on named perils only.",
-            "source": "[Miller](https://miller-insurance.com/News-and-insights/Latest-insights/Securing-supply-chain-dependent-income)"
+            "text": "of delay, typically, before Trade Disruption Insurance (TDI) pays, on named perils only.",
+            "source": "[Insurance Journal](https://www.insurancejournal.com/news/international/2022/09/29/687305.htm); [Aon](https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance)"
           },
           {
             "big": "6.34 days",
@@ -190,7 +190,7 @@
       },
       {
         "type": "para",
-        "text": "**For carriers and brokers.** A prevention service, on existing cargo policies, to compete on more than price. A new short delay line, $0.25M to $1.6M of premium per 100 swaps, plus smaller TDI claims: above the deductible, the swap is a [TDI mitigation expense](https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance); [sue and labour (ICC Clause 16) cannot](https://www.irishstatutebook.ie/1906/en/act/pub/0041/sec0078.html), as it reaches only covered loss."
+        "text": "**For carriers and brokers.** A prevention service, on existing cargo policies, to compete on more than price. A new short delay line, $0.25M to $0.52M of premium per 100 swaps, plus smaller TDI claims: above the deductible, the swap is a [TDI mitigation expense](https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance); [sue and labour (ICC Clause 16) cannot](https://www.irishstatutebook.ie/1906/en/act/pub/0041/sec0078.html), as it reaches only covered loss."
       },
       {
         "type": "section",
@@ -225,7 +225,7 @@
       },
       {
         "type": "para",
-        "text": "**Team:** Udi Bahat, CEO, full time: lead PM for risk products at PayPal until October 2026, 20+ years in fintech, M.Sc. Computer Science, cum laude. Ronit Oren, PhD, CTO, full time: Cornell PhD and algorithm developer, nearly six years leading product at Wix. **Built so far:** a working proof of concept, on mock data, that runs one swap from alert to term sheet."
+        "text": "**Team:** Udi Bahat, CEO, full time: lead PM for risk products at PayPal until November 2026, 20+ years in fintech, M.Sc. Computer Science, cum laude. Ronit Oren, PhD, CTO, full time: Cornell PhD and algorithm developer, nearly six years leading product at Wix. **Built so far:** a working proof of concept, on mock data, that runs one swap from alert to term sheet."
       }
     ]
   ]
