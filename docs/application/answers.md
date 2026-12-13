@@ -252,8 +252,8 @@ made. Only the single swap runs in our proof of concept, on mock data.
 Theme 1, Resilience in an Interconnected World, under "Predict-and-Prevent
 Capabilities" (https://www.lloyds.com/insights/lloyds-lab/cohort-18).
 
-Cargo cover excludes delay (Institute Cargo Clauses, Clause 4.5), Trade Disruption
-Insurance typically starts only after around 30 days of delay, and parametric delay cover pays cash
+Cargo cover excludes delay (Institute Cargo Clauses, Clause 4.5), a leading Trade Disruption
+Insurance policy typically starts only after around 30 days of delay, and parametric delay cover pays cash
 after the line has stopped. All three are reactive. stead.ai acts before the stop: an
 alert from bought-in container tracking, tested against the plant's safety stock,
 starts a match for identical stock bonded at the destination port. The plant buys it,
@@ -281,8 +281,8 @@ our proof of concept runs on mock data.
 **Q. What problem are you solving?** (Product: suitability to the Lloyd's market)
 
 A standard cargo policy pays nothing for delay: Institute Cargo Clauses, Clause 4.5,
-excludes it even when an insured peril caused it. Trade Disruption Insurance starts
-only after a time excess of typically around 30 days, on named perils only.
+excludes it even when an insured peril caused it. Trade Disruption Insurance covers
+named perils only, and a leading policy typically starts after around 30 days.
 In October 2026 only 46.6% of vessels arrived on time, the lowest since September 2022,
 and late vessels were 6.34 days late on average (Sea-Intelligence). So a plant with five days of stock and a
 shipment 11 days late carries the whole stoppage itself. Parametric delay cover now
