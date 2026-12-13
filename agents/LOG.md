@@ -1,5 +1,14 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CEO/Product (Udi in chat, short video)
+- Did: 2 min 30 s video script, PR 18 (https://github.com/UdiRuni/stead-ai/pull/18),
+  new file docs/application/video_script_2min30.md; the long script is unchanged.
+  About 345 words; one sentence marked to cut first if a timed read runs over.
+- Found: sources re-opened today: ICC (A) Clause 4.5; October 2026 reliability 46.6%
+  (https://www.worldcargonews.com/news/2026/11/schedule-reliability-drops-in-october-2026/),
+  no November figure yet; Otonomi parametric wording (Reinsurance News, 9 Oct 2026).
+- Needs Udi: review PR 18, time it aloud, record.
+
 ## 2026-12-13  CEO/Product
 - Did: added to PR 17 (https://github.com/UdiRuni/stead-ai/pull/17), after merging
   main into its branch: product_framework 7b "In the POC today" now cites the
