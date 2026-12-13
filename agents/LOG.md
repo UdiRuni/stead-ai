@@ -112,6 +112,7 @@
   (https://www.insurancejournal.com/news/international/2022/09/29/687305.htm); "14 days"
   dropped. Premium per 100 swaps corrected to $0.25M to $0.52M ($1.6M only at the
   placeholder). PayPal end date added to the charter's settled facts.
+- Update 2026-12-13: Udi merged PR 17. No open CEO pull request.
 - Needs Udi: choose short or simple deck for the application; confirm the filled
   "Comments to consider" box; three slide-5/slide-10 wording points listed in PR 17.
 - Found: the Miller source for "30-day TDI deductible, reducible to 14" now returns a
