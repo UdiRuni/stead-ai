@@ -28,10 +28,15 @@ will score.
       person's decision on a held row into the aliases file, with name and date;
       (b5) the strict feed wants lot ids unique across the file, so a list holding
       several distributors with the same lot id is refused there (kept, by design);
-      (c) deal pack: from one bound term sheet, fill mock templates for the delivery
-      order request, T1 and customs-warehouse data, loss payee endorsement and bind
-      request, with each step's status; templates are placeholders until counsel
-      writes them;
+      (c) first cut DONE 2026-12-13, deal pack (`steadpoc/dealpack.py`, see Done). Open
+      from it: (c1) counsel writes the real templates and field lists (every template
+      is a placeholder; needs a person); (c2) a declarant or forwarder confirms the
+      customs data sets (release, T1, customs-warehouse entry) and whether a transit
+      guarantee applies; (c3) `--deal-pack` on the demo, only if the video needs it;
+      (c4) the demo's built-in stock has no lot references, so its pack shows them as
+      missing (the sample feed fills them); (c5) a paid hold converted to a swap
+      (`demo_hold`) has no pack yet; (c6) timing of the delivery order (1 day before
+      release) is an assumption to ask a distributor;
       (d) onboarding: from a mock purchase-order export and approved-materials list,
       produce a stoppage-risk report (grades, lanes, simulated stop frequency,
       distributors holding the grade).
@@ -194,6 +199,24 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-13 Product: AI across the swap, slice (c), deal pack.
+      `(cd poc && python3 -m steadpoc.dealpack [--today -8] [--done collateral,agreement]
+      [--stock-feed data/sample_stock_feed.csv --arrival 2027-03-01] [--warning 3]
+      [--collateral pledged] [--html out/dealpack.html])`. From one bound term sheet,
+      fills eight MOCK papers: collateral check record, swap agreement (loan and netted
+      sale), loss payee endorsement request, bind request for the proposed long stop,
+      delivery order request, customs release of the lent stock, return leg (T1 to the
+      lender's customs warehouse, with the 90-day temporary storage end), and close.
+      On short warning, a three-paper purchase pack (sale, delivery order, release).
+      Each field is filled from the sheet, left to a named person (counsel, declarant,
+      broker, signatures) or MISSING (data our records should hold, for example a lot
+      with no distributor reference). Tracks each step against its due day (relative to
+      T): done, ready, waiting, needs input, failed (collateral or accumulation refused),
+      blocked; lists who to chase and what a late step costs. Worked case: 58 fields,
+      48 filled, 10 for a person, 0 missing with the sample feed (2 missing on the
+      built-in stock: lot references). Rule-based, no time saving measured or claimed,
+      templates are placeholders until counsel writes them. 81 tests.
 
 - [x] 2026-12-12 Product: AI across the swap, slice (a), stockout probability.
       `(cd poc && python3 -m steadpoc.stockoutrisk [--onset 10] [--slip 0] [--noise 0.6]
