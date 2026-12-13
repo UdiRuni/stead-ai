@@ -1,5 +1,16 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CEO/Product (Udi in chat, Marsh wording, car-parts example, cover art)
+- Did: PR 22 (https://github.com/UdiRuni/stead-ai/pull/22), merged by Udi: delay cover
+  "pays once a delay passes its trigger" in brief, answers and short deck; the worked
+  case told as a car-parts plant waiting for polypropylene pellets (video scripts,
+  simple deck, short deck notes and footers; numbers unchanged); simple deck title
+  slide now carries the short deck's ship graphic, copied at build time.
+- Found: ICIS, 30 Mar 2020: about 1.1m t of PP a year for cars and car parts in Europe,
+  about 11% of PP use
+  (https://www.icis.com/explore/resources/news/2020/03/30/10488057/europe-pp-consumption-for-automotive-set-to-be-gloomy-for-2020).
+- Needs Udi: pick the deck for the form; time and record the video. No open CEO pull request.
+
 ## 2026-12-13  CEO/Product (Udi in chat, video sync)
 - Did: both video scripts now carry the four USPs and the producer-swap line; long
   script "may" not "often"; PR 21 (https://github.com/UdiRuni/stead-ai/pull/21),
