@@ -31,7 +31,8 @@
   sheet shows "Method estimate $17,230" while slide 5 and the brief quote $2.5k to
   $5.2k by cause; show the cause-priced figure or hide it in video mode; (2) a
   `--video` mode, four screens; (3) "annualised"; (4) a clean deal pack run if filmed.
-- Needs Udi: review PR 19, time it aloud, record.
+- Update: Udi merged PR 19. No open CEO pull request.
+- Needs Udi: time it aloud, record.
 
 ## 2026-12-13  CEO/Product (Udi in chat, short video)
 - Did: 2 min 30 s video script, PR 18 (https://github.com/UdiRuni/stead-ai/pull/18),
