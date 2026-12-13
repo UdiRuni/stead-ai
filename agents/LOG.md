@@ -1,5 +1,12 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CEO/Product (Udi in chat, video sync)
+- Did: both video scripts now carry the four USPs and the producer-swap line; long
+  script "may" not "often"; PR 21 (https://github.com/UdiRuni/stead-ai/pull/21),
+  merged by Udi. No open CEO pull request.
+- Needs Udi: whether the brief should say Marsh's cover "pays cash once a delay passes
+  its trigger" (now "pays up to $250,000 after the line stops"); time and record the video.
+
 ## 2026-12-13  CEO/Product (Udi in chat, competitor search)
 - Did: full search for anyone offering the same service. None found that finds stock
   for a late shipment, lends it, and insures the return. No docs/ change.
