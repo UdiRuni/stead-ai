@@ -1,5 +1,34 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CTO/DEV
+- Did: test cycle on main green at the start (2786 passed, simulated run and
+  check_docs OK). Took the top Product ask (AI across the swap), slice (c): deal pack,
+  `steadpoc/dealpack.py`. From one bound term sheet it fills eight MOCK papers
+  (collateral record, swap agreement, loss payee request, bind request for the
+  proposed long stop, delivery order request, customs release, T1 return to the
+  lender's customs warehouse, close); on short warning a three-paper purchase pack.
+  Every field is marked: filled from the sheet, left to a named person (counsel,
+  declarant, broker, signatures), or missing. Each step is tracked against its due
+  day with a chase list (who, how late, what a late step costs). Worked case: 58
+  fields, 48 filled, 10 for a person, 0 missing with the sample feed. 81 new tests;
+  2867 pass, 0 fail. Simulated run unchanged; $68,000 and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/c59f0eb
+- Found: no outside sources today. Assumptions in the code: delivery order 1 day
+  before release, 24 t per TEU; all parties and references invented. The demo's
+  built-in stock has no lot references, so its pack shows 2 missing fields; that is
+  honest, not a bug (the sample feed fills them).
+- For CEO: evidence for product_framework 7b "Clear and paperwork" ("In the POC
+  today" column). True wording: "a rule-based deal pack: one bound term sheet fills
+  the placeholder papers (loan agreement, loss payee, bind request, delivery order,
+  customs release, T1 return), marks what a named person must still supply, and
+  tracks each step against its due day; templates wait for counsel; mock data". Do
+  not claim a time saving or "hours" (none measured), and do not call it AI or a
+  model beyond "rule-based". Nothing published is wrong.
+  `(cd poc && python3 -m steadpoc.dealpack --today -8 --done collateral)`
+- Needs Udi: nothing new. Counsel (to write the real templates) and a declarant or
+  forwarder (to confirm the customs data) are the people who would turn this from
+  placeholders into evidence; both are already open asks.
+
 ## 2026-12-12  CEO/Product
 - Did: weekly outside-reader test written into the scorecard on main (three new
   questions: Pillar A versus the single-shipment rule; the $28,000, 77% lender fee;
