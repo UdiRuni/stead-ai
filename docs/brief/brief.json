@@ -12,7 +12,7 @@
       },
       {
         "type": "lead",
-        "text": "**Our mission:** keep factories running when shipping runs late. Delay cover pays after the line stops; we act before. We spot the delay early, find identical stock at the port, and make the deal safe: the plant buys it, or borrows it and the late boxes repay it. In our thin-stock case, a stoppage of up to $1.08M becomes a $68,000 swap. **Our vision:** stock on call at the port, on terms agreed before the delay."
+        "text": "**Our mission:** keep factories running when shipping runs late. Delay cover pays once a delay passes its trigger; we act before the line stops. We spot the delay early, find identical stock at the port, and make the deal safe: the plant buys it, or borrows it and the late boxes repay it. In our thin-stock case, a stoppage of up to $1.08M becomes a $68,000 swap. **Our vision:** stock on call at the port, on terms agreed before the delay."
       },
       {
         "type": "stats",
@@ -37,11 +37,11 @@
       {
         "type": "section",
         "kicker": "THE GAP",
-        "heading": "Delay cover now exists, but it pays after the line stops"
+        "heading": "Delay cover now exists, but it pays cash, not stock"
       },
       {
         "type": "para",
-        "text": "An 11-day delay stays with the factory: the cargo policy excludes it, and it falls inside the TDI deductible. In systemic events, like the 2026 war that [lifted European polypropylene about 115% in ten weeks](https://www.chemorbis.com/en/premium-plastics-news/European-PP-market-slips-from-4-year-highs-as-buyer-resistance-and-imports-trigger-correction/2026/05/13/971616), lenders’ boxes are late too, so we bind only single-shipment delays with stock at the port. That limits correlated losses; a book limit is not built yet. [Marsh](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)’s parametric cover, built by Lloyd’s Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays up to $250,000, after the line stops."
+        "text": "An 11-day delay stays with the factory: the cargo policy excludes it, and it falls inside the TDI deductible. In systemic events, like the 2026 war that [lifted European polypropylene about 115% in ten weeks](https://www.chemorbis.com/en/premium-plastics-news/European-PP-market-slips-from-4-year-highs-as-buyer-resistance-and-imports-trigger-correction/2026/05/13/971616), lenders’ boxes are late too, so we bind only single-shipment delays with stock at the port. That limits correlated losses; a book limit is not built yet. [Marsh](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)’s parametric cover, built by Lloyd’s Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays once a delay passes its trigger."
       },
       {
         "type": "section",
@@ -171,7 +171,7 @@
         "rows": [
           ["**No action**", "6 days", "$180,000 to $1.08M, by downtime cost", "Excluded by the cargo policy; assumes 5 days of stock"],
           ["**Air freight:** [**Kuehne+Nagel**](https://home.kuehne-nagel.com/-/services/air-freight/time-critical)", "Partly", "$390,000 for a partial bridge", "Moves only part of the 40 TEU"],
-          ["**Delay cover:** [**Otonomi**](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi)**,** [**Marsh**](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)", "6 days", "Pays $137,500 to $187,500 at most", "Pays after the line stops"],
+          ["**Delay cover:** [**Otonomi**](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi)**,** [**Marsh**](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)", "6 days", "Pays $137,500 to $187,500 at most", "Pays once a delay passes its trigger"],
           ["**Buy spot, with us or direct**", "0 days", "Price + $8,000 a month at 8% (assumed)", "Needs cash and storage for double stock"],
           ["**stead.ai swap**", "**0 days**", "**$68,000**", "**No double stock; long stop insured**"]
         ]

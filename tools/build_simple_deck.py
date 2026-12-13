@@ -50,6 +50,34 @@ SWAP = W.swap_cost_usd
 assert (STOP_DAYS, STOP_COST, SWAP) == (6, 1_080_000, 68_000), "worked case changed: update the deck"
 
 
+SHORT_DECK = ROOT / "docs/deck/stead.ai_Stock_Swap_Pitch_Deck_Short.pptx"
+COVER_SHAPES = ("cover art", "wrapper icon", "buffer label", "trailing label", "swap label",
+                "schedule label", "port label")
+
+
+def copy_cover_art(slide):
+    """Copy the ship graphic and its labels from the short deck's title slide, so both
+    decks open on the same picture. Theme colours are fixed to the short deck's values."""
+    import copy
+    import io
+    cover = Presentation(str(SHORT_DECK)).slides[0]
+    theme = {"bg1": "FFFFFF", "accent4": "E3EAEC", "accent5": "DFF2F1"}
+    for shp in cover.shapes:
+        if shp.name not in COVER_SHAPES:
+            continue
+        if shp.shape_type == 13:  # picture
+            slide.shapes.add_picture(io.BytesIO(shp.image.blob), shp.left, shp.top,
+                                     shp.width, shp.height)
+            continue
+        el = copy.deepcopy(shp._element)
+        for clr in el.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}schemeClr"):
+            val = theme.get(clr.get("val"))
+            if val:
+                clr.tag = "{http://schemas.openxmlformats.org/drawingml/2006/main}srgbClr"
+                clr.set("val", val)
+        slide.shapes._spTree.append(el)
+
+
 def money(x):
     return f"${x:,.0f}"
 
@@ -145,15 +173,16 @@ s = prs.slides.add_slide(BLANK)
 bg = s.background.fill
 bg.solid()
 bg.fore_color.rgb = NAVY
-text(s, 0.8, 0.9, 11, 0.3, "LLOYD'S LAB · COHORT 18 APPLICATION", size=12, color=TEAL, bold=True)
-text(s, 0.8, 1.9, 11, 1.3, "stead.ai", size=72, font=HEAD, bold=True, color=WHITE)
-text(s, 0.8, 3.3, 11.5, 1.0, "When the ship is late, the factory keeps running.", size=32,
+copy_cover_art(s)
+text(s, 0.8, 0.9, 5.6, 0.3, "LLOYD'S LAB · COHORT 18 APPLICATION", size=12, color=TEAL, bold=True)
+text(s, 0.8, 1.42, 5.6, 1.2, "stead.ai", size=66, font=HEAD, bold=True, color=WHITE)
+text(s, 0.8, 2.78, 5.5, 1.3, "When the ship is late, the factory keeps running.", size=28,
      font=HEAD, color=TEAL)
-text(s, 0.8, 4.35, 11.5, 0.6, "Insured stock swaps for manufacturers that import by sea.",
-     size=20, color=WHITE)
-text(s, 0.8, 5.6, 11.5, 0.4, "Lloyd's Lab Theme 1: predict and prevent", size=14, color=AMBER, bold=True)
-text(s, 0.8, 6.1, 11.5, 0.4, "Udi Bahat, CEO  ·  Ronit Oren, PhD, CTO  ·  December 2026",
-     size=14, color=WHITE)
+text(s, 0.8, 4.3, 5.4, 0.8, "Insured stock swaps for manufacturers that import by sea.",
+     size=18, color=WHITE)
+text(s, 0.8, 5.6, 5.5, 0.4, "Lloyd's Lab Theme 1: predict and prevent", size=14, color=AMBER, bold=True)
+text(s, 0.8, 6.6, 5.6, 0.4, "Udi Bahat, CEO  ·  Ronit Oren, PhD, CTO  ·  December 2026",
+     size=13, color=WHITE)
 s.notes_slide.notes_text_frame.text = (
     "stead.ai keeps factories running when shipping runs late. When a late container "
     "will leave a plant short of stock, we find the same stock already at the port and "
@@ -269,14 +298,14 @@ text(s, 0.9, 5.6, 11.5, 0.85, "A new, short delay line for Lloyd's, to be design
 
 # 6. Worked example -----------------------------------------------------------------
 s = page(6, "ONE EXAMPLE (ILLUSTRATIVE)", f"{money(SWAP)} instead of a {STOP_DAYS}-day stop",
-         f"An illustrative case built on assumptions, not data. 40 containers of resin worth "
+         f"An illustrative case built on assumptions, not data. A car-parts plant waits for 40 containers of plastic pellets (polypropylene) worth "
          f"{money(W.notional_usd)} arrive {W.delay_days} days late. The plant holds "
          f"{W.safety_stock_days} days of stock, so its line would stop for {STOP_DAYS} days. "
          f"At an assumed {money(W.downtime_cost_per_day_usd)} a day, that is up to "
          f"{money(STOP_COST)}. A swap costs {money(SWAP)}: {money(W.lender_yield_usd)} to "
          f"the distributor, {money(W.premium_usd)} placeholder long-stop premium and "
          f"{money(FEE)} to stead.ai. The plant keeps running.",
-         sources=f"Assumptions, not data: 40 containers of resin worth {money(W.notional_usd)}, "
+         sources=f"Assumptions, not data: a car-parts plant; 40 containers of plastic pellets worth {money(W.notional_usd)}, "
                  f"{W.delay_days} days late; the plant holds {W.safety_stock_days} days of "
                  f"stock; a stop costs {money(W.downtime_cost_per_day_usd)} a day. "
                  f"The {money(W.premium_usd)} premium is a placeholder, not a quote.")
@@ -305,9 +334,9 @@ s = page(7, "WHO GAINS", "What each party gains",
          "otherwise sit idle. Underwriters get a new short delay line, and when a delay runs "
          "long, a swap can make a large stoppage claim much smaller. Brokers get a prevention "
          "service to offer at renewal, so they compete on more than price. Global cargo "
-         "premium was $24.2 billion in 2025, per IUMI. We start small: polypropylene resin "
+         "premium was $24.2 billion in 2025, per IUMI. We start small: polypropylene, the plastic in car parts and packaging, "
          "into Rotterdam and Antwerp, for mid-sized plants on thin stock.",
-         sources="Source: IUMI via AJOT, 22 Sep 2026 (global cargo premium 2025).")
+         sources="Sources: IUMI via AJOT, 22 Sep 2026 (global cargo premium 2025); ICIS, 30 Mar 2020 (polypropylene in car parts and packaging).")
 gains = [(CORAL, PINK, "Plant", "Keeps the line running."),
          (TEAL, MINT, "Distributor", "Earns money on stock that would sit idle."),
          (AMBER, CREAM, "Underwriter", "A new short delay line, and smaller claims when a "
@@ -323,7 +352,7 @@ text(s, 0.9, 4.95, 5.4, 0.6, "$24.2B", size=34, font=HEAD, bold=True, color=TEAL
 text(s, 0.9, 5.65, 5.4, 0.7, "global cargo insurance premium in 2025", size=16)
 card(s, 6.8, 4.85, 5.9, 1.6, PALE)
 text(s, 7.1, 4.95, 5.4, 0.5, "WHERE WE START", size=13, color=TEAL, bold=True)
-text(s, 7.1, 5.4, 5.4, 1.0, "Polypropylene resin into Rotterdam and Antwerp, for "
+text(s, 7.1, 5.4, 5.4, 1.0, "Polypropylene, the plastic in car parts and packaging, into Rotterdam and Antwerp, for "
      "mid-sized plants on thin stock.", size=17)
 
 # 8. Others -------------------------------------------------------------------------

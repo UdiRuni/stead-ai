@@ -286,8 +286,8 @@ named perils only, and a leading policy typically starts after around 30 days.
 In October 2026 only 46.6% of vessels arrived on time, the lowest since September 2022,
 and late vessels were 6.34 days late on average (Sea-Intelligence). So a plant with five days of stock and a
 shipment 11 days late carries the whole stoppage itself. Parametric delay cover now
-exists (Marsh, built with Lab alumnus Otonomi, up to $250,000), but it pays cash after
-the line stops. Nothing keeps the line running, and below the deductible an
+exists (Marsh, built with Lab alumnus Otonomi), but it pays cash once a delay passes
+its trigger, not stock. Nothing keeps the line running, and below the deductible an
 underwriter has nothing to sell that does.
 
 Sources: as in the brief (ICC (A); Insurance Journal and Aon on TDI; Sea-Intelligence via WorldCargo News; Marsh;
@@ -312,7 +312,7 @@ an agreed value if they pass an agreed date.
 **Q. Why is this new, and who else is doing it?** (Product: innovation)
 
 Others warn, pay out or sell stock. FourKites and project44 warn, without stock or
-cover. Marsh and Otonomi pay after the line stops. Air freight moves only part of a
+cover. Marsh and Otonomi pay cash once a delay passes its trigger. Air freight moves only part of a
 40-container shipment at high cost. Buying spot works if the plant has cash and space
 for double stock. We found no one else who finds identical stock before the line stops
 and makes both routes safe: an outright purchase, or a loan the late boxes repay. We do

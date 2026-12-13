@@ -24,14 +24,14 @@ Timings are cumulative and approximate. "Slide N" means the short deck,
 
 ### 1. The hook (0:00 to 0:25). Udi on camera, plain background
 
-> A factory in Europe is waiting for forty containers of plastic resin. Twelve days
-> before they are due, the boxes are moved to a later ship. They will now arrive eleven
-> days late, and the plant holds five days of stock. Yet the same resin, same
+> A car-parts factory in Europe is waiting for forty containers of plastic pellets.
+> Twelve days before they are due, the containers are moved to a later ship. They will now arrive eleven
+> days late, and the plant holds five days of stock. Yet the same pellets, same
 > producer, same grade, may already be sitting in a warehouse at the destination port.
 > I'm Udi Bahat, CEO of stead.ai. Our mission is to keep factories running when
 > shipping runs late.
 
-Caption on screen: "Illustrative case. Assumptions, not data."
+Caption on screen: "Illustrative case: polypropylene pellets for car parts. Assumptions, not data."
 
 ### 2. The gap for the market (0:25 to 1:05). Slide 2 full screen, Udi in voice-over
 
