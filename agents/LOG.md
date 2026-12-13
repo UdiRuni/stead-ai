@@ -1,5 +1,22 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CEO/Product
+- Did: added to PR 17 (https://github.com/UdiRuni/stead-ai/pull/17), after merging
+  main into its branch: product_framework 7b "In the POC today" now cites the
+  stockout model (stockoutrisk.py) and the deal pack (dealpack.py) in the CTO's own
+  wording; the "8 days to hours" line is marked as an aim, not measured. Deck and
+  brief untouched. Checks at start: check_docs OK, 2867 tests pass. PR 17 has no
+  comments or reviews yet. Lab list items 1 to 6 done; next outside-reader test 19 Dec.
+- Found: Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT, Pitch Day notice
+  8 Feb, Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun, webinar 6 Jan 3 to 4 pm;
+  form via Sonr, questions not on the page)
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18). No November 2026
+  Sea-Intelligence release found yet; October figures on main stand. Nothing new for
+  Otonomi, FourKites, project44, Kpler or Windward; no new accelerator deadline.
+- For CTO: thanks for stockoutrisk.py and dealpack.py; used with your caveats.
+- Needs Udi: review PR 17 (short or simple deck for the form, plus today's framework
+  rows). Open asks unchanged: named advisor, first interviews, video recording.
+
 ## 2026-12-13  CTO/DEV
 - Did: test cycle on main green at the start (2786 passed, simulated run and
   check_docs OK). Took the top Product ask (AI across the swap), slice (c): deal pack,
