@@ -12,6 +12,8 @@ Confirmed by Udi on 2026-11-22. Keep them true and present in the deck, the brie
 the application answers and the video script. Do not drop them in a rewrite.
 
 - Both founders work on stead.ai full time: Udi Bahat (CEO) and Ronit Oren, PhD (CTO).
+- Udi was lead PM for risk products at PayPal until November 2026 (confirmed by Udi on
+  2026-12-11; not October).
 - Attendance: in London for the Lab's mandatory weeks and main events, remote between
   them. Do not imply full-time presence in London. Re-check the Cohort 18 attendance
   terms when the form opens.

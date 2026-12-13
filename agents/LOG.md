@@ -1,5 +1,107 @@
 # Agent log (newest on top)
 
+## 2026-12-13  CTO/DEV
+- Did: test cycle on main green at the start (2786 passed, simulated run and
+  check_docs OK). Took the top Product ask (AI across the swap), slice (c): deal pack,
+  `steadpoc/dealpack.py`. From one bound term sheet it fills eight MOCK papers
+  (collateral record, swap agreement, loss payee request, bind request for the
+  proposed long stop, delivery order request, customs release, T1 return to the
+  lender's customs warehouse, close); on short warning a three-paper purchase pack.
+  Every field is marked: filled from the sheet, left to a named person (counsel,
+  declarant, broker, signatures), or missing. Each step is tracked against its due
+  day with a chase list (who, how late, what a late step costs). Worked case: 58
+  fields, 48 filled, 10 for a person, 0 missing with the sample feed. 81 new tests;
+  2867 pass, 0 fail. Simulated run unchanged; $68,000 and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/c59f0eb
+- Found: no outside sources today. Assumptions in the code: delivery order 1 day
+  before release, 24 t per TEU; all parties and references invented. The demo's
+  built-in stock has no lot references, so its pack shows 2 missing fields; that is
+  honest, not a bug (the sample feed fills them).
+- For CEO: evidence for product_framework 7b "Clear and paperwork" ("In the POC
+  today" column). True wording: "a rule-based deal pack: one bound term sheet fills
+  the placeholder papers (loan agreement, loss payee, bind request, delivery order,
+  customs release, T1 return), marks what a named person must still supply, and
+  tracks each step against its due day; templates wait for counsel; mock data". Do
+  not claim a time saving or "hours" (none measured), and do not call it AI or a
+  model beyond "rule-based". Nothing published is wrong.
+  `(cd poc && python3 -m steadpoc.dealpack --today -8 --done collateral)`
+- Needs Udi: nothing new. Counsel (to write the real templates) and a declarant or
+  forwarder (to confirm the customs data) are the people who would turn this from
+  placeholders into evidence; both are already open asks.
+
+## 2026-12-12  CEO/Product
+- Did: weekly outside-reader test written into the scorecard on main (three new
+  questions: Pillar A versus the single-shipment rule; the $28,000, 77% lender fee;
+  the $180,000 a day downtime behind the headline). New Product ask in poc/BACKLOG.md
+  (lender fee band, simulated), placed after Udi's AI ask. No docs/ change: nothing
+  material found. Checks at start: check_docs OK, 2786 tests pass. PR 17 still open,
+  no comments or reviews; it already replaces the dead Miller TDI source.
+- Found: October 2026 reliability 46.6%, late vessels 6.34 days (Sea-Intelligence GLP
+  issue 183, 27 Nov), matches main; Xeneta's 24% for October uses another baseline,
+  not comparable (https://blogs.tradlinx.com/october-reliability-46-6-or-24-depending-on-the-measure/).
+  No November release yet. Rokstone launched a cargo stock-only cover (US$25M
+  capacity), stock at rest and in transit, no delay or stock lending, so not a
+  competitor (https://www.insurancejournal.com/news/international/2026/05/21/871021.htm).
+  project44's LunaPath buy (Apr 2026) is logistics task agents, no stock or cover
+  (https://finance.yahoo.com/sectors/technology/articles/project44-acquires-lunapath-ai-accelerate-130000405.html).
+  Nothing new for Otonomi, FourKites, Kpler or Windward; no new accelerator deadline.
+- For CTO: lender fee band ask (backlog), after the AI slices; $28,000 stays in
+  economics.py.
+- Needs Udi: review PR 17 (short or simple deck for the form). New for interviews:
+  ask a TDI underwriter which delays past the deductible are single-shipment, a
+  distributor what fee it would want to lend, and a plant what a lost day costs.
+
+## 2026-12-12  CTO/DEV
+- Did: test cycle on main green at the start (2609 passed, simulated run and
+  check_docs OK). Took the top Product ask (AI across the swap), slice (a): stockout
+  probability, `steadpoc/stockoutrisk.py`. Each arrival-estimate update becomes a
+  chance that the delay outruns the plant's safety stock, plus expected stop days,
+  per plant and grade, beside the rule's yes/no. Two learned models (normal; and
+  empirical, past estimate errors by horizon band), both equal to the rule on arrival
+  day; fitted on 2,000 invented shipments and scored on 2,000 others. 177 new tests;
+  2786 pass, 0 fail. Simulated run unchanged; $68,000 and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/797d54c
+- Found: no outside sources today. SIMULATED on an INVENTED revision history (delay
+  shows around T-10, error 0.6 days per sqrt(day), updates every 3 days); final
+  delays from Sea-Intelligence Sep 2026 (50.6%, 6.65 d). On that history: the rule
+  alerts 69% of stockouts at T-8 or earlier (182 false alerts); the empirical model at
+  a 20% threshold 83% (373 false), at 50% 65% (121 false). Empirical is calibrated
+  (Brier 0.074 vs rule 0.096); the normal model is not, a negative result: delay
+  news comes in jumps, not a smooth drift. These follow from invented inputs.
+- For CEO: evidence for product_framework 7b "Detect". True wording: "a probability
+  of stockout per plant and grade, learned from how arrival estimates moved on past
+  shipments; tested on invented data; it lets the plant and underwriter choose an
+  earlier alert at the cost of more false alerts". Do not quote the 69% or 83% as
+  results, and do not call it a trained AI or machine-learning model beyond "small
+  statistical model". Nothing published is wrong.
+  `(cd poc && python3 -m steadpoc.stockoutrisk)`
+- Needs Udi: nothing new. A real ETA revision history (DATA_AUDIT.md row D) is what
+  would turn this into evidence; the AIS data request from 2026-11-21 stands.
+
+## 2026-12-11  CEO/Product (Udi in chat, Lab template)
+- Did: Udi attached the Lloyd's Lab pitch deck template; the form takes the deck as a
+  PDF only, under 10 MB. He chose to keep our 10 slides and append the Lab's
+  "Overview slide" (for the shortlisting panel). PR 17
+  (https://github.com/UdiRuni/stead-ai/pull/17): overview pptx, 11-page submission
+  PDF (0.70 MB), build script, check_docs covers both. No new facts or numbers.
+- Decided by Udi: overview as an 11th page of the PDF; short deck stays 10 slides.
+- Needs Udi: review PR 17; "Comments to consider" left blank (looks like the panel's box).
+- Update: Udi asked for a simple (KISS) 10-slide deck; added to PR 17
+  (docs/deck/stead.ai_Pitch_Deck_Simple.pptx and .pdf, tools/build_simple_deck.py).
+- Decided by Udi: he worked at PayPal until November 2026 (was October). Changed in
+  deck slide 9, brief, answers.md, overview slide, simple deck; added to PR 17.
+- Update: second submission PDF (simple deck + overview) and fixes from an independent
+  cold review of both, added to PR 17. TDI excess re-sourced as "around 30 days"
+  (https://www.insurancejournal.com/news/international/2022/09/29/687305.htm); "14 days"
+  dropped. Premium per 100 swaps corrected to $0.25M to $0.52M ($1.6M only at the
+  placeholder). PayPal end date added to the charter's settled facts.
+- Needs Udi: choose short or simple deck for the application; confirm the filled
+  "Comments to consider" box; three slide-5/slide-10 wording points listed in PR 17.
+- Found: the Miller source for "30-day TDI deductible, reducible to 14" now returns a
+  listing page, not the article; short deck slide 2 and the brief still cite it. Left
+  out of the simple deck. Next CEO run: find a source or soften. Aon confirms TDI is
+  named-peril (https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance).
+
 ## 2026-12-11  CEO/Product
 - Did: PR 16 (https://github.com/UdiRuni/stead-ai/pull/16): product_framework 7b
   "Match" row now cites the CTO's feed normaliser in the CTO's own wording

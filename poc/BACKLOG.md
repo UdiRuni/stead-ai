@@ -12,9 +12,14 @@ will score.
       `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
       how a swap moves from 8 days of paperwork to hours, and how plants sign up before
       any delay. Slices, mock or public data only, each labelled simulated:
-      (a) stockout probability per plant and grade from arrival-estimate revisions plus
-      safety stock, compared with today's rule in `warning.py` (needs ETA revision
-      history; until then a synthetic history, labelled invented);
+      (a) first cut DONE 2026-12-12 on an invented history (`steadpoc/stockoutrisk.py`,
+      see Done). Open from it: (a1) a real ETA revision history (DATA_AUDIT.md row D)
+      to replace the invented one; nothing here is a finding until then; (a2) when a
+      delay first shows in a vendor's estimate (onset around T-10 is invented, from
+      `simulate.py`), which is the only pattern the models learn today; (a3) two
+      inbound shipments of one grade at once (combined stock cover); (a4) alert
+      cancellation and re-alert, not only the first alert; (a5) the CEO and Udi pick
+      a threshold to show (20% or 50%), with the false alerts it costs;
       (b) DONE 2026-12-11, feed normaliser (`steadpoc/normalise.py`, see Done). Open
       from it: (b1) a real export from a distributor interview, to replace the invented
       sample and check the column synonyms; (b2) tonnes per TEU per grade and packing
@@ -23,13 +28,29 @@ will score.
       person's decision on a held row into the aliases file, with name and date;
       (b5) the strict feed wants lot ids unique across the file, so a list holding
       several distributors with the same lot id is refused there (kept, by design);
-      (c) deal pack: from one bound term sheet, fill mock templates for the delivery
-      order request, T1 and customs-warehouse data, loss payee endorsement and bind
-      request, with each step's status; templates are placeholders until counsel
-      writes them;
+      (c) first cut DONE 2026-12-13, deal pack (`steadpoc/dealpack.py`, see Done). Open
+      from it: (c1) counsel writes the real templates and field lists (every template
+      is a placeholder; needs a person); (c2) a declarant or forwarder confirms the
+      customs data sets (release, T1, customs-warehouse entry) and whether a transit
+      guarantee applies; (c3) `--deal-pack` on the demo, only if the video needs it;
+      (c4) the demo's built-in stock has no lot references, so its pack shows them as
+      missing (the sample feed fills them); (c5) a paid hold converted to a swap
+      (`demo_hold`) has no pack yet; (c6) timing of the delivery order (1 day before
+      release) is an assumption to ask a distributor;
       (d) onboarding: from a mock purchase-order export and approved-materials list,
       produce a stoppage-risk report (grades, lanes, simulated stop frequency,
       distributors holding the grade).
+
+- [ ] Product: lender fee band (CEO, 2026-12-12, outside-reader question 2). Why: slide 6
+      shows the distributor earning $28,000, about 77% a year, as a fixed assumption; a
+      trade-finance reviewer will ask whether that price clears. Show, simulated and
+      labelled, the band of lender fees where both sides gain: the plant's ceiling
+      (versus buying spot and carrying it, `purchase.py`, and versus the stoppage at
+      $30,000 and $180,000 a day) and the distributor's floor (its cost of capital, lost
+      margin on stock it cannot sell for the loan days, handling, and price risk on the
+      returned boxes, using the resin index already in `poc/data/`). All floor inputs
+      not in the repo are invented and must say so. Do not change the worked case
+      ($28,000 stays in `economics.py` and its test).
 
 - [ ] Product: long stop priced by delay cause, and net salvage when it pays (CEO,
       2026-12-09, from underwriter_qa.md questions 2 and 3 in PR 10). First cut done
@@ -178,6 +199,43 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-13 Product: AI across the swap, slice (c), deal pack.
+      `(cd poc && python3 -m steadpoc.dealpack [--today -8] [--done collateral,agreement]
+      [--stock-feed data/sample_stock_feed.csv --arrival 2027-03-01] [--warning 3]
+      [--collateral pledged] [--html out/dealpack.html])`. From one bound term sheet,
+      fills eight MOCK papers: collateral check record, swap agreement (loan and netted
+      sale), loss payee endorsement request, bind request for the proposed long stop,
+      delivery order request, customs release of the lent stock, return leg (T1 to the
+      lender's customs warehouse, with the 90-day temporary storage end), and close.
+      On short warning, a three-paper purchase pack (sale, delivery order, release).
+      Each field is filled from the sheet, left to a named person (counsel, declarant,
+      broker, signatures) or MISSING (data our records should hold, for example a lot
+      with no distributor reference). Tracks each step against its due day (relative to
+      T): done, ready, waiting, needs input, failed (collateral or accumulation refused),
+      blocked; lists who to chase and what a late step costs. Worked case: 58 fields,
+      48 filled, 10 for a person, 0 missing with the sample feed (2 missing on the
+      built-in stock: lot references). Rule-based, no time saving measured or claimed,
+      templates are placeholders until counsel writes them. 81 tests.
+
+- [x] 2026-12-12 Product: AI across the swap, slice (a), stockout probability.
+      `(cd poc && python3 -m steadpoc.stockoutrisk [--onset 10] [--slip 0] [--noise 0.6]
+      [--stock 12] [--board-days 15] [--shipments 2000] [--seed 18])`. Turns each
+      arrival-estimate update into a chance that the delay outruns the plant's safety
+      stock and the expected stop days, per plant and grade, beside the rule's yes/no.
+      Two learned models: normal (drift and spread per day of horizon, maximum
+      likelihood) and empirical (past estimate errors per horizon band, delay shown or
+      not, with fallbacks when a band is thin). Both equal the rule at the arrival day.
+      Fitted on 2,000 invented shipments, scored on 2,000 others. SIMULATED, invented
+      history (delay shows around T-10, sd 4; updates every 3 days from T-30; error 0.6
+      days per sqrt(day)); final delays from Sea-Intelligence Sep 2026 (50.6%, 6.65 d).
+      Headline on that invented history: 206 stockouts; rule alerts 69% of them at T-8
+      or earlier with 182 false alerts; empirical model at 20% alerts 83% with 373
+      false; at 50% 65% with 121 false. Empirical is well calibrated (Brier 0.074 vs
+      rule 0.096); the normal model is not (it overstates 20% to 80% risks), a negative
+      result worth keeping: delay news is lumpy, not a smooth drift. Risk board at T-15
+      shows plants with 0 days of stock at 50% risk while the rule is quiet. 177 new
+      tests. Simulated run unchanged.
 
 - [x] 2026-12-11 Product: AI across the swap, slice (b), feed normaliser.
       `(cd poc && python3 -m steadpoc.normalise data/sample_messy_feed.csv --catalogue

@@ -198,6 +198,61 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
 
+## Outside-reader test, 2026-12-12
+
+Read cold as a sceptical Lab reviewer: the short deck and the 2-page brief on main (PR 17
+still open, so its re-sourced TDI line and corrected premium range are not counted).
+Earlier questions (buy versus borrow, who pays, accumulation, warning days, stock days,
+Demo Day goal, disintermediation, counsel, Otonomi) are answered or wait on Udi, so
+these are new. Next test: 2026-12-19.
+
+1. **"Pillar A funds the swap from TDI past the deductible. But you bind only
+   single-shipment delays, and a delay longer than a 30-day deductible is usually a
+   port, canal or war event. When does Pillar A ever apply?"** (Product: suitability to
+   the Lloyd's market.) Slide 5 Pillar A and the brief ("above the deductible, the swap
+   is a TDI mitigation expense") sell smaller TDI claims to syndicates. The brief also
+   says that in systemic events "lenders' boxes are late too, so we bind only
+   single-shipment delays". A TDI underwriter will see that the two rules leave little
+   room: the long delays that reach TDI are the systemic ones we decline. Where
+   answered: nowhere; the materials state both rules on different lines. Gap: no figure
+   or argument for how often a single-shipment delay (a rolled box, a missed
+   transhipment, a blank sailing on one service) outlasts the deductible, and no line
+   on whether the purchase route (no return leg, so no long stop) can serve systemic
+   events where stock is still at the port. Owner: CEO, then Udi. Next step: Udi asks a
+   TDI underwriter in interviews which delays past the deductible are single-shipment;
+   the CEO agent then proposes either a narrower Pillar A ("past the deductible, on
+   single-shipment delays, and on the purchase route in wider events") or a lead with
+   Pillar B. No public delay-by-cause data was found; do not invent a share.
+2. **"Why does the distributor get $28,000, a 77% annual yield, for 11 days? If that is
+   real, the plant is overpaying; if it is not, your swap does not clear."** (Product:
+   market and innovation; Programme: realistic plan.) Slide 6 shows the lender's
+   $28,000 and "About 77% lender's annualized simple yield". A reviewer with trade
+   finance experience will read 77% as a sign the price is set by assumption, not by a
+   market, and will ask what the distributor gives up (sales of that stock for 11 days,
+   price risk on the returned boxes, handling) and what the lowest fee is that it
+   would accept. Where answered: the $28,000 is labelled an assumption; slide 7 shows
+   buying is cheaper for a plant with cash and room. Gap: the fee is a fixed input in
+   `poc/steadpoc/economics.py`, with no range on either side; nothing shows the band
+   of fees where both the plant (versus buying spot and carrying it) and the
+   distributor (versus its cost of capital and price risk) are better off. Owner: CTO
+   (new Product ask today, simulated), then CEO adds one honest line to slide 6 notes
+   and the answers; Udi asks a distributor in interviews what fee it would want. Do not
+   change the $28,000 itself without changing economics.py, its test, deck and brief
+   together (house rule 10).
+3. **"$180,000 a day of downtime drives your $1.08M stop and the 83% to 94% saving.
+   Where does it come from, for a mid-sized plant on thin stock?"** (Product: market
+   size; Team: quality of work.) Slide 6 labels it an assumption and shows $30,000 a
+   day as a lower case ($180,000 stop). But the headline on slide 5 ("$68k swap vs a
+   $1.08M stop") and the 83% to 94% figure use only the high case, and at $30,000 a day
+   the $68,000 swap saves $112,000, not $1M, and buying spot is cheaper still. Where
+   answered: the slide 6 footnote, honestly, but in small type. Gap: no sourced range of
+   daily stoppage cost for the plants we target, and the headline shows the top of the
+   range only. Owner: CEO (look for a published, dated figure for downtime cost in
+   plastics converting or chemicals; if none is found, propose showing both cases in
+   the slide 5 headline), Udi (ask plants what a lost day costs; that answer is
+   evidence). Change the wording only, not the worked case, unless all three of deck,
+   brief and code change together.
+
 ## Outside-reader test, 2026-12-05
 
 Read cold as a sceptical Lab reviewer: the short deck and the 2-page brief on main, and
