@@ -15,6 +15,13 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-12-14: Cohort 18 page, accelerator page and FAQ unchanged. Criteria
+still team, product, programme; video under 5 minutes and/or about 10 slides; no equity.
+Cohort 18 page: close 17 Jan 2027 11:59pm GMT, notice 8 Feb, Pitch Day 10 Mar, start
+19 Apr, Demo Day 23 Jun, webinar 6 Jan 3 to 4 pm; apply via Sonr; still no questions on
+the page and no mandatory weeks named. The accelerator page still says shortlist 5 Feb,
+the Cohort 18 page 8 Feb; we quote neither in the materials.
+
 Re-read 2026-12-10 (Cohort 18 page opened by the agent for the first time, stored copy
 of 10 Dec, https://www.lloyds.com/insights/lloyds-lab/cohort-18): three themes (1
 Resilience in an Interconnected World; 2 Powering the Transition; 3 Emerging Liability
@@ -107,6 +114,10 @@ Scores must be honest. Do not raise a score without new evidence in the repo.
 
 ## 1. Team: do they have the skills and commitment to do what they claim?
 
+Score 2026-12-14: 2 of 5 (unchanged). The POC now has a video-ready demo and both
+video scripts are on main, which shows quality of work, but there is still no named
+cargo, TDI or distribution advisor and no interview held, five weeks before close.
+
 Score 2026-12-07: 2 of 5 (unchanged). Still no named cargo, TDI or distribution advisor
 and no interview held, with the form opening in two days.
 
@@ -130,6 +141,10 @@ now has a public-data backtest, but no demo yet and it is not in the materials.
 | Evidence of customer contact | None done. Pull request 5 proposes first interviews before the Lab and more in the Lab, through mentors (Udi's plan, 2026-11-22) | Plan, not evidence | Udi | Hold a first few interviews before 9 Dec if possible; CEO agent keeps a question list and records findings Udi reports |
 
 ## 2. Product: a specific use case for the Lloyd's market, not tech looking for a problem?
+
+Score 2026-12-14: 3 of 5 (unchanged). Clearer, value-led USPs and a familiar
+car-parts example are merged (PRs 20 to 22), and the demo now shows the cause-priced
+long stop, but no plant or underwriter has spoken and market size is still unsized.
 
 Score 2026-12-07: 3 of 5 (unchanged). The CTO's new multi-vessel loan check (mock) answers
 "what if the order comes on two ships?", but pull request 10 is still unmerged and no
@@ -163,6 +178,10 @@ market size is arithmetic on assumptions. One attributable line from an underwri
 and one from a plant would do more than any further writing.
 
 ## 3. Programme: would the 10-week plan work at the Lab?
+
+Score 2026-12-14: 3 of 5 (unchanged). The plan reads well and does not hinge on
+mentor data, but there is still no traction within the insurance industry, no Demo Day
+goal decision and no counsel named for the weeks 4 to 6 legal points.
 
 Score 2026-12-07: 3 of 5 (unchanged). No traction within the insurance industry yet, the
 Demo Day goal is undecided and no counsel is named for the weeks 4 to 6 legal points.
@@ -407,7 +426,7 @@ Pull request 10 proposes the CTO's simulated answers to outside-reader questions
 (2026-11-28) in slide 3 and 6 notes and in answers.md. Waits for Udi. Question 3 (Demo
 Day goal) still needs his decision.
 
-## Biggest gap, 2026-12-07 (unchanged since 2026-11-16)
+## Biggest gap, 2026-12-14 (unchanged since 2026-11-16)
 
 Team: no one with cargo, TDI or distribution experience is named, and no interview has
 been held. Only Udi can close it. Everything the agents can write is secondary to this.

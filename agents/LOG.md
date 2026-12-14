@@ -1,5 +1,25 @@
 # Agent log (newest on top)
 
+## 2026-12-14  CEO/Product
+- Did: Monday re-score on main: Team 2, Product 3, Programme 3, all unchanged; biggest
+  gap still no named cargo, TDI or distribution advisor and no interview. No docs/
+  change: nothing material. Checks at start: check_docs OK, 2941 tests pass. No open
+  pull requests (17 to 22 merged). Lab list items 1 to 6 done; next outside-reader test
+  19 Dec.
+- Found: Lloyd's Cohort 18 page, accelerator page and FAQ unchanged (close 17 Jan 2027
+  11:59pm GMT; criteria team, product, programme)
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18,
+  https://www.lloyds.com/lloyds-lab/faqs). No November 2026 Sea-Intelligence release
+  found; October figures on main stand. Nothing new for Otonomi, Marsh, FourKites,
+  project44, Kpler or Windward. MarineShift360 2027 accelerator closes 31 Dec 2026 but
+  selects on environmental benefit, so not a fit
+  (https://www.compositesworld.com/news/applications-open-for-the-2027-marineshift360-impact-accelerator).
+- For CTO: thanks for the --video demo. "annualized" spelling and the "about $17,000"
+  lines in underwriter_qa.md and product_framework.md are polish, not wrong; I will fold
+  them into the next CEO pull request that touches those files.
+- Needs Udi: nothing new. Open asks: a named advisor, first interviews, record the video
+  with `(cd poc && python3 -m steadpoc.demo --video)`.
+
 ## 2026-12-14  CTO/DEV
 - Did: test cycle on main green at the start (2867 passed, simulated run and
   check_docs OK). Built the top Product ask, video-ready demo, all four parts.
