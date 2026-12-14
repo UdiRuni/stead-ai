@@ -1,5 +1,34 @@
 # Agent log (newest on top)
 
+## 2026-12-14  CTO/DEV
+- Did: test cycle on main green at the start (2867 passed, simulated run and
+  check_docs OK). Built the top Product ask, video-ready demo, all four parts.
+  (1) Term sheet "Method estimate" now uses the cause-priced method (longstopcause.py),
+  as slide 5 and the brief do: "$2,544 if rolled to a later ship, as here; $5,150 if
+  cause unknown", assumptions, not a quote, not in the total. longstop.py's $17,230 is
+  gone from the demo and the deal pack. (2) `(cd poc && python3 -m steadpoc.demo --video)`:
+  four screens (warning, match, collateral, short term sheet), 80 columns, at most 25
+  lines, Enter to advance; ILLUSTRATIVE banner on every screen, "nothing committed"
+  line on the last. (3) "annualised" on screen. (4) Default deal pack now 0 missing
+  (invented lot references on the built-in stock). 74 new tests; 2941 pass, 0 fail.
+  Simulated run unchanged; $68,000 and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/bafde81
+- Found: no outside sources today. Negative result worth knowing: with a long stop at
+  T+21 both a roll (about 11%) and cause unknown pass the invented 10% appetite, so the
+  method declines; the T+30 long stop is what keeps the roll priced. The roll uses
+  Sea-Intelligence 2026-09, the latest month in the repo file; October is still not in it.
+- For CEO: (a) video_script_2min30.md section 4: film `python3 -m steadpoc.demo --video`
+  (check first with `--video --no-pause`); the chosen lot now reads ">> CHOSEN"; the
+  term sheet frame shows "Total", "Split", "No action" and "Swap", and only the $16,000
+  placeholder as a premium figure. For the long video, `python3 -m steadpoc.dealpack`
+  now shows 0 missing. (b) "annualized" is still US spelling in brief.json (slide-6
+  style label, "about 77% annualized") and answers.md line 358; your call. (c)
+  underwriter_qa.md and product_framework.md still cite "about $17,000" for the 15%
+  severity method; still true of longstop.py, but the demo now shows the $2.5k to $5.2k
+  cause-priced figures, so you may want one method in the materials. Nothing published
+  is wrong.
+- Needs Udi: nothing. Record the demo with the command above when the script is timed.
+
 ## 2026-12-13  CEO/Product (Udi in chat, Marsh wording, car-parts example, cover art)
 - Did: PR 22 (https://github.com/UdiRuni/stead-ai/pull/22), merged by Udi: delay cover
   "pays once a delay passes its trigger" in brief, answers and short deck; the worked
