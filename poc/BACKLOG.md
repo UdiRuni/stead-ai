@@ -8,6 +8,19 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
+- [ ] Product: mandate-checked swap API, war-year switch (Udi in chat, 2026-12-14;
+      `docs/application/product_framework.md` section 7d, PR 23). Why: the pitch now
+      says people set limits once and an agent, the plant's or ours, calls a swap inside
+      them; the POC should show that on mock data. Build, labelled simulated: a
+      `Mandate` per party (plant: grades, safety stock, max swap cost, buy or borrow;
+      distributor: lots, minimum fee, credit limit; underwriter: appetite by delay
+      cause, per-swap and per-event caps); one entry point that takes a request from a
+      person or a program, checks it against the mandates, and returns accept, decline
+      with the reason, or "needs a person"; an audit line per decision naming the
+      mandate clause used; a route-level war-year switch, set by a person, under which
+      open alerts on that route get only purchase or paid-hold offers and no long stop.
+      Do not pick an agent standard (A2A, MCP) yet; plain Python calls are enough.
+      $68,000 and the worked case stay unchanged.
 - [ ] Product: war-year delay buffer (Udi in chat, 2026-12-14; method and sources in
       `docs/application/war_delay_evidence.md`, PR open). Why: Udi wants to show with
       public numbers how much stock a plant needs in war years and how much a swap line

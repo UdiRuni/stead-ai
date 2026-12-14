@@ -1,5 +1,20 @@
 # Agent log (newest on top)
 
+## 2026-12-14  CEO/Product (Udi in chat, war-time and agent-ready)
+- Did: PR 23 grew (https://github.com/UdiRuni/stead-ai/pull/23): product case 7d
+  (calm-year vs war-year routes; people set a mandate once, agents act inside it), new
+  Product answer, underwriter Q&A 7, a 15 s paragraph in the long video, deck slide 8
+  (title "in war or calm", swap line "even when an AI agent asks", notes), brief vision
+  "built for war and AI agents" and war route line. 2 pages, 10 slides, checks OK.
+- Found: Gartner, 24 Sep 2026: by 2030 only 5% of firms will make 10% of planning
+  decisions autonomously; inventory policy stays human
+  (https://www.gartner.com/en/newsroom/press-releases/2026-09-24-gartner-predicts-only-5-percent-of-organizations-will-make-at-least-10-percent-of-supply-chain-planning-decisions-autonomously-by-2030).
+  Agentic SCM software spend $2B (2025) to $53B (2030), Gartner 7 Apr 2026. Google AP2
+  mandates set "price limits, timing, and other conditions". Lloyd's shelved Blueprint
+  Two in March 2026; syndicates build digital follow (Insurance Business, 18 Aug 2026).
+- For CTO: new Product ask, mandate-checked swap API with a war-year switch.
+- Needs Udi: review PR 23.
+
 ## 2026-12-14  CEO/Product (Udi in chat, wars and plant stock)
 - Did: research note on wars, delays and plant stock, PR 23
   (https://github.com/UdiRuni/stead-ai/pull/23), new file
