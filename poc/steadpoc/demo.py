@@ -9,11 +9,18 @@ the demo. The money comes from steadpoc.economics.SwapCase, which is the worked
 case published in the deck and the brief: assumptions, not data. The long-stop
 cover is proposed, its premium is a placeholder, and no insurer is committed.
 
-The term sheet also shows the long-stop date, the pricing method from
-steadpoc.longstop (an estimate on assumptions, shown beside the placeholder,
-never in the total) and the per-vessel limit check from steadpoc.accumulation.
-The long-stop date, the limit, the vessel and any other exposure on it are
-assumptions for underwriters to set.
+The term sheet also shows the long-stop date, the pricing method priced by delay
+cause from steadpoc.longstopcause (an estimate on assumptions and a public proxy,
+shown beside the placeholder, never in the total; the same method and figures as
+slide 5 and the brief: a roll prices lower than a delay of unknown cause) and the
+per-vessel limit check from steadpoc.accumulation. The long-stop date, the limit,
+the vessel and any other exposure on it are assumptions for underwriters to set.
+The demo's decisive ETA update says the boxes were rolled to a later ship, so the
+roll is priced first; with a feed that names no cause only the cause-unknown figure
+shows.
+
+`--video` shows the same demo as four short screens for a screen recording
+(steadpoc.demo_video): warning, match, collateral check, short term sheet.
 
 Run:  (cd poc && python3 -m steadpoc.demo)
       (cd poc && python3 -m steadpoc.demo --html out/demo.html)
@@ -28,6 +35,7 @@ Run:  (cd poc && python3 -m steadpoc.demo)
       (cd poc && python3 -m steadpoc.demo --collateral pledged)   loan does not bind
       (cd poc && python3 -m steadpoc.demo --warning 3)        3 days of warning: purchase route
       (cd poc && python3 -m steadpoc.demo --hold --warning 3) paid hold placed at T-12 (steadpoc.demo_hold)
+      (cd poc && python3 -m steadpoc.demo --video)            four screens, Enter to advance
 
 Before the swap binds, the demo runs the collateral check of steadpoc.collateral
 on MOCK documents for the late boxes: the document matches the order, the plant
@@ -63,6 +71,7 @@ counts.
 """
 import argparse
 import sys
+import textwrap
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from html import escape
@@ -75,7 +84,8 @@ from .economics import SwapCase
 from .leadtime import Routes
 from .longstop import LongStop
 from .purchase import PURCHASE, PurchaseCase
-from . import pricemoves
+from . import longstopcause, pricemoves
+from .backtest import load_months
 from .matching import Lot, Match, Need, find_match, why_not
 from .stockfeed import FeedError, load_feed
 from .warning import Alert, EtaUpdate, evaluate
@@ -288,11 +298,21 @@ class PurchaseSheet:
         return self.purchase.swap
 
 
+ROLLED = "rolled"     # delay cause: the boxes were rolled to a later sailing
+
+
 @dataclass(frozen=True)
 class Feed:
-    """One ETA update as the tracking provider would send it, plus a note for the screen."""
+    """One ETA update as the tracking provider would send it, plus a note for the screen.
+    `cause` is the delay cause the update states, when it states one (ROLLED); None
+    means the cause is unknown, and the long stop is then priced as cause unknown."""
     update: EtaUpdate
     note: str
+    cause: str | None = None
+
+    def __post_init__(self):
+        if self.cause not in (None, ROLLED):
+            raise ValueError(f"unknown delay cause {self.cause!r}; known: {ROLLED!r} or None")
 
 
 @dataclass(frozen=True)
@@ -320,6 +340,7 @@ class TermSheet:
     cover: Cover
     purchase: PurchaseCase | None = None    # the same lots bought outright; assumptions
     collateral: CollateralResult | None = None   # check on mock documents before bind
+    delay_cause: str | None = None          # from the alerting ETA update; None = unknown
 
     @property
     def return_day(self) -> int:
@@ -351,21 +372,23 @@ def demo_feed(case: SwapCase, schedule: Schedule, lead: int | None = None) -> tu
     return (
         Feed(EtaUpdate(BOOKING, lead + 8, early), "congestion at the transhipment port"),
         Feed(EtaUpdate(BOOKING, lead + 3, mid), "vessel leaves the transhipment port late"),
-        Feed(EtaUpdate(BOOKING, lead, case.delay_days), "boxes rolled to a later ship"),
+        Feed(EtaUpdate(BOOKING, lead, case.delay_days), "boxes rolled to a later ship", ROLLED),
     )
 
 
 def demo_stock() -> list[Lot]:
-    """Invented distributor stock: one clean match and the near misses a matcher must refuse."""
+    """Invented distributor stock: one clean match and the near misses a matcher must refuse.
+    Each lot carries an invented distributor reference (DEMO-...), so the deal pack of
+    the default demo has every field it needs; a real feed supplies real references."""
     producer, plant, grade, port = NEED_GOODS
     return [
-        Lot("Hub A", producer, plant, "PP 571P", port, 40),
-        Lot("Hub A", producer, plant, grade, "Antwerp", 40),
-        Lot("Hub B", producer, plant, grade, port, 40),
-        Lot("Hub C", producer, "Al Jubail", grade, port, 40),
-        Lot("Hub C", producer, plant, grade, port, 20),
-        Lot("Hub D", producer, plant, grade, port, 20),
-        Lot("Hub D", producer, plant, grade, port, 40, days_until_available=14),
+        Lot("Hub A", producer, plant, "PP 571P", port, 40, lot_id="DEMO-A1"),
+        Lot("Hub A", producer, plant, grade, "Antwerp", 40, lot_id="DEMO-A2"),
+        Lot("Hub B", producer, plant, grade, port, 40, lot_id="DEMO-B1"),
+        Lot("Hub C", producer, "Al Jubail", grade, port, 40, lot_id="DEMO-C1"),
+        Lot("Hub C", producer, plant, grade, port, 20, lot_id="DEMO-C2"),
+        Lot("Hub D", producer, plant, grade, port, 20, lot_id="DEMO-D1"),
+        Lot("Hub D", producer, plant, grade, port, 40, days_until_available=14, lot_id="DEMO-D2"),
     ]
 
 
@@ -456,8 +479,9 @@ def build_demo(case: SwapCase = SwapCase(), schedule: Schedule = Schedule(),
                     "such security, so that route stays open if the plant has the cash and "
                     "the room.", verdicts, match, checked=checked)
     purchase = replace(purchase or PurchaseCase(), swap=case)
+    cause = steps[-1].feed.cause          # the update that raised the alert
     sheet = TermSheet(BOOKING, match.distributor, f"{producer} {grade}, produced at {plant}",
-                      port, case.teu, match.lots, case, schedule, cover, purchase, checked)
+                      port, case.teu, match.lots, case, schedule, cover, purchase, checked, cause)
     return done("Swap offered: the term sheet below goes to the plant, the distributor and "
                 "the underwriter.", verdicts, match, sheet, checked)
 
@@ -622,6 +646,104 @@ def price_risk_text(p: PurchaseCase, points=None) -> str:
             + against + tail)
 
 
+METHOD_LABEL = "Method estimate"
+_MONTHS_CACHE: dict = {}
+
+
+def _public_months():
+    """The public schedule reliability months, read once. Returns (months, None) or (None, reason)."""
+    if "v" not in _MONTHS_CACHE:
+        try:
+            _MONTHS_CACHE["v"] = (load_months(), None)
+        except (OSError, ValueError) as e:
+            _MONTHS_CACHE["v"] = (None, str(e) or type(e).__name__)
+    return _MONTHS_CACHE["v"]
+
+
+@dataclass(frozen=True)
+class CausePrice:
+    """The long stop priced for one delay cause by steadpoc.longstopcause. Not a quote."""
+    cause: str                 # ROLLED or "unknown"
+    chance: float              # chance the boxes pass the long-stop date
+    premium_usd: float         # method premium; 0 when the long stop cannot be passed
+    declined: bool             # chance over the invented appetite: the rule declines it
+    max_chance: float
+
+    def phrase(self) -> str:
+        who = "rolled to a later ship, as here" if self.cause == ROLLED else "cause unknown"
+        if self.declined:
+            return (f"declined if {who} ({self.chance:.1%} chance the boxes pass the long stop, "
+                    f"over the {self.max_chance:.0%} appetite, invented)")
+        return f"{usd(self.premium_usd)} if {who} ({self.chance:.1%} chance the boxes pass the long stop)"
+
+    def short(self) -> str:
+        who = "rolled, as here" if self.cause == ROLLED else "cause unknown"
+        return f"declined ({who})" if self.declined else f"{usd(self.premium_usd)} ({who})"
+
+
+@dataclass(frozen=True)
+class MethodEstimate:
+    """The long stop priced by delay cause, beside the published placeholder. When the
+    public inputs cannot be read, `prices` is empty and `unavailable` says why; the
+    demo carries on and the placeholder stands."""
+    prices: tuple[CausePrice, ...]
+    month: str = ""            # the public reliability month the roll uses
+    unavailable: str = ""
+
+    def text(self) -> str:
+        if not self.prices:
+            return (f"Not available: {self.unavailable}. The placeholder above stands; "
+                    f"not in the total")
+        src = f"Sea-Intelligence reliability {self.month}" if self.month else "public reliability data"
+        return ("; ".join(p.phrase() for p in self.prices)
+                + f". Method of longstopcause.py on {src} and a resin price index proxy. "
+                  f"Assumptions, not a quote; not in the total")
+
+    def short(self) -> str:
+        if not self.prices:
+            return "method estimate not available"
+        return "method estimate " + ", ".join(p.short() for p in self.prices)
+
+
+def _cause_price(cause_name, cause, case, long_stop_day, terms, points, max_chance) -> CausePrice:
+    chance = longstopcause.chance_of_passing(cause, case.delay_days, long_stop_day)
+    if chance <= 0:
+        return CausePrice(cause_name, 0.0, 0.0, False, max_chance)
+    sev = longstopcause.severity(cause, points, terms, case.delay_days, long_stop_day)
+    decision = longstopcause.decide(sev, max_chance)
+    return CausePrice(cause_name, sev.chance, sev.premium_usd, decision.declined, max_chance)
+
+
+def method_estimate(case: SwapCase, long_stop_day: int, bind_lead_days: int,
+                    cause: str | None = None, points=None, months=None,
+                    max_chance: float = longstopcause.DEFAULT_MAX_CHANCE) -> MethodEstimate:
+    """Price the long stop by delay cause (steadpoc.longstopcause), for the term sheet
+    and the deal pack. A roll is priced first when the alerting update says the boxes
+    were rolled; the cause-unknown figure always shows, so a reader sees the spread.
+    `points` and `months` replace the stored public series (tests). Never raises on
+    a missing or broken public file; bad case inputs still raise ValueError upstream."""
+    if points is None:
+        points, why = _price_series()
+        if points is None:
+            return MethodEstimate((), unavailable=f"the public price series could not be read ({why})")
+    if months is None:
+        months, why = _public_months()
+        if months is None:
+            return MethodEstimate((), unavailable=f"the public reliability file could not be read ({why})")
+    try:
+        rolled = longstopcause.latest_rolled(months)
+        terms = longstopcause.SalvageTerms(agreed_value_usd=case.notional_usd, teu=case.teu,
+                                           bind_lead_days=bind_lead_days)
+        prices = []
+        if cause == ROLLED:
+            prices.append(_cause_price(ROLLED, rolled, case, long_stop_day, terms, points, max_chance))
+        prices.append(_cause_price("unknown", longstopcause.Unknown(rolled.mean_lateness_days),
+                                   case, long_stop_day, terms, points, max_chance))
+    except ValueError as e:
+        return MethodEstimate((), unavailable=str(e) or "the method could not run")
+    return MethodEstimate(tuple(prices), rolled.month)
+
+
 def purchase_cost_text(p: PurchaseCase) -> str:
     """Cost to the plant of buying the lots outright, with each part. Assumptions."""
     move = (usd(p.price_loss_usd) if p.price_loss_usd >= 0
@@ -721,12 +843,9 @@ def term_sheet_rows(sheet: TermSheet, arrival: date | None = None) -> list[tuple
         ]),
         ("Cost of the swap", [
             ("Lender's yield", f"{usd(c.lender_yield_usd)}, about {c.lender_annualized_yield:.0%} "
-                               f"annualized (simple, on {c.loan_days} days)"),
+                               f"annualised (simple, on {c.loan_days} days)"),
             ("Long-stop premium", f"{usd(c.premium_usd)}, PLACEHOLDER, not yet priced"),
-            ("Method estimate", f"{usd(ls.premium_usd)}: {ls.chance_of_passing:.1%} chance the boxes pass "
-                                f"the long stop x {usd(ls.net_loss_usd)} net loss "
-                                f"({ls.net_severity_share:.0%} of value) / {ls.target_loss_ratio:.0%} loss ratio. "
-                                f"Assumptions, not a quote; not in the total"),
+            (METHOD_LABEL, method_estimate(c, ls.long_stop_day, -s.bind, sheet.delay_cause).text()),
             ("stead.ai fee", f"{usd(c.fee_usd)}, {c.fee_rate:.1%} of value"),
             ("Total", usd(c.swap_cost_usd)),
         ]),
@@ -964,7 +1083,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--hold-estimate", type=int,
                    help="with --hold: the early signal's delay estimate in days (default: the actual delay)")
     p.add_argument("--html", type=Path, help="also write a self-contained HTML page to this path")
+    p.add_argument("--video", action="store_true",
+                   help="for a screen recording: the same demo as up to four short screens "
+                        "(80 columns, 24 lines each), Enter to advance (steadpoc.demo_video)")
+    p.add_argument("--no-pause", action="store_true",
+                   help="with --video: print every screen at once, without waiting for Enter")
     args = p.parse_args(argv)
+    if args.no_pause and not args.video:
+        p.error("--no-pause needs --video")
+    if args.video and args.hold:
+        p.error("--video shows the main demo; it cannot show the paid hold (--hold)")
     if args.hold_estimate is not None and not args.hold:
         p.error("--hold-estimate needs --hold")
     if args.hold and args.stock_feed:
@@ -1010,12 +1138,19 @@ def main(argv: list[str] | None = None) -> int:
                               other_on_vessel_usd=args.vessel_exposure, purchase=purchase,
                               collateral=COLLATERAL_CASES[args.collateral], warning_days=args.warning)
             text, page = render_text(demo), lambda: render_html(demo)
+            if args.video:
+                from . import demo_video     # imported here: demo_video builds on this module
+                screens = demo_video.video_screens(demo)
     except ValueError as err:
         print(f"error: {err}", file=sys.stderr)
         return 2
-    print(text)
+    if args.video:
+        pause = not args.no_pause and sys.stdin.isatty()
+        demo_video.play(screens, sys.stdout, pause, clear=pause and sys.stdout.isatty())
+    else:
+        print(text)
     if feed_note:
-        print(feed_note)
+        print("\n".join(textwrap.wrap(feed_note, 80)) if args.video else feed_note)
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(page(), encoding="utf-8")

@@ -8,20 +8,6 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
-- [ ] Product: video-ready demo (CEO, 2026-12-13; script in
-      `docs/application/video_script_2min30.md`, PR 19). Why: Udi films the demo for the
-      Lab video; a paused frame is read by market experts. (1) The term sheet's "Method
-      estimate $17,230" (15% severity, `longstop.py`) sits next to the $16,000
-      placeholder while slide 5 and the brief quote the cause-priced $2.5k to $5.2k
-      (`longstopcause.py`): show the cause-priced figure with "assumptions, not a quote",
-      in `demo.py` and `dealpack.py`, or leave it out of video mode; $16,000 stays
-      (house rule 10). (2) `python3 -m steadpoc.demo --video`: four screens, each at most
-      about 25 lines by 80 columns, Enter to advance: warning lines with the
-      ILLUSTRATIVE line; match table; four collateral passes; short term sheet (parties,
-      total and split, "No action" and "Swap" rows, return-leg safety, closing
-      "nothing committed" line). Same mock data and labels. (3) "annualized" to
-      "annualised". (4) For the long video only: a default deal pack run with 0 missing
-      (see c4), or name the command to film.
 - [ ] Product: AI across the swap and onboarding (Udi in chat, 2026-12-10; written up in
       `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
       how a swap moves from 8 days of paperwork to hours, and how plants sign up before
@@ -47,8 +33,8 @@ will score.
       is a placeholder; needs a person); (c2) a declarant or forwarder confirms the
       customs data sets (release, T1, customs-warehouse entry) and whether a transit
       guarantee applies; (c3) `--deal-pack` on the demo, only if the video needs it;
-      (c4) the demo's built-in stock has no lot references, so its pack shows them as
-      missing (the sample feed fills them); (c5) a paid hold converted to a swap
+      (c4) done 2026-12-14: the built-in stock carries invented references (DEMO-...),
+      so the default pack shows 0 missing (see Done, video-ready demo); (c5) a paid hold converted to a swap
       (`demo_hold`) has no pack yet; (c6) timing of the delivery order (1 day before
       release) is an assumption to ask a distributor;
       (d) onboarding: from a mock purchase-order export and approved-materials list,
@@ -73,7 +59,11 @@ will score.
       arrival tail from backtest step 2; the Lomax shape and mean are invented;
       (b) the October 2026 reliability row (46.6%, 6.34 days, logged by the CEO on
       2026-12-09) is not in `data/schedule_reliability_monthly.csv`; add it once the
-      Sea-Intelligence release is opened and read; (c) resale discount, sale lag and
+      Sea-Intelligence release is opened and read; the demo's term sheet now prices the
+      roll on the latest month in that file (2026-09), so adding October moves the
+      demo's $2,544 too; recheck the brief's $2.5k to $5.2k when it lands;
+      (g) `multivessel.py` still prices each vessel with longstop.py's 15% severity
+      method; move it to the cause-priced method if the multi-vessel case is ever shown; (c) resale discount, sale lag and
       storage rate from a distributor interview (all invented); (d) who keeps a price
       rise on salvage (counsel and underwriters; default credits none); (e) how a
       cause is declared and checked at bind from tracking data; (f) settle in kind
@@ -213,6 +203,31 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-14 Product: video-ready demo (CEO ask, 2026-12-13), all four parts.
+      (1) The term sheet's "Method estimate" is now the cause-priced method of
+      `longstopcause.py`, the same as slide 5 and the brief: "$2,544 if rolled to a
+      later ship, as here (2.8% chance the boxes pass the long stop); $5,150 if cause
+      unknown (5.7%)", Sea-Intelligence 2026-09 and the resin index proxy, "Assumptions,
+      not a quote; not in the total". longstop.py's $17,230 is gone from the demo and the
+      deal pack (the bind request's Premium shows the same two figures). The cause comes
+      from the ETA update that raised the alert (`Feed.cause`); a feed with no cause
+      prints cause unknown only. A cause over the invented 10% appetite prints
+      "declined", not a price (a long stop at T+21 declines both). If a public file
+      cannot be read the line says so and the placeholder stands. $16,000 and $68,000
+      unchanged. (2) `python3 -m steadpoc.demo --video` (`steadpoc/demo_video.py`):
+      four screens for the worked case, each at most 24 lines plus the prompt, 80
+      columns, Enter to advance, the screen cleared between: warning with the ALERT
+      line; match table with ">> CHOSEN" and every refusal reason; the four collateral
+      pass lines; a short term sheet (parties, total and split, "No action" and "Swap",
+      what makes the return leg safe) ending on the "nothing committed" line. Every
+      screen carries the ILLUSTRATIVE banner. Other inputs give fewer screens (no alert:
+      one; short warning: a short purchase sheet) and a refusal reason never gets cut: if
+      it does not fit, it gets its own OUTCOME screen. `--no-pause` prints all at once,
+      to check before filming. Every screen is cut from the same `Demo` as the full
+      demo, so the two cannot disagree. (3) "annualised" on screen. (4) The default
+      deal pack now shows 0 missing: the built-in stock has invented lot references.
+      Command to film: `(cd poc && python3 -m steadpoc.demo --video)`. 74 new tests.
 
 - [x] 2026-12-13 Product: AI across the swap, slice (c), deal pack.
       `(cd poc && python3 -m steadpoc.dealpack [--today -8] [--done collateral,agreement]

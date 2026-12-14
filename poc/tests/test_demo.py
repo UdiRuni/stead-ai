@@ -47,7 +47,7 @@ def test_every_refused_lot_says_why():
 def test_term_sheet_numbers_come_from_the_model():
     r = rows()
     assert r["Total"] == "$68,000"
-    assert r["Lender's yield"].startswith("$28,000, about 77% annualized")
+    assert r["Lender's yield"].startswith("$28,000, about 77% annualised")
     assert r["Long-stop premium"].startswith("$16,000") and "PLACEHOLDER" in r["Long-stop premium"]
     assert r["stead.ai fee"] == "$24,000, 2.0% of value"
     assert "6 days: $1,080,000" in r["No action"]
@@ -216,13 +216,31 @@ from steadpoc.demo import LONG_STOP_DAY, VESSEL, cover_for
 from steadpoc.longstop import LongStop
 
 
+def _cause_premiums(delay=CASE.delay_days, long_stop=LONG_STOP_DAY):
+    """The figures of longstopcause.py itself, for the demo to agree with."""
+    from steadpoc import longstopcause as lc, pricemoves
+    pts, rolled = pricemoves.load_series(), lc.latest_rolled()
+    roll = lc.severity(rolled, pts, delay_days=delay, long_stop_day=long_stop)
+    unknown = lc.severity(lc.Unknown(rolled.mean_lateness_days), pts, delay_days=delay,
+                          long_stop_day=long_stop)
+    return roll, unknown, rolled.month
+
+
+def _first_price(r):
+    return float(r["Method estimate"].split(" if ")[0].strip("$").replace(",", ""))
+
+
 def test_term_sheet_shows_long_stop_date_and_method_without_changing_the_total():
     r = rows()
-    base = LongStop()
+    roll, unknown, month = _cause_premiums()
     assert LONG_STOP_DAY == 30
     assert r["Long-stop date"].startswith("T+30: 19 days after the expected return")
-    assert r["Method estimate"].startswith(f"${base.premium_usd:,.0f}: {base.chance_of_passing:.1%} chance")
-    assert "$180,000 net loss (15% of value) / 60% loss ratio" in r["Method estimate"]
+    m = r["Method estimate"]
+    # the cause-priced method, the same as slide 5 and the brief; no longer longstop.py's 15% severity
+    assert m.startswith(f"${roll.premium_usd:,.0f} if rolled to a later ship, as here ({roll.chance:.1%} chance")
+    assert f"${unknown.premium_usd:,.0f} if cause unknown ({unknown.chance:.1%} chance" in m
+    assert f"${LongStop().premium_usd:,.0f}" not in m and "15%" not in m
+    assert month in m and "not a quote" in m and "not in the total" in m
     assert r["Long-stop premium"].startswith("$16,000") and r["Total"] == "$68,000"
     assert r["Vessel limit"] == f"$1,200,000 on {VESSEL} with this swap, within the $3,000,000 per-vessel limit (assumption)"
 
@@ -233,17 +251,28 @@ def test_long_stop_date_shows_on_the_calendar():
 
 
 def test_earlier_long_stop_raises_the_method_estimate_only():
-    early, late = rows(build_demo(long_stop_day=21)), rows(build_demo(long_stop_day=45))
-    price = lambda r: float(r["Method estimate"].split(":")[0].strip("$").replace(",", ""))
-    assert price(early) > price(rows()) > price(late)
-    assert early["Total"] == late["Total"] == "$68,000"
+    later = rows(build_demo(long_stop_day=45))
+    assert _first_price(rows()) > _first_price(later) > 0
+    assert later["Total"] == "$68,000"
+
+
+def test_long_stop_too_close_is_declined_by_cause_not_priced():
+    # T+21 is 10 days after the expected return: a roll passes it about 11%, over the
+    # invented 10% appetite, so the method declines rather than prints a price
+    early = rows(build_demo(long_stop_day=21))
+    roll, unknown, _ = _cause_premiums(long_stop=21)
+    assert roll.chance > 0.10 and unknown.chance > 0.10
+    m = early["Method estimate"]
+    assert m.startswith(f"declined if rolled to a later ship, as here ({roll.chance:.1%} chance")
+    assert "declined if cause unknown" in m and "over the 10% appetite, invented" in m
+    assert early["Total"] == "$68,000" and early["Long-stop premium"].startswith("$16,000")
     assert early["Long-stop date"].startswith("T+21: 10 days after")
 
 
 def test_method_estimate_follows_a_changed_case():
     r = rows(build_demo(replace(CASE, delay_days=9)))
-    expected = LongStop(expected_delay_days=9).premium_usd
-    assert r["Method estimate"].startswith(f"${expected:,.0f}:")
+    roll, _, _ = _cause_premiums(delay=9)
+    assert r["Method estimate"].startswith(f"${roll.premium_usd:,.0f} if rolled")
     assert r["Long-stop date"].startswith("T+30: 21 days after")
 
 

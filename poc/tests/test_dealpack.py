@@ -23,6 +23,9 @@ CASE = SwapCase()
 DEMO = build_demo()
 SHEET = DEMO.term_sheet
 PACK = loan_pack(SHEET)
+# the same sheet with the distributor references taken off, as a feed without them would give
+NOREF_SHEET = replace(SHEET, lots=tuple(replace(lot, lot_id="") for lot in SHEET.lots))
+NOREF_PACK = loan_pack(NOREF_SHEET)
 LOAN_KEYS = ("collateral", "agreement", "loss_payee", "bind", "delivery_order", "release",
              "return", "close")
 PRE_BIND = ("collateral", "agreement", "loss_payee", "bind")
@@ -82,12 +85,23 @@ def test_return_leg_states_the_temporary_storage_limit():
     assert "duty and VAT stay suspended" in value(PACK, "return", "To")
 
 
-def test_counts_add_up_and_built_in_stock_lacks_lot_references():
+def test_counts_add_up_and_built_in_stock_has_invented_lot_references():
+    # backlog c4: the default pack is the one to film, so it must show 0 missing
     assert PACK.count(FILLED) + PACK.count(PERSON) + PACK.count(MISSING) == PACK.field_total
-    assert PACK.count(MISSING) == 2            # lot references, on the delivery order and the release
-    assert fields(PACK, "delivery_order")["Lot references"].kind == MISSING
-    assert "Hub B to supply" in fields(PACK, "delivery_order")["Lot references"].shown()
+    assert PACK.count(MISSING) == 0
+    assert value(PACK, "delivery_order", "Lot references") == "DEMO-B1 (40 TEU)"
+    assert value(PACK, "release", "Lot references") == "DEMO-B1 (40 TEU)"
     assert summary_line(PACK).startswith(f"8 papers, {PACK.field_total} fields")
+    assert summary_line(PACK).endswith("0 missing")
+
+
+def test_stock_without_lot_references_is_still_flagged_missing():
+    p = NOREF_PACK
+    assert p.count(FILLED) + p.count(PERSON) + p.count(MISSING) == p.field_total
+    assert p.count(MISSING) == 2            # lot references, on the delivery order and the release
+    assert p.field_total == PACK.field_total and p.count(FILLED) == PACK.count(FILLED) - 2
+    assert fields(p, "delivery_order")["Lot references"].kind == MISSING
+    assert "Hub B to supply" in fields(p, "delivery_order")["Lot references"].shown()
 
 
 def test_feed_stock_fills_the_lot_references():
@@ -293,11 +307,11 @@ def test_waiting_chain_points_at_the_first_open_root():
 
 
 def test_missing_lot_reference_shows_once_the_bind_is_done():
-    sts = {st.step.key: st for st in track(PACK, -1, PRE_BIND)}
+    sts = {st.step.key: st for st in track(NOREF_PACK, -1, PRE_BIND)}
     assert sts["delivery_order"].state == NEEDS_INPUT
-    lines = chase(track(PACK, -1, PRE_BIND), -1)
+    lines = chase(track(NOREF_PACK, -1, PRE_BIND), -1)
     assert any("needs input" in line and "Hub B to supply" in line for line in lines)
-    waiting = track(PACK, -10)[4]
+    waiting = track(NOREF_PACK, -10)[4]
     assert "also MISSING" in waiting.detail
 
 

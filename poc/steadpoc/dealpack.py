@@ -58,7 +58,7 @@ from typing import Iterable
 
 from .demo import (_CSS, BANNER, COLLATERAL_CASES, NO_CAPACITY, PLANT, TEMPORARY_STORAGE_LIMIT_DAYS,
                    TONNES_PER_TEU, Demo, PurchaseSheet, TermSheet, _days, build_demo,
-                   decision_day, day, usd)
+                   decision_day, day, method_estimate, usd)
 from .economics import SwapCase
 from .matching import Lot
 from .purchase import PurchaseCase
@@ -300,7 +300,8 @@ def loan_pack(sheet: TermSheet, arrival: date | None = None) -> DealPack:
         filled("Expected return", day(ret, arrival)),
         filled("Long-stop date", f"{day(ls.long_stop_day, arrival)}, "
                                  f"{_days(ls.long_stop_day - ret)} after the expected return"),
-        filled("Premium", f"{usd(c.premium_usd)} PLACEHOLDER; method estimate {usd(ls.premium_usd)}, "
+        filled("Premium", f"{usd(c.premium_usd)} PLACEHOLDER; "
+                          f"{method_estimate(c, ls.long_stop_day, -s.bind, sheet.delay_cause).short()}, "
                           f"not a quote"),
         filled("Vessel exposure", f"{usd(cv.on_vessel_usd)} on {cv.vessel} against a "
                                   f"{usd(cv.limits.per_vessel_usd)} per-vessel limit (assumption)"),
