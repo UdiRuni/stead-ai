@@ -6,6 +6,9 @@ not produce video. Target: under 5 minutes (the Lab's FAQ asks for a video under
 minutes). The spoken text below is about 680 words without the optional demo segment
 (about 4 minutes 34 seconds at a calm 150 words a minute) and about 720 words with it
 (about 4 minutes 50 seconds), leaving little room for pauses: time it before recording.
+Update 2026-12-14 (Udi in chat): a war-time and AI-agent paragraph (about 60 words,
+15 s) was added at the end of section 5. With it, the script fits under 5 minutes only
+without the optional demo segment; if a timed read runs over, cut that paragraph first.
 
 Serves all three criteria: Team (two founders on camera, a working proof of concept
 shown, not described), Product (one concrete swap, the Lloyd's use case in plain
@@ -95,7 +98,7 @@ If there is no time for this, `python3 -m steadpoc.demo --delay 4` is the shorte
 alternative (10 seconds): "And when stock covers the delay, it stays silent. No
 alert, no cost."
 
-### 5. What is in it for syndicates (3:00 to 3:35). Slide 5, then slide 6
+### 5. What is in it for syndicates (3:00 to 3:50; the last paragraph, added 2026-12-14, is about 15 s, cut first if over 5 minutes). Slide 5, then slide 6
 
 > For a syndicate there are two things. On delays past a trade disruption deductible,
 > the swap could be a mitigation expense instead of a stoppage claim. Our worked case
@@ -103,6 +106,11 @@ alert, no cost."
 > the late boxes arriving far later than agreed. That is the cover we want to word and
 > price with you. All of these figures are assumptions, and the premium per swap is
 > small. We say so.
+>
+> And we are building for the next ten years. In a war, the lender's own boxes are late
+> too, so the plant buys the port stock or holds it for a fee, on terms agreed before.
+> And as plants hand routine stock decisions to AI agents, people set the limits once,
+> and an agent can call a swap inside them.
 
 Caption on screen: "Worked case: assumptions, not data. Proposed cover; no capacity is
 committed."
