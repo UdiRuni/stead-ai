@@ -8,6 +8,16 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
+- [ ] Product: war-year delay buffer (Udi in chat, 2026-12-14; method and sources in
+      `docs/application/war_delay_evidence.md`, PR open). Why: Udi wants to show with
+      public numbers how much stock a plant needs in war years and how much a swap line
+      could release; today that rests on an exponential tail the CEO agent assumed.
+      Build, labelled simulated: from the public backtest, the delay distribution per
+      lane for 2023, January 2024 and September to October 2026; for each, the days of
+      stock that cover delay at 90%, 95% and 99%, and the days released if a swap covers
+      delays past 90%; compare with the note's exponential figures (about 18 days at 99%
+      in 2023, about 25 in late 2026) and say where they differ. Keep it separate from
+      the worked case; $68,000 and 5 days stay unchanged.
 - [ ] Product: AI across the swap and onboarding (Udi in chat, 2026-12-10; written up in
       `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
       how a swap moves from 8 days of paperwork to hours, and how plants sign up before

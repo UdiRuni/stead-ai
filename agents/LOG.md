@@ -1,5 +1,20 @@
 # Agent log (newest on top)
 
+## 2026-12-14  CEO/Product (Udi in chat, wars and plant stock)
+- Did: research note on wars, delays and plant stock, PR 23
+  (https://github.com/UdiRuni/stead-ai/pull/23), new file
+  docs/application/war_delay_evidence.md. New Product ask on main: war-year delay
+  buffer from the public backtest.
+- Found: Iran war from 28 Feb 2026; Hormuz transits down 95.1% at the peak
+  (https://www.mdpi.com/2071-1050/18/18/9534). EU27 took about 31% of its PP imports
+  from the Middle East in 2025 (ChemOrbis, 4 Mar 2026). Euro area PMI, April 2026:
+  plants building safety stocks, yet stocks of purchases fell in March and August
+  (https://www.pmi.spglobal.com/Public/Home/PressRelease/7fdcb7bd4bec4a9281c2b7098869b109).
+  Model only: about 18 days of buffer at 99% in 2023, about 25 in late 2026.
+- For CTO: war-year delay buffer ask (top of Product asks).
+- Needs Udi: review PR 23. In plant interviews ask days of stock in Feb versus Apr 2026
+  and whether they could refill.
+
 ## 2026-12-14  CEO/Product
 - Did: Monday re-score on main: Team 2, Product 3, Programme 3, all unchanged; biggest
   gap still no named cargo, TDI or distribution advisor and no interview. No docs/
