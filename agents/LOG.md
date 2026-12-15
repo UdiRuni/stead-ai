@@ -53,6 +53,7 @@
   Two in March 2026; syndicates build digital follow (Insurance Business, 18 Aug 2026).
 - For CTO: new Product ask, mandate-checked swap API with a war-year switch.
 - Needs Udi: review PR 23.
+- Update 2026-12-15: Udi merged PR 23. No open CEO pull request.
 
 ## 2026-12-14  CEO/Product (Udi in chat, wars and plant stock)
 - Did: research note on wars, delays and plant stock, PR 23
