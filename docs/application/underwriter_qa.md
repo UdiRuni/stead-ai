@@ -121,7 +121,8 @@ What we changed from the feedback, and why, is at the end.
 
 ## 7. "If a plant's AI agent can call a swap, who is binding our long stop, and what stops it binding in a war?"
 
-Added 2026-12-14 (Udi in chat). Direction, not built.
+Added 2026-12-14 (Udi in chat). Direction, not built, except a first simulated cut in
+the proof of concept (`poc/steadpoc/mandate.py`, 15 Dec 2026, mock data, invented limits).
 
 - **People set the limits; an agent only acts inside them.** The swap line is agreed
   once: grades, distributors, price formulas, long-stop terms, per-swap and per-event
@@ -135,7 +136,9 @@ Added 2026-12-14 (Udi in chat). Direction, not built.
 - **In a war the long stop is declined on the disrupted route.** A person switches the
   route to war-year mode; open alerts then offer only the purchase route or a paid
   hold, which carry no return leg. Our first pricing method already declines a major
-  disruption (method on public data, not a quote).
+  disruption (method on public data, not a quote). In the simulated cut, only a person
+  can throw that switch; a program that tries is refused, and loans already bound stay
+  bound and go to a person for review.
 - **Every agent action is logged against the mandate that allowed it,** so a claims
   team can see why a swap bound.
 - **What would test it:** whether a lead would delegate a long stop with these limits,

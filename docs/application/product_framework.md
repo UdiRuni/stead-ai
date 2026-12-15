@@ -291,6 +291,17 @@ What changes in a war, all proposed:
 | Price | Agreed in the swap line before the delay | Agreed before the delay: the swap line fixes the price formula, so the plant is not buying at the peak of a 40% spike. Whether distributors accept a pre-agreed formula in a war is a question for interviews |
 | Signal | Carrier and tracking alerts | The same, plus a route-level switch when a route is disrupted (for example a closure or a mass diversion), set by a person, that moves every open alert on that route to the war-year column |
 
+In the POC today (first cut, 15 Dec 2026, simulated, mock data, every mandate value
+invented): a person, never a program, can switch a route to war year in
+`mandate.py`. Requests on that route are then offered only a purchase or a paid hold;
+open loans not yet bound are withdrawn and their limits freed; loans already bound stay
+and are listed for a person to review. What evidence should trigger the switch is not
+decided; today it is a person's call.
+
+Honest limit found in the first cut: a plant short of cash on a war route is left with
+a paid hold only, and a hold does not stop the line until someone finds the cash to turn
+it into a purchase. Thin-cash plants are a weak point in a war year.
+
 Honest limit: in a war, port stock of the grade may run out too. Whether distributors'
 stock of our grades ran out in March 2026 is the first question for distributor
 interviews; if it did, the purchase route also fails for the affected grades, and only
@@ -324,9 +335,9 @@ agent could take inside it.
 
 | Party | What people set once (the mandate) | What an agent could do inside it (proposed) | In the POC today |
 |---|---|---|---|
-| Plant | Grades, safety stock, maximum swap cost per day of stoppage avoided, buy or borrow | Its inventory or replenishment agent asks us for a hold or a swap when the stockout chance passes the agreed threshold, and accepts a term sheet inside the limits | A rule and a small statistical model raise the alert (`warning.py`, `stockoutrisk.py`); a person accepts the term sheet |
-| Distributor | Lots it will lend or sell, minimum fee, credit limits per plant | Its agent publishes stock, answers a hold request, releases on the agreed day | A strict stock feed and a reader for messy stock lists (`stockfeed.py`, `normalise.py`) |
-| Underwriter | Long-stop terms, appetite by delay cause, per-swap and per-event limits, under a binder | A coverholder's rules engine binds the long stop inside those limits and declines outside them | A pricing method that declines a major disruption (`longstopcause.py`); no binding |
+| Plant | Grades, safety stock, maximum swap cost per day of stoppage avoided, buy or borrow | Its inventory or replenishment agent asks us for a hold or a swap when the stockout chance passes the agreed threshold, and accepts a term sheet inside the limits | A rule and a small statistical model raise the alert (`warning.py`, `stockoutrisk.py`); a simulated plant mandate (approved grades, cost cap, routes allowed, whether a program may ask) checks each request (`mandate.py`); a person accepts the term sheet |
+| Distributor | Lots it will lend or sell, minimum fee, credit limits per plant | Its agent publishes stock, answers a hold request, releases on the agreed day | A strict stock feed and a reader for messy stock lists (`stockfeed.py`, `normalise.py`); a simulated distributor mandate (minimum fee, credit limit) that passes a request to the next distributor when one is full (`mandate.py`) |
+| Underwriter | Long-stop terms, appetite by delay cause, per-swap and per-event limits, under a binder | A coverholder's rules engine binds the long stop inside those limits and declines outside them | A pricing method that declines a major disruption (`longstopcause.py`); a simulated underwriter mandate (appetite by cause, per-swap and per-event caps) that a request must pass (`mandate.py`); no binding |
 | stead.ai | The rules, the audit trail, the deal pack | Matches, checks collateral, fills and tracks the papers | Exact-match rules, collateral check and deal pack (`matching.py`, `collateral.py`, `dealpack.py`) |
 
 What stays with people, always: setting and changing the mandate; switching a route
@@ -337,7 +348,10 @@ allowed it, so a person can see why a swap happened.
 What we would build first, and when:
 
 1. Today (POC, mock data): the same steps run by people and rules; every step already
-   has a function another program can call.
+   has a function another program can call. A first mandate-checked request
+   (`mandate.py`, simulated) answers a person or a program with accept, decline with a
+   reason, or "needs a person", and writes one audit line per mandate clause it checked.
+   It is a plain Python call; no agent standard is chosen and no outside agent calls it.
 2. In the Lab, weeks 7 to 8: the stock feed and risk score API on slide 10, written as a
    mandate-checked interface, so a person, our own screen or another firm's agent calls
    the same thing. Which agent standard to support (for example Google's A2A or
