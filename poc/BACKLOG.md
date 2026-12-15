@@ -8,19 +8,6 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
-- [ ] Product: mandate-checked swap API, war-year switch (Udi in chat, 2026-12-14;
-      `docs/application/product_framework.md` section 7d, PR 23). Why: the pitch now
-      says people set limits once and an agent, the plant's or ours, calls a swap inside
-      them; the POC should show that on mock data. Build, labelled simulated: a
-      `Mandate` per party (plant: grades, safety stock, max swap cost, buy or borrow;
-      distributor: lots, minimum fee, credit limit; underwriter: appetite by delay
-      cause, per-swap and per-event caps); one entry point that takes a request from a
-      person or a program, checks it against the mandates, and returns accept, decline
-      with the reason, or "needs a person"; an audit line per decision naming the
-      mandate clause used; a route-level war-year switch, set by a person, under which
-      open alerts on that route get only purchase or paid-hold offers and no long stop.
-      Do not pick an agent standard (A2A, MCP) yet; plain Python calls are enough.
-      $68,000 and the worked case stay unchanged.
 - [ ] Product: war-year delay buffer (Udi in chat, 2026-12-14; method and sources in
       `docs/application/war_delay_evidence.md`, PR open). Why: Udi wants to show with
       public numbers how much stock a plant needs in war years and how much a swap line
@@ -31,6 +18,18 @@ will score.
       delays past 90%; compare with the note's exponential figures (about 18 days at 99%
       in 2023, about 25 in late 2026) and say where they differ. Keep it separate from
       the worked case; $68,000 and 5 days stay unchanged.
+- [ ] Product: mandate-checked swap API, next. First cut done 2026-12-15
+      (`steadpoc/mandate.py`, see Done). Still open: (a) real mandate fields from a plant
+      buyer, a distributor and an underwriter (interviews; every value is invented);
+      (b) who may switch a war year and on what evidence (a person today, any person);
+      a sourced trigger (JWC listed area, a carrier's war-risk surcharge) is for the
+      CEO and Udi to pick; (c) a hold converted to a purchase is a new request today;
+      link the two so the hold's lot moves to the purchase without a gap; (d) a bound
+      loan on a war lane is only listed for review; what a person does then (top up
+      the long stop, convert to a sale) is for counsel and underwriters; (e) `--mandate`
+      on the demo or the video, only if the CEO wants it on screen; (f) pick an agent
+      standard (A2A, MCP) only when a partner asks for one.
+
 - [ ] Product: AI across the swap and onboarding (Udi in chat, 2026-12-10; written up in
       `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
       how a swap moves from 8 days of paperwork to hours, and how plants sign up before
@@ -226,6 +225,29 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-15 Product: mandate-checked swap API with a war-year switch (Udi in chat,
+      2026-12-14; product_framework.md 7d). SIMULATED, mock data. `steadpoc/mandate.py`:
+      a mandate per party (`PlantMandate`: approved grades, safety stock, max swap cost,
+      routes in order of preference, cash limit, whether programs may ask;
+      `DistributorMandate`: lends, sells, holds, lot list, minimum fee, credit limit,
+      max loan days; `UnderwriterMandate`: appetite by cause, per-swap and per-event
+      caps, long stop). One entry point, `SwapDesk.request()`, takes a request from a
+      person or a program and returns accept (route, distributor, lots, cost), decline
+      with the reason, or "needs a person"; every check writes an audit line naming the
+      mandate clause. A person (never a program) can switch a lane to war year: loans
+      on it are no longer offered, only purchase or paid hold; open loans on it are
+      withdrawn and their stock, credit and per-event room freed; bound loans stay and
+      are listed for a person. Also: bind, close, idempotent repeat requests, a reused
+      id with other content is declined. Rule used: decline for hard rules (grade not
+      approved, no need, no stock, outside appetite, not below the stoppage), needs a
+      person for limits a person could lift (cost cap, cash, credit, caps, people-only
+      mandates, war year leaving no allowed route). Costs reuse the published formulas
+      (loan $68,000 on the worked case; purchase $31,890 from `purchase.py`; hold 0.25%
+      = $3,000); the rolled cause uses Sea-Intelligence 2026-09 from the repo file,
+      disruption and every mandate value are invented. Run
+      `(cd poc && python3 -m steadpoc.mandate)` for an 11-step scripted mock run.
+      120 new tests. Worked case and $68,000 unchanged.
 
 - [x] 2026-12-14 Product: video-ready demo (CEO ask, 2026-12-13), all four parts.
       (1) The term sheet's "Method estimate" is now the cause-priced method of
