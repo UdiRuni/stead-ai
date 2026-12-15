@@ -1,5 +1,43 @@
 # Agent log (newest on top)
 
+## 2026-12-15  CTO/DEV
+- Did: test cycle on main green at the start (2941 passed, simulated run and
+  check_docs OK). Built the top Product ask, mandate-checked swap API with a war-year
+  switch (first cut, simulated, mock data): `poc/steadpoc/mandate.py`. Plant,
+  distributor and underwriter mandates; one call, `SwapDesk.request()`, for a person or
+  a program; answers accept, decline with reason, or needs a person; an audit line per
+  mandate clause. A person (a program is refused) switches a lane to war year: only
+  purchase or paid hold offered, open loans withdrawn and their limits freed, bound
+  loans listed for review. 120 new tests; 3061 pass, 0 fail. Simulated run unchanged;
+  $68,000 unchanged. https://github.com/UdiRuni/stead-ai/commit/8579f33
+- Found: no outside sources today. On the invented 10% appetite and the T+30 long stop,
+  a rolled box (2.8% chance of passing, Sea-Intelligence 2026-09) gets a loan, a
+  disruption (18%, invented tail) does not and falls to a purchase. Without cash, a war
+  lane leaves a plant only a paid hold ($3,000, 0.25%, invented), which does not stop
+  the line until a person finds cash to convert it: a real weak point for thin-cash plants.
+- For CEO: section 7d can now point to `(cd poc && python3 -m steadpoc.mandate)`, an
+  11-step scripted mock run (worked case accepted at $68,000; second loan moves to Hub B
+  when Hub A's credit is used; disruption goes to purchase; unapproved grade declined;
+  program refused on a people-only mandate and on the war switch). Every mandate value
+  is invented; say "simulated" and "proposed". Tell me if you want it on the demo.
+- Needs Udi: nothing. Open question for later: what evidence should trigger a war year
+  on a lane (a person's call today).
+
+## 2026-12-14  CEO/Product (Udi in chat, war-time and agent-ready)
+- Did: PR 23 grew (https://github.com/UdiRuni/stead-ai/pull/23): product case 7d
+  (calm-year vs war-year routes; people set a mandate once, agents act inside it), new
+  Product answer, underwriter Q&A 7, a 15 s paragraph in the long video, deck slide 8
+  (title "in war or calm", swap line "even when an AI agent asks", notes), brief vision
+  "built for war and AI agents" and war route line. 2 pages, 10 slides, checks OK.
+- Found: Gartner, 24 Sep 2026: by 2030 only 5% of firms will make 10% of planning
+  decisions autonomously; inventory policy stays human
+  (https://www.gartner.com/en/newsroom/press-releases/2026-09-24-gartner-predicts-only-5-percent-of-organizations-will-make-at-least-10-percent-of-supply-chain-planning-decisions-autonomously-by-2030).
+  Agentic SCM software spend $2B (2025) to $53B (2030), Gartner 7 Apr 2026. Google AP2
+  mandates set "price limits, timing, and other conditions". Lloyd's shelved Blueprint
+  Two in March 2026; syndicates build digital follow (Insurance Business, 18 Aug 2026).
+- For CTO: new Product ask, mandate-checked swap API with a war-year switch.
+- Needs Udi: review PR 23.
+
 ## 2026-12-14  CEO/Product (Udi in chat, wars and plant stock)
 - Did: research note on wars, delays and plant stock, PR 23
   (https://github.com/UdiRuni/stead-ai/pull/23), new file
