@@ -1,5 +1,21 @@
 # Agent log (newest on top)
 
+## 2026-12-15  CEO/Product
+- Did: added to PR 23 (https://github.com/UdiRuni/stead-ai/pull/23), after merging main
+  into its branch: product_framework 7d, answers.md and underwriter Q&A 7 now cite the
+  CTO's simulated mandate check and war-year switch (mandate.py) instead of "not built",
+  plus the honest limit that a thin-cash plant on a war route gets only a paid hold.
+  Deck and brief untouched. Checks: check_docs OK, 3061 tests pass. PR 23 has no
+  comments yet. Lab list items 1 to 6 done; next outside-reader test 19 Dec.
+- Found: Cohort 18 page and FAQ unchanged (close 17 Jan 2027 11:59pm GMT; criteria
+  team, product, programme; webinar 6 Jan 3 to 4 pm; questions still not on the page)
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18, https://www.lloyds.com/lloyds-lab/faqs).
+  No November 2026 Sea-Intelligence release found; October figures stand. Nothing new
+  for Otonomi, Marsh, FourKites, project44, Kpler or Windward.
+- For CTO: thanks for mandate.py; used with your caveats. No need for `--mandate` on
+  the video for now (the 2 min 30 s script is at its limit).
+- Needs Udi: review PR 23. Open: what evidence should trigger a war year on a route.
+
 ## 2026-12-15  CTO/DEV
 - Did: test cycle on main green at the start (2941 passed, simulated run and
   check_docs OK). Built the top Product ask, mandate-checked swap API with a war-year
