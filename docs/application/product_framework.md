@@ -258,6 +258,112 @@ Roadmap: nothing in the Lab. From 2027, read autonomous fleet data as a signal w
 pilots run; around 2030 to 2032, as the mandatory code arrives, dispatch the last leg by
 autonomous haulage and price fleet-wide outages with underwriters.
 
+## 7d. War-time ready and agent-ready
+
+Proposed by Udi on 2026-12-14. **Direction, not built**, except where a line says the
+proof of concept already does part of it. Sources opened on 2026-12-14; the war
+evidence is in `war_delay_evidence.md`.
+
+**The idea in one line.** We start today with people and simple rules, and we design
+every step so that, as plants, distributors and underwriters hand routine work to AI
+agents, those agents can call a swap within limits people set in advance, in calm years
+and in war years.
+
+**Why war-time ready.** Wars have made sea delays longer and less predictable. Ships on
+time fell from 62.1% in 2023 to 51.6% in January 2024 after the Red Sea diversions, and
+to 46.6% in October 2026 during the Iran war (Sea-Intelligence, sources in
+`war_delay_evidence.md`). In March 2026 European PP spot rose "around 40% across all
+grades" in two weeks, and cargoes from west India took 37 days to ARA via the Cape
+([ICIS, 18 Mar 2026](https://www.icis.com/explore/resources/news/2026/03/18/11189879/insight-global-chemical-prices-spike-at-fastest-pace-in-almost-20-years-as-europe-faces-q2-import-supply-crunch/)).
+Euro area plants tried to build safety stocks, yet their stocks of purchases fell
+([HCOB PMI, April 2026](https://www.pmi.spglobal.com/Public/Home/PressRelease/7fdcb7bd4bec4a9281c2b7098869b109);
+[August 2026](https://www.pmi.spglobal.com/Public/Home/PressRelease/b0f45bd0a1fe40c484bd9e988e2aa430)).
+A buffer drains just when it is needed. Stock on call at the port is a buffer the plant
+does not have to own.
+
+What changes in a war, all proposed:
+
+| | Calm year | War year (systemic event) |
+|---|---|---|
+| Lead route | Loan (late boxes repay) or purchase | Purchase and paid hold; no loan whose repayment rides on a disrupted route |
+| Why | Single-shipment delays: the lender's own boxes are on time | The lender's boxes are late too, so a loan's return leg is correlated with the event |
+| Long stop | Priced per swap by delay cause | Declined on the affected route (the first method already declines a major disruption) and capped per event once a book limit exists (not built) |
+| Price | Agreed in the swap line before the delay | Agreed before the delay: the swap line fixes the price formula, so the plant is not buying at the peak of a 40% spike. Whether distributors accept a pre-agreed formula in a war is a question for interviews |
+| Signal | Carrier and tracking alerts | The same, plus a route-level switch when a route is disrupted (for example a closure or a mass diversion), set by a person, that moves every open alert on that route to the war-year column |
+
+In the POC today (first cut, 15 Dec 2026, simulated, mock data, every mandate value
+invented): a person, never a program, can switch a route to war year in
+`mandate.py`. Requests on that route are then offered only a purchase or a paid hold;
+open loans not yet bound are withdrawn and their limits freed; loans already bound stay
+and are listed for a person to review. What evidence should trigger the switch is not
+decided; today it is a person's call.
+
+Honest limit found in the first cut: a plant short of cash on a war route is left with
+a paid hold only, and a hold does not stop the line until someone finds the cash to turn
+it into a purchase. Thin-cash plants are a weak point in a war year.
+
+Honest limit: in a war, port stock of the grade may run out too. Whether distributors'
+stock of our grades ran out in March 2026 is the first question for distributor
+interviews; if it did, the purchase route also fails for the affected grades, and only
+earlier holds help.
+
+**Why agent-ready, and how far.** The evidence says agents are coming to supply chain
+software, but people will keep the policy decisions:
+
+- Gartner forecasts spend on supply chain software with agentic AI growing "from less
+  than $2 billion in 2025 to $53 billion in spend by 2030", with 60% of enterprises
+  using such software adopting agentic features by 2030
+  ([Gartner, 7 Apr 2026](https://www.gartner.com/en/newsroom/press-releases/2026-04-07-gartner-forecasts-supply-chain-management-software-with-agentic-ai-will-grow-to-53-billion-in-spend-by-2030)).
+- It also predicts that by 2030 "only 5% of organizations implementing some form of
+  supply chain planning automation will make at least 10% of their planning decisions
+  autonomously", and that "strategic decisions involving network design and inventory
+  policy will continue to require human judgment", while replenishment and order
+  prioritisation "offer greater automation potential"
+  ([Gartner, 24 Sep 2026](https://www.gartner.com/en/newsroom/press-releases/2026-09-24-gartner-predicts-only-5-percent-of-organizations-will-make-at-least-10-percent-of-supply-chain-planning-decisions-autonomously-by-2030)).
+- Payments already have a pattern for agents acting within limits a person signed:
+  Google's open Agent Payments Protocol uses signed "mandates" that set "price limits,
+  timing, and other conditions", after which an agent can complete the purchase
+  ([Google Cloud, 16 Sep 2025](https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol)).
+- The London market already binds by rules: a digital follow facility automates "risk
+  selection, quoting and binding against pre-agreed" parameters set by the lead
+  ([Insurance Business, 18 Aug 2026](https://www.insurancebusinessmag.com/uk/news/breaking-news/digital-follow-gets-done-deal-by-deal-as-lloyds-central-programme-falls-short-586424.aspx)).
+
+That split fits our design exactly. The swap line (solution B) is the policy, set once
+by people: approved grades and distributors, the stock level that triggers an alert,
+price formulas, the long-stop terms and limits. Each swap is the routine decision an
+agent could take inside it.
+
+| Party | What people set once (the mandate) | What an agent could do inside it (proposed) | In the POC today |
+|---|---|---|---|
+| Plant | Grades, safety stock, maximum swap cost per day of stoppage avoided, buy or borrow | Its inventory or replenishment agent asks us for a hold or a swap when the stockout chance passes the agreed threshold, and accepts a term sheet inside the limits | A rule and a small statistical model raise the alert (`warning.py`, `stockoutrisk.py`); a simulated plant mandate (approved grades, cost cap, routes allowed, whether a program may ask) checks each request (`mandate.py`); a person accepts the term sheet |
+| Distributor | Lots it will lend or sell, minimum fee, credit limits per plant | Its agent publishes stock, answers a hold request, releases on the agreed day | A strict stock feed and a reader for messy stock lists (`stockfeed.py`, `normalise.py`); a simulated distributor mandate (minimum fee, credit limit) that passes a request to the next distributor when one is full (`mandate.py`) |
+| Underwriter | Long-stop terms, appetite by delay cause, per-swap and per-event limits, under a binder | A coverholder's rules engine binds the long stop inside those limits and declines outside them | A pricing method that declines a major disruption (`longstopcause.py`); a simulated underwriter mandate (appetite by cause, per-swap and per-event caps) that a request must pass (`mandate.py`); no binding |
+| stead.ai | The rules, the audit trail, the deal pack | Matches, checks collateral, fills and tracks the papers | Exact-match rules, collateral check and deal pack (`matching.py`, `collateral.py`, `dealpack.py`) |
+
+What stays with people, always: setting and changing the mandate; switching a route
+into war-year mode; any match that loosens producer, plant or grade identity; signing
+the master agreement; claims. Every agent action is logged against the mandate that
+allowed it, so a person can see why a swap happened.
+
+What we would build first, and when:
+
+1. Today (POC, mock data): the same steps run by people and rules; every step already
+   has a function another program can call. A first mandate-checked request
+   (`mandate.py`, simulated) answers a person or a program with accept, decline with a
+   reason, or "needs a person", and writes one audit line per mandate clause it checked.
+   It is a plain Python call; no agent standard is chosen and no outside agent calls it.
+2. In the Lab, weeks 7 to 8: the stock feed and risk score API on slide 10, written as a
+   mandate-checked interface, so a person, our own screen or another firm's agent calls
+   the same thing. Which agent standard to support (for example Google's A2A or
+   Anthropic's MCP) is a choice for then, not now.
+3. Later: a plant's own agent calling the swap line inside its mandate. That needs
+   plants that have such agents, which on Gartner's numbers will be a minority by 2030.
+
+Why this matters for the pitch: the standing swap line is the product a broker places
+and a syndicate budgets for; agents are what could make it bind in hours, and the
+mandate is what keeps humans and underwriters in control. We do not claim agents run
+any of it today, and we do not claim any firm's agent will call us.
+
 ## 8. Tradeoffs
 
 | Tradeoff | Workaround |

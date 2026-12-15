@@ -12,7 +12,7 @@
       },
       {
         "type": "lead",
-        "text": "**Our mission:** keep factories running when shipping runs late. Delay cover pays once a delay passes its trigger; we act before the line stops. We spot the delay early, find identical stock at the port, and make the deal safe: the plant buys it, or borrows it and the late boxes repay it. In our thin-stock case, a stoppage of up to $1.08M becomes a $68,000 swap. **Our vision:** stock on call at the port, on terms agreed before the delay."
+        "text": "**Our mission:** keep factories running when shipping runs late. Delay cover pays once a delay passes its trigger; we act before the line stops. We spot the delay early, find identical stock at the port, and make the deal safe: the plant buys it, or borrows it and the late boxes repay it. In our thin-stock case, a stoppage of up to $1.08M becomes a $68,000 swap. **Our vision:** stock on call at the port, on terms agreed before the delay, built for war and AI agents."
       },
       {
         "type": "stats",
@@ -41,7 +41,7 @@
       },
       {
         "type": "para",
-        "text": "An 11-day delay stays with the factory: the cargo policy excludes it, and it falls inside the TDI deductible. In systemic events, like the 2026 war that [lifted European polypropylene about 115% in ten weeks](https://www.chemorbis.com/en/premium-plastics-news/European-PP-market-slips-from-4-year-highs-as-buyer-resistance-and-imports-trigger-correction/2026/05/13/971616), lenders’ boxes are late too, so we bind only single-shipment delays with stock at the port. That limits correlated losses; a book limit is not built yet. [Marsh](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)’s parametric cover, built by Lloyd’s Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays once a delay passes its trigger."
+        "text": "An 11-day delay stays with the factory: the cargo policy excludes it, and it falls inside the TDI deductible. In systemic events, like the 2026 war that [lifted European polypropylene about 115% in ten weeks](https://www.chemorbis.com/en/premium-plastics-news/European-PP-market-slips-from-4-year-highs-as-buyer-resistance-and-imports-trigger-correction/2026/05/13/971616), lenders’ boxes are late too, so loans bind only on single-shipment delays; in a war, plants buy or hold port stock. That limits correlated losses; a book limit is not built yet. [Marsh](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)’s parametric cover, built by Lloyd’s Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays once a delay passes its trigger."
       },
       {
         "type": "section",

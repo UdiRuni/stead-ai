@@ -119,6 +119,31 @@ What we changed from the feedback, and why, is at the end.
   to customers in a pinch, and on what terms. If they do, that is demand evidence, and
   the cover is what makes it repeatable.
 
+## 7. "If a plant's AI agent can call a swap, who is binding our long stop, and what stops it binding in a war?"
+
+Added 2026-12-14 (Udi in chat). Direction, not built, except a first simulated cut in
+the proof of concept (`poc/steadpoc/mandate.py`, 15 Dec 2026, mock data, invented limits).
+
+- **People set the limits; an agent only acts inside them.** The swap line is agreed
+  once: grades, distributors, price formulas, long-stop terms, per-swap and per-event
+  limits. Payments already work this way: Google's open Agent Payments Protocol has a
+  person sign a mandate with "price limits, timing, and other conditions" before an
+  agent can buy (https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol).
+- **Binding stays under a binder and a coverholder's rules**, the way a digital follow
+  facility binds "against pre-agreed" parameters set by the lead
+  (https://www.insurancebusinessmag.com/uk/news/breaking-news/digital-follow-gets-done-deal-by-deal-as-lloyds-central-programme-falls-short-586424.aspx).
+  You set the appetite by delay cause; outside it, the rules decline.
+- **In a war the long stop is declined on the disrupted route.** A person switches the
+  route to war-year mode; open alerts then offer only the purchase route or a paid
+  hold, which carry no return leg. Our first pricing method already declines a major
+  disruption (method on public data, not a quote). In the simulated cut, only a person
+  can throw that switch; a program that tries is refused, and loans already bound stay
+  bound and go to a person for review.
+- **Every agent action is logged against the mandate that allowed it,** so a claims
+  team can see why a swap bound.
+- **What would test it:** whether a lead would delegate a long stop with these limits,
+  and what per-event cap it would set. That is wording and method work for the Lab.
+
 ## What we changed from the feedback, and why
 
 | Feedback said | What we did | Why |

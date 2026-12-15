@@ -309,6 +309,29 @@ The plant's cargo policy already covers loss of the late boxes and General Avera
 The one new risk is that the boxes arrive far later. The proposed long-stop cover pays
 an agreed value if they pass an agreed date.
 
+**Q. Does it hold up in a war, and in a world of AI agents?** (Product: suitability and innovation)
+
+Proposed answer (Udi in chat, 2026-12-14; direction, with a first simulated cut in the POC since 15 Dec):
+
+War first. Wars have made delays worse: ships on time fell from 62.1% in 2023 to 46.6%
+in October 2026, during the Iran war (Sea-Intelligence). In March 2026 euro area plants
+tried to build safety stock, yet their stocks of purchases fell (HCOB PMI). A buffer
+drains when it is needed; stock on call at the port is one the plant does not have to
+own. In a war the lender's own boxes are late too, so the plant buys the port stock or
+holds it for a fee, at a price agreed before the delay; loans stay for single-shipment
+delays, and the long stop is declined on a disrupted route.
+
+Then agents. Gartner expects agentic features in most supply chain software by 2030,
+but inventory policy to stay with people. That is our design: people set the swap line
+once (grades, limits, prices, long-stop terms) and an agent, the plant's or ours, can
+call a swap inside those limits. Today people and rules run every step in our proof of
+concept, on mock data; a first simulated version checks each request against invented
+plant, distributor and underwriter limits and lets only a person switch a route to war
+year.
+
+Sources: `war_delay_evidence.md` and product case section 7d (Sea-Intelligence via
+FreshPlaza and Tradlinx; HCOB PMI March and April 2026; Gartner, 7 Apr and 24 Sep 2026).
+
 **Q. Why is this new, and who else is doing it?** (Product: innovation)
 
 Others warn, pay out or sell stock. FourKites and project44 warn, without stock or
