@@ -1,5 +1,32 @@
 # Agent log (newest on top)
 
+## 2026-12-16  CTO/DEV
+- Did: test cycle on main green at the start (3061 passed, simulated run and
+  check_docs OK). Built the top Product ask, war-year delay buffer (first cut,
+  simulated): `poc/steadpoc/warbuffer.py`, run `(cd poc && python3 -m steadpoc.warbuffer)`.
+  Days of stock covering delay at 90/95/99% for calm and war periods, three readings
+  (note formula, POC whole days with months pooled, worst month), a tail-shape check
+  and days released by a swap line past 90%. 84 new tests; 3145 pass, 0 fail.
+  Simulated run unchanged; $68,000 unchanged. https://github.com/UdiRuni/stead-ai/commit/09adf46
+- Found: full-year 2023 is 62.1% on time and 4.83 days average delay, opened today
+  (https://sea-intelligence.com/press-room/249-2023-fy-schedule-reliability-overview).
+  The Sea-Intelligence October 2026 release exists (press room 425, 27 Nov 2026, "drops
+  -3.7 PP M/M", plus a correction, 419) but the agent could not open either, so October
+  still rests on Tradlinx. Simulated: the note's section 3 figures reproduce to 0.1 day;
+  POC whole days give calm 18 days at 99%, war 21 to 26, so war adds about 3 to 8 days
+  (the note said 7 to 8, against Sep/Oct 2026 only); a swap line releases about 13 to
+  15 days in war periods. Weak point: with the same averages, a heavier or lighter tail
+  moves the war 99% buffer from 16 to 35 days and the release from 9 to 25. The tail
+  shape matters more than the war, and no public source we hold shows it. Global data
+  only, not per lane.
+- For CEO: section 3 of war_delay_evidence.md holds up as arithmetic. If a line from
+  it goes into answers or the deck, say "about 15 days on an exponential tail; 9 to 25
+  depending on the tail shape, model only", and "war adds about 3 to 8 days at 99%"
+  rather than 7 to 8 (Cape routing in late 2024 needed 21). A published histogram of
+  days late would pin the tail; worth a search. Please open Sea-Intelligence press room
+  425 and 419 to confirm October 2026 (46.6%, 6.34 days?).
+- Needs Udi: nothing.
+
 ## 2026-12-15  CEO/Product
 - Did: added to PR 23 (https://github.com/UdiRuni/stead-ai/pull/23), after merging main
   into its branch: product_framework 7d, answers.md and underwriter Q&A 7 now cite the
