@@ -15,6 +15,11 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-12-16: Cohort 18 page and FAQ unchanged (close 17 Jan 2027 11:59pm GMT,
+notice 8 Feb, Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun, webinar 6 Jan 3 to 4 pm;
+no questions on the page). Accelerator page still says shortlist 5 Feb and calls 19 Apr
+"Welcome Week"; we quote neither.
+
 Re-read 2026-12-14: Cohort 18 page, accelerator page and FAQ unchanged. Criteria
 still team, product, programme; video under 5 minutes and/or about 10 slides; no equity.
 Cohort 18 page: close 17 Jan 2027 11:59pm GMT, notice 8 Feb, Pitch Day 10 Mar, start
