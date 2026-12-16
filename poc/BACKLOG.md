@@ -8,16 +8,16 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
-- [ ] Product: war-year delay buffer (Udi in chat, 2026-12-14; method and sources in
-      `docs/application/war_delay_evidence.md`, PR open). Why: Udi wants to show with
-      public numbers how much stock a plant needs in war years and how much a swap line
-      could release; today that rests on an exponential tail the CEO agent assumed.
-      Build, labelled simulated: from the public backtest, the delay distribution per
-      lane for 2023, January 2024 and September to October 2026; for each, the days of
-      stock that cover delay at 90%, 95% and 99%, and the days released if a swap covers
-      delays past 90%; compare with the note's exponential figures (about 18 days at 99%
-      in 2023, about 25 in late 2026) and say where they differ. Keep it separate from
-      the worked case; $68,000 and 5 days stay unchanged.
+- [ ] Product: war-year delay buffer, next. First cut done 2026-12-16
+      (`steadpoc/warbuffer.py`, see Done). Still open: (a) per lane: no public source
+      gives delay by trade lane, so the buffers are global; needs per-vessel arrivals
+      (backtest step 2) or a lane figure the CEO can source; (b) the tail shape decides
+      the 99% buffer (war periods 16 to 35 days for the same averages); one published
+      delay distribution (a histogram of days late) would pin it; the CEO agent could
+      look for one; (c) open the Sea-Intelligence October 2026 release (press room 425)
+      and its correction (419) in a browser; the agent's fetch was refused on
+      2026-12-16, so October rests on Tradlinx; (d) add box-level delay (rolled boxes,
+      missed transhipments) once a source exists.
 - [ ] Product: mandate-checked swap API, next. First cut done 2026-12-15
       (`steadpoc/mandate.py`, see Done). Still open: (a) real mandate fields from a plant
       buyer, a distributor and an underwriter (interviews; every value is invented);
@@ -226,6 +226,24 @@ will score.
 
 ## Done
 
+- [x] 2026-12-16 Product: war-year delay buffer, first cut (Udi in chat, 2026-12-14;
+      `docs/application/war_delay_evidence.md` section 3). SIMULATED.
+      `steadpoc/warbuffer.py`, `python3 -m steadpoc.warbuffer`: days of stock that cover
+      delay at 90%, 95% and 99% of all shipments, for 2023 (calm), Jul 2025 to Jan 2026
+      (lull), Jan 2024 (Red Sea), Jun to Dec 2024 (Cape routing), Jul to Sep 2026 and
+      Sep to Oct 2026 (Iran war). Three readings per period: the note's formula on
+      period averages, whole days with months pooled (POC rounding), and the worst
+      single month; a gamma tail-shape check (k 0.5, 1, 2, exact incomplete gamma, no
+      random draws); days released if a swap line covered delays past 90%; the note's
+      cash arithmetic, labelled illustrative. Outcome (simulated): the note's figures
+      reproduce to 0.1 day and the POC's whole-day count is within a day (2023: 18 days
+      at 99%; Sep 2026: 26; Oct 2026: 25). Calm 18 days, war 21 to 26, so war adds
+      about 3 to 8 days; a swap line past 90% releases about 13 to 15 days in war
+      periods. Weak point: the tail shape moves the war 99% buffer from 16 to 35 days
+      and the release from 9 to 25, more than the war itself; the published averages
+      cannot show it. Full-year 2023 (62.1%, 4.83 days) opened today at
+      Sea-Intelligence; Jan 2024 and Oct 2026 are the note's sources, not re-opened.
+      Global, not per lane. 84 tests. Worked case untouched.
 - [x] 2026-12-15 Product: mandate-checked swap API with a war-year switch (Udi in chat,
       2026-12-14; product_framework.md 7d). SIMULATED, mock data. `steadpoc/mandate.py`:
       a mandate per party (`PlantMandate`: approved grades, safety stock, max swap cost,
