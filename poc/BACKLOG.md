@@ -63,16 +63,17 @@ will score.
       produce a stoppage-risk report (grades, lanes, simulated stop frequency,
       distributors holding the grade).
 
-- [ ] Product: lender fee band (CEO, 2026-12-12, outside-reader question 2). Why: slide 6
-      shows the distributor earning $28,000, about 77% a year, as a fixed assumption; a
-      trade-finance reviewer will ask whether that price clears. Show, simulated and
-      labelled, the band of lender fees where both sides gain: the plant's ceiling
-      (versus buying spot and carrying it, `purchase.py`, and versus the stoppage at
-      $30,000 and $180,000 a day) and the distributor's floor (its cost of capital, lost
-      margin on stock it cannot sell for the loan days, handling, and price risk on the
-      returned boxes, using the resin index already in `poc/data/`). All floor inputs
-      not in the repo are invented and must say so. Do not change the worked case
-      ($28,000 stays in `economics.py` and its test).
+- [ ] Product: lender fee band, next. First cut done 2026-12-17 (`steadpoc/feeband.py`,
+      see Done). Still open: (a) a distributor interview for every floor input
+      (handling, admin, share of the lot it would sell in the loan days, share lost
+      for good, margin); all invented; the floor passes $28,000 when sell-through
+      passes about 37%, so that one question matters most; (b) the costs left out of
+      the floor (long stop paying late or short, quality of the returned lot, credit
+      risk on the plant) need counsel and underwriters; (c) the price-risk charge uses
+      a one-month resin index move for an 11-day wait (too high) on an all-resin index
+      (too low); a grade-level spot series would settle it (same need as purchase
+      item g); (d) how the surplus is split is a negotiation, not a model; the CEO and
+      Udi pick what to say.
 
 - [ ] Product: long stop priced by delay cause, and net salvage when it pays (CEO,
       2026-12-09, from underwriter_qa.md questions 2 and 3 in PR 10). First cut done
@@ -225,6 +226,21 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-17 Product: lender fee band, first cut (CEO, 2026-12-12, outside-reader
+      question 2). SIMULATED. `steadpoc/feeband.py`, `python3 -m steadpoc.feeband`. The
+      plant's ceiling (cheapest of stop, air, buy through stead.ai, buy direct, less
+      premium and stead.ai fee) against the distributor's floor (handling, admin,
+      margin on sales lost for good, waiting for cash and price risk on deferred
+      sales; all invented), with a 95% resin index price charge (public proxy) for
+      both sides. Findings on these inputs: floor about $20,800 (58% a year);
+      $6,000 (17%) if the distributor would sell none of the lot in the loan days.
+      $28,000 clears for a plant without cash or room ($180,000 a day: ceiling
+      $350,000, set by air; $30,000 a day: $140,000). For a plant with cash and room
+      it clears only if the plant prices the 95% resin fall on its extra lot (ceiling
+      about $35,400); if it ignores price risk (ceiling -$8,100) or knows the holder
+      and buys direct, no fee clears. The 77% a year is mostly fixed costs and
+      missed sales spread over 11 days. 62 new tests. Worked case unchanged.
 
 - [x] 2026-12-16 Product: war-year delay buffer, first cut (Udi in chat, 2026-12-14;
       `docs/application/war_delay_evidence.md` section 3). SIMULATED.
