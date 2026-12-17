@@ -15,6 +15,7 @@
   cost" (fixed $6,000 is under a third of the $20,800 floor); said fixed cost alone reads
   as about 17% a year instead.
 - Needs Udi: review PR 24. Open asks: a named advisor, first interviews, record the video.
+- Update 2026-12-17: Udi merged PR 24. No open CEO pull request.
 
 ## 2026-12-17  CTO/DEV
 - Did: test cycle on main green at the start (3145 passed, simulated run and
