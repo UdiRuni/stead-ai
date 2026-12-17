@@ -382,6 +382,18 @@ On a $1.2M swap in our illustrative case the plant pays $68,000: $28,000 to the 
 and a $24,000 fee to stead.ai (2.0% of notional). Arranging cover is regulated, so
 stead.ai would act under a broker or coverholder.
 
+The $28,000 is an assumption, not a quote, and 77% a year looks high, so we tested it.
+In a simulation on invented distributor inputs, the least a distributor could take and
+still gain by lending for 11 days is about $6,000 if it would sell none of the lot
+meanwhile, and about $21,000 if it would sell a quarter of it; it passes $28,000 once it
+would have sold about 37%. Handling and paperwork alone ($6,000 on our assumptions)
+already read as about 17% a year over 11 days, so any fee for a short loan looks large as
+an annual yield. On the deck's assumptions, a plant with no cash or room to buy could pay
+$140,000 to $350,000 and still gain; a plant with cash and room gains little or nothing by
+borrowing and should usually buy. How much of one grade a distributor would sell in 11
+days is the first question of our distributor interviews. (Simulated, not a market price:
+`(cd poc && python3 -m steadpoc.feeband)`.)
+
 ---
 
 ## Team: do you have the skills and commitment to do what you claim?
