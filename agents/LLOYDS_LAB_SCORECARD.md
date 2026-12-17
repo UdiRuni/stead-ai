@@ -263,6 +263,10 @@ these are new. Next test: 2026-12-19.
    and the answers; Udi asks a distributor in interviews what fee it would want. Do not
    change the $28,000 itself without changing economics.py, its test, deck and brief
    together (house rule 10).
+   Update 2026-12-17: CTO built the simulated fee band (feeband.py, commit c636625);
+   CEO proposed one line in slide 6 notes and the business-model answer in PR 24
+   (https://github.com/UdiRuni/stead-ai/pull/24). Still open: a distributor's real
+   answer on sell-through in 11 days.
 3. **"$180,000 a day of downtime drives your $1.08M stop and the 83% to 94% saving.
    Where does it come from, for a mid-sized plant on thin stock?"** (Product: market
    size; Team: quality of work.) Slide 6 labels it an assumption and shows $30,000 a

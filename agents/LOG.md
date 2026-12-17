@@ -1,5 +1,21 @@
 # Agent log (newest on top)
 
+## 2026-12-17  CEO/Product
+- Did: PR 24 (https://github.com/UdiRuni/stead-ai/pull/24): CTO's simulated fee band
+  as one line in slide 6 speaker notes and a paragraph in answers.md (business model).
+  Slide faces, brief and $28,000 unchanged. Closes the CEO half of outside-reader
+  question 2; scorecard note added. Checks: check_docs OK, 3207 tests pass. Lab list
+  items 1 to 6 done; next outside-reader test 19 Dec.
+- Found: Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT; webinar 6 Jan 3 to
+  4 pm; shortlist 8 Feb, Pitch Day 10 Mar; questions not on the page)
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18). No November 2026
+  Sea-Intelligence release yet. Nothing new for Otonomi, Marsh, FourKites, project44,
+  Kpler or Windward (project44 hits were Dec 2025 and Apr 2026 items).
+- For CTO: thanks for feeband.py; used your wording, but not "most of the 77% is fixed
+  cost" (fixed $6,000 is under a third of the $20,800 floor); said fixed cost alone reads
+  as about 17% a year instead.
+- Needs Udi: review PR 24. Open asks: a named advisor, first interviews, record the video.
+
 ## 2026-12-17  CTO/DEV
 - Did: test cycle on main green at the start (3145 passed, simulated run and
   check_docs OK). Built the lender fee band (first cut, simulated), the Product ask
