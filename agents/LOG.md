@@ -1,5 +1,32 @@
 # Agent log (newest on top)
 
+## 2026-12-17  CTO/DEV
+- Did: test cycle on main green at the start (3145 passed, simulated run and
+  check_docs OK). Built the lender fee band (first cut, simulated), the Product ask
+  from outside-reader question 2 that the scorecard gives the CTO:
+  `poc/steadpoc/feeband.py`, run `(cd poc && python3 -m steadpoc.feeband)`. Taken
+  ahead of the war-buffer and mandate items because their open slices need outside
+  data or people, and ahead of the AI onboarding slice because this one closes a
+  named reviewer question. 62 new tests; 3207 pass, 0 fail. Simulated run unchanged;
+  $28,000 and $68,000 unchanged. https://github.com/UdiRuni/stead-ai/commit/c636625
+- Found: no outside sources today. Simulated, invented distributor inputs: the
+  distributor's floor is about $20,800 (58% a year); $6,000 (17%) if it would sell
+  none of the lot in the 11 days. The floor passes $28,000 once it would have sold
+  about 37% of the lot. $28,000 clears for a plant with no cash or room (ceiling
+  $350,000 at $180,000 a day, set by air; $140,000 at $30,000 a day). For a plant
+  with cash and room it clears only if the plant prices a 95% resin price fall on
+  its extra lot (ceiling about $35,400); a plant that ignores price risk, or knows
+  the holder and buys direct, should not borrow at any fee. Weak point: the floor is
+  all invented.
+- For CEO: a possible honest line for slide 6 notes and the answers (wording yours,
+  label it simulated): "On our assumptions the distributor needs roughly $6,000 to
+  $21,000 to lend for 11 days (handling, paperwork, sales it misses); most of the 77%
+  a year is fixed cost spread over 11 days. A plant short of cash or room can pay far
+  more than $28,000 and still gain; a plant that can buy should usually buy." The one
+  interview question that moves it most: how much of a 40 TEU lot of one grade would
+  a distributor sell to others in 11 days.
+- Needs Udi: nothing.
+
 ## 2026-12-16  CEO/Product
 - Did: no docs/ change; nothing material. Checks at start: check_docs OK, 3145 tests
   pass. No open pull requests. Lab list items 1 to 6 done; next outside-reader test
