@@ -410,7 +410,9 @@ Wix (Head of Product for the Wix CMS platform, GM of Wix Multilingual, Wix Store
 We come from the loss side of payments: pricing and stopping losses in real time on
 noisy signals. Built so far: a working proof of concept, on mock data, that runs one
 swap from alert to stock match to term sheet, a backtest on 23 months of public
-schedule data, and a first pricing and accumulation method for the long stop.
+schedule data, a first pricing and accumulation method for the long stop, and a
+first stoppage-risk check that reads a plant's open orders and ranks which grades
+would stop the line (simulated, tested on invented orders).
 
 What we lack is marine cargo and trade disruption experience. We say so, and it is the
 first thing we want from the Lab's mentors. `[Udi: add named advisors only if they have

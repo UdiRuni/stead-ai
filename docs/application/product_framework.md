@@ -191,6 +191,11 @@ joins once, ahead of time, and a swap later binds in hours.
    of open purchase orders and its approved-materials list; we return which grades and
    lanes would stop the line, how often (simulated from public schedule data) and
    which distributors at the port hold those grades. AI does the reading and mapping.
+   A first version runs in the proof of concept on invented orders (`onboarding.py`,
+   simulated, rule-based, no trained model): it ranks grades and lanes by simulated
+   stop risk, names distributors in a sample feed that hold the exact grade, and sends
+   a misspelt grade code to a person instead of matching it. Global schedule data
+   only, not per lane; every plant input is invented.
 2. **Channels.** The plant's broker at cargo-policy renewal, where the pre-agreed loss
    payee clause and long stop are added; distributors, who already sell to these plants
    and gain a yield; and forwarders who already handle the plant's port release.
