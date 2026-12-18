@@ -59,9 +59,16 @@ will score.
       so the default pack shows 0 missing (see Done, video-ready demo); (c5) a paid hold converted to a swap
       (`demo_hold`) has no pack yet; (c6) timing of the delivery order (1 day before
       release) is an assumption to ask a distributor;
-      (d) onboarding: from a mock purchase-order export and approved-materials list,
-      produce a stoppage-risk report (grades, lanes, simulated stop frequency,
-      distributors holding the grade).
+      (d) first cut DONE 2026-12-18, onboarding stoppage-risk check
+      (`steadpoc/onboarding.py`, see Done). Open from it: (d1) a real PO export and
+      approved list from a plant interview, to check column names, statuses and
+      whether plants keep safety stock per grade at all (all invented); (d2) delay
+      by lane, not global (same gap as war-year buffer (a)); (d3) two arrivals of one
+      grade inside one stock window drain one stock (same as a3); (d4) PO lines in
+      tonnes or bags, not TEU (same as b2); (d5) run the export through `normalise.py`
+      style reading (decimal commas, day-first dates) if real exports need it;
+      (d6) a cost line per grade only once a sourced downtime cost exists (scorecard
+      outside-reader question 3); none is shown today, on purpose.
 
 - [ ] Product: lender fee band, next. First cut done 2026-12-17 (`steadpoc/feeband.py`,
       see Done). Still open: (a) a distributor interview for every floor input
@@ -226,6 +233,24 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-18 Product: AI across the swap and onboarding, slice (d), onboarding
+      stoppage-risk check (product_framework.md 7b, "way in"). SIMULATED, invented
+      inputs. `(cd poc && python3 -m steadpoc.onboarding [--orders F] [--approved F]
+      [--stock-feed F] [--on YYYY-MM-DD] [--recent N] [--horizon N] [--stock N]
+      [--csv out.csv])`. Reads a plant's purchase-order export (ERP column names
+      accepted, statuses, every line counted, skipped or left out with a reason and
+      line number) and its approved-materials list with safety stock per grade; merges
+      lines on one vessel and date into one arrival; ranks grade and lane by expected
+      stop days, using `stockdays.py`'s exact model on the 23 public months (global,
+      not per lane); lists distributors in a stock feed that hold the EXACT grade at
+      the destination port and how many arrivals ONE of them could cover (lots never
+      added across distributors; stock not yet free shown apart). Near-miss grade
+      spellings are flagged for a person, never accepted. Sample (invented): 10 lines
+      counted in 9 arrivals, 3 skipped, 1 left out; 0.96 expected stops on these
+      orders; top risk SABIC Al Jubail PP 575P Jubail to Rotterdam, 15% per arrival at
+      5 days of stock (months 11% to 22%), Hub C covers 2 of 3 arrivals; 30 days of
+      stock gives 0.2%. 83 new tests. Worked case and simulated run unchanged.
 
 - [x] 2026-12-17 Product: lender fee band, first cut (CEO, 2026-12-12, outside-reader
       question 2). SIMULATED. `steadpoc/feeband.py`, `python3 -m steadpoc.feeband`. The

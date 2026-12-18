@@ -62,3 +62,12 @@ not seasonally adjusted, January 2019 to October 2026 (94 months).
 - A PROXY for polypropylene: all thermoplastic resins, US producer prices, a monthly
   index. One European grade's spot price swings more, so shares of large falls read
   from this file are a floor. Used by `steadpoc.pricemoves`.
+
+## sample_purchase_orders.csv, sample_approved_materials.csv
+
+ILLUSTRATIVE inputs for `steadpoc.onboarding` (the stoppage-risk check, 2026-12-18).
+The purchase-order export imitates an ERP export (its own column names, statuses,
+lines on one vessel, a misspelt grade, a past arrival, an unreadable TEU). Orders,
+vessels ("MV Example ..."), "Producer K" and its grades, the approvals and the safety
+stock days are all invented. Not orders, approvals or stock policy of any real company.
+Written by us, free to share.

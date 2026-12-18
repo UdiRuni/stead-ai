@@ -1,0 +1,19 @@
+# ILLUSTRATIVE purchase-order export: invented, not any plant's real orders, vessels or
+# suppliers. It imitates an ERP export a plant might share for the free stoppage-risk
+# check (steadpoc.onboarding). Vessel names are invented. Arrivals are after the sample
+# stock snapshot (2027-02-19) so the default check counts them.
+PO Number,Line,Supplier,Producing Plant,Grade Code,POL,POD,TEU,ETA,Vessel,Status
+PO-7001,10,SABIC,Al Jubail,PP 575P,Jubail,Rotterdam,40,2027-03-01,MV Example One,Open
+PO-7001,20,SABIC,Al Jubail,PP 575P,Jubail,Rotterdam,20,2027-03-01,MV Example One,Open
+PO-7002,10,SABIC,Al Jubail,PP 575P,Jubail,Rotterdam,40,2027-04-05,MV Example Two,Confirmed
+PO-7003,10,SABIC,Al Jubail,PP 575P,Jubail,Antwerp,40,2027-03-15,MV Example Three,Open
+PO-7004,10,SABIC,Al Jubail,PP 575P,Jubail,Rotterdam,40,2027-05-10,MV Example Four,Shipped
+PO-7005,10,Producer K,Plant K1,HD 100,Singapore,Rotterdam,20,2027-03-20,MV Example Five,Open
+PO-7005,20,Producer K,Plant K1,HD 100,Singapore,Rotterdam,20,2027-04-20,,Open
+PO-7006,10,Producer K,Plant K2,LL 200,Singapore,Antwerp,40,2027-03-25,MV Example Six,Open
+PO-7007,10,Producer K,Plant K1,PS 300,Shanghai,Rotterdam,20,2027-04-01,MV Example Seven,Open
+PO-7008,10,SABIC,Al Jubail,PP575P,Jubail,Rotterdam,20,2027-03-08,MV Example Eight,Open
+PO-7009,10,SABIC,Al Jubail,PP 575P,Jubail,Rotterdam,40,2027-01-20,MV Example Nine,Received
+PO-7010,10,SABIC,Al Jubail,PP 575P,Jubail,Rotterdam,40,2027-02-10,MV Example Ten,Open
+PO-7011,10,Producer K,Plant K1,HD 100,Singapore,Rotterdam,two,2027-05-01,MV Example Five,Open
+PO-7012,10,SABIC,Al Jubail,PP 575P,Jubail,Rotterdam,40,2027-06-01,MV Example Eleven,Cancelled

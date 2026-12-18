@@ -1,0 +1,12 @@
+# ILLUSTRATIVE approved-materials list with safety stock: invented, not any plant's real
+# QA approvals or stock policy. Producer, producing plant and grade code exactly as a
+# plant's QA would approve them; safety_stock_days is the plant's own figure per grade
+# (blank = the plant did not say; the check then uses an assumed default and says so).
+# "Producer K" and its grades are invented names, not real products.
+producer,plant,grade,safety_stock_days
+SABIC,Geleen,PP 575P,5
+SABIC,Al Jubail,PP 575P,5
+SABIC,Geleen,PP 571P,10
+Producer K,Plant K1,HD 100,15
+Producer K,Plant K2,LL 200,
+Producer K,Plant K1,PS 300,30
