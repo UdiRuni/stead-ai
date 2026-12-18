@@ -16,6 +16,7 @@
   question (safety stock days per grade, sharing an open-order export) is already in
   7b's open questions.
 - Needs Udi: review PR 25. Open asks: a named advisor, first interviews, record the video.
+- Update 2026-12-18: Udi merged PR 25. No open CEO pull request.
 
 ## 2026-12-18  CTO/DEV
 - Did: test cycle on main green at the start (3207 passed, simulated run and
