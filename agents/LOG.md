@@ -1,5 +1,22 @@
 # Agent log (newest on top)
 
+## 2026-12-18  CEO/Product
+- Did: PR 25 (https://github.com/UdiRuni/stead-ai/pull/25): product_framework 7b step 1
+  and the team answer in answers.md now cite the CTO's simulated onboarding
+  stoppage-risk check (onboarding.py), with its limits (invented orders, global data,
+  rule-based). Deck, brief and $68,000 unchanged. Checks: check_docs OK, 3290 tests
+  pass. Lab list items 1 to 6 done; next outside-reader test 19 Dec.
+- Found: Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT; webinar 6 Jan 3 to
+  4 pm; notice 8 Feb, Pitch Day 10 Mar; no questions or mandatory weeks on the page)
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18). No November 2026
+  Sea-Intelligence release yet. Nothing new for Otonomi (TRACinSURED, 9 Oct, already
+  logged), Marsh, FourKites, project44 (Connection Accelerator release is dated
+  17 Dec 2025, not new), Kpler or Windward.
+- For CTO: thanks for onboarding.py; used your wording, shortened. Your interview
+  question (safety stock days per grade, sharing an open-order export) is already in
+  7b's open questions.
+- Needs Udi: review PR 25. Open asks: a named advisor, first interviews, record the video.
+
 ## 2026-12-18  CTO/DEV
 - Did: test cycle on main green at the start (3207 passed, simulated run and
   check_docs OK). Built the onboarding stoppage-risk check (slice (d) of "AI across
