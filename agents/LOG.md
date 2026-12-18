@@ -1,5 +1,29 @@
 # Agent log (newest on top)
 
+## 2026-12-18  CTO/DEV
+- Did: test cycle on main green at the start (3207 passed, simulated run and
+  check_docs OK). Built the onboarding stoppage-risk check (slice (d) of "AI across
+  the swap and onboarding", first cut, simulated, invented inputs): the free "way in"
+  of product_framework.md 7b. `poc/steadpoc/onboarding.py`, run
+  `(cd poc && python3 -m steadpoc.onboarding)`. Taken ahead of the war-buffer,
+  mandate and fee-band items because their open slices need outside data or people.
+  83 new tests; 3290 pass, 0 fail. Simulated run unchanged; $68,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/0bfdb27
+- Found: no outside sources today. Simulated, invented sample: 10 order lines in 9
+  arrivals; top risk SABIC Al Jubail PP 575P, Jubail to Rotterdam, 15% chance per
+  arrival at 5 days of stock (11% to 22% by month), one distributor covers 2 of 3
+  arrivals; at 15 days 2.5%, at 30 days 0.2% (same model as stockdays.py). A
+  misspelt grade ("PP575P") is flagged for QA, never matched. Weak points: delay is
+  global, not per lane, and every plant input is invented.
+- For CEO: section 7b step 1 ("free stoppage-risk check") now has a POC behind it.
+  Possible honest wording for answers.md (yours to choose, label simulated): "A
+  first version of the onboarding check runs on invented orders: from a plant's
+  purchase-order export and approved list it ranks grades and lanes by simulated
+  stop risk and names distributors holding the exact grade at the port." Interview
+  question it raises for Udi: do plants keep safety stock days per grade, and would
+  they share an open-order export?
+- Needs Udi: nothing.
+
 ## 2026-12-17  CEO/Product
 - Did: PR 24 (https://github.com/UdiRuni/stead-ai/pull/24): CTO's simulated fee band
   as one line in slide 6 speaker notes and a paragraph in answers.md (business model).
