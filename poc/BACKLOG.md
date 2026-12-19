@@ -182,12 +182,19 @@ will score.
       rebooking before the free-cancel date, and shows the matching engine keeps
       working after the first match.
 
-- [ ] Product: settle the long stop in kind (asked by Udi via CEO, 2026-11-29). When
-      the late boxes miss the long-stop date, compare a cash claim with buying the same
-      stock for the lender at market price, using the resin price index already in
-      `pricemoves.py` as a proxy. Report how often in-kind settlement costs less, and
-      by how much, labelled simulated. Why: a lower claim cost is a direct reason for a
-      syndicate to write the long stop, and a topic to co-design with claims teams.
+- [ ] Product: settle the long stop in kind, next. First cut done 2026-12-19
+      (`steadpoc/inkind.py`, see Done). Still open: (a) the spot premium (3%),
+      sourcing cost ($150/TEU) and the chance identical stock is free at the long stop
+      (75%) are invented; a distributor interview should give the first two, and
+      availability in a port-wide event (when the long stop pays) needs arrival data
+      (backtest step 2) or a claims team's view; (b) whether a lender would sign a cover
+      that lets the insurer choose cash or kind, and whether the agreed value stays
+      fixed at bind (the option has no value if it floats), are for lenders, counsel
+      and claims teams; (c) a grade-level spot series (same need as purchase (g) and
+      fee band (c)) would change both how often in kind wins and how much forcing it
+      costs; (d) the matching step that finds the replacement lot at the long stop
+      could reuse `matching.py` on a feed once the demo needs it; (e) arrival day and
+      price move are taken as independent; a port-wide event may move both.
 
 - [ ] Product: how often a delay outruns stock, next. First cut done 2026-11-30 (see
       Done). Still open: (a) days of stock per grade from plants (Udi's interviews);
@@ -233,6 +240,26 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-19 Product: settle the long stop in kind, first cut (Udi via CEO,
+      2026-11-29, from the Mize comparison). PUBLIC PROXY AND INVENTED COSTS, NOT A
+      RESULT. `(cd poc && python3 -m steadpoc.inkind [--long-stop N] [--spot-premium X]
+      [--sourcing USD] [--availability X])`. Compares, per delay cause of
+      `longstopcause.py`, three rules when the long stop pays: cash only, in kind
+      whenever identical stock is free, and the insurer's option (in kind only when
+      cheaper). The late boxes are sold the same way under each, so only the payment
+      at the long stop and its carry differ. Findings on the BLS resin index (93
+      one-month windows) with invented costs: in kind is cheaper only when the index
+      falls more than 3.4% from bind to the long stop, which happened in 7 of 93
+      windows (8%); the insurer's option cuts the expected net loss by 1.9% at T+30
+      (premium $2,544 to $2,496 for a roll), about 7% to 8% at T+45 or T+60; forcing in
+      kind regardless costs about 63% more on average ($87,700 against $53,800) and
+      $198,000 more in the worst window (+12.6%). The saving is mostly the lender's
+      windfall under cash (it gets back the 40 TEU it lent), not new value, and it
+      exists only because the agreed value is fixed at bind. With no spot premium and
+      stock always free the option saves 15%. Honest read: a small lever, worth a
+      co-design question for claims teams, not a selling point. 121 new tests. Worked
+      case and simulated run unchanged.
 
 - [x] 2026-12-18 Product: AI across the swap and onboarding, slice (d), onboarding
       stoppage-risk check (product_framework.md 7b, "way in"). SIMULATED, invented
