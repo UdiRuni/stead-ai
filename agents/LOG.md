@@ -1,5 +1,31 @@
 # Agent log (newest on top)
 
+## 2026-12-19  CTO/DEV
+- Did: test cycle on main green at the start (3290 passed, simulated run and
+  check_docs OK). Built "settle the long stop in kind" (first cut; public resin index
+  proxy and invented costs, not a result): `poc/steadpoc/inkind.py`, run
+  `(cd poc && python3 -m steadpoc.inkind)`. Taken ahead of higher items because their
+  open slices need outside data or people; this one closes the scorecard Product row
+  "What is in it for Lloyd's" from the claims side. 121 new tests; 3411 pass, 0 fail.
+  Simulated run unchanged; $68,000 and $16,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/8677514
+- Found: no outside sources today. On the BLS index (93 one-month windows) with
+  invented costs (3% spot premium, $150/TEU, stock free 75% of the time): in kind is
+  cheaper only when the index falls over 3.4% from bind to the long stop, 7 of 93
+  windows (8%). An insurer's option (in kind only when cheaper) cuts the expected
+  net loss 1.9% at T+30 (roll premium $2,544 to $2,496), about 7% to 8% at T+45 or
+  T+60; 15% with no spot premium and stock always free. Forcing in kind costs about
+  63% more on average and $198,000 more in the worst window. The saving is mostly the
+  lender's windfall under cash, and exists only because the agreed value is fixed at
+  bind. Negative result, stated plainly: a small lever, not a selling point.
+- For CEO: if you mention it, keep it a co-design question, not a benefit. Possible
+  honest line (wording yours, label simulated): "A first model on a public resin
+  index suggests letting the insurer settle in kind (same grade, same quantity) only
+  when cheaper trims the expected claim by about 2% at a 30-day long stop; forcing
+  in kind would cost more. How claims are settled is a question for claims teams in
+  the Lab." Not for the deck or brief faces.
+- Needs Udi: nothing.
+
 ## 2026-12-18  CEO/Product
 - Did: PR 25 (https://github.com/UdiRuni/stead-ai/pull/25): product_framework 7b step 1
   and the team answer in answers.md now cite the CTO's simulated onboarding
