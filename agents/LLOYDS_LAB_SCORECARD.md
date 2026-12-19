@@ -222,6 +222,66 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
 
+## Outside-reader test, 2026-12-19
+
+Read cold as a sceptical Lab reviewer with London market experience: the short deck and
+the 2-page brief on main (no open pull request). Earlier questions (buy versus borrow,
+who pays, accumulation, warning days, stock days, Demo Day goal, disintermediation,
+counsel, Otonomi, when Pillar A applies, the 77% fee, the $180,000 a day) are answered
+or wait on Udi, so these are new. Market size was considered and left out: answers.md
+already says, honestly, "a pilot-sized book" (about 40 swaps a year per 1% of
+worked-case-sized shipments). Next test: 2026-12-26.
+
+1. **"Weeks 4 to 6 end with wording 'ready to put to the Joint Cargo Committee'. Why
+   would a lead syndicate need the JCC at all, and how is a market clause ready in three
+   weeks?"** (Programme: realistic plan; Team: market knowledge.) Slide 10 and the brief
+   ("ready for the Joint Cargo Committee (JCC)") name the JCC as the target. The JCC is
+   "a joint LMA/IUA committee"; its model clauses are "purely illustrative", and members
+   "are free to agree to different conditions or amend as they see fit" (JCC circular
+   JC2025-025, 14 Oct 2025,
+   https://lmalloyds.com/wp-content/uploads/2025/10/JC2025-025-GCWL-Circular.pdf). A
+   market reviewer may read "ready for the JCC" as not knowing that a new cover usually
+   starts as a manuscript wording a lead underwriter agrees, with a committee clause, if
+   ever, much later. Where answered: slide 10's goal line ("wording a lead syndicate can
+   review by Demo Day") is the right target; the JCC mention sits beside it. Gap: the
+   two goals read as one, and the JCC half sounds like an overreach for 3 weeks. Owner:
+   CEO, then Udi. Next step: next CEO pull request proposes "a manuscript long-stop
+   wording a lead underwriter can review, drafted with counsel" and drops "ready for the
+   JCC" (or keeps it as a later step), in deck, brief and answers together. Ask a
+   mentor in the Lab how a new wording reaches the JCC; do not guess the route.
+2. **"The lender's real risk is a $1.2M unsecured loan to a mid-sized plant for 11 days.
+   Who pays for that credit risk, and can a trade credit limit be set between T-10 and
+   T-8?"** (Product: suitability to the Lloyd's market.) The brief says "Plant default is
+   credit risk: it needs trade credit cover or a pledge over the trailing cargo", and
+   slide 5 says the same in small type. But the $68,000 cost stack (slide 6, brief bars)
+   has no line for credit cover or for taking security, and the timeline gives two days
+   from match to bind. Where answered: underwriter_qa.md question 1 (credit met outside
+   the cargo cover; security over the late boxes; the POC's collateral check,
+   `poc/steadpoc/collateral.py`). Gap: the faces do not say whether credit cover is
+   already in the lender's $28,000, a cost on top, or replaced by the pledge, and nothing
+   shows a credit limit can bind in two days. Owner: CEO (one honest clause in slide 6
+   notes and answers: "on a loan the lender relies on a pledge over the late boxes, checked
+   before binding; trade credit cover, if used, is set up in advance under the swap line,
+   not per swap", only if Udi agrees that is the design), Udi (ask a distributor whether
+   it already holds credit limits on its plant customers; that is an interview question,
+   not a claim).
+3. **"Your hub stock sits in a customs warehouse. Rotterdam's Secure Chain is about
+   releasing containers from terminals. What actually releases warehouse stock to the
+   plant at T, and how fast?"** (Product: specific use case.) Slide 4 ("Digital port
+   release") and the brief ("Release is digital") cite Secure Chain and Antwerp's end of
+   PIN codes as the release step. Our own source is titled "Port of Rotterdam ends use of
+   fraud-sensitive PIN codes for container release" (the agent could not open it today,
+   so its scope was not re-read). For stock already in a customs warehouse, release is
+   the warehouse keeper's hand-over plus a customs declaration for free circulation; for
+   "arriving" stock and for the late boxes at T+11, terminal release applies. Where
+   answered: nowhere; the two release paths are merged into one line. Gap: a port or
+   customs reviewer may see the merge as a sign we have not run a release. Owner: CEO.
+   Next step: open the Secure Chain and customs warehousing sources again on a day they
+   load, and if the scope is terminal containers only, propose in the next pull request:
+   "Terminal stock is released digitally (Secure Chain, Antwerp); warehouse stock by the
+   keeper against a customs declaration." No timing claim until a source or a forwarder
+   gives one.
+
 ## Outside-reader test, 2026-12-12
 
 Read cold as a sceptical Lab reviewer: the short deck and the 2-page brief on main (PR 17

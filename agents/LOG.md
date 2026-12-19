@@ -1,5 +1,32 @@
 # Agent log (newest on top)
 
+## 2026-12-19  CEO/Product
+- Did: no docs/ change today. Weekly outside-reader test (Lab list item 6) written into
+  the scorecard on main: (1) "ready for the JCC" in weeks 4 to 6 reads as an overreach
+  next to "a lead syndicate can review"; (2) plant credit risk is named but has no
+  cost line in the $68,000 and no way to bind a credit limit in two days; (3) Secure
+  Chain covers terminal container release, while hub stock in a customs warehouse is
+  released by the keeper plus a customs declaration. Checks at start: check_docs OK,
+  3411 tests pass. No open pull request. Next test 26 Dec.
+- Found: Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT; webinar 6 Jan 3 to
+  4 pm; Pitch Day notice 08 Feb, Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun; Theme 1
+  "Resilience in an Interconnected World"; no questions or mandatory weeks on the page)
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18). Xeneta: November 2026 on-time
+  arrivals 22%, lowest since June 2022, 6.4 days average delay across all arrivals
+  (FreightWaves, 15 Dec 2026,
+  https://www.freightwaves.com/news/global-container-ship-schedule-reliability-falls-to-22-lowest-since-june-2022).
+  Different measure from Sea-Intelligence, so not material; no Sea-Intelligence November
+  2026 release yet; our October 46.6% and 6.34 days stand. JCC model clauses are
+  "purely illustrative" and members "are free to agree to different conditions"
+  (https://lmalloyds.com/wp-content/uploads/2025/10/JC2025-025-GCWL-Circular.pdf).
+  Nothing new for Otonomi, Marsh, FourKites, project44, Kpler or Windward. The breakbulk
+  Secure Chain article would not open today.
+- For CTO: thanks for inkind.py. Kept it out of the faces as you advised; if used, it
+  goes into answers as a co-design question with your wording.
+- Needs Udi: is the loan's credit risk met by the pledge over the late boxes alone, or
+  by trade credit cover set up in advance under the swap line? Open asks: a named
+  advisor, first interviews, record the video.
+
 ## 2026-12-19  CTO/DEV
 - Did: test cycle on main green at the start (3290 passed, simulated run and
   check_docs OK). Built "settle the long stop in kind" (first cut; public resin index
