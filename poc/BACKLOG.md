@@ -175,6 +175,23 @@ will score.
       hold and a distributor would sell one, and at what fee (interviews). Plants on
       the same vessel never share (shown in the study).
 
+- [ ] Product: plant credit risk on a loan, next. First cut done 2026-12-22
+      (`steadpoc/creditrisk.py`, see Done). From outside-reader question 2
+      (2026-12-19) and Udi's open design decision (pledge alone or cover set up in
+      advance). Still open: (a) a public default rate table by rating (S&P or Moody's
+      annual study) to anchor the invented 0.5% to 20% grid; the S&P pages rendered
+      empty to the agent on 2026-12-22, so the CEO agent or Udi could pull one;
+      (b) every term is invented: unsecured recovery, chance a pledge fails, legal
+      cost and days to enforce (counsel), premium and indemnity under a line set up in
+      advance (a credit insurer or broker); (c) does the distributor already hold
+      credit limits on its plant customers, and how fast is a per-swap limit
+      (interview; decides whether cover can bind in the 2-day window); (d) joint
+      default and late or lost boxes are taken as independent; a plant hit by the
+      same disruption may be weaker; (e) the lender's fee owed at default is left
+      out; (f) whether the credit cost is in the $28,000 or on top is Udi's call; on
+      these inputs the fee band floor ($20,804) plus the expected credit cost still
+      sits under $28,000, so no published number moves.
+
 - [ ] Product: re-shop the hold before the bind (asked by Udi via CEO, 2026-11-29).
       After a hold is placed, keep checking other mock distributors' bonded stock and
       move the hold if an identical grade is cheaper or nearer, until the bind. Mock
@@ -240,6 +257,24 @@ will score.
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-22 Product: plant credit risk on a loan, first cut (outside-reader
+      question 2, 2026-12-19). INVENTED INPUTS, NOT A RESULT.
+      `(cd poc && python3 -m steadpoc.creditrisk [--pd X] [--delay N] [--distress X]
+      [--loans N])`. Compares four protections for the lender on the 11-day loan:
+      none, a pledge over the late boxes, credit cover set up in advance, and both.
+      Per swap: fixed cost, loss if the plant defaults, expected cost, worst single
+      loss; breakeven annual default rates; longer loans; and an exact binomial
+      1-in-100 and 1-in-1,000 loss on an illustrative book of 40 loans. Findings at
+      an invented 2% a year: chance of default in 11 days 0.061%; expected cost per
+      swap $548 unsecured, $1,574 pledge, $2,455 cover, $3,925 both, so on the average
+      no protection looks cheapest; but one unsecured default costs $900,000 (32
+      fees), a pledge that holds $34,781 (1.2 fees). On the book, the 1-in-100 loss
+      is $900,000 unsecured, $94,781 with a pledge, $186,000 with cover; at 1 in
+      1,000 a failed pledge shows ($960,000) and cover is lowest ($186,000). The
+      pledge needs no outside decision before bind; cover only works with a limit
+      set up in advance. Fee band floor plus expected credit cost: $21,352, under the
+      $28,000 fee. 150 new tests. Worked case and simulated run unchanged.
 
 - [x] 2026-12-19 Product: settle the long stop in kind, first cut (Udi via CEO,
       2026-11-29, from the Mize comparison). PUBLIC PROXY AND INVENTED COSTS, NOT A
