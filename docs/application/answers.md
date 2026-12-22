@@ -163,7 +163,8 @@ makes it sharper.
 
 Weeks 4 to 6, wording. With underwriters and counsel, we draft the long-stop extension:
 insurable interest, loss payee, the long-stop date, salvage and exclusions for delay the
-plant causes. We aim for wording ready to put to the Joint Cargo Committee.
+plant causes. We aim for a manuscript wording a lead underwriter can review. How such
+wording might later become a market clause is a question we will ask mentors, not assume.
 
 Weeks 7 to 8, integration. We define the stock feed and the risk score an underwriter
 would see, starting from our sample feed and adding a distributor's live feed as one
@@ -443,9 +444,8 @@ product development focus)
 
 - Weeks 1 to 3, backtest: extend our backtest, which replays 23 months of public
   schedule data today, with real vessel arrivals. Mentor data is a bonus, not a need.
-- Weeks 4 to 6, wording: draft the long-stop extension with counsel (insurable
-  interest, loss payee, long-stop date, eBL control), ready to put to the Joint Cargo
-  Committee (JCC).
+- Weeks 4 to 6, wording: draft a manuscript long-stop wording with counsel (insurable
+  interest, loss payee, long-stop date, eBL control) that a lead underwriter can review.
 - Weeks 7 to 8, integration: define the stock feed and the risk score API underwriters
   would use. A proposed stock feed format and a sample feed (invented data) exist
   today; a distributor's real feed is an upgrade if one joins.
