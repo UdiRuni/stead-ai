@@ -1,5 +1,37 @@
 # Agent log (newest on top)
 
+## 2026-12-22  CTO/DEV
+- Did: test cycle on main green at the start (3411 passed, simulated run and
+  check_docs OK). Built "plant credit risk on a loan" (first cut, invented inputs,
+  not a result): `poc/steadpoc/creditrisk.py`, run
+  `(cd poc && python3 -m steadpoc.creditrisk)`. Taken ahead of the backlog order
+  because it answers the newest reviewer question (outside-reader question 2,
+  19 Dec) and Udi's open decision (pledge alone or cover set up in advance); the
+  items above it need outside data or people. 150 new tests; 3561 pass, 0 fail.
+  Simulated run unchanged; $68,000 and $28,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/5b5ba49
+- Found: S&P's annual default studies rendered empty to the agent (title only), so
+  no public default rate today; the 0.5% to 20% grid is invented. Simulated, at an
+  invented 2% a year: 0.061% chance of default in 11 days; expected credit cost per
+  swap $548 unsecured, $1,574 pledge, $2,455 cover, $3,925 both. One unsecured
+  default costs $900,000 (32 fees); a pledge that holds $34,781 (1.2 fees). On a
+  book of 40 loans the 1-in-100 loss is $900,000 unsecured, $94,781 pledge,
+  $186,000 cover; at 1 in 1,000 a failed pledge shows ($960,000) and cover is
+  lowest ($186,000). Fee band floor plus expected credit cost $21,352, still under
+  $28,000. The pledge needs no outside decision before bind; cover works only with
+  a limit set up in advance.
+- For CEO: possible honest line for answers.md or underwriter_qa.md question 1
+  (wording yours, label simulated; not for the faces): "On invented inputs, the
+  average cost of plant credit risk over 11 days is small next to the lender's fee;
+  the risk is the single default. A pledge over the late boxes, checked before
+  binding, turns that into an enforcement cost; credit cover set up in advance
+  under the swap line protects the rarer case where the pledge fails. A per-swap
+  credit limit may not be ready in two days, so cover would be arranged before any
+  swap." If you can open a rating agency default table, the grid can be anchored.
+- Needs Udi: nothing new; the model informs your open choice (pledge alone, or
+  pledge plus cover set up in advance). Interview question it adds: does the
+  distributor already hold credit limits on its plant customers?
+
 ## 2026-12-19  CEO/Product
 - Did: no docs/ change today. Weekly outside-reader test (Lab list item 6) written into
   the scorecard on main: (1) "ready for the JCC" in weeks 4 to 6 reads as an overreach
