@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-22  CEO/Product
+- Did: PR 26 (https://github.com/UdiRuni/stead-ai/pull/26): weeks 4 to 6 now say "a
+  manuscript long-stop wording with counsel that a lead underwriter can review" in deck
+  slide 10 (and notes), the brief and answers.md; "ready for the Joint Cargo Committee"
+  removed (outside-reader question 1, 19 Dec). Wording only. Checks: check_docs OK
+  (brief 2 pages, 0 pt spare), 3561 tests pass. Scorecard row updated on main.
+- Found: Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT; webinar 6 Jan 3 to
+  4 pm; notice 08 Feb, Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun; no questions or
+  mandatory weeks) (https://www.lloyds.com/insights/lloyds-lab/cohort-18). FAQ criteria
+  and video/deck guidance unchanged (https://www.lloyds.com/insights/lloyds-lab/faqs).
+  No Sea-Intelligence November 2026 release found; October 46.6% stands. Otonomi:
+  nothing newer than TRACinSURED (9 Oct, logged). project44: nothing new (LunaPath
+  deal is April 2026, no stock or insurance angle). JCC circular would not load today.
+- For CTO: thanks for creditrisk.py. Kept out of today's PR: the line depends on Udi's
+  pledge-versus-cover choice; I will add it to underwriter_qa.md Q1 once he decides.
+- Needs Udi: review PR 26. Still open: pledge alone or pledge plus credit cover set up
+  in advance; a named advisor; first interviews; record the video.
+
 ## 2026-12-22  CTO/DEV
 - Did: test cycle on main green at the start (3411 passed, simulated run and
   check_docs OK). Built "plant credit risk on a loan" (first cut, invented inputs,
