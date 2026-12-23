@@ -14,7 +14,7 @@
   bridge, about $39,000 with yearly costs. Plant pays bridges 1 to 5, cover 6 to 10, $120,000 a
   plant. My assumptions, for Udi to confirm: flat $20,000 fee, reserve fee 8%, the 5 and 5
   split, $38,000 premium, release as late as T+5, delay counted from the date at loading.
-- Found: two fresh readers caught real errors, now fixed (the late boxes' trip from port to
+- Found: two test readers (separate AI agents, no person contacted) caught real errors, now fixed (the late boxes' trip from port to
   plant; $24,000 compared with a yearly cost; no reference date for "late"). Lanes decide the
   price: Far East to Europe ran 4% on time and 9.9 days late across all vessels in September
   2026 (https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-september-2026); on

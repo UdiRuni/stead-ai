@@ -224,9 +224,9 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 
 ## Outside-reader test, 2026-12-23 (PR 26, the bridge)
 
-Two fresh readers, neither of whom had seen the work, read the deck, brief and form answers on
-the PR 26 branch, then read them again after the fixes. Their scores as a sceptical cargo
-underwriter: Team 3, Product 2.5 (2 before the fixes), Programme 3. Our own scores change only
+Two separate AI agents that had not seen the work read the deck, brief and form answers on the
+PR 26 branch, then read them again after the fixes; no person was contacted. The one reading as a
+sceptical cargo underwriter scored Team 3, Product 2.5 (2 before the fixes), Programme 3. Our own scores change only
 on a Monday. Question 2 of 2026-12-19 (credit risk on the loan) falls away if PR 26 is merged,
 because the lead product has no loan.
 
