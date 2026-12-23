@@ -19,8 +19,10 @@
   (5) Lloyd's 2025 expense ratio 35.6%
   (https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025).
 - For CTO: do not change economics.py yet. If Udi confirms the pivot, the top ask is the
-  Route A worked case, a Route A demo and term sheet (the demo still prints a 40 TEU
-  loan), and an annual cover model: claims against premium, with a yearly deductible.
+  Route A worked case, a Route A demo and term sheet (today the demo prices the whole
+  40 TEU, as a loan or as an uninsured purchase; it does not size an 8 TEU gap or show
+  insured extra cost), and an annual cover model: claims against premium, with a yearly
+  deductible.
 - Needs Udi: is the bridge purchase now the lead product; insure every bridge or only a
   bad year; have any interviews been held; PayPal end date (November, confirmed 11 Dec).
 
