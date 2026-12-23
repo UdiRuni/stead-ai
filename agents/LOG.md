@@ -1,5 +1,27 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product (Udi in chat: "why only foam makers?")
+- Did: screened six other groups against the four conditions a plant must meet (cannot store more; few,
+  big ships; same product as about nine others; no quick local supply). Three AI agents, public pages,
+  about 85 web calls; reopen a source before quoting it in docs/. No change to docs/ or PR 26.
+- Found: none is shown to fit better than foam. Crop protection: similar, unproven (a real season, but all
+  would draw at once). Epichlorohydrin for epoxy: worth a check (imports up, the Rheinberg fallback plant
+  closing, https://www.resourcewise.com/blog/does-closure-of-the-ineos-rheinberg-plant-mark-a-turning-point-for-europes-epichlorohydrin-market;
+  number of buyers unknown). Battery packs, generic medicines, natural latex, acetic acid: weaker. A latex
+  terminal in Terneuzen already does this job (https://www.corrie-maccoll.com/?p=12662).
+- Found: the rhythm of the ships matters more than the industry. Same plant, same model, saving a year from
+  sharing: a ship a week, minus $18k to $21k; a month, $17k to $30k; two months, $48k to $79k; three
+  months, $60k to $89k (simulated).
+- Found, a new hole: we have no example of an ordinary late ship stopping a plant. The five companies found
+  that stopped or cut output over late sea freight (Michelin in Spain, Gechem, Tesla near Berlin, Suzuki in
+  Hungary, Volvo in Ghent) all did so in the Red Sea crisis of early 2024, and the proposed cover excludes
+  war (https://tyrepress.com/2024/01/job-cuts-shortages-stress-for-michelin-in-spain,
+  https://www.investing.com/news/commodities-news/factboxhow-companies-are-responding-to-attacks-on-ships-in-the-red-sea-3349614).
+  An underwriter will ask for one. War also delays all ships at once, which empties a shared stock.
+- For CTO: put the ship rhythm (7, 15, 30, 60, 90 days) into `sharedstock.py` as a table after the merge.
+- Needs Udi: in his calls, ask any plant buyer, not only foam makers: how often does your ship come, what
+  stops you holding more, who else uses exactly the same product, when did a late ship last stop you?
+
 ## 2026-12-23  CEO/Product (Udi in chat: "evaluate the chances of being accepted")
 - Did: new section "Our chances" in the scorecard, with the base rates of Cohorts 15 to 17 and what
   the winners had. No change to docs/ or to PR 26.

@@ -270,6 +270,10 @@ Monday. The next re-score should put Product at 2 unless a plant has answered qu
    size.) Honest answer: as a first wording, not as a book. Slide 8. Owner: CEO.
 5. **"Two product managers, no cargo, chemicals or insurance experience."** (Team.) Unchanged. Owner: Udi:
    a named advisor, and the field of Ronit's PhD.
+6. **"Name one plant that stopped because of an ordinary late ship."** (Product: is this a real need. Added
+   after a search on 2026-12-23.) We cannot. The five companies found all stopped in the Red Sea crisis of
+   early 2024, and the cover excludes war. Owner: Udi, same calls: "when did a late ship last stop you, and
+   why was it late?" Then CEO adds the answer, or the gap, to underwriter_qa.md.
 
 ## Outside-reader test, 2026-12-23 (PR 26, the bridge)
 
