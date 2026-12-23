@@ -22,10 +22,10 @@ parked further down.
       (a) the lot size an underwriter would insist on: a table of lot size against the chance
       it runs empty, claims and the worst year, for 3, 5 and 10 plants; (b) unequal plants:
       different sizes and lot rhythms, and a cap on what one plant may draw, so one plant
-      cannot empty the lot for the rest; (c) a heavier delay tail (the gamma shapes of
-      `warbuffer.py`), because the tail decides how much stock is sensible; (d) a plant that
-      cannot hold more stock, with a limit in tonnes instead of days (see the storage limits in
-      the log of 2026-12-23); (e) the resin price: the published case uses $2,500 a tonne,
+      cannot empty the lot for the rest; (c) done 2026-12-23, a fatter or thinner
+      delay tail (`--shape`); (d) done 2026-12-23, a limit in tonnes on site, the rest waiting in
+      tank containers at the port (`--site-tonnes`), and yearly limits per plant and group on
+      the cover; (e) the resin price: the published case uses $2,500 a tonne,
       polypropylene is about $1,315 today. Do not change `economics.py` yet; the CEO agent will
       propose the new case once Udi decides.
 

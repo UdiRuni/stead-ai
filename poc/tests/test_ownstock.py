@@ -15,14 +15,14 @@ ON_TIME = o.World("never late", ((1.0, 5.0),))
 ALWAYS = o.World("always late", ((0.0, 8.0),))
 
 
-def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm):
+def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days):
     """The same rules, one unit and one day at a time, with nothing clever in it."""
     n = len(schedule)
     hand, owed = [stock_days] * n, [0] * n
     boxes = [[[due, lands, lot_days if due < order_days else None] for due, lands in lots] for lots in schedule]
     free, restock = lot, []
-    out = dict(stop_days=0, stops=0, bridged=0, bridges=0, held=0)
-    years = [0] * max(1, (days - warm) // 365)
+    out = dict(stop_days=0, stops=0, bridged=0, bridges=0, held=0, at_port=0)
+    years = [[0] * n for _ in range(max(1, (days - warm) // 365))]
     was = [None] * n                                     # what each plant did yesterday
     for t in range(days):
         free += sum(1 for day in restock if day == t)
@@ -57,27 +57,30 @@ def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_d
                 now = "stop"
             if t >= warm:
                 out["held"] += hand[p]
+                out["at_port"] += max(0, hand[p] - site_days)
                 out["bridged"] += now == "lot"
                 out["bridges"] += now == "lot" and was[p] != "lot"
                 out["stop_days"] += now == "stop"
                 out["stops"] += now == "stop" and was[p] != "stop"
                 if now == "stop":
-                    years[min((t - warm) // 365, len(years) - 1)] += 1
+                    years[min((t - warm) // 365, len(years) - 1)][p] += 1
             was[p] = now
-    return out | dict(years=years, free=free, owed=sum(owed), coming=len(restock))
+    stopped = [tuple(sorted(d for d in y if d)) for y in years]
+    return out | dict(years=stopped, free=free, owed=sum(owed), coming=len(restock))
 
 
 @pytest.mark.parametrize("seed", range(24))
 def test_the_engine_matches_a_slow_one_written_apart(seed):
     rng = random.Random(seed)
     world = o.World("rough", tuple((rng.random() * 0.8, rng.uniform(2, 14)) for _ in range(4)),
-                    shared_ship=rng.choice((0, 0.5, 1)), closures_a_year=rng.choice((0, 1, 4)))
+                    shared_ship=rng.choice((0, 0.5, 1)), closures_a_year=rng.choice((0, 1, 4)),
+                    shape=rng.choice((0.5, 1, 2)))
     n, lot_days, order_days = rng.randint(1, 6), rng.choice((1, 7, 11, 30)), rng.choice((1, 20, 45))
     stock, lot = rng.randint(0, 25), rng.choice((0, 1, 5, 20, 60))
     warm, days = rng.choice((0, 50, 200)), 565
     ships = o.draw_lots(world, lot_days, n, days, random.Random(seed))
     for refill in o.REFILLS:
-        args = (ships, stock, lot_days, order_days, lot, refill, rng.choice((1, 56)), days, warm)
+        args = (ships, stock, lot_days, order_days, lot, refill, rng.choice((1, 56)), days, warm, rng.choice((0, 3, 12)))
         assert o.play(*args) == slow_play(*args)
 
 
@@ -176,6 +179,15 @@ def test_the_delays_follow_the_months_given():
     assert min(late) == 1
 
 
+@pytest.mark.parametrize("shape", [0.5, 2])
+def test_the_tail_changes_shape_and_keeps_its_mean(shape):
+    lots = [x for p in o.draw_lots(o.World("w", ((0.0, 9.0),), shape=shape), 1, 40, 3000, random.Random(6)) for x in p]
+    late = [lands - due for due, lands in lots]
+    assert sum(late) / len(late) == pytest.approx(9.0, rel=0.04)
+    long = sum(d > 27 for d in late) / len(late)                    # three times the mean
+    assert long > 0.075 if shape < 1 else long < 0.025              # 5% when exponential
+
+
 def test_the_public_figures_are_the_published_ones():
     assert o.global_world().months == tuple((m.on_time_share, m.mean_lateness_days)
                                             for m in load_months() if m.usable)
@@ -210,6 +222,37 @@ def test_the_bill_adds_up():
     assert b.total == pytest.approx(b.own_stock + b.stops + b.lot + b.bridges + b.fee + b.premium - b.claims)
     with pytest.raises(ValueError):
         o.bill(p, outcome, None, o.Cover())
+
+
+def test_what_the_site_cannot_hold_costs_the_port_price():
+    free, tight = o.Plant(), o.Plant(site_tonnes=92, storage_usd_per_tonne=0)
+    assert free.site_days == o.NO_LIMIT and tight.site_days == 4         # 92 tonnes at 21.9 a day
+    outcome = o.Outcome(0, 0, 0, 0, 30.0, (0,), port_days=18.0)
+    assert free.own_stock_usd(outcome) == pytest.approx(30 * free.stock_day_usd)
+    day = tight.tonnes_a_day
+    assert tight.own_stock_usd(outcome) == pytest.approx(day * (30 * 200 + 18 * 40 * 365 / 22))
+    assert tight.stock_day_usd == pytest.approx(day * (200 + 40 * 365 / 22))
+    assert o.bill(tight, outcome).own_stock == tight.own_stock_usd(outcome)
+
+
+def test_the_port_holds_what_is_left_over():
+    """On time, 18 days planned, a lot a month: the stock runs from 47 days down to 18 each month."""
+    r = o.simulate(ON_TIME, 18, 30, groups=3, years=2, site_days=12)
+    assert r.port_days == pytest.approx(r.own_stock_days - 12)
+    assert o.simulate(ON_TIME, 18, 30, groups=3, years=2).port_days == 0
+    low = o.simulate(ON_TIME, 0, 30, groups=3, years=2, site_days=12)
+    assert low.port_days == pytest.approx(sum(max(0, 29 - k - 12) for k in range(30)) / 30, abs=0.2)
+
+
+def test_limits_by_plant_and_by_group():
+    plant = o.Plant(stop_usd_per_day=50_000)
+    outcome = o.Outcome(1, 1, 1, 1, 1, (30, 0, 6), plant_years=((4, 26), (), (6,)))
+    assert o.Cover(60_000, plant_days=10).claims(plant, outcome) == [0, 300_000, 700_000]
+    assert o.Cover(60_000, 500_000, 10).claims(plant, outcome) == [0, 300_000, 500_000]
+    with pytest.raises(ValueError):
+        o.Cover(plant_days=10).claims(plant, o.Outcome(1, 1, 1, 1, 1, (30,)))
+    r = o.simulate(ALWAYS, 5, lot=10, plants=4, groups=20, years=2, detail=True)
+    assert [sum(y) for y in r.plant_years] == list(r.group_years)
 
 
 def test_the_cover_never_pays_more_than_the_loss_or_its_limit():
@@ -292,6 +335,8 @@ def test_the_price_is_taken_on_fresh_ships():
     lambda: o.World("x", ()), lambda: o.World("x", ((1.2, 5),)), lambda: o.World("x", ((0.5, 0),)),
     lambda: o.World("x", ((0.5, 5),), shared_ship=2), lambda: o.World("x", ((0.5, 5),), closures_a_year=-1),
     lambda: o.Cover(-1), lambda: o.Cover(loss_ratio=0), lambda: o.Cover(group_limit_usd=-1),
+    lambda: o.Cover(plant_days=1.5), lambda: o.Plant(site_tonnes=-1), lambda: o.World("x", ((0.5, 5),), shape=0),
+    lambda: o.simulate(ON_TIME, 5, site_days=-1),
     lambda: o.simulate(ON_TIME, -1), lambda: o.simulate(ON_TIME, 5, groups=0),
     lambda: o.simulate(ON_TIME, 5, refill="by air"), lambda: o.simulate(ON_TIME, 5, lot=2.5),
 ])
