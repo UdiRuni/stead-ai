@@ -108,6 +108,32 @@ insurance industry. Lloyd's staff score every application, the top 40% go to mar
 mentors, the top 24 pitch, and 10 to 12 are chosen. Two things we do not show at all
 today: market size, and traction within the insurance industry.
 
+## Our chances (asked by Udi, 2026-12-23)
+
+Base rates from the last three rounds, sources opened 2026-12-23:
+
+| Cohort | Applications | Pitched | Chosen | Chance of a place |
+|---|---|---|---|---|
+| 15 (Sep 2025) | 150 completed, of over 250 started; 40 went to the market panel ([Lloyd's PDF](https://assets.lloyds.com/media-651c0e64-c1d0-4f97-90f7-883c69fe2ef2/8bcf9ffc-71c9-46e0-aadf-b795228148a7/Lloyd%E2%80%99s%20Lab%20Cohort%2015%20-%20Pitch%20Day%20Companies.pdf)) | 22 | 12 | 8% |
+| 16 (Mar 2026) | 220 ([Sync NI](https://syncni.com/article/14882/derry-cyber-firm-shortlisted-for-world-leading-lloyd-s-lab-accelerator-as-growth-plans-accelerate)) | 20 | 12 | 5.5% |
+| 17 (Sep 2026) | 280 ([Willog's release](https://kyodonewsprwire.jp/release/202609216356)) | 15 | 10 | 3.6% |
+
+Our estimate, a judgement and not a figure anyone publishes: about 3% today (1% to 5%), about 10% to 15% if
+three things are in the application by 17 January: a foam maker who confirms the problem and the monthly
+ship, a named advisor from cargo underwriting or chemical distribution, and one underwriter or broker who
+says the wording is worth looking at. Under 1% if a foam maker says weekly ships are easy and we submit
+the same case anyway.
+
+What the winners had (two AI agents read public pages on 22 companies; many facts unknown): no named
+customer is common (7 of 10 in Cohort 17 show none). No link to the field is not: every Cohort 17 founder
+whose background could be found had worked or researched in the field, and no Cohort 16 company could be
+shown to lack both a real user and expertise in the risk. Closest precedent: Otonomi joined Cohort 8 in
+2022, a year before its product launched. The scoring guidance rates a market "quite limited at Lloyd's"
+as a 2 for size, and advises having "received some positive indications from insurers, brokers, etc".
+
+A second try is normal: Canongate AI pitched for Cohort 15, was not chosen, and is in Cohort 17. Cohort 19
+opens 31 May 2027 and closes 11 July 2027 (accelerator page).
+
 ## How to use this file
 
 Both agents read it every run. The CEO agent owns it and re-scores it every Monday as

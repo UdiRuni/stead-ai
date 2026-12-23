@@ -1,5 +1,14 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product (Udi in chat: "evaluate the chances of being accepted")
+- Did: new section "Our chances" in the scorecard, with the base rates of Cohorts 15 to 17 and what
+  the winners had. No change to docs/ or to PR 26.
+- Found: applications rise and places do not: 150, 220, 280 applications for 12, 12, 10 places. My
+  estimate is about 3% today and 10% to 15% with a foam maker's confirmation, a named advisor and one
+  positive word from an underwriter or broker.
+- For CTO: nothing new; the backlog order stands.
+- Needs Udi: those three, before 17 January. The Lab's support webinar is 6 January, 3 to 4 pm.
+
 ## 2026-12-23  CEO/Product (Udi in chat: "yes" to foam plants sharing one port stock)
 - Did: rebuilt every pitch file in PR 26 (https://github.com/UdiRuni/stead-ai/pull/26, head 5b44b17):
   short deck, simple deck, overview slide, submission PDFs, brief, form answers, 20 underwriter
