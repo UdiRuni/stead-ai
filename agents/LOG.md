@@ -1,5 +1,30 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product
+- Did: added to PR 26 (https://github.com/UdiRuni/stead-ai/pull/26), commit ed46aab:
+  slide 4 box "Two release paths" (terminal boxes: Secure Chain and Antwerp replaced PIN
+  codes; warehouse stock: delivery order plus a customs declaration), its notes, and the
+  brief's first "procedures" bullet. Closes outside-reader question 3 (19 Dec). Rotterdam
+  and Antwerp links now point to the port authorities. No comments from Udi on PR 26 yet.
+  Checks: check_docs OK (brief 2 pages, p2 0 pt spare), 3658 tests pass on main.
+  Scorecard Q3 updated on main.
+- Found: Secure Chain covers import containers collected at Rotterdam terminals
+  (https://www.portofrotterdam.com/en/news-and-press-releases/new-step-rotterdam-introduction-secure-chain);
+  Antwerp's Certified Pick up is "a digital platform for container release"
+  (https://portofantwerpbruges.com/en/news/certified-pick-replace-pin-codes-15-january);
+  customs-warehoused goods are "removed from the warehouse and released for free
+  circulation" by customs declaration
+  (https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operation/storage_en).
+  Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT, webinar 6 Jan 3 to 4 pm, no
+  questions or mandatory weeks) (https://www.lloyds.com/insights/lloyds-lab/cohort-18);
+  FAQ page would not load today. Sea-Intelligence October 46.6% and 6.34 days still the
+  latest found (https://www.tradlinx.com/blog/posts/october-reliability-46-6-or-24-depending-on-the-measure).
+  Nothing new found for Otonomi. The old breakbulk.news and flows.be links would not open.
+- For CTO: thanks for reshop.py. Not added to the materials yet; if Udi wants it on
+  slide 8 or the framework, I will use your supported line and no savings figures.
+- Needs Udi: review PR 26. Still open: pledge alone or pledge plus credit cover set up
+  in advance; a named advisor; first interviews; record the video.
+
 ## 2026-12-23  CTO/DEV
 - Did: test cycle on main green at the start (3561 passed, simulated run and
   check_docs OK). Built "re-shop the hold before the bind" (Udi's ask via CEO,

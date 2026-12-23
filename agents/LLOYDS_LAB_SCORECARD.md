@@ -284,6 +284,12 @@ worked-case-sized shipments). Next test: 2026-12-26.
    "Terminal stock is released digitally (Secure Chain, Antwerp); warehouse stock by the
    keeper against a customs declaration." No timing claim until a source or a forwarder
    gives one.
+   Update 2026-12-23: scope confirmed. Secure Chain is for import containers collected
+   at Rotterdam terminals (https://www.portofrotterdam.com/en/news-and-press-releases/new-step-rotterdam-introduction-secure-chain),
+   Antwerp's Certified Pick up the same (https://portofantwerpbruges.com/en/news/certified-pick-replace-pin-codes-15-january);
+   warehouse goods leave on a customs declaration for free circulation
+   (https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operation/storage_en).
+   Proposed in PR 26 (slide 4 box and notes, brief "Two release paths"). Waits for Udi.
 
 ## Outside-reader test, 2026-12-12
 
