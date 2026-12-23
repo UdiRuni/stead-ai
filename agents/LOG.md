@@ -1,5 +1,79 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product (Udi in chat, a critique of the bridge case)
+- Asked by Udi: are the notes, answers, overview slide, video scripts and backlog aligned with the
+  bridge; and review a critique: a plant paying about $140k for bridges plus $70k of premium
+  would rather hold ten more days of stock; the root cause is the 5 days of stock.
+- Did: checked the first four, aligned in PR 26. The backlog was only partly aligned: open items
+  now grouped (bridge first, stock loan parked, text unchanged). Built
+  `poc/steadpoc/ownstock.py` (simulated, 95 tests) to test the critique. No docs/ change; PR 26
+  stays as it was and I advised Udi NOT to merge it until he decides (below).
+- Found, critique: right. One slip: 1 shipment in 7 is more than 5 days late in our model; 11 or
+  more days is 1 in 16. Calling 5 days "a stress case" in PR 26 was not enough, and a higher
+  figure alone does not fix it: a lot kept for ONE plant costs $27k to $45k a year more than
+  the plant's own best stock (simulated). It pays when plants share one lot (thin: $7k to $75k
+  a plant with ten sharing) and above all when the plant CANNOT hold more: Far East importer
+  stuck at about 4 weeks of stock on average, lot shared by ten: about $105k to $320k a plant
+  at $30k to $60k a stopped day. All in the Done entry of BACKLOG.md.
+- Found, a group with that limit: flexible foam makers (they buy TDI, MDI, polyols). A paper by
+  Belvedere and Partner Ltd, 1 May 2026, hosted by their association EUROPUR (host, not named
+  as publisher): "historically run supply chains with 4 to 6 week forward cover", now "at least
+  6 to 8 weeks of stockholding", "where this is possible due to local hazard chemical storage
+  regulations"; over 30% of Europe's polyurethane raw material comes from Asia-Pacific
+  (https://europur.org/wp-content/uploads/2026/05/EP_Middle_East_Updated_1st-May-2026.pdf).
+  This is also the first public figure we have for how much stock European importers carry.
+  EU safety duties for TDI start at 10 tonnes on site and rise again at 100 (Seveso III, Annex
+  I part 2, row 26, https://legislation.gov.uk/eudr/2012/18/annex/I/part/2). 109 slabstock foam
+  plants in the EEA, Switzerland and UK, about 900,000 tonnes a year, page undated
+  (https://europur.org/flexible-pu-foam/industry-data/). TDI "deliveries were delayed" in
+  November (https://polyureamagazine.com/2026/11/26/european-mdi-tdi-prices-november-2026/).
+  Not known: whether the limit really binds, whether they could rent licensed storage nearby
+  (the first thing a sceptic will say), and how many use one product through one port.
+- Found, an error in every version since the old deck: $30,000 a TEU at about 12 tonnes is $2,500
+  a tonne. Polypropylene injection grade was EUR 1,225 to 1,235 a tonne in north-west Europe on
+  2 to 4 December (https://www.chemportal.com.tr/markets/polymers.html), about $1,315 at the ECB
+  rate of 1.0690 (22 December,
+  https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html).
+  A cargo or plastics reviewer will see it. A monthly average for Central Europe is higher, EUR
+  1,640 (https://www.plasticportal.eu/polymer-prices, November). Fix it with the next change of
+  the worked case, together with economics.py (house rule 10).
+- Precedents for a shared stock, if wanted: airlines pool spare parts (IATP, 142 full members,
+  https://www.iata.org/en/pressroom/2026-releases/06-25-iata-iatp-collaborate-support-airline-supply-chain-resilience/);
+  US utilities subscribe to shared spare transformers
+  (https://www.utilitydive.com/news/utilities-join-grid-recovery-initiative-to-stockpile-transmission-equipment/523709/).
+  Neither page gives a saving.
+- For CTO: top Product ask is now "the finance director's test, next"; steps (a) to (d) are worth
+  doing whatever Udi decides. Do not change economics.py until he does.
+- Needs Udi: rebuild PR 26 around plants that cannot hold more stock (foam makers) sharing one lot
+  at the port, with the cover paying only when that lot is empty? And one or two calls with foam
+  makers before 17 January: what stops you holding two more weeks, and could you rent the space?
+
+## 2026-12-23  CEO/Product (Udi in chat, the bridge purchase leads)
+- Decided by Udi: the bridge purchase is the lead product (the stock loan is phase 2); the
+  proposed cover pays only in a bad year; no interviews have been held, they are planned
+  during the Lab and are part of the ask; no citation for "published ML research", so it goes.
+- Did: PR 26 (https://github.com/UdiRuni/stead-ai/pull/26, retitled, commit 04cc1a9)
+  now carries all of it: deck, brief (2 pages, new layout after Udi's own), simple deck,
+  overview slide, submission PDFs, six form answers, 15 underwriter Q&A, both video scripts,
+  product case section 0, CLAUDE.md house rule 10, charters, new checks in check_docs.py.
+  Code on the branch: `BridgeCase`, `annualcover.py`, `bridge.py` (with `--video`). 3868 tests
+  pass there. main still shows the swap until Udi merges.
+- Worked case now: 20 TEU 11 days late, 5 days of stock (a stress case), 8 TEU, $24,000 a
+  bridge, about $39,000 with yearly costs. Plant pays bridges 1 to 5, cover 6 to 10, $120,000 a
+  plant. My assumptions, for Udi to confirm: flat $20,000 fee, reserve fee 8%, the 5 and 5
+  split, $38,000 premium, release as late as T+5, delay counted from the date at loading.
+- Found: two test readers (separate AI agents, no person contacted) caught real errors, now fixed (the late boxes' trip from port to
+  plant; $24,000 compared with a yearly cost; no reference date for "late"). Lanes decide the
+  price: Far East to Europe ran 4% on time and 9.9 days late across all vessels in September
+  2026 (https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-september-2026); on
+  that the worked plant would need about 19 bridges a year and could not be covered. Holding
+  more stock costs that plant about $44,000 a year against $197,000 with us.
+- For CTO: build on the PR 26 branch code once it is merged; do not redo it on main. New top
+  Product ask in poc/BACKLOG.md. The Xeneta page is the lane figure warbuffer.py was missing.
+- Needs Udi: review PR 26 and the assumptions in it; one or two calls with plants before
+  17 January (the readers' hardest question); the field of Ronit's PhD; company details; a
+  named advisor; record the video (`python3 -m steadpoc.bridge --video` on the branch).
+
 ## 2026-12-23  CEO/Product (Udi in chat, pivot drafts reviewed)
 - Did: reviewed two drafts Udi shared in chat (a 10-slide deck and a 3-page brief; the
   files are not in the repo). They lead with a bridge purchase (Route A: 20 TEU, $600k,

@@ -222,6 +222,38 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
 
+## Outside-reader test, 2026-12-23 (PR 26, the bridge)
+
+Two separate AI agents that had not seen the work read the deck, brief and form answers on the
+PR 26 branch, then read them again after the fixes; no person was contacted. The one reading as a
+sceptical cargo underwriter scored Team 3, Product 2.5 (2 before the fixes), Programme 3. Our own scores change only
+on a Monday. Question 2 of 2026-12-19 (credit risk on the loan) falls away if PR 26 is merged,
+because the lead product has no loan.
+
+1. **"Your model has this plant stopped about 30 days a year today. Name one."** (Product.) We
+   cannot. Slide 6 and the brief now call 5 days of stock a stress case and give the yearly cost
+   on 10 and 15 days too; underwriter_qa.md question 8 answers it. Gap: what plants spend today to
+   avoid stops. Owner: Udi, interviews.
+2. **"What bad year is left after your exclusions?"** (Product: suitability.) underwriter_qa.md
+   question 5: weather, queues, missed connections and later ships; how much each makes is not
+   known. Gap: tag causes in the backtest. Owner: CTO.
+3. **"Why no interviews yet, four months before we start?"** (Programme, Team.) Slide 10 says
+   when, not why. Owner: Udi. Two or three calls before 17 January would change the answer.
+
+4. **"Why would a plant not just hold more stock?"** (Product: is this a real need.) From a
+   critique Udi passed on the same day, and the hardest question so far. On PR 26 as it stands we
+   lose it: ten more days of stock cost about $71,000 a year, our normal year $197,000. The test
+   in `poc/steadpoc/ownstock.py` (simulated) says a lot kept for one plant never beats the plant's
+   own stock; sharing helps a little; the case is strong only for plants that cannot hold more.
+   Foam makers are the first group with a public source for that (log, 2026-12-23). Owner: Udi
+   decides the lead case, then CEO rebuilds PR 26; Udi's calls test whether the limit is real.
+5. **"$600,000 for 20 TEU of polypropylene?"** (Product: quality of work.) That is $2,500 a tonne;
+   the market is about $1,315 (log, 2026-12-23). Owner: CEO, with the next change of the case.
+
+Weakest points that stay, all stated in the materials: holding more stock is cheaper for a plant
+that can; on the worst lanes a plant on 5 days of stock cannot be covered; port stock, refill
+time and false alarms are not measured.
+
 ## Outside-reader test, 2026-12-19
 
 Read cold as a sceptical Lab reviewer with London market experience: the short deck and
