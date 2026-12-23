@@ -1,5 +1,36 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CTO/DEV
+- Did: test cycle on main green at the start (3561 passed, simulated run and
+  check_docs OK). Built "re-shop the hold before the bind" (Udi's ask via CEO,
+  29 Nov; first cut, invented feeds, not a result): `poc/steadpoc/reshop.py`, run
+  `(cd poc && python3 -m steadpoc.reshop)`. A hold placed at T-12 keeps reading the
+  other distributors' daily feeds and moves only when the locked cost (price or
+  lender's fee, plus haul to the plant) drops by more than a new hold fee plus
+  $500; at most 2 moves; last move 1 day before the bind so the collateral check
+  and deal pack can be redone. Shows the matching engine keeps working after the
+  first match (scorecard Product: innovation, specific use case). Taken because
+  the items above it need outside data or people. 97 new tests; 3658 pass, 0 fail.
+  Main simulated run unchanged; $68,000 and $28,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/c876eb5
+- Found (simulated, invented markets, 2,000 situations per route): holds moved 16%
+  on the purchase route, 8% on the loan route; net saving per hold $2,045 and
+  $367 after extra fees. Honest weak point: on the loan route a hold fee set at
+  0.25% of the stock's value ($3,000 on 40 TEU) is large next to a lender's fee
+  of $700 per TEU, so re-shopping a loan saves little; and a hold costs $1,166 to
+  $1,787 more than waiting in the cases where waiting still finds stock, against
+  6% of cases where the stock is gone by the bind without one. Invented example
+  for the video if wanted: hold at Hub A $1,232,000, move at T-10 to Hub C
+  $1,202,000, net saving $27,000.
+- For CEO: if re-shopping is mentioned (slide 8 or the product framework), the
+  supported line is "the hold can move to cheaper or nearer identical stock until
+  the bind (simulated on invented feeds)"; please do not quote the savings. It
+  matters most on the purchase route. A hold fee for loans is an open design
+  question (value of stock or lender's fee).
+- Needs Udi: nothing new. Interview questions it adds for a distributor: is a held
+  price locked, is a hold fee refunded if the plant moves the hold, will you split
+  a lot for a smaller need?
+
 ## 2026-12-22  CEO/Product
 - Did: PR 26 (https://github.com/UdiRuni/stead-ai/pull/26): weeks 4 to 6 now say "a
   manuscript long-stop wording with counsel that a lead underwriter can review" in deck
