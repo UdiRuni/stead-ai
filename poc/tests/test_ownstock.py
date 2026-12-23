@@ -74,7 +74,7 @@ def test_the_engine_matches_a_slow_one_written_apart(seed):
     rng = random.Random(seed)
     world = o.World("rough", tuple((rng.random() * 0.8, rng.uniform(2, 14)) for _ in range(4)),
                     shared_ship=rng.choice((0, 0.5, 1)), closures_a_year=rng.choice((0, 1, 4)),
-                    shape=rng.choice((0.5, 1, 2)))
+                    shape=rng.choice((0.5, 1, 2)), shared_weeks=1 + seed % 3)
     n, lot_days, order_days = rng.randint(1, 6), rng.choice((1, 7, 11, 30)), rng.choice((1, 20, 45))
     stock, lot = rng.randint(0, 25), rng.choice((0, 1, 5, 20, 60))
     warm, days = rng.choice((0, 50, 200)), 565
@@ -159,6 +159,30 @@ def test_ships_shared_or_ports_shut_put_plants_in_trouble_together():
     ship = o.simulate(o.global_world(shared_ship=1.0), 9, lot=20, plants=10, groups=150)
     shut = o.simulate(o.global_world(closures_a_year=3.0), 9, lot=20, plants=10, groups=150)
     assert ship.stop_days > 1.5 * apart.stop_days and shut.stop_days > apart.stop_days
+
+
+@pytest.mark.parametrize("weeks", [1, 2, 4])
+def test_ships_of_several_weeks_can_be_late_as_one(weeks):
+    """Every lot due in one block of weeks has one delay, whatever the plant; the mean stays."""
+    world = o.World("w", ((0.25, 6.0),), shared_ship=1.0, shared_weeks=weeks)
+    ships = o.draw_lots(world, 3, 12, 3000, random.Random(8))
+
+    def one_delay_a_block(size, offset):
+        seen = {}
+        return all(seen.setdefault((due // 7 + offset) // size, lands - due) == lands - due
+                   for lots in ships for due, lands in lots)
+    assert any(one_delay_a_block(weeks, offset) for offset in range(weeks))
+    assert not any(one_delay_a_block(2 * weeks, offset) for offset in range(2 * weeks))
+    long = o.draw_lots(world, 1, 1, 60_000 * weeks, random.Random(9))[0]
+    late = [lands - due for due, lands in long if lands > due]
+    assert len(late) / len(long) == pytest.approx(0.75, abs=0.02)
+    assert sum(late) / len(late) == pytest.approx(6.0, rel=0.05)
+
+
+def test_weeks_late_as_one_undo_part_of_what_sharing_saves():
+    week, month = (o.simulate(o.World("w", o.FAR_EAST_TO_EUROPE.months, shared_ship=1.0, shared_weeks=w), 20, lot=60,
+                              plants=10, groups=200) for w in (1, 4))
+    assert month.stop_days > 2 * week.stop_days
 
 
 def test_nothing_lands_while_the_port_is_shut():
@@ -334,6 +358,7 @@ def test_the_price_is_taken_on_fresh_ships():
     lambda: o.Lot(5, fee_usd=-1), lambda: o.Lot(5, margin_rate=float("inf")),
     lambda: o.World("x", ()), lambda: o.World("x", ((1.2, 5),)), lambda: o.World("x", ((0.5, 0),)),
     lambda: o.World("x", ((0.5, 5),), shared_ship=2), lambda: o.World("x", ((0.5, 5),), closures_a_year=-1),
+    lambda: o.World("x", ((0.5, 5),), shared_weeks=0), lambda: o.World("x", ((0.5, 5),), shared_weeks=1.5),
     lambda: o.Cover(-1), lambda: o.Cover(loss_ratio=0), lambda: o.Cover(group_limit_usd=-1),
     lambda: o.Cover(plant_days=1.5), lambda: o.Plant(site_tonnes=-1), lambda: o.World("x", ((0.5, 5),), shape=0),
     lambda: o.simulate(ON_TIME, 5, site_days=-1),
