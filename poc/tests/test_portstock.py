@@ -192,7 +192,7 @@ EMPTY, ONE = PortStock(out=20), PortStock(out=19)
     (dict(estimate=19), "still missing, but expected on T+19 -> NOTHING DRAWN"),
     (dict(estimate=19), "a draw can still leave until T+20"),
     (dict(estimate=23), "the gap is now 3 days, which needs 1 tank"),
-    (dict(port_delay_days=19), "NOTHING TO PAY: the ship came within the plant's own stock"),
+    (dict(port_delay_days=19), "NOTHING TO PAY: the tanks came within the plant's own stock"),
     (dict(port_delay_days=30), "could have drawn again until T+26, so these days stay with it"),
     (dict(case=DrawCase(stock_days=26)), "no draw needed"),
     (dict(case=DrawCase(stock_days=10)), "10 days when a ship is due: all in its own tanks"),

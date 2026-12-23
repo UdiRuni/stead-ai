@@ -229,6 +229,22 @@ def if_the_site_could_hold_it_all(stop_costs=(CASE.downtime_low_usd, CASE.downti
     return [(d, best(HARSH, free, None, d, groups=groups)) for d in stop_costs]
 
 
+def one_common_stock(stop_usd: float, world: World = HARSH, plants: int = PLANTS, stocks=tuple(range(9, 46, 3)),
+                     groups: int = 400) -> Year:
+    """A FIRST LOOK AT ANOTHER DESIGN, not built and not in the deck: every tank of every plant lands in one
+    common stock, and each plant draws what it uses. The group then gets a ship every `lot_days / plants`
+    days, so it behaves like one plant with ten times the use. Days of stock are days of use of all plants
+    together; when the stock is empty they all stop at once. `bill()` is for one plant, without our fee
+    or a premium."""
+    gap = max(1, PLANT.lot_days // plants)
+
+    def run(stock, n, seed):
+        o = simulate(world, stock, gap, PLANT.order_days, 0, 1, SOLD_BACK, 56, 6, n, seed, site_days=PLANT.site_days)
+        return Year(f"{stock} days", o, None, PLANT, None)
+    pick = min(stocks, key=lambda x: run(x, max(1, groups // 4), SEED + 1).bill(stop_usd).total)
+    return run(pick, groups, SEED + 2)
+
+
 def rush_buying_must_work(ways: dict, stop_usd: float, usd_above_price: float) -> float:
     """The other case against us: stay at five weeks and buy approved TDI by road each time a ship is too
     late. How often that must work, as a share, to cost no more than sharing. Above 1 it never does."""
@@ -270,6 +286,12 @@ def main(argv=None) -> int:
         print(f"  ${above:,} a tonne above the usual price: " + ", ".join(
             f"{rush_buying_must_work(ways, d, above):.0%} at {_k(d)} a stopped day"
             for d in (CASE.downtime_low_usd, CASE.downtime_high_usd)))
+    print("\nNot built, a first look: every tank lands in one common stock and every plant draws from it. With our fee, "
+          "before a premium:")
+    for d in (CASE.downtime_low_usd, CASE.downtime_high_usd):
+        y = one_common_stock(d)
+        print(f"  {_k(d)} a stopped day: {_k(y.bill(d).total + FEE_USD)} a plant a year, all ten stop once in "
+              f"{y.one_stop_in_years:.0f} years")
     print("\nA plant that could keep it all on its own site would not need us:")
     for d, y in if_the_site_could_hold_it_all():
         print(f"  {_k(d)} a stopped day: {y.name} of stock, {_k(y.bill(d).total)} a year, one stop in "

@@ -197,26 +197,28 @@ text(s, 0.8, 6.6, 5.6, 0.4, "Udi Bahat, CEO  ·  Ronit Oren, PhD, CTO  ·  Decem
      size=13, color=WHITE)
 s.notes_slide.notes_text_frame.text = (
     "stead.ai keeps factories running when shipping runs late. We start with foam factories. They run "
-    "on a hazardous liquid that they cannot simply pile up. Ten of them share one stock at the "
+    "on a hazardous liquid that they cannot simply pile up. Ten of them would share one stock at the "
     "port. When a ship is too late, the plant takes what it needs from there. We are applying under "
     "Cohort 18 Theme 1: predict and prevent.")
 
 # 2. Problem ------------------------------------------------------------------------
-s = page(2, "THE PROBLEM", "A late ship can stop a foam factory.\nIts permit limits how much it can store.",
+s = page(2, "THE PROBLEM", "A very late ship can stop a foam factory.\nIts permit limits how much it can store.",
          "Foam for mattresses and sofas is often made with a liquid called TDI. It is hazardous. In the EU, "
          "a site that holds 100 tonnes of it moves to a stricter class of safety rules. The public permit of "
-         "one Belgian foam plant allows 92 tonnes. By our estimate that is about 12 days of use. More and "
-         "more of it comes by ship from Asia, and in September 2026 only 4% of ships from the Far East to "
-         "Europe were on time, 9.9 days late on average, says Xeneta. A paper on the site of the foam makers' "
-         "association says 4 to 6 weeks of cover used to be enough, and now it takes at least 6 to 8 weeks of stock. A standard "
-         "cargo policy pays nothing for delay, by Clause 4.5 of the Institute Cargo Clauses.",
-         sources="Sources: Directive 2012/18/EU, Annex I; Flemish permit file 2023_DEP_02136; Xeneta, September 2026; "
+         "one Belgian foam plant allows 92 tonnes. By our estimate that is about 12 days of use. Over 30% of "
+         "Europe's polyurethane raw materials now come from Asia-Pacific. In November 2026 only 4% of ships from "
+         "the Far East to Europe were on time, and the average delay was 7.5 days, says Xeneta. Another scorekeeper, "
+         "Sea-Intelligence, counts differently and gets 45% for Asia to North Europe. A paper on the site of the foam "
+         "makers' association says these plants used to plan for 4 to 6 weeks, and now need at least 6 to 8 weeks of "
+         "stock. The average ship does not stop a line. A very late one does. A standard cargo policy pays nothing "
+         "for delay, by Clause 4.5 of the Institute Cargo Clauses.",
+         sources="Sources: Directive 2012/18/EU, Annex I; Flemish permit file 2023_DEP_02136; Xeneta via FreightWaves, 15 Dec 2026; "
                  "Belvedere and Partner on europur.org, May 2026; Institute Cargo Clauses (A) 2009. Days of use: our estimate.")
 stats = [
     (CORAL, PINK, "92 tonnes", "of TDI, the liquid that becomes foam, on one plant's permit. That is about 12 "
                                "days of use. At 100 tonnes, EU rules get stricter."),
-    (TEAL, MINT, "4%", "of ships from the Far East to Europe were on time in September 2026. On average they "
-                       "ran 9.9 days late."),
+    (TEAL, MINT, "4%", "of ships from the Far East to Europe were on time in November 2026. The average "
+                       "delay was 7.5 days."),
     (AMBER, CREAM, "6 to 8 weeks", "of stock is the least these plants need now, \u201cwhere this is possible\u201d. "
                                    "They used to run on 4 to 6."),
 ]
@@ -231,12 +233,12 @@ text(s, 0.9, 5.35, 11.5, 0.95, "A standard cargo policy pays nothing for delay. 
      anchor=MSO_ANCHOR.MIDDLE)
 
 # 3. Our answer ---------------------------------------------------------------------
-s = page(3, "OUR ANSWER", "Ten factories share one stock at the port",
-         "The idea is simple. About ten foam plants that use the same TDI pay a distributor to keep 20 tank "
+s = page(3, "OUR ANSWER", "Ten factories would share one stock at the port",
+         "The idea is simple. About ten foam plants that use the same TDI would pay a distributor to keep 20 tank "
          "containers for them at a licensed terminal in Rotterdam or Antwerp. When one ship runs late, we work out "
          "how much that plant is short of, and it buys that much from the shared stock. Its line keeps "
-         "running. All plants have already approved this TDI, so nobody has to test a new one. Whether ten "
-         "plants would accept the same maker is the first thing we have to find out. No plant, distributor or "
+         "running. Only plants that have already approved this TDI can join, so nobody has to test a new one. Whether "
+         "ten plants would accept the same maker is one of the first things we have to find out. No plant, distributor or "
          "terminal has joined yet.",
          sources="Whether ten plants would accept the same maker's TDI is not known yet. No plant, distributor or terminal has joined.")
 flow = [
@@ -260,11 +262,11 @@ text(s, 0.9, 5.4, 11.5, 0.9, [[("Shared, so it is affordable: ", True, NAVY),
      size=20, anchor=MSO_ANCHOR.MIDDLE)
 
 # 4. How it works -------------------------------------------------------------------
-s = page(4, "HOW IT WORKS", "Spot the delay, draw what is missing, give it back",
+s = page(4, "HOW IT WORKS", "Spot the delay, draw what is missing, refill",
          "Spot: we combine container tracking with the plant's own stock, so we only alert on delays that would "
          "stop the line. Draw: the port stock and the late tanks make the same trip to the plant, so the plant can "
          "wait almost until its own stock ends. If its ship is still missing, it buys what it needs, and no more. "
-         "Give back: when its own tanks land, the plant sells the same number back at the same price. So the "
+         "Refill: when its own tanks land, the plant sells the same number back at the same price. So the "
          "stock is full again for the next late ship. That refill is what makes sharing pay. Nothing is rerouted at "
          "sea.",
          sources="How early tracking warns is not measured yet. How the sale back sits with a plant's bank is for counsel to confirm.")
@@ -297,10 +299,11 @@ s = page(5, "THE PROPOSED COVER", "The plants pay for a normal year.\nA proposed
          f"late at once and the shared stock runs out. Then it pays {money(W.downtime_low_usd)} to "
          f"{money(W.downtime_high_usd)} for each day a line stops, a sum each plant agrees at the start of the year. "
          f"It pays for up to {COVER.plant_days} days a plant and $2 million a group in one year. Two records decide, and "
-         "the insurer reads them itself: the port's record of when the ship landed, and the register of the port "
+         "the insurer reads them itself: the port's record of when the plant's tanks landed, and the register of the port "
          "stock. On our model a group of ten would claim in about one year in nine. The premium would be about "
-         "12,000 to 20,000 dollars a plant. That is simulated, not a quote. We assume the hard case, where all "
-         "plants that load in the same week share one ship. No capacity is committed today.",
+         "12,000 to 20,000 dollars a plant. That is simulated, not a quote. We assume a hard case, where all "
+         "plants that load in the same week share one ship. If whole weeks of ships run late together, claims about double. "
+         "Weeks 1 and 2 of the Lab measure that. No capacity is committed today.",
          sources="Simulated on Far East to Europe arrivals in four rough months of 2026 (Xeneta), not a quote. War, strikes and "
                  "closures of a whole port are excluded or limited.")
 card(s, 0.6, 2.15, 5.9, 3.2, PINK)
@@ -326,9 +329,10 @@ s = page(6, "ONE EXAMPLE (ILLUSTRATIVE)", f"{money(W.draw_cost_usd)} instead of 
          f"day, that is {money(W.stoppage_low_usd)} to {money(W.stoppage_high_usd)}. Two tanks fill the gap. The extra cost is "
          f"{money(W.draw_cost_usd)}: {money(W.margin_on(2))} for the distributor and {money(W.handling_of(2))} for release, transport "
          "and storage. The TDI itself is not a cost, because the plant uses it and sells two tanks back later. Over a "
-         "whole year, sharing costs this plant about 200,000 to 210,000 dollars with everything included, and its line "
+         "whole year, sharing costs this plant about 200,000 to 210,000 dollars with our fee and the premium included, and its line "
          "stops about once in 19 years. Holding seven weeks of stock alone costs 220,000 to 240,000 dollars, and the line "
-         "still stops about once in 7 years. That part is simulated.",
+         "still stops about once in 7 years. That part is simulated, on four rough months of 2026. A plant that can keep it "
+         "all on its own site, or get a ship every week, does better alone.",
          sources=f"Assumptions, not data: {W.late_tanks} tanks of 22 tonnes worth {money(W.late_value_usd)}, {W.delay_days} days late; "
                  f"{W.stock_days} days of stock; a stop costs {money(W.downtime_low_usd)} to {money(W.downtime_high_usd)} a day. "
                  "Yearly figures simulated.")
@@ -374,8 +378,8 @@ for i, (accent, fill, head, body) in enumerate(gains):
     text(s, x + 0.25, 2.95, 2.4, 1.6, body, size=17)
 card(s, 0.6, 4.85, 5.9, 1.6, PALE)
 text(s, 0.9, 4.95, 5.4, 0.5, "WHERE WE START", size=13, color=TEAL, bold=True)
-text(s, 0.9, 5.4, 5.4, 1.0, "109 foam plants in the EEA, Switzerland and the UK. That is a ceiling, and a small "
-     "one.", size=17)
+text(s, 0.9, 5.4, 5.4, 1.0, "Foam plants whose site is full and whose TDI comes by sea once a month. 109 plants are the "
+     "ceiling.", size=17)
 card(s, 6.8, 4.85, 5.9, 1.6, PALE)
 text(s, 7.1, 4.95, 5.4, 0.5, "WHERE IT CAN GO", size=13, color=TEAL, bold=True)
 text(s, 7.1, 5.4, 5.4, 1.0, "Other hazardous materials: EU Seveso rules cover over 11,000 sites. Not sized "
@@ -388,16 +392,16 @@ s = page(8, "WHO ELSE", "Others warn, or pay after.\nWe put the stock at the por
          "a delay passes a trigger of 6, 8 or 10 days. A plant could hold both. Rush buying works if someone has "
          "approved TDI to sell: in the summer of 2025 the price rose from 1,600 to 2,750 euros a tonne in six weeks. "
          "The strongest alternative is to hold more stock alone, in tanks that wait at the port. On our model that "
-         "costs a bit more than sharing and protects less. A plant that gets a ship every week or two gains nothing from "
-         "sharing. We found no one else who ties one shared port stock to a delay alert and a proposed cover for "
+         "costs a bit more than sharing and protects less. A plant with room for it all on its own site, or with a ship every week, does better "
+         "alone, and we say so. We found no one else who ties one shared port stock to a delay alert and a proposed cover for "
          "the day it runs out.",
          sources="Sources: Marsh, Parametric coverage for cargo delay (6, 8 or 10 day triggers, developed by Otonomi); Chemical "
                  "Week, 5 Sep 2025 (price); company websites. Yearly comparison simulated.")
 rows = [("Tracking", "FourKites, project44", "Warns early", "No stock, no cover"),
         ("Delay cover", "Marsh, built by Otonomi", "Pays cash after a 6 to 10 day delay",
          "No stock for the line"),
-        ("Rush buying", "Traders, other makers", "Finds stock, if there is any", "A price agreed before"),
-        ("More stock", "The plant, alone", "Works in most years", "Room on site; tanks at the port"),
+        ("Rush buying", "Traders, other makers", "Works if approved TDI is for sale", "A price agreed before"),
+        ("More stock", "The plant, alone", "Best, with room on site or weekly ships", "Otherwise: more tanks at the port"),
         ("stead.ai", "Us, ten plants together", "One stock at the port, refilled each time", "A first group of plants")]
 cols = [(0.6, 2.3), (2.9, 3.3), (6.2, 3.6), (9.8, 2.9)]
 heads = ["Option", "Who", "What it does", "What is missing"]
@@ -446,7 +450,7 @@ for i, (img, name, role, fill, lines) in enumerate(people):
 card(s, 8.9, 2.05, 3.8, 3.95, NAVY)
 text(s, 9.2, 2.3, 3.3, 0.4, "BUILT SO FAR", size=13, color=TEAL, bold=True)
 text(s, 9.2, 2.8, 3.3, 3.1, ["A proof of concept that runs one late ship on mock data, from alert "
-                             "to draw, refill and cover.",
+                             "to draw, refill and the two records.",
                              "A day-by-day model of ten plants, on public delay figures."],
      size=14, color=WHITE)
 text(s, 9.2, 4.45, 3.3, 0.4, "WHAT WE LACK", size=13, color=AMBER, bold=True)
@@ -455,22 +459,23 @@ text(s, 9.2, 4.9, 3.3, 1.0, ["Experience in cargo insurance and chemical distrib
 
 # 10. Plan --------------------------------------------------------------------------
 s = page(10, "OUR 10 WEEKS AT THE LAB", "What we will build with the market",
-         "Weeks 1 to 2: we add real vessel arrivals from Asia to Rotterdam and Antwerp to our backtest, and start "
-         "logging live forecasts, so we can count false alarms. No mentor data is needed. Weeks 3 to 5: we "
-         "draft the wording with underwriters and counsel. Weeks 6 to 8: we ask foam plants, terminals and "
-         "distributors what a shared stock needs, and build the stock register an underwriter would read. "
+         "Weeks 1 to 2: we test the case itself. We ask plants three things: does the storage limit really bind, why does "
+         "the TDI come on one ship a month, and how often can they find approved TDI in time? We also add real vessel "
+         "arrivals from Asia to our backtest, and start logging live forecasts. No mentor data is needed. Weeks 3 to 5: we "
+         "draft the wording with underwriters and counsel. Weeks 6 to 8: we ask terminals and "
+         "distributors what a shared stock needs, and turn our mock register into one an underwriter could read. "
          "Weeks 9 to 10: a paper pilot, walking one late ship and one bad year through every step, "
          "with no goods moved. We have not held interviews yet. We plan them from week 1 of the Lab, "
          "through mentors. Our ask is time with underwriters, claims teams and brokers to "
          "co-design the wording and pricing. Not sales. No capacity is committed. Goal for Demo "
          "Day: wording a lead syndicate can review.",
          sources="Interviews: none held yet, planned from week 1 of the Lab. Welcome Week 19 Apr 2027 · Demo Day 23 Jun 2027 (Lloyd's Lab Cohort 18 page).")
-plan = [(CORAL, PINK, "Weeks 1 to 2", "Test", "Add real vessel arrivals to our public-data "
-                                              "backtest. Log live forecasts."),
+plan = [(CORAL, PINK, "Weeks 1 to 2", "Test", "Ask plants if they need it. Add real vessel "
+                                              "arrivals to our backtest."),
         (TEAL, MINT, "Weeks 3 to 5", "Write", "Draft the wording with underwriters and "
                                               "counsel."),
-        (AMBER, CREAM, "Weeks 6 to 8", "Supply", "Ask plants, terminals and distributors what a shared "
-                                                 "stock needs."),
+        (AMBER, CREAM, "Weeks 6 to 8", "Supply", "Ask terminals and distributors what a shared stock "
+                                                 "needs."),
         (PURPLE, LILAC, "Weeks 9 to 10", "Rehearse", "Paper pilot: one late ship and one bad "
                                                      "year, no goods moved.")]
 for i, (accent, fill, weeks, head, body) in enumerate(plan):

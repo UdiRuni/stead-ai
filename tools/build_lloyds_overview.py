@@ -34,10 +34,10 @@ TITLE = "stead.ai"
 # (bold lead-in, rest) per paragraph. Wording follows the merged deck and answers.md.
 COMPANY = [
     ("", "stead.ai keeps factories running when shipping runs late. We start with foam plants, which run on TDI, a "
-         "hazardous liquid that EU safety rules make hard to stockpile. About ten plants share one stock at the "
-         "port. When a ship is too late, a plant draws what it is short of, and gives it back when its own tanks "
-         "land. A proposed cover pays in a bad year, when that stock runs out. Pre-seed. Theme 1: predict and "
-         "prevent. Attendance: London for the key weeks, remote between."),
+         "hazardous liquid that EU safety rules make hard to stockpile. About ten plants would share one stock at "
+         "the port. When a ship is too late, a plant draws what it lacks, and sells it back when its own tanks land. "
+         "A proposed cover pays in a bad year, when that stock runs out. Pre-seed. Theme 1: predict and prevent. "
+         "Attendance: London for the key weeks, remote between."),
 ]
 TEAM = [
     ("Udi Bahat, CEO, full time. ", "Lead PM for risk products at PayPal until November "
@@ -47,19 +47,19 @@ TEAM = [
     ("Ronit Oren, PhD, CTO, full time. ", "PhD from Cornell, where she also worked as an "
      "algorithm developer. Nearly six years leading product at Wix."),
     ("Built so far: ", "a proof of concept that runs one late ship on mock data, from alert to "
-     "draw, refill and cover, and a day-by-day model of ten plants on public delay figures."),
+     "draw, refill and the two records, and a day-by-day model of ten plants on public delay figures."),
     ("What we lack: ", "cargo insurance and chemical distribution experience. An advisor in "
      "each is still to be recruited."),
 ]
 COMMENTS = [
     ("Our limits, stated plainly: ", "no Lloyd's capacity, plant, distributor or terminal is committed; no "
-     "interviews held yet, planned from week 1 of the Lab; figures are assumptions and simulations; plants with "
-     "a ship every week or two gain nothing; the first market is small, 109 plants at most."),
+     "interviews held yet, planned from week 1; figures are assumptions, simulated on four rough months of 2026; a plant "
+     "with room for it all on site, or a ship every week, does better alone; 109 plants at most."),
 ]
 PRODUCT = [
     ("The need: ", "one permit allows 92 tonnes of TDI, about 12 days of use (our estimate). Ships from the Far East "
-     "were 4% on time in September 2026 (Xeneta)."),
-    ("Share: ", "ten plants pay a distributor to keep 20 tanks at a licensed port terminal."),
+     "were 4% on time in November 2026 (Xeneta)."),
+    ("Share: ", "ten plants would pay a distributor to keep 20 tanks at a licensed port terminal."),
     ("Draw and refill: ", "the plant buys only what it is short of, and sells it back when its own tanks land."),
     ("Cover (proposed): ", "$30,000 to $60,000 for each day a line stops because the port stock is empty; 10 days a "
      "plant and $2M a group a year."),
@@ -67,10 +67,10 @@ PRODUCT = [
      "$240k, 1 stop in 7."),
 ]
 PLAN = [
-    ("Weeks 1 to 2: ", "add real vessel arrivals from Asia to our public-data backtest; log "
-     "live forecasts."),
+    ("Weeks 1 to 2: ", "ask plants if the limit binds and why ships come monthly; add real "
+     "vessel arrivals to our backtest."),
     ("Weeks 3 to 5: ", "draft the wording with underwriters and counsel."),
-    ("Weeks 6 to 8: ", "ask plants, terminals and distributors what a shared stock needs; build the register."),
+    ("Weeks 6 to 8: ", "ask terminals and distributors what a shared stock needs; build on our mock register."),
     ("Weeks 9 to 10: ", "paper pilot of one late ship and one bad year, no goods moved."),
     ("Throughout: ", "first interviews, through mentors, with underwriters, brokers, plants "
      "and terminals."),

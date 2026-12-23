@@ -2,9 +2,9 @@
 
 stead.ai is a pre-seed venture: shared port stock that keeps factories running when their
 inbound ships are late. We start with plants that make foam from TDI, a hazardous liquid they
-cannot simply stockpile. About ten plants share one stock at the destination port. We buy delay
-early warning and size only the gap. A plant whose ship is too late draws what it is short of,
-and sells the same number back when its own tanks land. The plants pay for a normal year; a
+cannot simply stockpile. About ten plants would share one stock at the destination port. We buy
+delay early warning and size only the gap. A plant whose ship is too late draws what it is short
+of, and sells the same number back when its own tanks land. The plants pay for a normal year; a
 proposed cover pays an agreed sum for each day a line stops because that stock is empty. Lending
 stock, with a long-stop cover on the return leg, is phase 2 (decided by Udi, 2026-12-23).
 Team: Udi Bahat (CEO), Ronit Oren, PhD (CTO). First target: Lloyd's Lab Cohort 18
@@ -57,7 +57,8 @@ POC code, the backlog and the log go straight to `main`, and only when all tests
 3. No Lloyd's capacity, approval, partner or customer is committed today. Never write
    or imply otherwise. The cover is always "proposed".
 4. Illustrative figures are assumptions, not data, and are labelled as such. Output of
-   `poc/steadpoc/simulate.py` is simulated and must never be presented as a result.
+   `simulate.py`, `ownstock.py` and `sharedstock.py` in `poc/steadpoc` is simulated and must never
+   be presented as a result.
 5. Every factual claim has a source you opened and read today. If you cannot verify a
    claim, soften it or remove it; do not keep it on trust. No invented numbers.
 6. Keep the limits honest: the "What we do not claim" section stays.
@@ -76,8 +77,9 @@ POC code, the backlog and the log go straight to `main`, and only when all tests
 11. TDI means the chemical, never the insurance: write "trade disruption insurance" in full. "Cover"
     is insurance; for material say "weeks of stock". EU rules do not forbid more than 100 tonnes of
     TDI on site, they add duties; a permit caps what one site holds. Never write that the law forbids it.
-12. Always keep the comparison with a plant that holds more stock alone. A plant that can store it all
-    on its own site does not need us, and the materials say so.
+12. Always keep the comparison with a plant that acts alone, and say who does not need us: a plant with
+    room for it all on its own site, one that can get a ship every week, and one that can nearly always
+    find approved TDI by road in time. Nobody has joined, so write "would share", not "share".
 
 ## Git and pull requests in agent sessions
 

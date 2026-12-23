@@ -100,6 +100,7 @@ def test_report_and_cli(capsys, monkeypatch):
     monkeypatch.setattr(ss, "sensitivity", lambda: [("a change", [(30_000, SMALL[ss.ALONE], y)])])
     monkeypatch.setattr(ss, "if_the_site_could_hold_it_all", lambda: [(30_000, SMALL[ss.ALONE])])
     monkeypatch.setattr(ss, "three_ways", lambda *a, **k: SMALL)
+    monkeypatch.setattr(ss, "one_common_stock", lambda *a, **k: SMALL[ss.ALONE])
     assert ss.main(["--sensitivity"]) == 0
     out = capsys.readouterr().out
     assert "a change" in out and "would not need us" in out and "by road costs less than sharing" in out
@@ -180,3 +181,14 @@ def test_claims_when_whole_weeks_of_ships_run_late_together(weeks, stops_in, cla
     for d, mean in zip((30_000, 60_000), claims):
         paid = share.claims(d)
         assert sum(paid) / len(paid) == pytest.approx(mean, rel=0.02)
+
+
+def test_one_common_stock_would_cost_about_half():
+    """Quoted in the product case as a design not built: about $90,000 to $100,000 a plant a year with our
+    fee, before a premium, against $200,000 to $210,000 for the design in the deck."""
+    for d in (30_000, 60_000):
+        y = ss.one_common_stock(d)
+        assert 82_000 < y.bill(d).total + ss.FEE_USD < 102_000
+        assert y.tanks_at_port < 3.5 and y.one_stop_in_years > 3
+    apart = ss.one_common_stock(30_000, FAR_EAST_TO_EUROPE)
+    assert apart.bill(30_000).total < ss.one_common_stock(30_000).bill(30_000).total

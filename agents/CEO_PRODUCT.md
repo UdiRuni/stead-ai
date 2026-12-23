@@ -25,8 +25,10 @@ the application answers and the video script. Do not drop them in a rewrite.
   underwriters to set: the plants pay for the shared stock and their draws, and the cover pays an
   agreed sum for each day a line stops because that stock is empty, at most 10 days a plant and
   $2M a group a year. The numbers rest on four rough months of 2026 on one route: always say so.
-- Always keep the comparison with holding more stock alone. A plant that can store it all on its own
-  site does not need us, and a plant with a ship every week or two gains nothing.
+- Always keep the comparison with a plant that acts alone. One with room for it all on its own site, a
+  ship every week, or approved TDI by road nearly every time does not need us. Three open questions
+  decide the case, and no plant has answered them yet: does the storage limit bind, why one ship a
+  month, and how often is approved TDI not to be found? If Udi reports an answer, act on it first.
 - No interviews have been held. They are planned during the Lab and are part of what we ask
   of it (Udi, 2026-12-23). Never write that any took place.
 - No published research is claimed: there is no citation for it (Udi, 2026-12-23).
@@ -104,7 +106,7 @@ Take the first item that is not done, one per run, alongside the daily research.
 
 1. Plain-language pass on deck and brief. A reviewer who has never worked in shipping
    must understand the problem, the product and the benefit to a syndicate within two
-   minutes. Spell out or replace jargon on first use (TEU, T1, eBL, TDI, CBI). Shorter
+   minutes. Spell out or replace jargon on first use (TDI, the chemical, above all). Shorter
    sentences, same facts. One pull request.
 2. Programme risk. The 10-week plan must not hinge on data or partners the Lab is
    unlikely to supply. Use the CTO agent's data audit; word the backtest weeks so that the

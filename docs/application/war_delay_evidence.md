@@ -98,7 +98,7 @@ Illustrative X, model output only:
 
 - War conditions add about 7 to 8 days to the delay buffer a plant needs at 99%,
   against 2023.
-- If a standing swap line covered delays past the 90% point, a plant could hold about
+- If a shared port stock covered delays past the 90% point, a plant could hold about
   10 to 11 days instead of about 25: roughly 15 days of stock released.
 - For the foam plant in the deck, which buys about $6.7M of TDI a year, 15 days is about $274,000 of
   cash, or about $22,000 a year at 8% (assumptions). So the money tied up is not what hurts. The
@@ -109,7 +109,7 @@ Illustrative X, model output only:
 
 Limits: Sea-Intelligence measures vessels against schedule, not a plant's own boxes; a
 rolled box or missed transshipment adds delay the vessel figure does not show; the
-exponential tail, the 75% and 3.5 day midpoints, the confidence levels and the $10M
+exponential tail, the 75% and 3.5 day midpoints, the confidence levels and the $6.7M
 spend are assumptions. Do not present any number in this section as a result.
 
 ## 4. The tension a reviewer will see

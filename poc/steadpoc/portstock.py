@@ -9,7 +9,7 @@ What it walks through, on four screens:
 2. the gap in days, tonnes and whole tanks, the register of the port stock, and why other stock at
    the port will not do;
 3. the draw, as late as is safe, and the refill when the plant's own late tanks land;
-4. the proposed cover: two records decide whether it pays, the port's record of the ship and the
+4. the proposed cover: two records decide whether it pays, the port's record of the plant's tanks and the
    register of the port stock.
 
 Warn early, draw late. T is the arrival date confirmed when the tanks are loaded. The stock days
@@ -19,7 +19,7 @@ T+20 and still arrive in time. We keep `IN_HAND_DAYS` for papers and trucks (an 
 
 Rules the cover would rest on (proposed, for underwriters to set):
 - each plant's stock days and its agreed sum a day are fixed in writing at the start of the year;
-- it pays only when the port's record shows the ship later than those days AND the register shows
+- it pays only when the port's record shows the tanks later than those days AND the register shows
   the port stock could not fill the gap. A plant that never asks for the stock is not paid;
 - it pays by the day, up to a yearly number of days a plant and a yearly limit for the group;
 - the group keeps its port stock filled: a plant that draws gives the same number of tanks back
@@ -311,10 +311,10 @@ def walk(case: DrawCase = DrawCase(), estimate: int | None = None, port_delay_da
     s = settle(d, port_delay, agreed_usd, days_used)
     beyond = "beyond" if s.late_enough else "within"
     settled = ["6. THE COVER: two records decide, not our forecast",
-               *_row("Port record", f"the ship landed {_days(port_delay)} late, {beyond} the {_days(c.stock_days)} agreed"),
+               *_row("Port record", f"the tanks landed {_days(port_delay)} late, {beyond} the {_days(c.stock_days)} agreed"),
                *_row("Register", f"{stock.free} free, {d.tanks} drawn, {d.short_tanks} missing on {_day(today)}")]
     if not s.late_enough:
-        settled += ["   -> NOTHING TO PAY: the ship came within the plant's own stock"]
+        settled += ["   -> NOTHING TO PAY: the tanks came within the plant's own stock"]
         settled += _wrap("The plant bought tanks it turned out not to need. It uses them, and carries the cost of the false "
                          "alarm", "      ")
     elif not s.days_stopped:
