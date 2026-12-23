@@ -1,5 +1,31 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product (Udi in chat, the bridge purchase leads)
+- Decided by Udi: the bridge purchase is the lead product (the stock loan is phase 2); the
+  proposed cover pays only in a bad year; no interviews have been held, they are planned
+  during the Lab and are part of the ask; no citation for "published ML research", so it goes.
+- Did: PR 26 (https://github.com/UdiRuni/stead-ai/pull/26, retitled, commit 04cc1a9)
+  now carries all of it: deck, brief (2 pages, new layout after Udi's own), simple deck,
+  overview slide, submission PDFs, six form answers, 15 underwriter Q&A, both video scripts,
+  product case section 0, CLAUDE.md house rule 10, charters, new checks in check_docs.py.
+  Code on the branch: `BridgeCase`, `annualcover.py`, `bridge.py` (with `--video`). 3868 tests
+  pass there. main still shows the swap until Udi merges.
+- Worked case now: 20 TEU 11 days late, 5 days of stock (a stress case), 8 TEU, $24,000 a
+  bridge, about $39,000 with yearly costs. Plant pays bridges 1 to 5, cover 6 to 10, $120,000 a
+  plant. My assumptions, for Udi to confirm: flat $20,000 fee, reserve fee 8%, the 5 and 5
+  split, $38,000 premium, release as late as T+5, delay counted from the date at loading.
+- Found: two fresh readers caught real errors, now fixed (the late boxes' trip from port to
+  plant; $24,000 compared with a yearly cost; no reference date for "late"). Lanes decide the
+  price: Far East to Europe ran 4% on time and 9.9 days late across all vessels in September
+  2026 (https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-september-2026); on
+  that the worked plant would need about 19 bridges a year and could not be covered. Holding
+  more stock costs that plant about $44,000 a year against $197,000 with us.
+- For CTO: build on the PR 26 branch code once it is merged; do not redo it on main. New top
+  Product ask in poc/BACKLOG.md. The Xeneta page is the lane figure warbuffer.py was missing.
+- Needs Udi: review PR 26 and the assumptions in it; one or two calls with plants before
+  17 January (the readers' hardest question); the field of Ronit's PhD; company details; a
+  named advisor; record the video (`python3 -m steadpoc.bridge --video` on the branch).
+
 ## 2026-12-23  CEO/Product (Udi in chat, pivot drafts reviewed)
 - Did: reviewed two drafts Udi shared in chat (a 10-slide deck and a 3-page brief; the
   files are not in the repo). They lead with a bridge purchase (Route A: 20 TEU, $600k,

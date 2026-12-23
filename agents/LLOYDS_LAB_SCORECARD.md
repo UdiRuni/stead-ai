@@ -222,6 +222,28 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
 
+## Outside-reader test, 2026-12-23 (PR 26, the bridge)
+
+Two fresh readers, neither of whom had seen the work, read the deck, brief and form answers on
+the PR 26 branch, then read them again after the fixes. Their scores as a sceptical cargo
+underwriter: Team 3, Product 2.5 (2 before the fixes), Programme 3. Our own scores change only
+on a Monday. Question 2 of 2026-12-19 (credit risk on the loan) falls away if PR 26 is merged,
+because the lead product has no loan.
+
+1. **"Your model has this plant stopped about 30 days a year today. Name one."** (Product.) We
+   cannot. Slide 6 and the brief now call 5 days of stock a stress case and give the yearly cost
+   on 10 and 15 days too; underwriter_qa.md question 8 answers it. Gap: what plants spend today to
+   avoid stops. Owner: Udi, interviews.
+2. **"What bad year is left after your exclusions?"** (Product: suitability.) underwriter_qa.md
+   question 5: weather, queues, missed connections and later ships; how much each makes is not
+   known. Gap: tag causes in the backtest. Owner: CTO.
+3. **"Why no interviews yet, four months before we start?"** (Programme, Team.) Slide 10 says
+   when, not why. Owner: Udi. Two or three calls before 17 January would change the answer.
+
+Weakest points that stay, all stated in the materials: holding more stock is cheaper for a plant
+that can; on the worst lanes a plant on 5 days of stock cannot be covered; port stock, refill
+time and false alarms are not measured.
+
 ## Outside-reader test, 2026-12-19
 
 Read cold as a sceptical Lab reviewer with London market experience: the short deck and

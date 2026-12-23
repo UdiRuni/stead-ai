@@ -8,6 +8,23 @@ agent may add to "Product asks", which always come before "Engineering".
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
 will score.
 
+- [ ] Product: the yearly bridge and its proposed cover (the lead product since 2026-12-23,
+      decided by Udi). First cut is on the PR 26 branch (`steadpoc/bridge.py`,
+      `steadpoc/annualcover.py`, `BridgeCase` in `economics.py`); wait for the merge, do not
+      redo it on main. Why: these are the numbers a syndicate will test first. Then, in order:
+      (a) October 2026 (46.6% on time, 6.34 days, Sea-Intelligence via Tradlinx) into
+      `data/schedule_reliability_monthly.csv`, with every number it moves. It breaks ten pinned
+      phase 2 tests and lifts the cover's premium from about $38,000 to about $41,000, so send the
+      new figures as a "For CEO" note before changing published numbers; (b) lanes: Xeneta gives
+      on-time share and average delay by trade (Far East to Europe 4% and 9.9 days in September
+      2026, https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-september-2026).
+      Find the months and lanes that are public and price each; (c) a year day by day for one
+      grade: lots every 15 days, one reserve, a refill time, tracking error. It tests "about five
+      bridges a year", which counts each late lot on its own, and shows how often a second delay
+      hits before the refill; (d) causes: what share of a bad year is left once war, strikes and
+      port closures are excluded; (e) what makes us cheaper than more stock: a lower margin, or
+      one reserve that serves several plants (`sharedhold.py`); (f) log live arrival forecasts to
+      count false alarms.
 - [ ] Product: war-year delay buffer, next. First cut done 2026-12-16
       (`steadpoc/warbuffer.py`, see Done). Still open: (a) per lane: no public source
       gives delay by trade lane, so the buffers are global; needs per-vessel arrivals
