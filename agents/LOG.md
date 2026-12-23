@@ -1,5 +1,32 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product (Udi in chat: "yes" to foam plants sharing one port stock)
+- Did: rebuilt every pitch file in PR 26 (https://github.com/UdiRuni/stead-ai/pull/26, head 5b44b17):
+  short deck, simple deck, overview slide, submission PDFs, brief, form answers, 20 underwriter
+  questions, both video scripts, product case, war note, CLAUDE.md, README, both charters. Code on
+  the branch: `DrawCase`, `sharedstock.py` (the worked year, the cover, what moves them),
+  `portstock.py` (new demo, `--video`); `annualcover.py` and `bridge.py` are gone. The hold note is
+  off the PR. 3942 tests pass on the branch. On main: `World.shared_weeks`, backlog, scorecard.
+- The case now (assumptions, simulated on four rough months of 2026): a foam plant with 92 tonnes on
+  site and one ship a month. Seven weeks of stock alone $220k to $240k a year, one stop in 7 years;
+  five weeks plus a share of 20 tanks $200k to $210k, one stop in 19. A draw costs $11k extra. The
+  proposed cover pays $30k to $60k a stopped day when the stock is empty, 10 days a plant, $2M a group.
+- Found, the weakest point: with weekly ships a plant alone pays $77k to $88k. Room on its own site
+  ($75k to $80k) or rush buying that works 8 to 9 times in 10 also beats us. All stated in the files.
+- Found: if weeks of ships run late together, claims nearly double and most of the saving goes.
+- Found: every tank in one common stock would cost about $86k to $97k a plant with our fee, before a
+  premium (`one_common_stock`, first look). Not in docs/; Udi decides.
+- Found: November 2026, Far East to Europe 4% on time, average delay down to 7.5 days (Xeneta via
+  https://www.freightwaves.com/news/global-container-ship-schedule-reliability-falls-to-22-lowest-since-june-2022);
+  Sea-Intelligence 45.1% for Asia to North Europe, October to November
+  (https://theloadstar.com/ocean-carrier-schedule-reliability-at-its-worst-since-covid/). Reviewers will
+  quote the second. EU guidelines on joint buying: market power "unlikely" up to 15% of both markets
+  (https://competition-policy.ec.europa.eu/document/download/fd641c1e-7415-4e60-ac21-7ab3e72045d2_en).
+- For CTO: new top Product ask, in the order (a) to (g). Do not touch the published case before the merge.
+- Needs Udi: review PR 26; one or two calls to foam makers before 17 January (scorecard, evening test,
+  question 1); confirm the assumptions listed in the PR; named advisor; field of Ronit's PhD; company
+  details; record the video.
+
 ## 2026-12-23  CEO/Product (Udi in chat, a critique of the bridge case)
 - Asked by Udi: are the notes, answers, overview slide, video scripts and backlog aligned with the
   bridge; and review a critique: a plant paying about $140k for bridges plus $70k of premium

@@ -222,6 +222,29 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
 
+## Outside-reader test, 2026-12-23, evening (PR 26, foam plants sharing a port stock)
+
+Two separate AI agents read the rebuilt package; no person was contacted. The sceptical cargo
+underwriter scored Team 2, Product 2, Programme 3, before the fixes. Our own scores change only on a
+Monday. The next re-score should put Product at 2 unless a plant has answered question 1.
+
+1. **"Your site holds four tanks. Why book ten on one ship a month? Take two or three a week."**
+   (Product: is this a real need.) No good answer today. On our own model a plant that does so pays
+   $77,000 to $88,000 a year alone, against $200,000 to $210,000 for sharing. The materials say it
+   openly; underwriter_qa.md question 2. Owner: Udi, one or two calls to foam makers before 17 January:
+   how many tanks land at a time, how often, why not weekly, what stops them holding two more weeks.
+   If the answer is "nothing stops us", the lead case must change again.
+2. **"What makes different ships late together in your model?"** (Product: suitability.) If two weeks
+   of ships run late as one, expected claims nearly double and most of the saving goes. No public
+   figure found. Slide 5, underwriter_qa.md question 7. Owner: CTO, first Product ask in the backlog.
+3. **"Why not Marsh's cover plus two spot tanks?"** (Product.) Cheaper than sharing if approved TDI can
+   be found in time about 8 to 9 times in 10. How often it can is not known. underwriter_qa.md question
+   3. Owner: Udi, same calls.
+4. **"Why would I put up $2M for $0.1M to $0.2M of premium in a market of 109 plants?"** (Product: market
+   size.) Honest answer: as a first wording, not as a book. Slide 8. Owner: CEO.
+5. **"Two product managers, no cargo, chemicals or insurance experience."** (Team.) Unchanged. Owner: Udi:
+   a named advisor, and the field of Ronit's PhD.
+
 ## Outside-reader test, 2026-12-23 (PR 26, the bridge)
 
 Two separate AI agents that had not seen the work read the deck, brief and form answers on the

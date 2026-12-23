@@ -4,48 +4,47 @@ Top item first. The CTO/DEV agent takes the first open item each day. The CEO/Pr
 agent may add to "Product asks", which always come before "Engineering". Items under "Parked"
 are not open.
 
-## Product asks: the bridge purchase (the lead product)
+## Product asks: the shared port stock (the lead case)
 
-These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
-will score. Udi decided on 2026-12-23 that the bridge purchase leads and the stock loan is
-phase 2, so this list holds what the bridge needs. Where an item also has loan-only steps
-(long stop, collateral, loan papers, war-year loans), skip those steps. The loan items are
-parked further down.
+These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer will score. Udi decided
+on 2026-12-23 that a purchase leads, that the stock loan is phase 2, and that the lead case is foam
+plants that share one stock of TDI (the chemical) at the port. Where an item also has loan-only steps
+(long stop, collateral, loan papers, war-year loans), skip those steps. The loan items are parked
+further down.
 
-- [ ] Product: the finance director's test, next (Udi in chat, 2026-12-23, a critique he passed
-      on: "holding 10 extra days of safety stock ... solves the problem"). First cut done
-      2026-12-23 (`steadpoc/ownstock.py`, see Done). For a plant free to hold stock, a lot kept
-      for it alone never beats its own stock, and one shared by about five or more does, by
-      little. For a plant that cannot hold more, it pays well. Why it matters: it is the first
-      question a plant asks, and it decides what the lead case may be. Every step below is
-      worth doing whatever Udi decides about the lead case. Still open, in order:
-      (a) the lot size an underwriter would insist on: a table of lot size against the chance
-      it runs empty, claims and the worst year, for 3, 5 and 10 plants; (b) unequal plants:
-      different sizes and lot rhythms, and a cap on what one plant may draw, so one plant
-      cannot empty the lot for the rest; (c) done 2026-12-23, a fatter or thinner
-      delay tail (`--shape`); (d) done 2026-12-23, a limit in tonnes on site, the rest waiting in
-      tank containers at the port (`--site-tonnes`), and yearly limits per plant and group on
-      the cover; (e) the resin price: the published case uses $2,500 a tonne,
-      polypropylene is about $1,315 today. Do not change `economics.py` yet; the CEO agent will
-      propose the new case once Udi decides.
+- [ ] Product: the shared port stock, next (decided by Udi, 2026-12-23). The engine is on main
+      (`steadpoc/ownstock.py`). The published case is on the PR 26 branch (`sharedstock.py`,
+      `portstock.py`, `DrawCase` in `economics.py`): wait for the merge, do not redo it on main. Two
+      AI test readers found what can sink it, so take these in order:
+      (a) weeks of ships late together (`World.shared_weeks`, on main). If two weeks of ships run
+      late as one, the saving falls from $17,000 to $30,000 a plant to $7,000 to $12,000 and expected
+      claims nearly double; if a month does, the saving is gone. We found no public figure for Far
+      East to Europe. Measure it on real arrivals (backtest step 2) or find a published weekly series.
+      Why first: it moves the price and the saving more than anything else;
+      (b) one ship a month. A plant that spreads the same tanks over weekly ships pays $77,000 to
+      $88,000 a year alone, against $200,000 to $210,000 for sharing. Only plants can tell us whether
+      they can do that (Udi's calls, then interviews). Meanwhile build the other design:
+      every tank of every plant lands in one common stock (`one_common_stock`, first look: $86,000 to
+      $97,000 a plant with our fee, before a premium). What premium, which limits, who owns what, and
+      what if all ten stop at once. Do not put it in `docs/`: Udi decides first;
+      (c) rush buying (`rush_buying_must_work`). It beats sharing if it works 8 to 9 times in 10. Add
+      a chance of finding approved TDI that falls when the whole route is late;
+      (d) size and fairness: 10, 20 and 30 tanks for 5 and 10 plants against claims and the worst year;
+      plants of different size; a cap on one plant's draws; who gets the last tank;
+      (e) a strike that locks the stock in the port. Today a closure only stops ships from landing;
+      (f) November 2026 (Xeneta via FreightWaves: 4% on time, 7.5 days) into the published case at the
+      next monthly update. It changes no conclusion, but it moves the numbers, so change code, deck and
+      brief together and tell the CEO agent first;
+      (g) log live arrival forecasts, to count false alarms.
 
-- [ ] Product: the yearly bridge and its proposed cover (the lead product since 2026-12-23,
-      decided by Udi). First cut is on the PR 26 branch (`steadpoc/bridge.py`,
-      `steadpoc/annualcover.py`, `BridgeCase` in `economics.py`); wait for the merge, do not
-      redo it on main. Why: these are the numbers a syndicate will test first. Then, in order:
-      (a) October 2026 (46.6% on time, 6.34 days, Sea-Intelligence via Tradlinx) into
-      `data/schedule_reliability_monthly.csv`, with every number it moves. It breaks ten pinned
-      phase 2 tests and lifts the cover's premium from about $38,000 to about $41,000, so send the
-      new figures as a "For CEO" note before changing published numbers; (b) lanes: Xeneta gives
-      on-time share and average delay by trade (Far East to Europe 4% and 9.9 days in September
-      2026, https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-september-2026).
-      Find the months and lanes that are public and price each; (c) a year day by day for one
-      grade: lots every 15 days, one reserve, a refill time, tracking error. It tests "about five
-      bridges a year", which counts each late lot on its own, and shows how often a second delay
-      hits before the refill; (d) causes: what share of a bad year is left once war, strikes and
-      port closures are excluded; (e) what makes us cheaper than more stock: a lower margin, or
-      one reserve that serves several plants (`sharedhold.py`); (f) log live arrival forecasts to
-      count false alarms.
+- [ ] Product: October and November 2026 from Sea-Intelligence into
+      `data/schedule_reliability_monthly.csv` (October 46.6% and 6.34 days, via Tradlinx; November 48.2%
+      and 5.86 days, via The Loadstar, 23 Dec 2026,
+      https://theloadstar.com/ocean-carrier-schedule-reliability-at-its-worst-since-covid/). October
+      alone breaks ten pinned phase 2 tests, so send the new figures as a "For CEO" note first. Also
+      note the gap between the scorekeepers: 45.1% on time for Asia to North Europe in October and
+      November (Sea-Intelligence) against 4% for Far East to Europe in November (Xeneta). Find out how
+      each counts; a reviewer will ask.
 
 - [ ] Product: shared hold across plants, next (asked by Udi via CEO, 2026-11-29,
       from the Mize comparison). First cut done 2026-12-09 (`steadpoc/sharedhold.py`,
@@ -319,6 +318,10 @@ Do not take these until Udi brings the loan back. Moved here unchanged on 2026-1
 
 ## Done
 
+- [x] 2026-12-23 Product: the finance director's test, next steps (CEO agent). A limit in tonnes on
+      site with the rest waiting in tank containers at the port (`--site-tonnes`), the shape of the delay
+      tail (`--shape`), yearly limits per plant and group on the cover, and `World.shared_weeks`: ships
+      due several weeks in a row can run late as one. 110 tests in `test_ownstock.py`.
 - [x] 2026-12-23 Product: the finance director's test, first cut (Udi in chat; built by the CEO
       agent to review a critique he passed on). SIMULATED ON PUBLIC AVERAGES AND INVENTED COSTS,
       NOT A RESULT. `(cd poc && python3 -m steadpoc.ownstock [--quick] [--usd-per-tonne X]
