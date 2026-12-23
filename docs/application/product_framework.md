@@ -10,6 +10,88 @@ Rules that bind this file: the cover is always "proposed"; no Lloyd's capacity,
 partner or customer is committed; figures marked "assumption" are not data; every
 source below was opened on 2026-11-17.
 
+## 0. The product now: the bridge (2026-12-23)
+
+Decided by Udi on 2026-12-23: the bridge purchase is the lead product, the proposed cover pays
+only in a bad year, and interviews are planned during the Lab. **This section wins wherever an
+older section below differs.** Sections 1 to 9 were written for the stock loan, now phase 2;
+they stay as the record of that work. Numbers come from `poc/steadpoc/economics.py` (assumptions)
+and `annualcover.py` (simulated).
+
+**The change in one line.** The plant no longer borrows a whole late lot of $1.2M. It buys only
+what fills the gap, from stock reserved at the port before any ship was late.
+
+| Framework step | Answer now |
+|---|---|
+| Who it is for | A European plant that imports polypropylene by sea and cannot hold more stock: no space, no spare cash, or too many grades |
+| Pain | An ordinary delay outruns the plant's stock and stops the line. Cargo cover excludes delay; trade disruption cover is not built for it; parametric cover pays cash, not resin |
+| Mission, vision, north star | Unchanged (sections 2 to 4) |
+| Solution | One year, four steps: reserve the exact grade at the port; detect the delay and size the gap; release after the boxes miss their date, as late as is safe; let the port's record confirm it |
+| The proposed cover | The plant pays bridges 1 to 5 of the year. The cover pays the extra cost of bridges 6 to 10, up to $24,000 each and $120,000 a plant a year (our proposal, for underwriters to set). The delay counts from the arrival date confirmed at loading, and terms are set lane by lane, on the stock the plant really holds |
+| MVP | One bridge walked end to end (`python3 -m steadpoc.bridge`, mock data), and the wording and price method for the cover |
+| Next | Other polymers and chemicals, placed by brokers at renewal; the stock loan for plants that cannot take even 8 containers |
+
+**Why it replaces the loan as the lead**
+
+1. No credit in the cover. Nobody lends $1.2M of stock to a plant that might fail, so the
+   underwriter carries one risk: the extra cost of a bad year.
+2. The late boxes stay as they are. Their bill of lading and any bank finance are untouched, so
+   no lender has to agree.
+3. It is sized to the gap: 8 containers, not 20. The extra cost of the worked case is $24,000.
+4. It can wait. The reserved lot and the late boxes make the same trip from the port, so a plant
+   with 5 days of stock can wait until 5 days after the due date. By then a delay longer than its
+   stock is a fact. We plan to keep 2 days in hand (assumption), so some false alarms remain, and
+   they stay with the plant, not with the cover.
+
+**What each user gets**
+
+| User | Offering | Stage |
+|---|---|---|
+| Plant | The line keeps running, at a cost agreed at the start of the year: about $197,000 in a normal year for five bridges, or $39,000 a bridge. The resin itself is priced at an agreed index on release day | In the Lab, on paper |
+| Distributor | About $19,000 a year for the reserve and about $14,500 on each release | In the Lab. None has joined; 3 to 5 to recruit |
+| Underwriter | A new yearly line on an existing cargo policy, about $38,000 of premium a plant, with a hard limit | Co-designed in the Lab |
+| Broker | A prevention service to offer at renewal | Next |
+| Underwriters pricing delay | Records of real lateness, false alarms and port stock depth | Later, only with volume |
+
+**What we tested and dropped**
+
+- *A cover that pays for every bridge.* A plant with 5 days of stock needs about five a year, so
+  it would swap about $120,000 of claims for a larger premium.
+- *Lower trade disruption claims or premium.* Ordinary delay sits outside that cover.
+- *A fee per bridge.* It would pay us to call bridges. The fee is now a flat $20,000 a year.
+- *stead.ai checking the port's record.* The insurer reads it; we only keep the log.
+
+**The strongest argument against us.** Holding more stock. Ten more days would cost the worked
+plant about $44,000 a year in capital, before storage, and would cut its stops from about five a
+year to under one (simulated). Keeping its own 8 containers in a port warehouse would cost about
+$19,000 a year in capital, plus storage. Both are far less than $197,000. We therefore sell only
+to plants that cannot do it all year, and we do not know how many there are. It is the first
+question for the interviews in the Lab. Two things could change the sum: a lower margin than the
+assumed 6%, or one reserve that serves several plants.
+
+**The weakest number.** The price rests on global averages. On Xeneta's September 2026 figures for
+Far East to Europe (4% on time, 9.9 days late on average against the original schedule), the
+worked plant would need about 19 bridges a year and use up the cover every year. It could not be
+covered on these terms: it would need about 19 days of real stock first. So the plants that feel the
+problem most are partly the ones we cannot cover. Weeks 1 and 2 of the Lab measure it, lane by lane.
+
+**Five days of stock is the stress case.** On 10 days the same plant needs about two bridges and a
+normal year costs about $112,000; on 15 days, about one and $75,000 (simulated, `by_stock_days`).
+
+**Other limits.** Eight containers last six days, enough for about two bridges in three
+(simulated); a longer delay needs a second purchase, and lining it up is what the early warning is
+for. One reserve holds one grade. How much stock distributors would reserve, at what fee, and how
+fast they could refill it, is not known.
+
+**Metrics for the ten weeks:** false alarms per 100 alerts from logged forecasts; days between
+the due date and the day the lot is released; the delay per lane against the date confirmed at
+loading; a wording mentors have
+reviewed; a price method underwriters have corrected; one bridge walked end to end on paper.
+
+---
+
+*Sections 1 to 9: the stock loan, as written from 2026-11-17 to 2026-12-18.*
+
 ## 1. Clarifying questions
 
 | Question | Answer |

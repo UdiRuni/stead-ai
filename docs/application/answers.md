@@ -1,28 +1,24 @@
 # Draft application answers, Lloyd's Lab Cohort 18
 
-Draft by the CEO agent, 2026-11-20, for Udi's approval. Nothing here is submitted by an
-agent. Udi submits, after his own review.
+Draft by the CEO agent, first written 2026-11-20, for Udi's approval. Nothing here is
+submitted by an agent. Udi submits, after his own review.
+
+**Rewritten 2026-12-23** after Udi's decisions that day: the bridge purchase is the lead
+product; the plant pays for a normal year and the proposed cover pays in a bad one; no
+interviews have been held, and they are planned during the Lab; no research citation is
+claimed. Every figure comes from `poc/steadpoc/economics.py` and `annualcover.py`.
 
 ## Read this first
 
-- **The questions below are our guess, not the real form.** We looked for the Cohort 17
-  form questions and did not find them in public. The Lab's FAQ says only that you
-  submit "your details via the application form"
-  (https://www.lloyds.com/lloyds-lab/faqs). Sonr's Cohort 17 page and the Cohort 16
-  information handbook list themes, dates and the three criteria, but no questions
-  (https://sonr.global/lloyds-lab/,
-  https://www.enterprise-ireland.com/documents/lloyd-s-lab-accelerator-cohort-16-information-handbook-pdf-en-172386.pdf).
-  So the questions are built from the three criteria and the sub-points in the scoring
-  guidance hosted by Sonr (undated, not on lloyds.com; see the scorecard). When the
-  Cohort 18 form opens on 9 Dec 2026, the CEO agent maps these answers onto the real
-  questions the same day.
-- **Facts are the ones already in the merged deck and brief,** with the same sources.
-  Those sources could not be re-opened today (fetch refused), so every figure must be
-  re-checked before Udi submits. Sources opened today are marked "(opened 2026-11-20)".
-- **Gaps are left blank on purpose.** Where only Udi knows the answer (commitment,
-  funding, company details, interviews), the answer says `[Udi: ...]`. We do not fill
-  these in.
-- Answers are kept to about 150 words each, since we do not know the limits.
+- **The six questions marked "Cohort 18 form" are real.** Udi pasted them from the form on
+  2026-12-10. The other questions below are our guess, built from the three criteria and the
+  sub-points in the scoring guidance hosted by Sonr (undated, not on lloyds.com; see the
+  scorecard). They are there to prepare for Pitch Day and for any extra form field.
+- **Word limits are the form's own:** 100 words for the company description, 250 for the
+  others. The count is under each answer.
+- **Check every figure again on the day you submit.** Sources were opened on 2026-12-23.
+- **Gaps are left blank on purpose.** Where only Udi knows the answer (company details,
+  funding, advisors), the answer says `[Udi: ...]`. We do not fill these in.
 
 ## Facts about the Lab worth keeping in mind (opened 2026-11-20)
 
@@ -39,8 +35,7 @@ agent. Udi submits, after his own review.
   proactive mitigation, with "Predict-and-Prevent Capabilities" and "Supply Chain &
   Systemic Mapping" among its areas, and carriers and brokers differentiating beyond
   price, especially for underserved SMEs. Five cross-theme principles apply to every
-  applicant (mapped below). The form questions are behind the "Apply here" button and
-  were not readable from here, so the questions below are still our guess.
+  applicant (mapped below).
 - The Cohort 16 handbook says "Insurance experience not required. We care about
   problem-solving, not pedigree." That is an earlier cohort's document, so we do not
   quote it in the answers, but it suggests our Team gap is about evidence of the work,
@@ -53,161 +48,145 @@ agent. Udi submits, after his own review.
 
 **Q (Cohort 18 form). Description of company (if you have an existing product, please describe it). 100 words.** (Product)
 
-stead.ai keeps factories running when shipping runs late. When a late container will
-leave a plant short of stock, we spot the delay early, find identical stock (same
-producer and grade) in a distributor's bonded warehouse at the port, and make the deal
-safe. The plant buys that stock outright, or borrows it and the late boxes repay the
-loan, protected by a proposed long-stop cover on the return leg that we will word with
-Lloyd's underwriters. Our working proof of concept already runs a complete swap, from
-alert to stock match to term sheet, on mock data.
+stead.ai keeps factories running when shipping runs late. Each year a plant reserves a
+small lot of its exact grade with a distributor at the destination port. When late boxes
+would stop the line, we spot the delay early, size the gap, and that lot is released before
+stock runs out. We call it a bridge. The plant pays for a normal year. A proposed yearly
+cover, which we want to word and price with Lloyd's underwriters, pays the extra cost in a bad
+one. Our proof of concept runs one bridge end to end on mock data.
 
-(98 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
+(98 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for the bridge purchase and the yearly cover.)
 
 **Q (Cohort 18 form). Please describe your product clearly and concisely 250 words.** (Product)
 
-stead.ai turns a late shipment from a stoppage into a swap.
+stead.ai turns a late shipment from a stopped line into a small purchase at the port.
 
-Detect. We combine container tracking with each plant's safety stock and usage, so we
-alert on the delays that matter: the ones that will stop a line. Our target is an alert
-about 12 days before the scheduled arrival.
+Reserve. Each year the plant fixes the exact producer, site, grade and packaging its quality
+team has approved, and pays a distributor a yearly fee to keep that stock on call at
+Rotterdam or Antwerp.
 
-Match. Our solver searches the stock of several distributors for the exact producer,
-plant and grade code the plant has approved, held in a bonded warehouse at the
-destination port or arriving ahead of the late boxes. Because only identical stock
-qualifies, the plant needs no new quality approval.
+Detect and size. We combine container tracking with the plant's own stock and usage, so we
+alert on the delays that matter: the ones that will stop a line. Then we size only the gap.
+In our worked case (assumptions, not data), 20 containers run 11 days late, the plant holds 5
+days of stock, and 8 containers fill the gap.
 
-Clear. The plant buys the stock outright, or borrows it. On a loan, the distributor
-releases it by digital delivery order on the original arrival date. When the late boxes
-land, they move under customs suspension into the distributor's customs warehouse and
-repay the loan tonne for tonne. Duty and VAT are paid once, and nothing is rerouted at
+Release. The plant still has its own stock, so we wait as long as is safe. If the boxes are
+still missing, the distributor releases the bridge before the line stops. The late boxes go
+straight to the line when they land, and the next order is smaller. Nothing is rerouted at
 sea.
 
-Protect. The plant's cargo policy already covers loss of the late boxes and General
-Average. The one new risk is that the boxes arrive much later than agreed, and a
-proposed long-stop cover pays an agreed value if they do. That cover is the new short-
-duration line we will build with Lloyd's underwriters.
+Cover. The plant pays for the first five bridges of the year, about a normal year. A proposed
+yearly cover pays the extra cost of the next five, up to $120,000, and only when the port's
+record confirms the delay. That is the cover we want to build with Lloyd's underwriters.
 
-Built today: a working proof of concept that runs one swap end to end on mock data, a
-backtest on 23 months of public schedule data, and a first pricing method for the long
-stop.
+Built today: a proof of concept that runs one bridge end to end on mock data, and a first
+model of the yearly cover on 23 months of public schedule data.
 
-(247 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
+(247 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for the bridge purchase and the yearly cover.)
 
 **Q (Cohort 18 form). What is its unique selling point? 250 words.** (Product: innovation)
 
-We keep the line running. Others warn or pay after the stop; we bring stock
-before it. Swaps exist between producers; we bring them to plants, insured. We found no
-one else doing this. Four things set us apart:
+We keep the line running. Others warn, or pay after the stop; we reserve the right stock
+before the boxes are late. We found no one else who ties reserved port stock to a delay alert
+and a proposed cover for the bad year. Four things set us apart:
 
-1. Stock before the stop, not cash after. A standard cargo policy excludes delay
-(Clause 4.5). A leading trade disruption policy typically starts after around 30 days.
-Parametric cover, such as Marsh's, built by Lab alumnus Otonomi,
-triggers at 6 to 10 days of delay. We act on the alert, before the plant runs out. In
-our worked case (assumptions, not data), a stop of up to $1.08M becomes a $68,000 swap.
+1. Stock before the stop, not cash after. A standard cargo policy excludes delay (Clause
+4.5). A leading trade disruption policy typically starts after around 30 days. Parametric
+cover, such as Marsh's, built by Lab alumnus Otonomi, triggers at 6 to 10 days. In our worked
+case (assumptions, not data), a stop costing $180,000 to $1.08M becomes a $24,000 bridge,
+$39,000 with yearly costs.
 
-2. No new approval. We match only the exact producer, plant and grade code the plant
-approved, so its quality sign-off holds and the stock goes straight onto the
-line.
+2. No new approval. Only the exact producer, site, grade and packaging the plant approved goes
+into the reserve, so it goes straight onto the line.
 
-3. Safe for the lender. Before a loan binds, we check the late containers belong
-to the plant and are pledged to no one. A proposed long-stop cover pays an agreed
-value if they come back far later than agreed. The distributor earns a yield on idle
-stock.
+3. Facts before money. We release only after the boxes miss their date, as late as is safe,
+and the cover pays only on the port's record. We charge a flat yearly fee, so we gain nothing
+from calling a bridge.
 
-4. Nothing moves at sea. The swap happens in port: no ship is rerouted, and the late
-containers repay the loan when they land. Or the plant just buys it.
+4. A cover built to last. The plant pays for a normal year; the proposed cover pays in a bad
+one, with a hard limit per plant. Underwriters never own the stock or carry its price.
 
-For Lloyd's, this is predict-and-prevent under Theme 1: a new short-duration line on one
-narrow risk, built on the plant's existing cargo policy. It complements parametric
-cover: cash after, stock before.
+For Lloyd's, this is predict and prevent under Theme 1: a new yearly line on the plant's
+existing cargo policy. It works beside parametric cover, whose cash could pay for a bridge.
 
-(250 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request; rewritten as four value-led USPs at his request on 2026-12-13.)
+(248 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for the bridge purchase and the yearly cover.)
 
 **Q (Cohort 18 form). Describe your customers, or target customers and market size 250 words.** (Product: market size)
 
-Customers. Our first customers are mid-sized European manufacturers that import standard
-commodity grades by sea, such as polypropylene resin and bulk chemicals, and run on thin
-stock. Their delays often fall inside the Trade Disruption Insurance deductible, so
-today they carry the loss alone. We give them a way to keep running.
+Customers. Our first target customers are European manufacturers that import polypropylene by
+sea and cannot hold more stock all year: too little space or cash, or too many grades. Cargo
+cover excludes their delays, and trade disruption cover is not built for ordinary ones, so
+without parametric cover they carry the loss alone.
 
-Around each plant sit three more parties who gain. Distributors holding bonded stock at
-Rotterdam and Antwerp earn a yield on idle inventory. Underwriters gain a new
-short-duration delay line and, on long delays, a way to shrink stoppage claims. Brokers
-gain a prevention service to offer at renewal, so they compete on more than price.
+Distributors in Rotterdam and Antwerp would earn a yearly reserve fee and a margin on each
+release; we aim to recruit three to five, and none has joined yet. Underwriters would gain a new
+yearly line with a hard limit per plant. Brokers would gain a prevention service to offer at
+renewal.
 
-Market size. Global cargo premium reached $24.2 billion in 2025 (IUMI). We start with
-one focused beachhead: polypropylene imports into Europe, which ChemOrbis projected at
-over 2 million tonnes for 2025. On our own assumptions, each 1% of worked-case-sized
-shipments that becomes a swap is about 40 swaps a year, with $0.1M to $0.21M of
-long-stop premium on our first pricing method.
+Market size. Global cargo premium reached $24.2 billion in 2025 (IUMI), and the standard cargo
+clauses leave delay out. We start with one market: polypropylene imports into Europe, which
+ChemOrbis projected at over 2 million tonnes for 2025. On our model, a first book of ten
+plants is about $0.4 million of premium a year, and that whole market $3 million to $9 million,
+depending on stock days. Lanes differ, so terms must be set lane by lane.
 
-The bigger prize is the standing swap line: a yearly add-on to the plant's cargo policy,
-with grades, lenders and price agreed before any delay, so premium recurs every year.
-The same engine extends to other grades, such as polyethylene and PVC, other ports, rail
-and inland-waterway delays, and supplier outages. In our simulation on public schedule
-data, a plant holding 5 days of stock would stop on about 1 shipment in 7, which is
-exactly where we focus.
+The bigger prize is repeating it. The same yearly terms can fit other polymers, chemicals and
+parts bought by exact grade through the same ports. We have not sized those yet. A plant with 5
+days of stock needs about five bridges in an average year, one with 10 days about two, and one
+with 30 days almost none (simulated on public data).
 
-(247 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
+(246 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for the bridge purchase and the yearly cover.)
 
 **Q (Cohort 18 form). What would you like to do if you make it into the 10-week programme? 250 words.** (Programme)
 
-We will use the ten weeks to turn a working proof of concept into underwriter-ready
-wording and pricing, built with the people who would underwrite it. The plan runs on
-public data, so we can start on day one.
+We will use the ten weeks to turn a working proof of concept into a wording and a price method
+that underwriters have shaped. The plan runs on public data, so we can start on day one.
 
-Weeks 1 to 3, backtest. We extend our backtest, which already replays 23 months of
-public schedule data, with real vessel arrivals, to measure how much warning a plant
-really gets and how often a delay outruns its stock. Mentors' data, where available,
-makes it sharper.
+Weeks 1 to 2, backtest. We add real vessel arrivals, lane by lane, to our backtest, which
+replays 23 months of public schedule data, and start logging live arrival forecasts so we can
+count false alarms.
 
-Weeks 4 to 6, wording. With underwriters and counsel, we draft the long-stop extension:
-insurable interest, loss payee, the long-stop date, salvage and exclusions for delay the
-plant causes. We aim for a manuscript wording a lead underwriter can review. How such
-wording might later become a market clause is a question we will ask mentors, not assume.
+Weeks 3 to 5, wording. With underwriters and counsel, we draft a manuscript wording: the agreed
+stock days, the port record as trigger, the plant's five bridges, the yearly limit and the
+exclusions. We aim for a wording a lead underwriter can review.
 
-Weeks 7 to 8, integration. We define the stock feed and the risk score an underwriter
-would see, starting from our sample feed and adding a distributor's live feed as one
-joins.
+Weeks 6 to 8, supply. We ask distributors what a reserve needs: exact grade, packaging, fee and
+refill time. We build the stock feed, starting from our sample, and the risk score an
+underwriter would see.
 
-Weeks 9 to 10, paper pilot. With mentors, we walk a late Rotterdam shipment through
-every step, no goods moved, and scope a facility or MGA binder.
+Weeks 9 to 10, paper pilot. With mentors, we walk one late Rotterdam shipment through every
+step, no goods moved. If a mentor can share live shipments, we follow those too.
 
-Throughout, we interview underwriters, claims teams, brokers and their insured plants,
-so the problem and the product are tested with the market as we build.
+From week 1, we hold our first interviews, through the Lab's network: underwriters, claims teams,
+brokers, plants and distributors. They test the problem and the product as we build.
 
-At Demo Day we will present wording and a pricing method shaped by underwriters and
-ready for a lead syndicate to review, plus a pilot plan.
+At Demo Day we will present a wording and a price method shaped by underwriters and ready for a
+lead syndicate to review, plus a pilot plan.
 
-(236 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
+(239 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for the bridge purchase and the yearly cover.)
 
 **Q (Cohort 18 form). Do you already work with insurance companies? Tell us a little about your experience with insurers for the solution you're working on, or other solutions you've launched 250 words.** (Programme: traction within the insurance industry; Team)
 
-Not yet, and the Lab is where we want to start. We plan to build the wording and pricing
-with Lloyd's underwriters, claims teams and brokers from the first week, and to take
-what we learn into the market.
+Not yet, and the Lab is where we want to start. We plan to build the wording and pricing with
+Lloyd's underwriters, claims teams and brokers from the first weeks, and to take what we learn
+into the market.
 
-Our experience sits right next to insurance: pricing and stopping losses on noisy
-signals, in real time. Udi was lead product manager for risk products at PayPal, working
-on fraud detection and on trust and safety for AI and machine learning, after more than
-20 years in fintech and telecom. Ronit holds a PhD from Cornell, where she worked as an
-algorithm developer, and spent nearly six years leading product at Wix. Both of us work
-on stead.ai full time.
+Our experience sits right next to insurance: pricing and stopping losses on noisy signals, in
+real time. Udi was lead product manager for risk products at PayPal, working on real-time fraud
+detection, trust and safety, and machine learning risk systems, with more than 20 years in
+fintech and telecom. Ronit holds a PhD from Cornell, where she worked as an algorithm developer,
+and spent nearly six years leading product at Wix. Both of us work on stead.ai full time.
 
-For this solution we have already done the groundwork an underwriter expects. We mapped
-where delay falls today: the Clause 4.5 exclusion in the Institute Cargo Clauses, the
-Trade Disruption deductible, and why sue and labour cannot fund a swap (Marine Insurance
-Act 1906, section 78(3)). We designed the cover to add only what the plant's cargo
-policy lacks, which should make it simple to place. Our proof of concept includes a
-first pricing method for the long stop that prices by the cause of the delay, with per-
-vessel and per-event exposure limits.
+For this solution we have already done the groundwork an underwriter expects. We mapped where
+delay falls today: the Clause 4.5 exclusion, the named perils of trade disruption cover, and why
+sue and labour cannot fund a bridge (Marine Insurance Act 1906, section 78(3)). In simulation we
+tested the obvious design, a cover for every bridge, and found it would only swap premium for
+expected claims. So we redesigned it: the plant keeps a normal year, the proposed cover pays in a
+bad one, with a hard limit per plant and a trigger from the port's record.
 
-What we want from the Lab is the market's expertise in marine cargo and trade
-disruption, so the wording and price are right from the start. We bring the product, the
-data method and full-time commitment.
+What we want from the Lab is the market's expertise in marine cargo, so the wording and price
+are right from the start. We bring the product, the data method and full-time commitment.
 
-(248 words. Question pasted by Udi on 2026-12-10; tone revised to positive at his request.)
-
+(248 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for the bridge purchase and the yearly cover.)
 
 **Q. Company name, website, country, stage, funding to date.**
 
@@ -216,64 +195,54 @@ incorporated yet, funding to date if any]`
 
 **Q. Describe your company in one sentence.** (Product)
 
-stead.ai keeps a factory running when its shipping containers run late: we spot the
-delay early, find identical stock in a distributor's warehouse at the destination
-port, and make the deal safe with a proposed long-stop cover on the return leg.
+stead.ai keeps a factory running when its containers run late: a small lot of its exact grade
+is reserved at the destination port before any delay, released to fill the gap, and backed by a
+proposed yearly cover for the bad years.
 
 **Q. What is your mission and vision?** (Product)
 
 Mission: keep factories running when shipping runs late.
 
-Vision: stock on call at the port, on terms agreed before the delay. The cure for a
-late shipment is often already in a warehouse at the same port. What is missing is an
-early warning, a view of that stock and a safe way to borrow it. Insurance can supply
-the third, and gain what no delay cover has today: a way to stop the loss, not only to
-pay for it.
+Vision: stock on call at the port, on terms agreed before the delay. The cure for a late
+shipment can already be in a warehouse at the same port. What is missing is a reserve, an early
+warning and a way to budget for the bad year. Insurance can supply the third, and gain what no
+delay cover we found has today: a way to stop the loss, not only to pay for it.
 
-North star: factory stoppage days avoided per insured plant, per year. It is the one
-number the plant, the lender and the syndicate all care about.
+North star: factory stoppage days avoided per insured plant, per year.
 
 **Q. Who is it for, and what does each party get?** (Product: suitability to the
 Lloyd's market)
 
 | Who | What they get | Stage |
 |---|---|---|
-| A plant that imports a commodity grade by sea and holds thin stock | Warned early, it buys or borrows identical stock at the port, so the line keeps running | In the Lab: one insured swap, arranged when the alert fires |
-| A distributor with bonded stock at the port | A yield on idle stock, with the return leg covered by the proposed long stop | In the Lab |
-| A marine cargo or trade disruption underwriter | A new short-duration premium line (the long stop) and, past the deductible, a lever that can make a stoppage claim smaller | Wording and pricing co-designed in the Lab |
-| The plant's broker | A standing swap line: a proposed yearly add-on to the cargo policy, with grades, lenders and the long-stop price agreed before any delay, plus a paid hold on port stock when a delay only looks likely, released if it clears | Next, after the Lab. Direction, not built |
-| Underwriters pricing delay | Records of how late boxes really ran and how deep port stock was, which we could not find for sale | Later, only with volume |
-
-We start with the plant, because without a plant that wants the swap there is no
-deal, and with the underwriter, because the Lab is where the wording and price get
-made. Only the single swap runs in our proof of concept, on mock data.
+| A plant that imports polypropylene by sea and cannot hold more stock | Its line keeps running, at a cost it knows in advance: about $197,000 in a normal year for five bridges, or $39,000 a bridge, when one stop costs $180,000 to $1.08M (assumptions) | In the Lab |
+| A distributor in Rotterdam or Antwerp | A yearly fee for the reserve (about $19,000) and a margin on each release (about $14,500) (assumptions) | In the Lab. None has joined; we aim to recruit 3 to 5 |
+| A marine cargo underwriter | A new yearly line on an existing cargo policy: about $38,000 of premium a plant, a trigger from the port's record, a hard limit of $120,000 a plant a year (simulated, not a quote) | Wording and pricing co-designed in the Lab |
+| The plant's broker | A prevention service to offer when the cargo policy renews | Next, after the Lab |
+| Underwriters pricing delay | Records of how late boxes really ran, how many alerts were false and how deep port stock was, which we could not find for sale | Later, only with volume |
 
 **Q. Which Lab theme does this fit?** (Product)
 
 Theme 1, Resilience in an Interconnected World, under "Predict-and-Prevent
 Capabilities" (https://www.lloyds.com/insights/lloyds-lab/cohort-18).
 
-Cargo cover excludes delay (Institute Cargo Clauses, Clause 4.5), a leading Trade Disruption
-Insurance policy typically starts only after around 30 days of delay, and parametric delay cover pays cash
-after the line has stopped. All three are reactive. stead.ai acts before the stop: an
-alert from bought-in container tracking, tested against the plant's safety stock,
-starts a match for identical stock bonded at the destination port. The plant buys it,
-or borrows it and the late boxes repay the loan, with a proposed long-stop cover on
-the return leg. In our thin-stock worked case (assumptions, not data), a stoppage of up
-to $1.08M becomes a $68,000 swap. For carriers and brokers it is a prevention service to
-compete on more than price, aimed at mid-sized plants on thin stock whose delays fall
-inside the TDI deductible. The 12-day warning is a design target, not yet measured, and
-our proof of concept runs on mock data.
+Cargo cover excludes delay (Institute Cargo Clauses, Clause 4.5). Trade disruption cover pays on
+named perils, and a leading policy typically starts only after around 30 days. Parametric delay
+cover pays cash once a delay passes its trigger. All three are reactive. stead.ai acts before
+the stop: the stock is reserved at the port before any delay, an alert from bought-in tracking
+sizes the gap, and the lot is released after the boxes miss their date and before the line stops. In our worked case
+(assumptions, not data), a stop of $180,000 to $1.08M becomes a bridge costing $24,000 extra.
+How early the warning comes is not measured yet, and our proof of concept runs on mock data.
 
 **How we meet the five cross-theme principles** (same page)
 
 | Principle | Our answer today | Honest gap |
 |---|---|---|
-| A clear market problem with a defined insurance use case | Delay excluded by Clause 4.5; TDI deductible; the long stop is the one new cover | No underwriter or plant has yet told us they want it |
-| Unlock new or fragmented data where claims history is thin | Joins container tracking, plant safety stock and distributor stock; every swap records how late boxes ran and how deep port stock was | Distributor stock data is not yet available to us |
-| Integrate into existing workflows | Port release, temporary storage, customs transit (T1) and the plant's cargo policy and General Average guarantee stay as they are; no eBL needed | Counsel must confirm insurable interest, the netted-sale structure and eBL control |
-| Measurable impact on loss prevention, claims or capacity | North star: factory stoppage days avoided per insured plant, per year; smaller TDI claims past the deductible | Measured only in simulation so far |
-| Credible path to testing with Lloyd's participants | Weeks 1 to 3 run on public data; a paper pilot by Demo Day, no goods moved | No syndicate or distributor has agreed to anything |
+| A clear market problem with a defined insurance use case | Delay excluded by Clause 4.5; the proposed yearly cover pays the extra cost of keeping the line running in a bad year | No underwriter or plant has yet told us they want it |
+| Unlock new or fragmented data where claims history is thin | Joins container tracking, plant stock and distributor stock; every bridge records how late boxes ran and whether the alert was right | Distributor stock data is not yet available to us |
+| Integrate into existing workflows | An add-on to the plant's cargo policy; port release and customs steps stay as they are; no bill of lading changes hands | Counsel must confirm the wording and the reserve contract |
+| Measurable impact on loss prevention, claims or capacity | North star: factory stoppage days avoided per insured plant, per year | Measured only in simulation so far |
+| Credible path to testing with Lloyd's participants | Weeks 1 to 2 run on public data; a paper pilot by Demo Day, no goods moved | No syndicate or distributor has agreed to anything |
 
 ---
 
@@ -281,119 +250,120 @@ our proof of concept runs on mock data.
 
 **Q. What problem are you solving?** (Product: suitability to the Lloyd's market)
 
-A standard cargo policy pays nothing for delay: Institute Cargo Clauses, Clause 4.5,
-excludes it even when an insured peril caused it. Trade Disruption Insurance covers
-named perils only, and a leading policy typically starts after around 30 days.
-In October 2026 only 46.6% of vessels arrived on time, the lowest since September 2022,
-and late vessels were 6.34 days late on average (Sea-Intelligence). So a plant with five days of stock and a
-shipment 11 days late carries the whole stoppage itself. Parametric delay cover now
-exists (Marsh, built with Lab alumnus Otonomi), but it pays cash once a delay passes
-its trigger, not stock. Nothing keeps the line running, and below the deductible an
-underwriter has nothing to sell that does.
+A standard cargo policy pays nothing for delay: Institute Cargo Clauses, Clause 4.5, excludes it
+even when an insured peril caused it. Trade disruption insurance covers named perils only, and a
+leading policy typically starts after around 30 days. It is meant for catastrophic delay, "not
+the ordinary bumps in the road" (Insurance Journal). In October 2026 only 46.6% of vessels
+arrived on time, the lowest since September 2022, and late vessels were 6.34 days late on
+average (Sea-Intelligence). So a plant with five days of stock and a shipment 11 days late
+carries the whole stop itself. Parametric delay cover now exists (Marsh, built with Lab alumnus
+Otonomi), and it pays cash once a delay passes its trigger, not stock.
 
-Sources: as in the brief (ICC (A); Insurance Journal and Aon on TDI; Sea-Intelligence via WorldCargo News; Marsh;
-Lloyd's Lab alumni page).
+Sources, opened 2026-12-23: ICC (A) 2009; Insurance Journal, 29 Sep 2022; Aon, Nov 2022;
+Sea-Intelligence via Tradlinx, 2 Dec 2026; Marsh; Lloyd's Lab alumni page (links in the brief).
 
 **Q. What is your product and how does it work?** (Product)
 
-1. Detect: we buy container-level tracking (for example FourKites, project44 or Kpler)
-   and compare each new arrival estimate with the plant's safety stock. We alert only
-   when the delay outruns it, about 12 days before the scheduled arrival (a target).
-2. Match: we find stock of the same producer, plant and grade code in the bonded
-   warehouse of one of 3 to 5 distributors at the port.
-3. Clear: the plant buys that stock outright, or borrows it. On a loan, the distributor
-   releases it by digital delivery order on the original date; when the late boxes
-   arrive they go, still under customs suspension, into the distributor's customs
-   warehouse and repay the loan. Duty and VAT are paid once.
+1. Reserve: each year the plant fixes its approved producer, site, grade and packaging, and
+   pays a distributor to keep bridge stock on call at the port. The stock days and the proposed
+   cover are agreed at the same time.
+2. Detect and size: we buy container tracking (for example FourKites, project44 or Kpler) and
+   compare each new arrival date with the plant's stock. We size only the gap, and use the
+   warning to line up more when the gap is bigger than the reserve. Nothing is spent.
+3. Release: the reserved lot and the late boxes make the same trip from the port, so a plant with
+   five days of stock can wait up to five days after the due date and the lot still arrives in
+   time. We plan to keep two days in hand (assumption). The worked reserve, 8 containers, fills a
+   gap of up to six days: enough for about two bridges in three in our model. A longer delay needs
+   a second purchase.
+4. Late boxes: they go straight to the line when they land, and the plant orders 8 containers less
+   later. That is why the resin itself is no extra cost.
+5. Confirm: the insurer reads the port's record of when the boxes arrived. It decides whether the
+   bridge counts, and for how many containers.
 
-The plant's cargo policy already covers loss of the late boxes and General Average.
-The one new risk is that the boxes arrive far later. The proposed long-stop cover pays
-an agreed value if they pass an agreed date.
+Dates are counted from the arrival date confirmed when the boxes are loaded, so delay before
+loading does not count. Stock days are what the plant still holds when a shipment would normally
+reach it. The resin is priced at an agreed market index on the day of release; the margin and the
+fees are fixed for the year.
+
+**Q. What is the proposed cover, and what is in it for the Lloyd's market?** (Product:
+suitability to the Lloyd's market)
+
+A new yearly line with a hard limit, on cargo policies the market already writes. Proposed, not
+committed. It is an add-on to the plant's cargo policy, bound once a year. The plant pays for
+bridges 1 to 5 of the year; the cover pays the extra cost of bridges 6 to 10, up to $24,000 each
+and $120,000 a year.
+
+On public schedule data (23 of the 28 months from June 2024 to September 2026), a plant with 5
+days of stock and 33 shipments a year needs about five bridges in an average year. A cover for every bridge would face about $120,000 of
+claims a year, so the plant would do better paying for them itself. With the plant keeping five,
+expected claims are about $20,000 a plant a year, and a premium of about $38,000 matches the
+Lloyd's market's 2025 combined ratio of 87.6%. A method, not a quote. The data are global
+averages. On Xeneta's September 2026 figures for Far East to Europe, this plant would need about
+19 days of stock, not 5, before we could cover it. So terms must be set lane by lane.
+
+For ten plants that is about $0.4M of premium and never more than $1.2M of claims. Bad years hit
+most plants together, which is why the yearly limit matters. We claim no saving on trade
+disruption cover: ordinary delay sits outside it.
 
 **Q. Does it hold up in a war, and in a world of AI agents?** (Product: suitability and innovation)
 
-Proposed answer (Udi in chat, 2026-12-14; direction, with a first simulated cut in the POC since 15 Dec):
+Proposed answer (Udi in chat, 2026-12-14; updated 2026-12-23; direction, with a first simulated
+cut in the POC for the loan):
 
-War first. Wars have made delays worse: ships on time fell from 62.1% in 2023 to 46.6%
-in October 2026, during the Iran war (Sea-Intelligence). In March 2026 euro area plants
-tried to build safety stock, yet their stocks of purchases fell (HCOB PMI). A buffer
-drains when it is needed; stock on call at the port is one the plant does not have to
-own. In a war the lender's own boxes are late too, so the plant buys the port stock or
-holds it for a fee, at a price agreed before the delay; loans stay for single-shipment
-delays, and the long stop is declined on a disrupted route.
+War first. Wars make delays worse: ships on time fell from 62.1% in 2023 to 46.6% in October
+2026, during the Iran war (Sea-Intelligence). The proposed cover excludes war. The reserve does
+not depend on the cover: the stock is already at the port and the price index is already agreed. What
+changes is the refill, which may take longer.
 
-Then agents. Gartner expects agentic features in most supply chain software by 2030,
-but inventory policy to stay with people. That is our design: people set the swap line
-once (grades, limits, prices, long-stop terms) and an agent, the plant's or ours, can
-call a swap inside those limits. Today people and rules run every step in our proof of
-concept, on mock data; a first simulated version checks each request against invented
-plant, distributor and underwriter limits and lets only a person switch a route to war
-year.
+Then agents. Gartner expects 60% of the enterprises that use supply chain software to adopt
+agentic features by 2030, but inventory policy to stay with people. That is our design: people set the grades, the reserve,
+the stock days and the yearly budget once, and an agent, the plant's or ours, can ask for a
+release inside those limits. Only the port's record can trigger a payment. Today people and
+rules run every step in our proof of concept, on mock data.
 
 Sources: `war_delay_evidence.md` and product case section 7d (Sea-Intelligence via
-FreshPlaza and Tradlinx; HCOB PMI March and April 2026; Gartner, 7 Apr and 24 Sep 2026).
+FreshPlaza and Tradlinx; Gartner, 7 Apr and 24 Sep 2026). The Gartner pages were last opened on
+2026-12-14.
 
 **Q. Why is this new, and who else is doing it?** (Product: innovation)
 
-Others warn, pay out or sell stock. FourKites and project44 warn, without stock or
-cover. Marsh and Otonomi pay cash once a delay passes its trigger. Air freight moves only part of a
-40-container shipment at high cost. Buying spot works if the plant has cash and space
-for double stock. We found no one else who finds identical stock before the line stops
-and makes both routes safe: an outright purchase, or a loan the late boxes repay. We do
-not build the warning; our part is the match and the safe deal.
+Others warn, pay cash or scramble. FourKites and project44 warn, without supplying stock or cover. Marsh
+and Otonomi pay cash once a delay passes its trigger; a plant could hold both, because that cash
+could pay for a bridge. Flying the 96-tonne gap would cost about $336,000 at November's global
+average spot rate of $3.50 a kg (Xeneta). Rush buying works if someone finds the exact grade in
+time. Holding more stock is the strongest alternative: ten more days would cost our worked plant
+about $44,000 a year before storage and cut its stops from about five a year to under one
+(simulated). That is far cheaper than our $197,000. A plant with the room and cash should do that,
+on site or in its own lot at the port. We start with plants that cannot.
 
-Swaps themselves are not new. Producers have long exchanged equal volumes by time or
-place; a US Federal Trade Commission paper calls such exchange agreements "common in
-markets for petroleum and many chemical and paper products" (Holt and Scheffman, FTC
-working paper 147, 1986, https://www.ftc.gov/sites/default/files/documents/reports/theory-input-exchange-agreements/wp147.pdf). What we add is a swap for the plant: stock lent by a
-distributor at the port, started by a delay alert, with a proposed cover on the
-return leg.
-
-**Q. What is in it for the Lloyd's market?** (Product)
-
-Two things, both proposed, neither committed. First, a new short-duration delay line:
-the long-stop cover on the return leg. In our illustrative case the premium is a
-$16,000 placeholder on a $1.2M swap; our first pricing method, which prices by delay
-cause, gives about $2,500 to $5,200 and declines a major disruption (method, not a
-quote), and the price moves widely with the long-stop date and the delay tail, which is
-exactly what we want to set with underwriters. Second, smaller trade disruption claims: on delays that run past the
-deductible, the syndicate could fund a swap as a mitigation expense instead of paying a
-stoppage claim. Our illustrative 11-day case sits inside a typical deductible, so there
-the plant pays the $68,000 itself, against a loss of up to $1.08M. All figures are
-assumptions, not data.
+Distributors already take call-off orders from regular customers. We found no one else who ties
+reserved port stock to a delay alert, sizes it to the gap, releases it only after the due date and
+adds a proposed cover for the bad year (searched 2026-12-23).
 
 **Q. How big is the market?** (Product: market size)
 
-We have not sized it, and we will not pretend to. Our first market is polypropylene
-imports into Europe through Rotterdam and Antwerp, projected above 2 million tonnes for
-2025 (ChemOrbis, in the product case). On our own assumptions, each 1% of
-worked-case-sized shipments becoming a swap is about 40 swaps a year, $0.1M to $0.21M of
-premium on our first pricing method ($0.64M at the $16,000 placeholder). That is a pilot-sized book. The larger case is the standing swap line (a
-proposed yearly add-on to the plant's cargo policy) and other graded inputs, and
-neither is proven. Stock depth decides it: in our simulation on public schedule data,
-with an assumed delay shape, a plant holding 5 days of stock would stop on about 1
-shipment in 7, and one holding 30 days on well under 1 in 100. So the swap line is for
-thin-stock grades. These are simulated shares, not a market size; finding how many
-thin-stock importers exist is a goal of our interviews. `[Udi: replace with interview findings or a broker's view if you have one]`
+Small to start, and we say so. Our first market is polypropylene imports into Europe, projected
+above 2 million tonnes for 2025 (ChemOrbis, 5 Dec 2025). On our model, covering every tonne of
+that would be about $9M of premium a year if every plant held 5 days of stock, and about $3M at 15
+days: a ceiling, not a forecast. A first book of ten plants
+is about $0.4M. The larger case is other polymers, chemicals and parts bought by exact grade
+through the same ports, and we have not sized it. Stock days decide everything: in our
+simulation a plant with 5 days of stock needs about five bridges a year, one with 10 days about
+two, one with 15 days under one, and one with 30 days almost none. How many plants run that thin is what the interviews in
+the Lab must find out.
 
 **Q. What is the business model?** (Product)
 
-On a $1.2M swap in our illustrative case the plant pays $68,000: $28,000 to the lender
-(about 77% annualized simple yield), $16,000 premium (placeholder) to the syndicate,
-and a $24,000 fee to stead.ai (2.0% of notional). Arranging cover is regulated, so
-stead.ai would act under a broker or coverholder.
-
-The $28,000 is an assumption, not a quote, and 77% a year looks high, so we tested it.
-In a simulation on invented distributor inputs, the least a distributor could take and
-still gain by lending for 11 days is about $6,000 if it would sell none of the lot
-meanwhile, and about $21,000 if it would sell a quarter of it; it passes $28,000 once it
-would have sold about 37%. Handling and paperwork alone ($6,000 on our assumptions)
-already read as about 17% a year over 11 days, so any fee for a short loan looks large as
-an annual yield. On the deck's assumptions, a plant with no cash or room to buy could pay
-$140,000 to $350,000 and still gain; a plant with cash and room gains little or nothing by
-borrowing and should usually buy. How much of one grade a distributor would sell in 11
-days is the first question of our distributor interviews. (Simulated, not a market price:
-`(cd poc && python3 -m steadpoc.feeband)`.)
+A flat yearly subscription, $20,000 a plant in our worked case (assumption), and nothing per
+bridge, so we gain nothing from calling one. A normal year costs the worked plant about $197,000:
+five bridges $120,000, the reserve $19,000, our subscription $20,000, the premium about $38,000.
+Not counted: false alarms, storing the reserve, and a reserve for a second grade. Five days of
+stock is our stress case: on 10 days a normal year costs about $112,000 (two bridges), on 15 days
+about $75,000 (one). The plant pays
+the distributor for the stock, which it uses; the extra cost of a bridge is the distributor's
+margin ($14,500, about 6%) and transport and storage ($9,500). Arranging
+cover is regulated. For EU plants it would be written through Lloyd's Europe and arranged by an
+EEA-authorised broker or coverholder.
 
 ---
 
@@ -402,22 +372,19 @@ days is the first question of our distributor interviews. (Simulated, not a mark
 **Q. Who is on the team and why are you the people to build this?** (Team: relevant
 experience, quality of work)
 
-Udi Bahat, CEO: lead PM for risk products at PayPal until November 2026 (fraud detection,
-trust and safety on AI and ML), over 20 years in fintech, telecom, mobile security and
-retail, M.Sc. Computer Science, Reichman University, cum laude. Ronit Oren, PhD, CTO:
-Cornell PhD and algorithm developer there, then nearly six years leading product at
+Udi Bahat, CEO: lead PM for risk products at PayPal until November 2026 (real-time fraud
+detection, trust and safety, ML risk systems), over 20 years in fintech, telecom, mobile security
+and enterprise platforms, M.Sc. Computer Science, Reichman University, cum laude. Ronit Oren,
+PhD, CTO: Cornell PhD and algorithm developer there, then nearly six years leading product at
 Wix (Head of Product for the Wix CMS platform, GM of Wix Multilingual, Wix Stores).
 
-We come from the loss side of payments: pricing and stopping losses in real time on
-noisy signals. Built so far: a working proof of concept, on mock data, that runs one
-swap from alert to stock match to term sheet, a backtest on 23 months of public
-schedule data, a first pricing and accumulation method for the long stop, and a
-first stoppage-risk check that reads a plant's open orders and ranks which grades
-would stop the line (simulated, tested on invented orders).
+We come from the loss side of payments: pricing and stopping losses in real time on noisy
+signals. Built so far: a proof of concept that runs one bridge on mock data, from delay alert to
+gap size, stock match, release and port record check, and a first model of the yearly cover on
+23 months of public schedule data.
 
-What we lack is marine cargo and trade disruption experience. We say so, and it is the
-first thing we want from the Lab's mentors. `[Udi: add named advisors only if they have
-agreed]`
+What we lack is experience in cargo insurance and polymer distribution. We say so, and an advisor
+in each is still to be recruited. `[Udi: add named advisors only if they have agreed]`
 
 **Q. How committed are you to the programme?** (Team: commitment)
 
@@ -430,10 +397,9 @@ working from Lloyd's in London, with flexibility to suit their business needs
 **Q. Have you spoken to customers or the market?** (Programme: traction within the
 insurance industry)
 
-Not yet. In the Lab we plan more interviews with underwriters, brokers and insured plants
-met through mentors. `[Udi: if you hold interviews before submission, add each by role
-(plant, distributor, underwriter, broker) with one finding. No count, per your
-2026-12-09 decision. If none, keep "Not yet."]`
+Not yet. Interviews are part of what we ask of the Lab: from week 1 we plan to speak
+with underwriters, claims teams, brokers, insured plants and distributors, met through mentors.
+They are research that tests the problem, not sales calls. (Udi, 2026-12-23.)
 
 ---
 
@@ -442,52 +408,60 @@ met through mentors. `[Udi: if you hold interviews before submission, add each b
 **Q. What will you do in the 10 weeks?** (Programme: realistic and achievable plan,
 product development focus)
 
-- Weeks 1 to 3, backtest: extend our backtest, which replays 23 months of public
-  schedule data today, with real vessel arrivals. Mentor data is a bonus, not a need.
-- Weeks 4 to 6, wording: draft a manuscript long-stop wording with counsel (insurable
-  interest, loss payee, long-stop date, eBL control) that a lead underwriter can review.
-- Weeks 7 to 8, integration: define the stock feed and the risk score API underwriters
-  would use. A proposed stock feed format and a sample feed (invented data) exist
-  today; a distributor's real feed is an upgrade if one joins.
-- Weeks 9 to 10, paper pilot: walk a late Rotterdam shipment through every step with
-  mentors, no goods moved, and scope a facility or MGA binder.
+- Weeks 1 to 2, backtest: add real vessel arrivals, lane by lane, to our backtest, which replays
+  23 months of public schedule data today (of the 28 from June 2024 to September 2026), and start
+  logging live arrival forecasts to count false alarms. No mentor data is needed.
+- Weeks 3 to 5, wording: draft a manuscript wording with underwriters and counsel (agreed stock
+  days, port record trigger, the plant's five bridges, yearly limit, exclusions) that a lead
+  underwriter can review.
+- Weeks 6 to 8, supply: ask distributors what a reserve needs (exact grade, packaging, fee,
+  release steps, refill time); build the stock feed, a sample if none has joined, and the risk score
+  underwriters would use.
+- Weeks 9 to 10, paper pilot: walk one late Rotterdam shipment through every step with mentors,
+  no goods moved. Live shipments are a bonus. List what a first facility would need.
 
 **Q. What do you need from the Lab?** (Programme)
 
-Co-design, not customers. That is why we want to join. We want a marine cargo or trade
-disruption underwriter and a claims lead to shape the wording and the pricing method
-with us, and a specialty broker to tell us how it would be placed. We also want to
-interview underwriters, claims teams, brokers and their insured plants met through
-mentors, to test the problem with the market before we build further. These are
-research interviews, not sales calls. We recruit the distributor ourselves; none is a
-partner yet.
+Co-design, not customers. We want a marine cargo underwriter and a claims lead to shape the
+wording and the price method with us, and a specialty broker to tell us how it would be placed.
+We also ask for introductions for interviews: underwriters, claims teams, brokers, their insured
+plants, and distributors. These are research interviews, not sales calls. Recruiting the
+distributors and two advisors is our job.
 
 **Q. What does success look like at Demo Day?** (Programme)
 
-A draft long-stop wording reviewed by mentors, a pricing method underwriters have
-corrected, a backtest that states warning lead time on real arrivals, a paper pilot
-walked end to end, and a scoped facility or MGA binder. No capacity is committed today.
+A draft wording reviewed by mentors, a price method underwriters have corrected, a first count
+of false alarms, a paper pilot walked end to end, and a list of what a first facility would need.
+No capacity is committed today, and we do not assume a lead will have signed.
 
 **Q. What are the biggest risks?** (all three)
 
-Demand is unproven: plants often hold about 30 days of stock, and sellers carry delays
-on delivered terms. Warning may be shorter than our 12-day target. In our simulation the loan needs about 8 days of warning to bind;
-with 3 days, buying the same stock outright still covers about two thirds of thin-stock
-delays, if a bonded purchase can close in 3 days (an assumption to test). A paid hold on
-port stock, placed on an early signal, lifts that share at 3 days of firm warning from
-about 70% to about 83% in our simulation, for plants that can buy; the cost is holds
-released when the boxes catch up, and the signal error and fee are assumed. Stock depth at the port is unmeasured until a distributor opens its
-data. Quality approval, tax and legal form vary by plant and country. Systemic events,
-when the lender's boxes are late too, are out of scope. Accumulation behind one vessel
-or event is real; our proof of concept caps exposure per vessel and per event and shows
-the loss in a stress scenario, and the limits are for underwriters to set.
+- Demand is unproven. Plants with 30 days of stock almost never need a bridge, and buyers on
+  delivered terms leave the delay to the seller. No interviews have been held.
+- Port stock is unmeasured. Exact grade, packaging and the reserve fee need a distributor's
+  answer, and none has joined. If the reserve is not there, the line stops and the cover does not
+  pay for the stop.
+- The reserve can run out. Eight containers last six days, enough for about two bridges in three
+  in our model. On a longer delay they buy six days to arrange a second purchase. How fast a
+  distributor can refill the reserve is not known.
+- Holding more stock is cheaper for a plant that can: about $44,000 a year for ten more days,
+  before storage, against about $197,000. We serve plants that cannot, and we do not yet know how
+  many there are.
+- The claims model is thin. It uses global vessel averages: it misses boxes moved to a later ship
+  and includes war and strikes the cover would exclude. A year as rough as August and September
+  2026 throughout would cost about $55,000 a plant, more than the premium.
+- Lanes differ. On Xeneta's September 2026 figures for Far East to Europe, 4% on time and 9.9 days
+  late on average against the original schedule, the worked plant would need about 19 bridges a
+  year and use up the cover every year. It could not be covered on these terms: it would need about
+  19 days of stock first. So we count from the date confirmed at loading, and set terms lane by
+  lane. That narrows the market, and by how much is not known.
+- Bad years come together. The yearly limit bounds the book: $1.2M for ten plants.
+- We lack cargo insurance and polymer distribution experience.
 
 ---
 
 ## What Udi needs to supply before submission
 
 1. Company details: website, country, incorporation, funding to date.
-2. Commitment: one true sentence on time and attendance.
-3. Interviews: how many, with whom, one finding each, or the honest plan.
-4. Advisors: names only if they have agreed.
-5. Re-check of every figure against its source on the day you submit.
+2. Advisors: names only if they have agreed.
+3. Re-check of every figure against its source on the day you submit.

@@ -8,6 +8,9 @@ also keep its numbers honest against the deck and the brief. Read `CLAUDE.md` fi
 
 ## What the POC must prove
 
+Since 2026-12-23 the bridge purchase leads (decided by Udi): `bridge.py`, `annualcover.py` and
+`BridgeCase`. Prefer work on it. The loan modules are phase 2: keep their tests passing.
+
 On simulated data first, then on replayed public data where it exists:
 
 1. Early warning: from tracking-style ETA updates, alert only when a delay outruns the

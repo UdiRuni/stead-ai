@@ -1,12 +1,14 @@
 # stead.ai: shared rules for every agent working in this repo
 
-stead.ai is a pre-seed venture: insured stock swaps that keep a factory running when
-its inbound shipment is late. We buy delay early warning, find identical stock in a
-distributor's bonded warehouse at the destination port, and make the deal safe: the
-plant buys the stock outright, or borrows it and the late boxes repay the loan, with a
-proposed long-stop cover on the return leg. Team: Udi Bahat (CEO), Ronit Oren, PhD
-(CTO). First target: Lloyd's Lab Cohort 18 (applications open 9 Dec 2026, close
-17 Jan 2027). Udi is also looking at other pre-seed accelerators.
+stead.ai is a pre-seed venture: port stock bridges that keep a factory running when
+its inbound shipment is late. Each year a plant pays a distributor to reserve a small lot
+of its exact grade at the destination port. We buy delay early warning, size only the
+gap, and have that lot released once the late boxes miss their date. The plant pays for a
+normal year of bridges; a proposed yearly cover pays the extra cost in a bad one. Lending
+stock, with a long-stop cover on the return leg, is phase 2 (decided by Udi, 2026-12-23).
+Team: Udi Bahat (CEO), Ronit Oren, PhD (CTO). First target: Lloyd's Lab Cohort 18
+(applications open 9 Dec 2026, close 17 Jan 2027). Udi is also looking at other pre-seed
+accelerators.
 
 ## The goal
 
@@ -29,7 +31,7 @@ The repo is the only memory. Read `agents/LOG.md` first, write to it last.
 
 | Path | What | Who changes it |
 |---|---|---|
-| `docs/deck/stead.ai_Stock_Swap_Pitch_Deck_Short.pptx` | The short pitch deck (the only deck we maintain) | CEO agent, by pull request |
+| `docs/deck/stead.ai_Stock_Swap_Pitch_Deck_Short.pptx` | The short pitch deck, the main one. The simple deck and the overview slide are built by `tools/` | CEO agent, by pull request |
 | `docs/brief/brief.json` | All text of the 2-page brief | CEO agent, by pull request |
 | `docs/brief/build_brief.py` | Layout of the brief; builds the PDF | Either agent, by pull request |
 | `docs/brief/stead.ai_Stock_Swap_Brief_2pages.pdf` | Built output, always rebuilt from brief.json | Never edited by hand |
@@ -63,9 +65,11 @@ POC code, the backlog and the log go straight to `main`, and only when all tests
 8. The brief is exactly 2 pages. The short deck is at most 10 slides.
 9. Keep the existing design. Change words and numbers, not layout, fonts or colours,
    unless Udi asked for a design change.
-10. The worked case (40 TEU, $1.2M, 11 days late, 5 days of stock, $68,000 swap) is
-    encoded in `poc/steadpoc/economics.py` and tested in `poc/tests/test_worked_case.py`.
-    Deck, brief and code must always agree. Change all three together or none.
+10. The worked case (20 TEU, $600,000, 11 days late, 5 days of stock, an 8 TEU bridge that
+    costs $24,000 extra) and the yearly cover (bridges 6 to 10, up to $120,000 a plant) are
+    encoded in `poc/steadpoc/economics.py` (`BridgeCase`) and `poc/steadpoc/annualcover.py`,
+    and tested in `poc/tests/test_worked_case.py`. Deck, brief and code must always agree.
+    Change all three together or none.
 
 ## Git and pull requests in agent sessions
 
@@ -93,7 +97,9 @@ build, test and report only.
 ```
 pip install -r requirements.txt        # add --break-system-packages if pip asks
 python3 -m pytest poc -q               # POC tests
-(cd poc && python3 -m steadpoc)        # simulated end-to-end run
+(cd poc && python3 -m steadpoc.bridge) # the demo: one bridge on mock data
+(cd poc && python3 -m steadpoc.annualcover)   # the yearly cover, simulated
+(cd poc && python3 -m steadpoc)        # phase 2: simulated end-to-end stock loan
 python3 docs/brief/build_brief.py      # rebuild the 2-pager from brief.json
 python3 tools/check_docs.py            # house-rule checks on deck and brief
 ```

@@ -8,6 +8,7 @@ page of the submission PDF. The short deck itself stays at 10 slides.
 
 Usage:
   python3 tools/build_lloyds_overview.py TEMPLATE.pptx   # writes the overview slide pptx
+  python3 tools/build_lloyds_overview.py --refresh       # new text in the existing overview slide
   python3 tools/build_lloyds_overview.py --pdf           # both submission PDFs (< 10 MB each):
                                                           #   short deck + overview, simple deck + overview
 """
@@ -32,55 +33,61 @@ TITLE = "stead.ai"
 
 # (bold lead-in, rest) per paragraph. Wording follows the merged deck and answers.md.
 COMPANY = [
-    ("", "stead.ai keeps factories running when shipping runs late. When a late container "
-         "will leave a plant short of stock, we spot the delay early, find identical stock "
-         "(same producer and grade) in a distributor's bonded warehouse at the destination "
-         "port, and make the deal safe: the plant buys it outright, or borrows it and the "
-         "late boxes repay the loan, with a proposed long-stop cover on the return leg. "
-         "Pre-seed. Cohort 18 Theme 1: predict and prevent."),
+    ("", "stead.ai keeps factories running when shipping runs late. Each year a plant reserves "
+         "a small lot of its exact grade with a distributor at the destination port. When late "
+         "boxes would stop the line, that lot is released to fill the gap, and no more. The plant "
+         "pays for a normal year of these bridges; a proposed yearly cover pays the extra cost "
+         "in a bad year. Pre-seed. Cohort 18 Theme 1: predict and prevent. Attendance: London "
+         "for the key weeks, remote between."),
 ]
 TEAM = [
     ("Udi Bahat, CEO, full time. ", "Lead PM for risk products at PayPal until November "
-     "2026: fraud detection, and trust and safety on AI/ML. Over 20 years in fintech, "
-     "telecom, mobile security and retail. M.Sc. Computer Science, Reichman University."),
+     "2026: real-time fraud detection, trust and safety, ML risk systems. Over 20 years in "
+     "fintech, telecom, mobile security and enterprise platforms. M.Sc. Computer Science, "
+     "Reichman University."),
     ("Ronit Oren, PhD, CTO, full time. ", "PhD from Cornell, where she also worked as an "
      "algorithm developer. Nearly six years leading product at Wix."),
-    ("Built so far: ", "a working proof of concept, on mock data, that runs one swap from "
-     "alert to stock match to term sheet, and a backtest on 23 months of public schedule "
-     "data."),
-    ("Attendance: ", "London for the key weeks, remote between."),
+    ("Built so far: ", "a proof of concept that runs one bridge on mock data, from alert to "
+     "release and port record check, and a first model of the yearly cover on 23 months of "
+     "public schedule data."),
+    ("What we lack: ", "cargo insurance and polymer distribution experience. An advisor in "
+     "each is still to be recruited."),
 ]
 COMMENTS = [
-    ("Our limits, stated plainly: ", "no Lloyd's capacity, partner or customer is committed; "
-     "figures are assumptions; the proof of concept runs on mock data; stock depth at the "
-     "port is not yet measured."),
+    ("Our limits, stated plainly: ", "no Lloyd's capacity, partner or customer is committed; no "
+     "interviews held yet, planned from week 1 of the Lab; figures are assumptions; port stock is not "
+     "measured; the price rests on global averages and must be set lane by lane."),
 ]
 PRODUCT = [
-    ("Detect: ", "alert when a delay will outrun the plant's own stock (target: about "
-     "12 days before arrival)."),
-    ("Match: ", "the exact producer, plant and grade, across several distributors' "
-     "bonded stock at the same port."),
-    ("Clear: ", "buy outright, or borrow; the late boxes repay the loan under customs "
-     "suspension. Nothing rerouted at sea."),
-    ("Protect: ", "a proposed long-stop cover, a new short-duration line for "
-     "underwriters."),
-    ("Worked case (assumptions, not data): ", "a stoppage of up to $1.08M becomes a "
-     "$68,000 swap."),
+    ("Reserve: ", "the plant pays a distributor a yearly fee to keep its exact grade on call at "
+     "the port."),
+    ("Detect and size: ", "bought-in tracking flags the delay; we size only the gap beyond the "
+     "plant's own stock."),
+    ("Release: ", "once the boxes miss their date, before the line stops. Nothing is "
+     "rerouted at sea."),
+    ("Cover (proposed): ", "the plant pays bridges 1 to 5 of the year; the cover pays 6 to 10, up "
+     "to $120,000 a plant, only when the port's arrival record confirms the delay."),
+    ("Worked case (assumptions, not data): ", "a stop of $180,000 to $1.08M becomes a $24,000 "
+     "bridge, about $39,000 with yearly costs."),
 ]
 PLAN = [
-    ("Weeks 1 to 3: ", "extend our public-data backtest with real vessel arrivals. "
-     "Mentor data is a bonus, not a need."),
-    ("Weeks 4 to 6: ", "draft the long-stop wording with underwriters and counsel."),
-    ("Weeks 7 to 8: ", "stock feed and the risk score an underwriter would see."),
+    ("Weeks 1 to 2: ", "add real vessel arrivals, lane by lane, to our public-data backtest; log "
+     "live forecasts."),
+    ("Weeks 3 to 5: ", "draft the wording with underwriters and counsel."),
+    ("Weeks 6 to 8: ", "ask distributors what a reserve needs; build the stock feed and risk score."),
     ("Weeks 9 to 10: ", "paper pilot of a late Rotterdam shipment, no goods moved."),
-    ("Demo Day: ", "wording and a pricing method a lead syndicate can review. "
-     "Co-design, not sales; no capacity is committed."),
+    ("Throughout: ", "first interviews, through mentors, with underwriters, brokers, plants "
+     "and distributors."),
+    ("Demo Day: ", "a wording and a price method a lead syndicate can review. No capacity is "
+     "committed."),
 ]
 
 
 def fill(shape, paragraphs, size):
     tf = shape.text_frame
     tf.word_wrap = True
+    for old in list(tf.paragraphs)[1:]:      # text left by an earlier run
+        old._p.getparent().remove(old._p)
     for i, (lead, rest) in enumerate(paragraphs):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         if i == 0:  # template's first paragraph carries its own indent; use the default
@@ -98,14 +105,16 @@ def fill(shape, paragraphs, size):
                 run.font.bold = bold
 
 
-def build_overview(template):
-    prs = Presentation(str(template))
-    ids = prs.slides._sldIdLst
-    keep = list(ids)[OVERVIEW_TEMPLATE_INDEX]
-    for sld in list(ids):
-        if sld is not keep:
-            prs.part.drop_rel(sld.rId)
-            ids.remove(sld)
+def build_overview(template=None):
+    """From the Lab's template, or (no template) new text in the slide we already have."""
+    prs = Presentation(str(template or OVERVIEW))
+    if template:
+        ids = prs.slides._sldIdLst
+        keep = list(ids)[OVERVIEW_TEMPLATE_INDEX]
+        for sld in list(ids):
+            if sld is not keep:
+                prs.part.drop_rel(sld.rId)
+                ids.remove(sld)
     slide = prs.slides[0]
     by_name = {s.name: s for s in slide.shapes}
     by_name["Title 5"].text_frame.text = TITLE
@@ -147,6 +156,8 @@ if __name__ == "__main__":
     if len(sys.argv) == 2 and sys.argv[1] == "--pdf":
         build_pdf(DECK, PDF)
         build_pdf(SIMPLE_DECK, SIMPLE_PDF)
+    elif len(sys.argv) == 2 and sys.argv[1] == "--refresh":
+        build_overview()
     elif len(sys.argv) == 2:
         build_overview(Path(sys.argv[1]))
     else:

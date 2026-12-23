@@ -21,6 +21,15 @@ BANNED = [
     (re.compile(r"lodestar", re.I), "Lodestar (dropped from this venture)"),
     (re.compile(r"\bon Lloyd.s capacity\b", re.I), "claims cover on Lloyd's capacity"),
     (re.compile(r"risk[- ]free", re.I), "risk-free claim"),
+    # retired claims, each corrected once already; a draft made from an old file brings them back
+    (re.compile(r"\$68(?:,000|k)\b", re.I), "the stock loan's cost, no longer the worked case"),
+    (re.compile(r"\b(?:used?|uses) (?:it |them )?(?:the )?next month", re.I), "late boxes go straight to the line"),
+    (re.compile(r"PayPal[^.;]{0,40}\bOctober\b"), "Udi left PayPal in November 2026"),
+    (re.compile(r"published (?:ML|AI|machine learning) research", re.I), "research with no citation"),
+    (re.compile(r"\b(?:LMA|JCC|Joint Cargo Committee)\b"), "market body that has agreed to nothing"),
+    (re.compile(r"\b14\s*(?:to|-|\u2013)\s*30[- ]days?\b", re.I), "trade disruption cover starts at around 30 days"),
+    (re.compile(r"\b\d+(?:\s*(?:to|-|\u2013)\s*\d+)?\+? (?:structured |customer |discovery )?interviews\b", re.I),
+     "a number of interviews: none held, no number promised"),
 ]
 errors = []
 
@@ -30,6 +39,11 @@ def scan(label, text):
         for m in pattern.finditer(text):
             context = text[max(0, m.start() - 40): m.end() + 40].replace("\n", " ")
             errors.append(f"{label}: {why}: ...{context}...")
+
+
+def alt_text(slide):
+    """What a screen reader says: descriptions of pictures and charts. Easy to forget."""
+    return "\n".join(el.get("descr") for el in slide.shapes._spTree.iter() if el.get("descr"))
 
 
 def strings(node):
@@ -44,7 +58,11 @@ def strings(node):
 
 
 # 2-pager: text rules, builds to exactly 2 pages, committed PDF matches the source
-scan("brief.json", "\n".join(strings(json.loads(BRIEF_JSON.read_text(encoding="utf-8")))))
+brief_text = "\n".join(strings(json.loads(BRIEF_JSON.read_text(encoding="utf-8"))))
+scan("brief.json", brief_text)
+for must in ("what we do not claim", "no lloyd\u2019s capacity is committed"):
+    if must not in brief_text.lower():
+        errors.append(f"brief.json: missing \"{must}\" (house rules 3 and 6)")
 with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp) / "brief.pdf"
     build = subprocess.run([sys.executable, str(ROOT / "docs/brief/build_brief.py"), str(out)],
@@ -78,6 +96,7 @@ for number, slide in enumerate(slides, 1):
             parts += [cell.text for row in shape.table.rows for cell in row.cells]
     if slide.has_notes_slide:
         parts.append(slide.notes_slide.notes_text_frame.text)
+    parts.append(alt_text(slide))
     scan(f"deck slide {number}", "\n".join(parts))
 
 # Lloyd's Lab overview slide (template page 10), appended to the submission PDF only
@@ -96,6 +115,7 @@ if SIMPLE.exists():
         parts = [s.text_frame.text for s in slide.shapes if s.has_text_frame]
         if slide.has_notes_slide:
             parts.append(slide.notes_slide.notes_text_frame.text)
+        parts.append(alt_text(slide))
         scan(f"simple deck slide {number}", "\n".join(parts))
 for pdf in (SUBMISSION_PDF, SIMPLE.with_suffix(".pdf"),
             ROOT / "docs/deck/stead.ai_Lloyds_Lab_Pitch_Deck_Simple.pdf"):

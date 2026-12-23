@@ -19,7 +19,15 @@ the application answers and the video script. Do not drop them in a rewrite.
   terms when the form opens.
 - We have a working proof of concept on mock data. Say "mock data"; never imply real
   shipments, real stock or a real distributor feed.
-- We want to join the Lab to co-design the long-stop wording and pricing method with
+- The bridge purchase is the lead product; lending stock is phase 2 (Udi, 2026-12-23).
+- The proposed cover pays only in a bad year (Udi, 2026-12-23). The split is our proposal, for
+  underwriters to set: the plant pays bridges 1 to 5 of the year, the cover pays the extra
+  cost of bridges 6 to 10, up to $120,000. The price rests on global averages, so always say
+  that terms must be set lane by lane. Five days of stock is the stress case; say that too.
+- No interviews have been held. They are planned during the Lab and are part of what we ask
+  of it (Udi, 2026-12-23). Never write that any took place.
+- No published research is claimed: there is no citation for it (Udi, 2026-12-23).
+- We want to join the Lab to co-design the yearly cover's wording and pricing method with
   underwriters, claims teams and brokers. That is the reason we apply, not a side note.
 - We want to run customer interviews through Lab connections: underwriters, brokers and
   their insured plants met through mentors. Frame them as research that tests the
@@ -95,7 +103,7 @@ Take the first item that is not done, one per run, alongside the daily research.
    minutes. Spell out or replace jargon on first use (TEU, T1, eBL, TDI, CBI). Shorter
    sentences, same facts. One pull request.
 2. Programme risk. The 10-week plan must not hinge on data or partners the Lab is
-   unlikely to supply. Use the CTO agent's data audit; reword weeks 1 to 3 so the
+   unlikely to supply. Use the CTO agent's data audit; word the backtest weeks so that the
    backtest stands without mentors' claims data, and treat that data as a bonus. Make
    every ask read as co-design of wording and underwriting method, never as a request
    for customers or sales introductions.
