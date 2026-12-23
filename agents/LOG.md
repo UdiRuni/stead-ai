@@ -1,5 +1,29 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product (Udi in chat, pivot drafts reviewed)
+- Did: reviewed two drafts Udi shared in chat (a 10-slide deck and a 3-page brief; the
+  files are not in the repo). They lead with a bridge purchase (Route A: 20 TEU, $600k,
+  11 days late, 5 days of stock, bridged by 8 TEU, $240k, at $28,000 extra cost, under a
+  proposed annual endorsement) and move the stock loan to phase 2. No docs/ change.
+  NOT ADOPTED YET: until Udi confirms, main and the $68,000 worked case stand.
+- Found: (1) the draft premium ($30k to $70k a plant a year) is below modelled claims:
+  $20M a year is 33 lots, stockdays.py gives 15% stopping at 5 days of stock, so about 5
+  bridges, about $140k a year. If the plant keeps the first five bridges a year, about
+  $26k (quick simulation in chat, not in the repo, not tested). (2) The drafts start from
+  the 9 Dec deck (all 10 speaker notes match commit 08f3f41), so they undo merged fixes:
+  PayPal November, JCC, Demo Day goal, TDI around 30 days, ChemOrbis as a projection.
+  (3) Weeks 1 to 2 promise port-level delay tails and false-alert rates that
+  DATA_AUDIT.md says our 23 months of data cannot give. (4) TDI is named-peril cover
+  (https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance),
+  so "lower TDI claims" does not fit a product limited to rolled boxes and congestion.
+  (5) Lloyd's 2025 expense ratio 35.6%
+  (https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025).
+- For CTO: do not change economics.py yet. If Udi confirms the pivot, the top ask is the
+  Route A worked case, a Route A demo and term sheet (the demo still prints a 40 TEU
+  loan), and an annual cover model: claims against premium, with a yearly deductible.
+- Needs Udi: is the bridge purchase now the lead product; insure every bridge or only a
+  bad year; have any interviews been held; PayPal end date (November, confirmed 11 Dec).
+
 ## 2026-12-23  CEO/Product
 - Did: added to PR 26 (https://github.com/UdiRuni/stead-ai/pull/26), commit ed46aab:
   slide 4 box "Two release paths" (terminal boxes: Secure Chain and Antwerp replaced PIN
