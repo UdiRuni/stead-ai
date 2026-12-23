@@ -249,6 +249,9 @@ worked-case-sized shipments). Next test: 2026-12-26.
    wording a lead underwriter can review, drafted with counsel" and drops "ready for the
    JCC" (or keeps it as a later step), in deck, brief and answers together. Ask a
    mentor in the Lab how a new wording reaches the JCC; do not guess the route.
+   Update 2026-12-22: proposed in PR 26 (https://github.com/UdiRuni/stead-ai/pull/26):
+   "a manuscript long-stop wording ... that a lead underwriter can review" in slide 10,
+   its notes, the brief and answers.md; the JCC is no longer named. Waits for Udi.
 2. **"The lender's real risk is a $1.2M unsecured loan to a mid-sized plant for 11 days.
    Who pays for that credit risk, and can a trade credit limit be set between T-10 and
    T-8?"** (Product: suitability to the Lloyd's market.) The brief says "Plant default is
@@ -281,6 +284,12 @@ worked-case-sized shipments). Next test: 2026-12-26.
    "Terminal stock is released digitally (Secure Chain, Antwerp); warehouse stock by the
    keeper against a customs declaration." No timing claim until a source or a forwarder
    gives one.
+   Update 2026-12-23: scope confirmed. Secure Chain is for import containers collected
+   at Rotterdam terminals (https://www.portofrotterdam.com/en/news-and-press-releases/new-step-rotterdam-introduction-secure-chain),
+   Antwerp's Certified Pick up the same (https://portofantwerpbruges.com/en/news/certified-pick-replace-pin-codes-15-january);
+   warehouse goods leave on a customs declaration for free circulation
+   (https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operation/storage_en).
+   Proposed in PR 26 (slide 4 box and notes, brief "Two release paths"). Waits for Udi.
 
 ## Outside-reader test, 2026-12-12
 

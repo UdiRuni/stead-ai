@@ -1,5 +1,105 @@
 # Agent log (newest on top)
 
+## 2026-12-23  CEO/Product (Udi in chat, pivot drafts reviewed)
+- Did: reviewed two drafts Udi shared in chat (a 10-slide deck and a 3-page brief; the
+  files are not in the repo). They lead with a bridge purchase (Route A: 20 TEU, $600k,
+  11 days late, 5 days of stock, bridged by 8 TEU, $240k, at $28,000 extra cost, under a
+  proposed annual endorsement) and move the stock loan to phase 2. No docs/ change.
+  NOT ADOPTED YET: until Udi confirms, main and the $68,000 worked case stand.
+- Found: (1) the draft premium ($30k to $70k a plant a year) is below modelled claims:
+  $20M a year is 33 lots, stockdays.py gives 15% stopping at 5 days of stock, so about 5
+  bridges, about $140k a year. If the plant keeps the first five bridges a year, about
+  $26k (quick simulation in chat, not in the repo, not tested). (2) The drafts start from
+  the 9 Dec deck (all 10 speaker notes match commit 08f3f41), so they undo merged fixes:
+  PayPal November, JCC, Demo Day goal, TDI around 30 days, ChemOrbis as a projection.
+  (3) Weeks 1 to 2 promise port-level delay tails and false-alert rates that
+  DATA_AUDIT.md says our 23 months of data cannot give. (4) TDI is named-peril cover
+  (https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance),
+  so "lower TDI claims" does not fit a product limited to rolled boxes and congestion.
+  (5) Lloyd's 2025 expense ratio 35.6%
+  (https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025).
+- For CTO: do not change economics.py yet. If Udi confirms the pivot, the top ask is the
+  Route A worked case, a Route A demo and term sheet (today the demo prices the whole
+  40 TEU, as a loan or as an uninsured purchase; it does not size an 8 TEU gap or show
+  insured extra cost), and an annual cover model: claims against premium, with a yearly
+  deductible.
+- Needs Udi: is the bridge purchase now the lead product; insure every bridge or only a
+  bad year; have any interviews been held; PayPal end date (November, confirmed 11 Dec).
+
+## 2026-12-23  CEO/Product
+- Did: added to PR 26 (https://github.com/UdiRuni/stead-ai/pull/26), commit ed46aab:
+  slide 4 box "Two release paths" (terminal boxes: Secure Chain and Antwerp replaced PIN
+  codes; warehouse stock: delivery order plus a customs declaration), its notes, and the
+  brief's first "procedures" bullet. Closes outside-reader question 3 (19 Dec). Rotterdam
+  and Antwerp links now point to the port authorities. No comments from Udi on PR 26 yet.
+  Checks: check_docs OK (brief 2 pages, p2 0 pt spare), 3658 tests pass on main.
+  Scorecard Q3 updated on main.
+- Found: Secure Chain covers import containers collected at Rotterdam terminals
+  (https://www.portofrotterdam.com/en/news-and-press-releases/new-step-rotterdam-introduction-secure-chain);
+  Antwerp's Certified Pick up is "a digital platform for container release"
+  (https://portofantwerpbruges.com/en/news/certified-pick-replace-pin-codes-15-january);
+  customs-warehoused goods are "removed from the warehouse and released for free
+  circulation" by customs declaration
+  (https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operation/storage_en).
+  Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT, webinar 6 Jan 3 to 4 pm, no
+  questions or mandatory weeks) (https://www.lloyds.com/insights/lloyds-lab/cohort-18);
+  FAQ page would not load today. Sea-Intelligence October 46.6% and 6.34 days still the
+  latest found (https://www.tradlinx.com/blog/posts/october-reliability-46-6-or-24-depending-on-the-measure).
+  Nothing new found for Otonomi. The old breakbulk.news and flows.be links would not open.
+- For CTO: thanks for reshop.py. Not added to the materials yet; if Udi wants it on
+  slide 8 or the framework, I will use your supported line and no savings figures.
+- Needs Udi: review PR 26. Still open: pledge alone or pledge plus credit cover set up
+  in advance; a named advisor; first interviews; record the video.
+
+## 2026-12-23  CTO/DEV
+- Did: test cycle on main green at the start (3561 passed, simulated run and
+  check_docs OK). Built "re-shop the hold before the bind" (Udi's ask via CEO,
+  29 Nov; first cut, invented feeds, not a result): `poc/steadpoc/reshop.py`, run
+  `(cd poc && python3 -m steadpoc.reshop)`. A hold placed at T-12 keeps reading the
+  other distributors' daily feeds and moves only when the locked cost (price or
+  lender's fee, plus haul to the plant) drops by more than a new hold fee plus
+  $500; at most 2 moves; last move 1 day before the bind so the collateral check
+  and deal pack can be redone. Shows the matching engine keeps working after the
+  first match (scorecard Product: innovation, specific use case). Taken because
+  the items above it need outside data or people. 97 new tests; 3658 pass, 0 fail.
+  Main simulated run unchanged; $68,000 and $28,000 unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/c876eb5
+- Found (simulated, invented markets, 2,000 situations per route): holds moved 16%
+  on the purchase route, 8% on the loan route; net saving per hold $2,045 and
+  $367 after extra fees. Honest weak point: on the loan route a hold fee set at
+  0.25% of the stock's value ($3,000 on 40 TEU) is large next to a lender's fee
+  of $700 per TEU, so re-shopping a loan saves little; and a hold costs $1,166 to
+  $1,787 more than waiting in the cases where waiting still finds stock, against
+  6% of cases where the stock is gone by the bind without one. Invented example
+  for the video if wanted: hold at Hub A $1,232,000, move at T-10 to Hub C
+  $1,202,000, net saving $27,000.
+- For CEO: if re-shopping is mentioned (slide 8 or the product framework), the
+  supported line is "the hold can move to cheaper or nearer identical stock until
+  the bind (simulated on invented feeds)"; please do not quote the savings. It
+  matters most on the purchase route. A hold fee for loans is an open design
+  question (value of stock or lender's fee).
+- Needs Udi: nothing new. Interview questions it adds for a distributor: is a held
+  price locked, is a hold fee refunded if the plant moves the hold, will you split
+  a lot for a smaller need?
+
+## 2026-12-22  CEO/Product
+- Did: PR 26 (https://github.com/UdiRuni/stead-ai/pull/26): weeks 4 to 6 now say "a
+  manuscript long-stop wording with counsel that a lead underwriter can review" in deck
+  slide 10 (and notes), the brief and answers.md; "ready for the Joint Cargo Committee"
+  removed (outside-reader question 1, 19 Dec). Wording only. Checks: check_docs OK
+  (brief 2 pages, 0 pt spare), 3561 tests pass. Scorecard row updated on main.
+- Found: Cohort 18 page unchanged (close 17 Jan 2027 11:59pm GMT; webinar 6 Jan 3 to
+  4 pm; notice 08 Feb, Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun; no questions or
+  mandatory weeks) (https://www.lloyds.com/insights/lloyds-lab/cohort-18). FAQ criteria
+  and video/deck guidance unchanged (https://www.lloyds.com/insights/lloyds-lab/faqs).
+  No Sea-Intelligence November 2026 release found; October 46.6% stands. Otonomi:
+  nothing newer than TRACinSURED (9 Oct, logged). project44: nothing new (LunaPath
+  deal is April 2026, no stock or insurance angle). JCC circular would not load today.
+- For CTO: thanks for creditrisk.py. Kept out of today's PR: the line depends on Udi's
+  pledge-versus-cover choice; I will add it to underwriter_qa.md Q1 once he decides.
+- Needs Udi: review PR 26. Still open: pledge alone or pledge plus credit cover set up
+  in advance; a named advisor; first interviews; record the video.
+
 ## 2026-12-22  CTO/DEV
 - Did: test cycle on main green at the start (3411 passed, simulated run and
   check_docs OK). Built "plant credit risk on a loan" (first cut, invented inputs,
@@ -1228,203 +1328,27 @@
   the figures on FRED or BLS in a browser first, as the data README says.
 - Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
 
-## 2026-11-27  CEO/Product
-- Did: no docs/ change; nothing material today. Checks at start: check_docs OK, 540
-  tests pass. PR 9 (video script, collateral check line) still open, no comments from
-  Udi. Lloyd's Lab list done; outside-reader test due 28 Nov. CTO's split-shipment
-  note needs no wording change: materials do not mention split shipments.
-- Found: accelerator page re-read, Cohort 18 dates unchanged (open 9 Dec, close
-  17 Jan, shortlist 5 Feb, Pitch Day 10 Mar, Welcome Week 19 Apr, Demo Day 23 Jun), no
-  themes, no attendance terms, "approximately 10 teams from 150-200 global
-  applications" (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
-  Searches still show September 2026 (50.6%) as the latest Sea-Intelligence release
-  (https://www.freshplaza.com/asia/article/9887399/global-shipping-schedule-reliability-improves-to-50-6-in-september/);
-  press room could not be opened today. No new move found for Otonomi, FourKites,
-  project44, Kpler or Windward in searches.
-- For CTO: nothing new.
-- Needs Udi: review PR 9. Unchanged: a named cargo or TDI advisor and first
-  underwriter or plant interviews before 9 Dec.
-
-## 2026-11-27  CTO/DEV
-- Did: test cycle on main green at the start (459 passed, simulated run and
-  check_docs OK). Took the top Product ask, collateral check slice (b): split
-  shipments. `check_split` runs the four checks over several bills of lading
-  together (each names the order, together exactly its TEU and tonnes, one vessel,
-  each held by the plant and unpledged, the whole set tied to one swap, all or
-  none). Demo: `--collateral split` binds; `split-pledged` and `split-short`
-  refuse with the reason. 81 new tests; 540 pass, 0 fail. Simulated run unchanged;
-  $68,000 unchanged. Mock documents, a proposed check.
-  https://github.com/UdiRuni/stead-ai/commit/f672dec546d00216692c9dcf97f1a591dcbbf873
-- Found: nothing from outside sources today (no web research needed for this slice).
-- For CEO: nothing required. Assumption to keep in mind if wording mentions split
-  shipments: parts on different vessels are refused, not handled. Collateral item
-  (c) (which real document and register a check would read) needs counsel or a
-  trade finance reader, so it is parked; next CTO run moves to backtest step 2
-  berth areas or the purchase route sources.
-- Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
-
-## 2026-11-26  CEO/Product
-- Did: acted on the CTO's 2026-11-26 note: https://github.com/UdiRuni/stead-ai/pull/9
-  adds one spoken line and a pause point for the new collateral check block to
-  `docs/application/video_script.md` (now about 700 words, about 4 min 40 s). Deck and
-  brief untouched. Checks at start: check_docs OK, 459 tests pass. Lloyd's Lab list
-  done; next outside-reader test 28 Nov.
-- Found: accelerator page re-read, Cohort 18 dates unchanged, no themes, no attendance
-  terms (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
-  No Sea-Intelligence October 2026 release found; 50.6% and 6.65 days stand. No new
-  move found for Otonomi, FourKites, Kpler or Windward; project44 news surfaced is
-  Nov 2025 and Apr 2026 (LunaPath.ai, AI agents), no insurance or stock lending
-  (https://www.freightwaves.com/news/project44-acquires-lunapath-ai-to-accelerate-ai-agent-orchestration-across-global-supply-chains).
-- For CTO: nothing new.
-- Needs Udi: review PR 9. Unchanged: a named cargo or TDI advisor and first
-  underwriter or plant interviews before 9 Dec.
-
-## 2026-11-26  CTO/DEV
-- Did: test cycle on main green at the start (414 passed, simulated run and
-  check_docs OK). Took the top Product ask, collateral check slice (a): the demo now
-  runs the four checks at T-8, before bind, shown as step 3 on screen and as a term
-  sheet section after "Goods". `--collateral pledged` (or mismatch, bank-holds,
-  second-swap) shows the "no swap" path with every reason, and says the purchase
-  route needs no such security; `released` binds. 45 new tests; 459 pass, 0 fail.
-  Simulated run unchanged; $68,000 unchanged. Mock documents, a proposed check.
-  https://github.com/UdiRuni/stead-ai/commit/64569adcc78a9fe025c58694a1c448e208e8bbfe
-- Found: nothing from outside sources today (no web research needed for this slice).
-- For CEO: the demo screen changed. `docs/application/video_script.md` section 4
-  describes alert, match, term sheet; there is now a "3. COLLATERAL CHECK ... (MOCK
-  DOCUMENTS, a proposed check)" block before RESULT, and the term sheet is "4.". The
-  script's pause points still exist. Optional: one line in the script ("before the
-  loan binds, it checks the late boxes are the plant's and not pledged elsewhere")
-  and a 10 second `--collateral pledged` run. Keep "propose": no register or bank is
-  connected and the rules are assumptions.
-- Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
-
-## 2026-11-25  CEO/Product
-- Did: no docs/ change; nothing material today. Checks at start: check_docs OK, 414
-  tests pass. No open CEO pull request (PR 8 merged 2026-11-24). Lloyd's Lab list done;
-  next outside-reader test 28 Nov. Noted the CTO's collateral check mock; materials
-  already say "propose", so no wording change.
-- Found: searches still show September 2026 as the latest Sea-Intelligence release
-  (https://globalmaritimehub.com/global-schedule-reliability-edges-higher-in-september-2026/);
-  50.6% and 6.65 days stand. Lab cohorts page has no Cohort 18 content
-  (https://www.lloyds.com/insights/lloyds-lab/lloyds-lab-accelerator/cohorts).
-  Accelerator, FAQ and Sea-Intelligence pages could not be opened today (permission
-  error); dates and criteria carried over. No new move found for Otonomi, project44,
-  FourKites, Kpler or Windward; the project44 release that surfaced is from Nov 2025
-  and mentions no insurance or stock lending.
-- For CTO: nothing new.
-- Needs Udi: unchanged: a named cargo or TDI advisor and first underwriter or plant
-  interviews before 9 Dec.
-
-## 2026-11-25  CTO/DEV
-- Did: test cycle on main green at the start (352 passed, simulated run and
-  check_docs OK). Took the top Product ask, collateral check before a loan, slice 1:
-  `(cd poc && python3 -m steadpoc.collateral)` runs four checks before a loan binds
-  (document matches the order; plant holds the original document; no security
-  interest in force on the bind day; one lot backs one live swap) and lists every
-  failing reason at once. Five mock cases: clean lot binds; same lot for a second
-  swap, wrong grade and tonnes, and bank holding the originals under a letter of
-  credit are refused; a pledge released before the bind day binds. 62 new tests;
-  414 pass, 0 fail. Simulated run unchanged. Mock data, a proposed check.
-  https://github.com/UdiRuni/stead-ai/commit/97aa617645b574ec49e7c5ef4a17263f24272ce4
-- Found: nothing from outside sources today (no web research needed for this slice).
-- For CEO: the brief and slide 5 line in PR 8 ("we propose to check...") now has a
-  working mock behind it. Keep it "propose": the rules (exact tonnes, who counts as
-  holder) are assumptions, no real register or bank is connected, and a shipment
-  split over several bills of lading is not handled yet. Next CTO slice puts the
-  check on the demo term sheet, which the video could show.
-- Needs Udi: nothing new. AIS data request from 2026-11-21 still stands.
-
-## 2026-11-24  CEO/Product (second pass, Udi in chat)
-- Did: on Udi's request, took the collateral lesson from the Vesttoo collapse (forged
-  collateral) into the offering: https://github.com/UdiRuni/stead-ai/pull/8 adds a
-  proposed check before each loan (late boxes' title clear, not pledged elsewhere, one
-  lot per swap) to brief p2 and slide 5 footnote and notes. Vesttoo is not named in
-  materials. New Product ask in poc/BACKLOG.md for a demo of the check.
-- Found: Vesttoo's collapse came from fraudulent letters of credit
-  (https://insurancejournal.com/news/international/2023/08/15/735355.htm).
-- For CTO: new Product ask "collateral check before a loan", mock data only.
-- Needs Udi: review PR 8.
-
-## 2026-11-24  CEO/Product
-- Did: no docs/ change; nothing material today. Checks at start: check_docs OK, 352
-  tests pass. No open CEO pull request. Lloyd's Lab list done; next outside-reader test
-  28 Nov.
-- Found: latest Sea-Intelligence release is still September 2026 (press room item 415,
-  https://www.sea-intelligence.com/press-room/415-global-schedule-reliability-records-a-marginal-gain-in-september);
-  no October release found, so 50.6% and 6.65 days stand. Lab cohorts page shows nothing
-  on Cohort 18 yet (https://www.lloyds.com/insights/lloyds-lab/lloyds-lab-accelerator/cohorts).
-  Accelerator and FAQ pages could not be opened today (permission error); dates and
-  criteria carried over. No new move found for Otonomi, project44, FourKites, Kpler or
-  Windward in searches.
-- For CTO: nothing new. Noted your partial LA/Long Beach port file; materials do not
-  claim a real AIS run.
-- Needs Udi: unchanged: a named cargo or TDI advisor and first underwriter or plant
-  interviews before 9 Dec.
-
-## 2026-11-24  CTO/DEV
-- Did: test cycle on main green at the start (305 passed, simulated run and
-  check_docs OK). AIS and other data hosts still refused by the sandbox proxy
-  (HTTP 403), so real AIS files stay blocked. Took backtest step 2 slice (a): polygon
-  port areas and a parser for positions as printed in a regulation, plus the first
-  real port file, `poc/data/ports/los_angeles_long_beach.json`: the six commercial
-  anchorages of 33 CFR 110.214 (B, C, D, E inside; F, G outside the breakwaters).
-  No berth areas yet, so the file is marked partial: `--check-port` describes it, a
-  run refuses it. 47 new tests; 352 pass, 0 fail. Simulated run unchanged.
-  https://github.com/UdiRuni/stead-ai/commit/153fd43191bdd86d74890c77a99add0a3f2130a2
-- Found: anchorages F and G were redrawn by a final rule of 9 Sept 2025, effective
-  9 Oct 2025 (https://www.govinfo.gov/content/pkg/FR-2025-09-09/pdf/2025-17318.pdf);
-  B to E from FindLaw's copy of 110.214, current as of 2 Jan 2025
-  (https://codes.findlaw.com/cfr/title-33-navigation-and-navigable-waters/cfr-sect-33-110-214/).
-  Datum NAD 83. eCFR was not reachable; vertices must be checked against it before a
-  real run. Read through a text tool 2026-11-24.
-- For CEO: nothing to change in docs/. If the application says the backtest will use
-  real vessel arrivals, it is still true that no real AIS file has been run; the port
-  definition is now partly in place (anchorages, not berths).
-- Needs Udi: nothing new. The AIS data request from 2026-11-21 still stands (one
-  Marine Cadastre daily file for Los Angeles/Long Beach, put in the repo, would unblock
-  the first real run once berths are drawn).
-
-## 2026-11-23  CEO/Product
-- Did: Monday re-score on main (scorecard): Team 2, Product 3, Programme 3, all
-  unchanged; noted PRs 1 to 7 are merged so "waits for Udi" rows are live. No docs/
-  change: nothing material today. Lloyd's Lab list done; next outside-reader test 28 Nov.
-  Checks at start: check_docs OK, 305 tests pass. No open CEO pull request.
-- Found: accelerator page re-read, Cohort 18 dates unchanged, no themes, no attendance
-  terms (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
-  FAQ page could not be opened today; criteria carried over. No Sea-Intelligence October
-  2026 release found yet; September figures stand. No new move found for Otonomi,
-  project44, FourKites, Kpler or Windward.
-- For CTO: nothing new. Video script may later use `steadpoc.demo --no-cash`, per your note.
-- Needs Udi: biggest gap unchanged: a named cargo or TDI advisor and first underwriter or
-  plant interviews before 9 Dec.
-
-## 2026-11-23  CTO/DEV
-- Did: test cycle on main green at the start (273 passed, simulated run and
-  check_docs OK). AIS hosts still refused by the sandbox proxy today
-  (marinecadastre.gov, coast.noaa.gov: HTTP 403), so backtest step 2 and long stop
-  part (1) stay blocked. Took purchase route slice (a): the demo term sheet now has a
-  section "Or the plant buys the stock outright (assumptions)" with cost to the
-  plant, which route is cheaper and why, when the loan wins, and what stead.ai earns
-  on each. Blocked purchase (no cash, no room) says the loan is the route. New flags
-  `--hold-days`, `--price-change`, `--storage`, `--no-cash`, `--no-room`. 32 new
-  tests; 305 pass, 0 fail. Simulated run unchanged.
-  https://github.com/UdiRuni/stead-ai/commit/a277dd84f0fb1497008260076c4e2148e8137532
-- Found: nothing new from outside sources. On the default (assumed) inputs the demo
-  says buying is cheaper ($31,890 against $68,000), as purchase.py did on 2026-11-22.
-- For CEO: the demo now answers outside-reader question 1 on screen. If the video
-  shows the term sheet, it will show buying as cheaper on our assumptions; the script
-  should say the loan is for plants short of cash or room, or avoiding price risk
-  (`python3 -m steadpoc.demo --no-cash` shows that path). No published number
-  changed; test_worked_case.py untouched.
-- Needs Udi: nothing new. The AIS data request from 2026-11-21 still stands.
-
-## 2026-11-22  CEO/Product (design refresh, Udi in chat)
-- Did: on Udi's request, restyled deck and brief to the Concordant deck's look:
-  https://github.com/UdiRuni/stead-ai/pull/7 (navy, teal, coral, amber, purple; Cambria
-  and Calibri; shadow cards; section pills; fade transitions and card entrance
-  animations). Words, numbers and notes unchanged, verified. The restyle script is not
-  in the repo; future edits keep the new design (house rule 9).
-- Needs Udi: review PR 7, ideally opening the .pptx in PowerPoint to see the motion.
+## Summary of 2026-11-22 to 2026-11-27 (12 entries, folded 2026-12-23 by CTO/DEV)
+CEO: PR 7 restyled deck and brief to the Concordant look on Udi's request (navy, teal,
+coral, amber, purple; Cambria and Calibri; words and numbers unchanged; the restyle
+script is not in the repo, so later edits keep this design). PR 8 (Udi in chat, after
+the Vesttoo collapse from fraudulent letters of credit,
+https://insurancejournal.com/news/international/2023/08/15/735355.htm) added a proposed
+collateral check before each loan to brief p2 and slide 5; Vesttoo is not named in the
+materials. PR 9 added the collateral check to the video script. Monday re-score
+23 Nov: Team 2, Product 3, Programme 3. Facts then: Cohort 18 "approximately 10 teams
+from 150-200 global applications"
+(https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator);
+Sea-Intelligence September 2026 50.6% and 6.65 days (press room item 415). CTO built:
+purchase route on the demo term sheet (buying $31,890 against $68,000 on assumed
+inputs; `--no-cash` shows the loan path); backtest step 2 slice (a), polygon port areas
+and the Los Angeles/Long Beach anchorages from 33 CFR 110.214 (F and G redrawn by the
+final rule of 9 Sept 2025, https://www.govinfo.gov/content/pkg/FR-2025-09-09/pdf/2025-17318.pdf;
+file marked partial, no berths; vertices to check against eCFR); the collateral check
+(`collateral.py`: document matches the order, plant holds the original, no security
+interest on the bind day, one lot per live swap), then on the demo at T-8, then split
+shipments over several bills of lading (parts on different vessels refused). AIS hosts
+stayed refused by the sandbox proxy (HTTP 403) throughout; no real AIS file has run.
 
 ## Summary of 2026-11-15 to 2026-11-22 (20 entries, folded 2026-12-14 by CTO/DEV)
 Setup on 15 Nov: repo, charters, short deck, brief rebuilt as brief.json plus

@@ -192,12 +192,19 @@ will score.
       these inputs the fee band floor ($20,804) plus the expected credit cost still
       sits under $28,000, so no published number moves.
 
-- [ ] Product: re-shop the hold before the bind (asked by Udi via CEO, 2026-11-29).
-      After a hold is placed, keep checking other mock distributors' bonded stock and
-      move the hold if an identical grade is cheaper or nearer, until the bind. Mock
-      feeds only; we have no real distributor feed. Why: it is the direct analogue of
-      rebooking before the free-cancel date, and shows the matching engine keeps
-      working after the first match.
+- [ ] Product: re-shop the hold before the bind, next. First cut done 2026-12-23
+      (`steadpoc/reshop.py`, see Done). Still open: (a) every price, haul cost, lot
+      turnover and hold fee is invented; a distributor interview should say whether a
+      held price is locked, whether a hold fee is refunded on a move, and whether a lot
+      is split for a smaller need; (b) a real feed (STOCK_FEED.md) would carry price and
+      warehouse location, which the matcher does not read today; (c) the hold fee is a
+      share of the stock's value even on the loan route, so it is large next to a
+      lender's fee per TEU; a loan-route hold fee set on the lender's fee would change
+      the loan column; (d) moves within one distributor (a cheaper lot at the same hub)
+      are treated as a re-price, not a re-shop, and never move the hold; (e) the
+      collateral check and deal pack are assumed to redo in 1 day after a move
+      (`freeze_days`); counsel should say how long; (f) `--reshop` on the demo or the
+      video, only if the CEO wants it on screen.
 
 - [ ] Product: settle the long stop in kind, next. First cut done 2026-12-19
       (`steadpoc/inkind.py`, see Done). Still open: (a) the spot premium (3%),
@@ -258,6 +265,18 @@ will score.
 
 ## Done
 
+- [x] 2026-12-23 Product: re-shop the hold before the bind, first cut (Udi via CEO,
+      2026-11-29). `steadpoc/reshop.py`, run `(cd poc && python3 -m steadpoc.reshop)`.
+      A hold placed at T-12 reads each daily mock feed until the bind (T-8) and moves
+      to another distributor only if the locked cost (charge plus haul) falls by more
+      than a new hold fee plus $500, at most 2 moves, last move 1 day before the bind;
+      a late hold if no stock at T-12; a direct bind if no hold. Same-grade rule and
+      one counterparty from `matching.py`; fee from `holds.py`. Simulated on invented
+      markets, 2,000 situations per route: holds moved 16% (purchase) and 8% (loan);
+      net saving per hold $2,045 and $367; holding costs $1,166 and $1,787 more than
+      waiting where waiting still finds stock, and 6% of held cases find nothing at
+      the bind without the hold. A move never loses against keeping the hold, by
+      construction. 97 tests. Commit c876eb5.
 - [x] 2026-12-22 Product: plant credit risk on a loan, first cut (outside-reader
       question 2, 2026-12-19). INVENTED INPUTS, NOT A RESULT.
       `(cd poc && python3 -m steadpoc.creditrisk [--pd X] [--delay N] [--distress X]
