@@ -1,6 +1,6 @@
 # stead.ai
 
-Port stock bridges that keep factories running when shipping runs late.
+Shared port stock that keeps factories running when shipping runs late.
 
 This private repo is the working home of stead.ai. Two AI agents work in it every day:
 
@@ -13,7 +13,8 @@ This private repo is the working home of stead.ai. Two AI agents work in it ever
 |---|---|
 | The short deck | `docs/deck/stead.ai_Stock_Swap_Pitch_Deck_Short.pptx` |
 | The 2-page brief | `docs/brief/stead.ai_Stock_Swap_Brief_2pages.pdf` |
-| The demo: one bridge on mock data | `(cd poc && python3 -m steadpoc.bridge)` |
+| The demo: one late ship on mock data | `(cd poc && python3 -m steadpoc.portstock)` |
+| The worked year, simulated | `(cd poc && python3 -m steadpoc.sharedstock)` |
 | What the agents did | `agents/LOG.md` |
 | Proposed changes waiting for approval | the Pull requests tab |
 | What the POC does next | `poc/BACKLOG.md` |
@@ -24,8 +25,8 @@ To run things yourself:
 ```
 pip install -r requirements.txt
 python3 -m pytest poc -q
-(cd poc && python3 -m steadpoc.bridge)
-(cd poc && python3 -m steadpoc.annualcover)
+(cd poc && python3 -m steadpoc.portstock)
+(cd poc && python3 -m steadpoc.sharedstock)
 python3 docs/brief/build_brief.py
 python3 tools/check_docs.py
 ```

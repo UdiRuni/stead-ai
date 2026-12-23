@@ -8,85 +8,70 @@ slide, the video script and the application answers.
 
 Rules that bind this file: the cover is always "proposed"; no Lloyd's capacity,
 partner or customer is committed; figures marked "assumption" are not data; every
-source below was opened on 2026-11-17.
+source in sections 1 to 9 was opened on 2026-11-17, and those behind section 0 on 2026-12-23
+(links in `underwriter_qa.md`).
 
-## 0. The product now: the bridge (2026-12-23)
+## 0. The product now: one port stock, shared by foam plants (2026-12-23)
 
-Decided by Udi on 2026-12-23: the bridge purchase is the lead product, the proposed cover pays
-only in a bad year, and interviews are planned during the Lab. **This section wins wherever an
-older section below differs.** Sections 1 to 9 were written for the stock loan, now phase 2;
-they stay as the record of that work. Numbers come from `poc/steadpoc/economics.py` (assumptions)
-and `annualcover.py` (simulated).
+Decided by Udi on 2026-12-23: a purchase, not a loan, is the lead product; foam plants that share one
+port stock are the lead case; the proposed cover pays only in a bad year; interviews are planned
+during the Lab. **This section wins wherever an older section below differs.** Sections 1 to 9 were
+written for the stock loan, now phase 2; they stay as the record of that work. Numbers come from
+`poc/steadpoc/economics.py` (`DrawCase`, assumptions) and `sharedstock.py` (simulated).
 
-**The change in one line.** The plant no longer borrows a whole late lot of $1.2M. It buys only
-what fills the gap, from stock reserved at the port before any ship was late.
+"TDI" in this section is the chemical, toluene diisocyanate. In sections 1 to 9 the insurance is
+always written out as trade disruption cover.
 
 | Framework step | Answer now |
 |---|---|
-| Who it is for | A European plant that imports polypropylene by sea and cannot hold more stock: no space, no spare cash, or too many grades |
-| Pain | An ordinary delay outruns the plant's stock and stops the line. Cargo cover excludes delay; trade disruption cover is not built for it; parametric cover pays cash, not resin |
+| Who it is for | A European plant that makes foam for mattresses and sofas, imports TDI by sea about once a month, and holds just under 100 tonnes on site |
+| Pain | Its ships run later than its stock lasts, and a permit caps what the site holds. Cargo cover excludes delay; trade disruption cover is not built for it; parametric cover pays cash, not TDI |
 | Mission, vision, north star | Unchanged (sections 2 to 4) |
-| Solution | One year, four steps: reserve the exact grade at the port; detect the delay and size the gap; release after the boxes miss their date, as late as is safe; let the port's record confirm it |
-| The proposed cover | The plant pays bridges 1 to 5 of the year. The cover pays the extra cost of bridges 6 to 10, up to $24,000 each and $120,000 a plant a year (our proposal, for underwriters to set). The delay counts from the arrival date confirmed at loading, and terms are set lane by lane, on the stock the plant really holds |
-| MVP | One bridge walked end to end (`python3 -m steadpoc.bridge`, mock data), and the wording and price method for the cover |
-| Next | Other polymers and chemicals, placed by brokers at renewal; the stock loan for plants that cannot take even 8 containers |
-
-**Why it replaces the loan as the lead**
-
-1. No credit in the cover. Nobody lends $1.2M of stock to a plant that might fail, so the
-   underwriter carries one risk: the extra cost of a bad year.
-2. The late boxes stay as they are. Their bill of lading and any bank finance are untouched, so
-   no lender has to agree.
-3. It is sized to the gap: 8 containers, not 20. The extra cost of the worked case is $24,000.
-4. It can wait. The reserved lot and the late boxes make the same trip from the port, so a plant
-   with 5 days of stock can wait until 5 days after the due date. By then a delay longer than its
-   stock is a fact. We plan to keep 2 days in hand (assumption), so some false alarms remain, and
-   they stay with the plant, not with the cover.
+| Solution | One year, four steps: ten plants share 20 tanks at a licensed port terminal; detect the delay and size the gap; draw just before the plant's own stock ends; refill the stock when the plant's own tanks land |
+| The proposed cover | An agreed sum for each day a line stops because the port stock is empty ($30,000 to $60,000 in our example), at most 10 days a plant and $2M a group in one year. Two records decide: the port's and the stock register |
+| MVP | One late ship walked end to end (`python3 -m steadpoc.portstock`, mock data), the stock register, and the wording and price method for the cover |
+| Next | Other hazardous materials that are hard to stockpile, placed by brokers at renewal; the stock loan, if a plant or a distributor asks for it |
 
 **What each user gets**
 
 | User | Offering | Stage |
 |---|---|---|
-| Plant | The line keeps running, at a cost agreed at the start of the year: about $197,000 in a normal year for five bridges, or $39,000 a bridge. The resin itself is priced at an agreed index on release day | In the Lab, on paper |
-| Distributor | About $19,000 a year for the reserve and about $14,500 on each release | In the Lab. None has joined; 3 to 5 to recruit |
-| Underwriter | A new yearly line on an existing cargo policy, about $38,000 of premium a plant, with a hard limit | Co-designed in the Lab |
+| Plant | The line keeps running without storing more than the permit allows, for about $200,000 to $210,000 a year, all included. Holding seven weeks alone costs $220,000 to $240,000 and stops more often (simulated) | In the Lab, on paper |
+| Distributor | About $380,000 a year to own and keep 20 tanks, plus a 6% margin on each draw (assumptions) | In the Lab. None has joined |
+| Underwriter | A cover that pays in about one year in nine for a group of ten: about $0.1M to $0.2M of premium, at most $2M of claims a year (simulated, not a quote) | Co-designed in the Lab |
 | Broker | A prevention service to offer at renewal | Next |
-| Underwriters pricing delay | Records of real lateness, false alarms and port stock depth | Later, only with volume |
+| Underwriters pricing delay | Records of real lateness, false alarms and how fast the stock came back | Later, only with volume |
 
-**What we tested and dropped**
+**What we tested and dropped, in order**
 
-- *A cover that pays for every bridge.* A plant with 5 days of stock needs about five a year, so
-  it would swap about $120,000 of claims for a larger premium.
-- *Lower trade disruption claims or premium.* Ordinary delay sits outside that cover.
-- *A fee per bridge.* It would pay us to call bridges. The fee is now a flat $20,000 a year.
-- *stead.ai checking the port's record.* The insurer reads it; we only keep the log.
+1. *The stock loan* (until 2026-12-23). Nobody lends $1.2M of stock to a plant that might fail without
+   a credit question the cover cannot carry. Phase 2 now.
+2. *A cover that pays for every late ship.* It would swap expected claims for a larger premium.
+3. *One plant reserving its own small lot of polypropylene, with a cover from the sixth bridge of the
+   year.* Udi passed on a critique the same day, and it was right: no plant that can hold more stock
+   runs on 5 days of it, and ten more days cost far less than the product. Our example also priced
+   polypropylene at about twice its market price.
+4. *A shared stock restocked by sea.* It costs about the same as holding stock alone. Late tanks that
+   refill it within days are what make sharing pay.
 
-**The strongest argument against us.** Holding more stock. Ten more days would cost the worked
-plant about $44,000 a year in capital, before storage, and would cut its stops from about five a
-year to under one (simulated). Keeping its own 8 containers in a port warehouse would cost about
-$19,000 a year in capital, plus storage. Both are far less than $197,000. We therefore sell only
-to plants that cannot do it all year, and we do not know how many there are. It is the first
-question for the interviews in the Lab. Two things could change the sum: a lower margin than the
-assumed 6%, or one reserve that serves several plants.
+**The strongest argument against us.** The case rests on the storage limit. A plant that could keep
+everything on its own site would pay about $75,000 to $80,000 a year on our model and would not need
+us. EU rules do not forbid more than 100 tonnes; they add duties. What it costs a plant to go above the
+line is not known to us, and it is the first question for the interviews.
 
-**The weakest number.** The price rests on global averages. On Xeneta's September 2026 figures for
-Far East to Europe (4% on time, 9.9 days late on average against the original schedule), the
-worked plant would need about 19 bridges a year and use up the cover every year. It could not be
-covered on these terms: it would need about 19 days of real stock first. So the plants that feel the
-problem most are partly the ones we cannot cover. Weeks 1 and 2 of the Lab measure it, lane by lane.
+**The weakest numbers.** (1) $40 a day for a tank at the port. At $20 the saving shrinks to $4,000 to
+$10,000 a plant a year; at $70 it grows to $44,000 to $54,000. (2) Four rough months of 2026 on one
+route. With the better spring added, the ranking holds and the stops are fewer. (3) A stopped day at
+$30,000 to $60,000 is our assumption.
 
-**Five days of stock is the stress case.** On 10 days the same plant needs about two bridges and a
-normal year costs about $112,000; on 15 days, about one and $75,000 (simulated, `by_stock_days`).
+**Whom it does not suit.** A plant with a ship every week or two; a plant with its own large licensed
+store; fewer than about ten plants, unless they keep to different ships. How many of the 109 plants
+EUROPUR counts are left is not known.
 
-**Other limits.** Eight containers last six days, enough for about two bridges in three
-(simulated); a longer delay needs a second purchase, and lining it up is what the early warning is
-for. One reserve holds one grade. How much stock distributors would reserve, at what fee, and how
-fast they could refill it, is not known.
-
-**Metrics for the ten weeks:** false alarms per 100 alerts from logged forecasts; days between
-the due date and the day the lot is released; the delay per lane against the date confirmed at
-loading; a wording mentors have
-reviewed; a price method underwriters have corrected; one bridge walked end to end on paper.
+**Metrics for the ten weeks:** false alarms per 100 alerts from logged forecasts; real delays from Asia
+against the date confirmed at loading; how many plants say the limit binds, and what they would pay to
+go above it; a wording mentors have reviewed; a price method underwriters have corrected; one late
+ship and one bad year walked end to end on paper.
 
 ---
 

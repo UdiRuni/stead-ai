@@ -29,7 +29,7 @@ DEFAULT_OUT = HERE / "stead.ai_Stock_Swap_Brief_2pages.pdf"
 NAVY, TEXT, GREY = HexColor("#0B2530"), HexColor("#3E525C"), HexColor("#64748B")
 TEAL, DEEP_TEAL = HexColor("#0C9D98"), HexColor("#0B6E6A")
 CORAL, AMBER, PURPLE, SLATE = HexColor("#F06457"), HexColor("#F2B63E"), HexColor("#6C5CE7"), HexColor("#5B6F78")
-RULE, PANEL = HexColor("#E3EAEC"), HexColor("#F6F8F8")
+RULE, PANEL, LIGHT = HexColor("#E3EAEC"), HexColor("#F6F8F8"), HexColor("#B9C4C9")
 LINK = "#0B6E6A"
 # colour name -> (strong, tint)
 TONES = {"coral": (CORAL, HexColor("#FDEBEA")), "teal": (TEAL, HexColor("#DFF2F1")),
@@ -322,7 +322,8 @@ def table(b, width=WIDTH):
 
 
 class Economics(Flowable):
-    """Left: stop costs against the bridge, and where the bridge cost goes. Right: who pays and earns."""
+    """Left: what each way costs (a bar may carry a lighter `top`, the high end of its range, and its
+    own `show` text), and where our bar goes. Right: who pays and earns."""
     LEFT, GAP = 0.40, 9
 
     def __init__(self, b):
@@ -346,7 +347,7 @@ class Economics(Flowable):
         c.setFont(SB, 8.6)
         c.drawString(x0, self.h - 13, b["chart_title"])
         base, top = 62, self.h - 31
-        biggest = max(v["value"] for v in b["bars"])
+        biggest = max(v.get("top", v["value"]) for v in b["bars"])
         slot = inner / len(b["bars"])
         c.setStrokeColor(RULE)
         c.setLineWidth(0.7)
@@ -356,9 +357,14 @@ class Economics(Flowable):
             bx = x0 + i * slot + slot * 0.2
             c.setFillColor(TEAL if v.get("ours") else NAVY)
             c.rect(bx, base, slot * 0.6, hgt, stroke=0, fill=1)
+            if "top" in v:
+                extra = (top - base) * (v["top"] - v["value"]) / biggest
+                c.setFillColor(LIGHT)
+                c.rect(bx, base + hgt, slot * 0.6, extra, stroke=0, fill=1)
+                hgt += extra
             c.setFont(SB, 8.2)
             c.setFillColor(DEEP_TEAL if v.get("ours") else NAVY)
-            c.drawCentredString(bx + slot * 0.3, base + hgt + 3, f"${v['value']:,.0f}")
+            c.drawCentredString(bx + slot * 0.3, base + hgt + 3, v.get("show", f"${v['value']:,.0f}"))
             c.setFont(R, 7.4)
             c.setFillColor(TEXT)
             c.drawCentredString(bx + slot * 0.3, base - 9, v["label"])
@@ -366,19 +372,25 @@ class Economics(Flowable):
         c.setFont(SB, 8.2)
         c.drawString(x0, 40, b["split_title"])
         total, x = sum(v["value"] for v in b["split"]), x0
-        for v, col in zip(b["split"], (NAVY, SLATE)):
+        cols = (NAVY, SLATE) if len(b["split"]) < 3 else (NAVY, TEAL, SLATE, AMBER, CORAL)
+        lx, ly = x0, 11
+        for v, col in zip(b["split"], cols):
             w = inner * v["value"] / total
             c.setFillColor(col)
-            c.rect(x, 20, w - 1, 15, stroke=0, fill=1)
+            c.rect(x, 21, w - 1, 15, stroke=0, fill=1)
             c.setFillColor(white)
-            c.setFont(SB, 8)
-            c.drawCentredString(x + w / 2, 25, f"${v['value']:,.0f}")
-            c.setFillColor(col)
-            c.rect(x, 10, 4.6, 4.6, stroke=0, fill=1)
-            c.setFillColor(TEXT)
-            c.setFont(R, 7.4)
-            c.drawString(x + 7, 10, v["label"])
+            c.setFont(SB, 8 if w > 26 else 6.4)
+            c.drawCentredString(x + (w - 1) / 2, 26, v.get("show", f"${v['value']:,.0f}"))
             x += w
+            step = 7 + pdfmetrics.stringWidth(v["label"], R, 7.2) + 7       # the legend runs on, and wraps
+            if lx + step - 7 > x0 + inner:
+                lx, ly = x0, ly - 9
+            c.setFillColor(col)
+            c.rect(lx, ly, 4.6, 4.6, stroke=0, fill=1)
+            c.setFillColor(TEXT)
+            c.setFont(R, 7.2)
+            c.drawString(lx + 7, ly, v["label"])
+            lx += step
         rx = self.lw + self.GAP
         self.t.wrap(self.rw, 1000)
         self.t.drawOn(c, rx, self.h - self.th)

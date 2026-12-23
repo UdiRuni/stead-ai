@@ -19,11 +19,14 @@ the application answers and the video script. Do not drop them in a rewrite.
   terms when the form opens.
 - We have a working proof of concept on mock data. Say "mock data"; never imply real
   shipments, real stock or a real distributor feed.
-- The bridge purchase is the lead product; lending stock is phase 2 (Udi, 2026-12-23).
+- A purchase is the lead product, and lending stock is phase 2. The lead case is foam plants that
+  share one stock of TDI at the port (Udi, 2026-12-23).
 - The proposed cover pays only in a bad year (Udi, 2026-12-23). The split is our proposal, for
-  underwriters to set: the plant pays bridges 1 to 5 of the year, the cover pays the extra
-  cost of bridges 6 to 10, up to $120,000. The price rests on global averages, so always say
-  that terms must be set lane by lane. Five days of stock is the stress case; say that too.
+  underwriters to set: the plants pay for the shared stock and their draws, and the cover pays an
+  agreed sum for each day a line stops because that stock is empty, at most 10 days a plant and
+  $2M a group a year. The numbers rest on four rough months of 2026 on one route: always say so.
+- Always keep the comparison with holding more stock alone. A plant that can store it all on its own
+  site does not need us, and a plant with a ship every week or two gains nothing.
 - No interviews have been held. They are planned during the Lab and are part of what we ask
   of it (Udi, 2026-12-23). Never write that any took place.
 - No published research is claimed: there is no citation for it (Udi, 2026-12-23).
@@ -50,9 +53,10 @@ the application answers and the video script. Do not drop them in a rewrite.
      FourKites, project44, Kpler, Windward; any new entrant that finds or lends stock,
      or insures delay.
    - The facts our materials quote: schedule reliability and average lateness
-     (Sea-Intelligence publishes monthly), TDI deductibles, eBL adoption, Rotterdam
-     and Antwerp release procedures, EU customs rules on temporary storage and
-     customs warehousing, Dutch eBL law.
+     (Xeneta and Sea-Intelligence publish monthly), the waiting period of trade disruption
+     insurance, Rotterdam and Antwerp release procedures, EU customs rules on customs
+     warehousing. For TDI, the chemical: its European price, makers and outages, the Seveso
+     rules, and what EUROPUR, the foam makers' association, publishes.
    - Lloyd's Lab Cohort 18: themes, dates, application form, scoring. Other pre-seed
      accelerators that fit marine, insurtech or supply chain, with their deadlines.
    - Anything in "For CEO" notes from the CTO agent, for example a model result that

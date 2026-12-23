@@ -37,7 +37,8 @@ PUBLIC
   https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-august-2026
   https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-september-2026
   https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-october-2026
-  Harsher than a normal year on that lane: April to June 2026 ran 39% on time.
+  Rough months: April to June 2026 ran 39% on time on that lane, with no average delay given.
+  https://xeneta.com/blog/xeneta-schedule-reliability-scorecard-q2-2026
 - Loss ratio 52% (Lloyd's 2025: combined ratio 87.6% less expense ratio 35.6%).
   https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025
 
@@ -54,9 +55,10 @@ ASSUMED, for plants, a distributor and underwriters to replace
   back being at another price;
 - stead.ai's flat $20,000 a plant a year; restocking by sea takes 56 days;
 - delays are exponential around each month's mean, drawn lot by lot (`shape` 1; a gamma shape
-  below 1 has a fatter tail, above 1 a thinner one, same mean). Two stresses put plants in
+  below 1 has a fatter tail, above 1 a thinner one, same mean). Three stresses put plants in
   trouble together: `shared_ship`, the share of lots that ride a ship the others also ride that
-  week, and port closures, when nothing lands for anyone;
+  week; `shared_weeks`, over how many weeks in a row those ships run late as one (a typhoon or a
+  queue does not hit one sailing only); and port closures, when nothing lands for anyone;
 - the cover, proposed only: an agreed sum for each day a line stops because the lot is empty,
   never more than the plant's own loss.
 
@@ -117,6 +119,7 @@ class World:
     closures_a_year: float = 0.0
     closure_days: int = 14
     shape: float = 1.0                          # of the delay tail: 1 is exponential
+    shared_weeks: int = 1                       # shared ships due this many weeks in a row are late as one
 
     def __post_init__(self):
         if not self.months:
@@ -128,6 +131,7 @@ class World:
         _share("shared_ship", self.shared_ship)
         _money("closures_a_year", self.closures_a_year)
         _whole("closure_days", self.closure_days, 0)
+        _whole("shared_weeks", self.shared_weeks, 1)
         _money("shape", self.shape)
         if not self.shape:
             raise ValueError("shape must be above zero")
@@ -249,6 +253,7 @@ def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.R
 
     first_month = rng.randrange(len(world.months))
     weeks = [(rng.random(), size_of_delay()) for _ in range(days // 7 + 20)]
+    offset = rng.randrange(world.shared_weeks) if world.shared_weeks > 1 else 0
     shut, t = [], 0.0
     while world.closures_a_year and world.closure_days:
         t += rng.expovariate(world.closures_a_year / 365)
@@ -262,7 +267,7 @@ def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.R
             on_time, mean_late = world.months[(int(due / DAYS_PER_MONTH) + first_month) % len(world.months)]
             chance, size, shares = rng.random(), size_of_delay(), rng.random()
             if shares < world.shared_ship:
-                chance, size = weeks[due // 7]
+                chance, size = weeks[(due // 7 + offset) // world.shared_weeks]
             lands = due + (max(1, round(size * mean_late)) if chance >= on_time else 0)
             for start in shut:                                  # in order, so back to back works
                 if start <= lands < start + world.closure_days:

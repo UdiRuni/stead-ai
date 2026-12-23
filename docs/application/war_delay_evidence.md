@@ -1,15 +1,20 @@
 # Wars, shipping delays and plant stock: what public numbers show
 
 Research note by the CEO agent, 2026-12-14, at Udi's request in chat. Every source
-below was opened on 2026-12-14. This note is evidence for interviews, the answers and
-a future deck line. It is not in the deck or the brief, and nothing in it is a result.
+below was opened on 2026-12-14, except where another date is given. This note is evidence for
+interviews, the answers and a future deck line. It is not in the deck or the brief, and nothing in
+it is a result.
+
+**Updated 2026-12-23.** The lead case is now foam plants that share one stock of TDI (the chemical)
+at the port. The polypropylene figures below stay as evidence of what a war does to a material we
+import by sea. They are no longer our case. The old $68,000 swap is phase 2.
 
 The question: can public numbers show that recent wars change how much stock a plant
-needs, and how much stock a plant could release if a swap covered the worst delays?
+needs, and how much stock a plant could do without if something else covered the worst delays?
 
 Short answer: the first half, yes, with sourced numbers. The second half only as a
 model with stated assumptions. No public dataset records plants' days of stock by
-grade, or the stoppages a swap would have avoided.
+grade, or the stoppages that were avoided.
 
 ## 1. What the wars did to sea shipping (sourced)
 
@@ -41,11 +46,18 @@ Events behind the numbers:
   March to May peak ([MDPI Sustainability, Sep 2026](https://www.mdpi.com/2071-1050/18/18/9534)).
   Box lines that had begun returning to Suez went back to the Cape
   ([Air Cargo News, 2 Mar 2026](https://www.aircargonews.net/supply-chains/2026/03/box-lines-unlikely-to-return-to-suez-canal-in-2026-following-middle-east-strikes/)).
-  Our grade: the EU27 imported about 31% of its PP and 24% of its PE from the Middle
-  East in 2025 ([ChemOrbis, 4 Mar 2026](https://www.chemorbis.com/en/free-news/Middle-East-supply-cut-off-What-does-it-mean-for-global-PP-PE-markets/2026/03/04/962984)).
+  Polypropylene, our case until 23 December: the EU27 imported about 31% of its PP and 24% of its
+  PE from the Middle East in 2025 ([ChemOrbis, 4 Mar 2026](https://www.chemorbis.com/en/free-news/Middle-East-supply-cut-off-What-does-it-mean-for-global-PP-PE-markets/2026/03/04/962984)).
   European PP spot rose "around 40% across all grades" in two weeks, and cargoes from
   west India to ARA took 37 days via the Cape
   ([ICIS, 18 Mar 2026](https://www.icis.com/explore/resources/news/2026/03/18/11189879/insight-global-chemical-prices-spike-at-fastest-pace-in-almost-20-years-as-europe-faces-q2-import-supply-crunch/)).
+- The same war and our case now, foam plants (opened 2026-12-23). A paper of 1 May 2026 on the site
+  of their association, EUROPUR, puts China to north-west Europe at 38 to 45 days round the Cape, against
+  28 to 32 before. It says foam makers used to run on "4 to 6 week forward cover" and now need "at
+  least 6 to 8 weeks of stockholding", "where this is possible due to local hazard chemical storage
+  regulations"
+  ([Belvedere and Partner](https://europur.org/wp-content/uploads/2026/05/EP_Middle_East_Updated_1st-May-2026.pdf)).
+  This is the closest thing we have to a plant saying it in public.
 
 ## 2. What plants did: they tried to build buffers and mostly could not (sourced)
 
@@ -88,11 +100,11 @@ Illustrative X, model output only:
   against 2023.
 - If a standing swap line covered delays past the 90% point, a plant could hold about
   10 to 11 days instead of about 25: roughly 15 days of stock released.
-- At an assumed $10M a year spent on one grade and 8% a year carrying cost (the deck's
-  assumption), 15 days is about $410,000 of cash released once, and about $33,000 a
-  year of carrying cost. The carrying saving is smaller than one $68,000 swap, so the
-  case to a finance director is cash and continuity in a crisis, not carrying cost.
-- Consistency check, not proof: the brief already cites plants holding about 30 days,
+- For the foam plant in the deck, which buys about $6.7M of TDI a year, 15 days is about $274,000 of
+  cash, or about $22,000 a year at 8% (assumptions). So the money tied up is not what hurts. The
+  storage does: 15 days are 5 tank containers waiting at the port, about $73,000 a year at an assumed $40
+  a day each.
+- Consistency check, not proof: earlier versions of the brief cited plants holding about 30 days,
   close to the model's 99% buffer in war years.
 
 Limits: Sea-Intelligence measures vessels against schedule, not a plant's own boxes; a
@@ -102,17 +114,20 @@ spend are assumptions. Do not present any number in this section as a result.
 
 ## 4. The tension a reviewer will see
 
-War delays are systemic. The brief says we bind only single-shipment delays, because
-in systemic events lenders' boxes are late too. So wars argue for the purchase route
-(no return leg, no long stop) wherever a distributor still holds stock at the port, and
-for the paid hold; the loan route stays for single-shipment delays, which are more
-frequent in war years too. Any deck or answer line built on this note must say so.
+War delays hit everyone at once, and a shared stock runs out exactly then. So the proposed cover
+excludes war, it has two yearly limits, and a group should keep its plants on different ships. The
+stock itself still helps in a war, because it is already at the port when the war starts, but the
+refill takes longer. Any deck or answer line built on this note must say both halves.
+
+The stock loan (phase 2) has the same limit: it stays for single-shipment delays, because in a wide
+event the lender's own boxes are late too.
 
 ## 5. What would turn this into evidence
 
-- CTO: replace the exponential tail with a real delay distribution per lane and the
-  same table from the public backtest (Product ask in `poc/BACKLOG.md`, 2026-12-14).
-- Udi, in plant interviews: days of stock held per grade in February and in April
-  2026; whether they could refill; whether a line stopped or slowed; what they paid.
-- Udi, in distributor interviews: whether port stock of our grades ran out in March
-  2026, which tells us if the purchase route works in a war.
+- CTO: replace the exponential tail with real delays per route from the public backtest (Product ask in
+  `poc/BACKLOG.md`, 2026-12-14).
+- Udi, in interviews with foam plants: days of TDI on site and at the port in February and in April 2026;
+  whether they could refill; whether a line stopped or slowed; what they paid; what stops them holding
+  two more weeks.
+- Udi, in interviews with distributors and terminals: whether TDI in Rotterdam and Antwerp ran out in
+  March 2026, and what a heated tank costs to keep, which tells us if a shared stock works in a war.

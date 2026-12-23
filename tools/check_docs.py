@@ -30,6 +30,14 @@ BANNED = [
     (re.compile(r"\b14\s*(?:to|-|\u2013)\s*30[- ]days?\b", re.I), "trade disruption cover starts at around 30 days"),
     (re.compile(r"\b\d+(?:\s*(?:to|-|\u2013)\s*\d+)?\+? (?:structured |customer |discovery )?interviews\b", re.I),
      "a number of interviews: none held, no number promised"),
+    # the bridge case of 2026-12-23, replaced the same day by foam plants that share one port stock
+    (re.compile(r"\bbridges? \d+ to \d+\b|\$197,000|\$24,000 (?:bridge|extra)|\b8 TEU\b", re.I), "the retired bridge case"),
+    (re.compile(r"polypropylene", re.I), "polypropylene, no longer the case, and once priced at twice the market"),
+    (re.compile(r"trade disruption (?:insurance|cover) \(TDI\)|\bTDI (?:cover|insurance|polic(?:y|ies)|deductible|claim)", re.I),
+     "TDI is the chemical: write trade disruption insurance in full"),
+    (re.compile(r"\b(?:laws?|rules?|Seveso|directive)\b[^.]{0,40}(?<!not )\b(?:forbids?|bans?|prohibits?)\b", re.I),
+     "EU rules add duties at 100 tonnes, they do not forbid more"),
+    (re.compile(r"\bcar seats?\b", re.I), "this foam goes into mattresses and sofas; car seats are moulded foam"),
 ]
 errors = []
 
@@ -117,6 +125,18 @@ if SIMPLE.exists():
             parts.append(slide.notes_slide.notes_text_frame.text)
         parts.append(alt_text(slide))
         scan(f"simple deck slide {number}", "\n".join(parts))
+# what Udi pastes into the form and says on camera: same text rules, and the form's own word limits
+APPLICATION = ROOT / "docs/application"
+for name in ("answers.md", "video_script.md", "video_script_2min30.md"):
+    scan(name, (APPLICATION / name).read_text(encoding="utf-8"))
+FORM = re.compile(r"\*\*Q \(Cohort 18 form\)\. ([^*]*?(\d+) words\.)\*\*[^\n]*\n\n(.*?)\n\n\((\d+) words\.", re.S)
+form = FORM.findall((APPLICATION / "answers.md").read_text(encoding="utf-8"))
+if len(form) != 6:
+    errors.append(f"answers.md: found {len(form)} of the 6 form questions with their word counts")
+for question, limit, answer, stated in form:
+    words = len(answer.split())
+    if words != int(stated) or words > int(limit):
+        errors.append(f"answers.md: {words} words, says {stated}, limit {limit}: {question[:60]}")
 for pdf in (SUBMISSION_PDF, SIMPLE.with_suffix(".pdf"),
             ROOT / "docs/deck/stead.ai_Lloyds_Lab_Pitch_Deck_Simple.pdf"):
     if pdf.exists() and pdf.stat().st_size >= 10 * 1024 * 1024:
@@ -125,4 +145,4 @@ for pdf in (SUBMISSION_PDF, SIMPLE.with_suffix(".pdf"),
 if errors:
     print("\n".join("FAIL " + e for e in errors))
     sys.exit(1)
-print(f"docs OK: brief is 2 pages, deck has {len(slides)} slides, no banned terms")
+print(f"docs OK: brief is 2 pages, deck has {len(slides)} slides, form answers within their limits, no banned terms")

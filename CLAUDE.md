@@ -1,10 +1,11 @@
 # stead.ai: shared rules for every agent working in this repo
 
-stead.ai is a pre-seed venture: port stock bridges that keep a factory running when
-its inbound shipment is late. Each year a plant pays a distributor to reserve a small lot
-of its exact grade at the destination port. We buy delay early warning, size only the
-gap, and have that lot released once the late boxes miss their date. The plant pays for a
-normal year of bridges; a proposed yearly cover pays the extra cost in a bad one. Lending
+stead.ai is a pre-seed venture: shared port stock that keeps factories running when their
+inbound ships are late. We start with plants that make foam from TDI, a hazardous liquid they
+cannot simply stockpile. About ten plants share one stock at the destination port. We buy delay
+early warning and size only the gap. A plant whose ship is too late draws what it is short of,
+and sells the same number back when its own tanks land. The plants pay for a normal year; a
+proposed cover pays an agreed sum for each day a line stops because that stock is empty. Lending
 stock, with a long-stop cover on the return leg, is phase 2 (decided by Udi, 2026-12-23).
 Team: Udi Bahat (CEO), Ronit Oren, PhD (CTO). First target: Lloyd's Lab Cohort 18
 (applications open 9 Dec 2026, close 17 Jan 2027). Udi is also looking at other pre-seed
@@ -65,11 +66,18 @@ POC code, the backlog and the log go straight to `main`, and only when all tests
 8. The brief is exactly 2 pages. The short deck is at most 10 slides.
 9. Keep the existing design. Change words and numbers, not layout, fonts or colours,
    unless Udi asked for a design change.
-10. The worked case (20 TEU, $600,000, 11 days late, 5 days of stock, an 8 TEU bridge that
-    costs $24,000 extra) and the yearly cover (bridges 6 to 10, up to $120,000 a plant) are
-    encoded in `poc/steadpoc/economics.py` (`BridgeCase`) and `poc/steadpoc/annualcover.py`,
-    and tested in `poc/tests/test_worked_case.py`. Deck, brief and code must always agree.
-    Change all three together or none.
+10. The worked case (10 tanks, $550,000, 26 days late, 20 days of stock, a draw of 2 tanks that
+    costs $11,000 extra), the worked year (five weeks alone: $350,000 to $580,000, a stop about once
+    a year; seven weeks alone: $220,000 to $240,000, once in 7 years; sharing: $200,000 to $210,000,
+    once in 19) and the proposed cover (10 days a plant, $2M a group a year) are encoded in
+    `poc/steadpoc/economics.py` (`DrawCase`) and `poc/steadpoc/sharedstock.py`, and tested in
+    `poc/tests/test_worked_case.py`. Deck, brief and code must always agree. Change all three
+    together or none.
+11. TDI means the chemical, never the insurance: write "trade disruption insurance" in full. "Cover"
+    is insurance; for material say "weeks of stock". EU rules do not forbid more than 100 tonnes of
+    TDI on site, they add duties; a permit caps what one site holds. Never write that the law forbids it.
+12. Always keep the comparison with a plant that holds more stock alone. A plant that can store it all
+    on its own site does not need us, and the materials say so.
 
 ## Git and pull requests in agent sessions
 
@@ -97,8 +105,8 @@ build, test and report only.
 ```
 pip install -r requirements.txt        # add --break-system-packages if pip asks
 python3 -m pytest poc -q               # POC tests
-(cd poc && python3 -m steadpoc.bridge) # the demo: one bridge on mock data
-(cd poc && python3 -m steadpoc.annualcover)   # the yearly cover, simulated
+(cd poc && python3 -m steadpoc.portstock)     # the demo: one late ship and one draw, mock data
+(cd poc && python3 -m steadpoc.sharedstock)   # the worked year and the cover, simulated
 (cd poc && python3 -m steadpoc)        # phase 2: simulated end-to-end stock loan
 python3 docs/brief/build_brief.py      # rebuild the 2-pager from brief.json
 python3 tools/check_docs.py            # house-rule checks on deck and brief

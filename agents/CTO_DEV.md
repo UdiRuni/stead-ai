@@ -8,8 +8,10 @@ also keep its numbers honest against the deck and the brief. Read `CLAUDE.md` fi
 
 ## What the POC must prove
 
-Since 2026-12-23 the bridge purchase leads (decided by Udi): `bridge.py`, `annualcover.py` and
-`BridgeCase`. Prefer work on it. The loan modules are phase 2: keep their tests passing.
+Since 2026-12-23 foam plants that share one port stock are the lead case (decided by Udi):
+`portstock.py` (the demo), `sharedstock.py` (the worked year and the cover), `ownstock.py` (the
+day-by-day engine) and `DrawCase`. Prefer work on them. The loan modules are phase 2: keep their
+tests passing.
 
 On simulated data first, then on replayed public data where it exists:
 

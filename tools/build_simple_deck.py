@@ -4,8 +4,8 @@
 Asked for by Udi on 2026-12-11: "another version of the deck in 10 slides, make it kiss,
 use simpler and very clear explanations". Same colours and fonts as the short deck
 (navy, teal, coral, amber; Cambria headings, Calibri body). Same facts, fewer words.
-The worked case comes from poc/steadpoc/economics.py and annualcover.py, so deck and code
-agree. Since 2026-12-23 the lead product is the bridge purchase (decided by Udi).
+The worked case comes from poc/steadpoc/economics.py and sharedstock.py, so deck and code
+agree. Since 2026-12-23 the lead case is foam plants that share one port stock (decided by Udi).
 
 Usage: python3 tools/build_simple_deck.py   (writes the .pptx and a PDF next to it)
 """
@@ -21,8 +21,8 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "poc"))
-from steadpoc.annualcover import study  # noqa: E402
-from steadpoc.economics import BridgeCase  # noqa: E402
+from steadpoc import sharedstock as ss  # noqa: E402
+from steadpoc.economics import DrawCase  # noqa: E402
 
 OUT = ROOT / "docs/deck/stead.ai_Pitch_Deck_Simple.pptx"
 PDF = OUT.with_suffix(".pdf")
@@ -44,20 +44,21 @@ PALE = RGBColor(0xEE, 0xF3, 0xF3)
 HEAD = "Cambria"
 BODY = "Calibri"
 
-W, YEAR = BridgeCase(), study()
-COVER = YEAR.layer
-FIRST, LAST = COVER.plant_pays_first + 1, COVER.plant_pays_first + COVER.cover_pays_next
-assert (W.gap_days, W.stoppage_low_usd, W.stoppage_high_usd, round(W.extra_cost_usd)) == \
-       (6, 180_000, 1_080_000, 24_000), "worked case changed: update the deck"
-A_BRIDGE = YEAR.year_cost_per_bridge_usd(38_000)
-assert round(A_BRIDGE, -3) == 39_000, "yearly costs changed: update the deck"
-assert YEAR.reserve_days == 6 and 0.64 < YEAR.reserve_enough_share < 0.70, "reserve changed: update the deck"
-assert (FIRST, LAST, COVER.yearly_limit_usd) == (6, 10, 120_000), "yearly cover changed: update the deck"
+W, YEAR = DrawCase(), ss.three_ways()
+STAY, ALONE, SHARE = (YEAR[k] for k in (ss.STAY, ss.ALONE, ss.SHARE))
+COVER, TANKS = ss.COVER, ss.PLANTS * ss.TANKS_EACH
+assert (W.gap_days, W.tanks_needed, W.stoppage_low_usd, W.stoppage_high_usd, round(W.draw_cost_usd)) == \
+       (6, 2, 180_000, 360_000, 11_000), "worked case changed: update the deck"
+assert [round(y.bill(d).total, -4) for y in (ALONE, SHARE) for d in (30_000, 60_000)] == \
+       [220_000, 240_000, 200_000, 210_000], "yearly costs changed: update the deck"
+assert (round(STAY.outcome.stops), round(ALONE.one_stop_in_years), round(SHARE.one_stop_in_years)) == (1, 7, 19), \
+       "stops changed: update the deck"
+assert (TANKS, ss.PLANTS, COVER.plant_days, COVER.group_limit_usd) == (20, 10, 10, 2_000_000), "cover changed: update the deck"
 
 
 SHORT_DECK = ROOT / "docs/deck/stead.ai_Stock_Swap_Pitch_Deck_Short.pptx"
 COVER_SHAPES = ("cover art", "wrapper icon", "buffer label", "trailing label", "swap label",
-                "schedule label", "port label", "plant label", "bridge label")
+                "schedule label", "port label", "plant label", "draw label")
 
 
 def alt(picture, words):
@@ -189,58 +190,61 @@ text(s, 0.8, 0.9, 5.6, 0.3, "LLOYD'S LAB · COHORT 18 APPLICATION", size=12, col
 text(s, 0.8, 1.42, 5.6, 1.2, "stead.ai", size=66, font=HEAD, bold=True, color=WHITE)
 text(s, 0.8, 2.78, 5.5, 1.3, "When the ship is late, the factory keeps running.", size=28,
      font=HEAD, color=TEAL)
-text(s, 0.8, 4.3, 5.4, 0.8, "Stock reserved at the port, for manufacturers that import by sea.",
+text(s, 0.8, 4.3, 5.4, 0.8, "One stock at the port, shared by factories that cannot simply stockpile.",
      size=18, color=WHITE)
 text(s, 0.8, 5.6, 5.5, 0.4, "Lloyd's Lab Theme 1: predict and prevent", size=14, color=AMBER, bold=True)
 text(s, 0.8, 6.6, 5.6, 0.4, "Udi Bahat, CEO  ·  Ronit Oren, PhD, CTO  ·  December 2026",
      size=13, color=WHITE)
 s.notes_slide.notes_text_frame.text = (
-    "stead.ai keeps factories running when shipping runs late. The plant reserves a small lot "
-    "of its exact grade at the port before any ship is late. When a delay would stop the line, "
-    "that lot is released to fill the gap. We are applying under Cohort 18 Theme 1: predict "
-    "and prevent.")
+    "stead.ai keeps factories running when shipping runs late. We start with foam factories. They run "
+    "on a hazardous liquid that they cannot simply pile up. Ten of them share one stock at the "
+    "port. When a ship is too late, the plant takes what it needs from there. We are applying under "
+    "Cohort 18 Theme 1: predict and prevent.")
 
 # 2. Problem ------------------------------------------------------------------------
-s = page(2, "THE PROBLEM", "A late ship can stop a factory.\nInsurance rarely pays for the delay.",
-         "Fewer than half of container ships arrived on time in October 2026. A standard cargo "
-         "policy pays nothing for delay, by Clause 4.5 of the Institute Cargo Clauses. Trade "
-         "disruption cover is a named-peril product, so an ordinary late ship usually falls "
-         "outside it. A plant with only a few days of stock stops its line and often carries "
-         "the loss itself.",
-         sources="Sources: Sea-Intelligence, October 2026, via Tradlinx; Institute Cargo "
-                 "Clauses (A) 2009, Clause 4.5; Aon, Trade Disruption Insurance (2022).")
+s = page(2, "THE PROBLEM", "A late ship can stop a foam factory.\nIts permit limits how much it can store.",
+         "Foam for mattresses and sofas is often made with a liquid called TDI. It is hazardous. In the EU, "
+         "a site that holds 100 tonnes of it moves to a stricter class of safety rules. The public permit of "
+         "one Belgian foam plant allows 92 tonnes. By our estimate that is about 12 days of use. More and "
+         "more of it comes by ship from Asia, and in September 2026 only 4% of ships from the Far East to "
+         "Europe were on time, 9.9 days late on average, says Xeneta. A paper on the site of the foam makers' "
+         "association says 4 to 6 weeks of cover used to be enough, and now it takes at least 6 to 8 weeks of stock. A standard "
+         "cargo policy pays nothing for delay, by Clause 4.5 of the Institute Cargo Clauses.",
+         sources="Sources: Directive 2012/18/EU, Annex I; Flemish permit file 2023_DEP_02136; Xeneta, September 2026; "
+                 "Belvedere and Partner on europur.org, May 2026; Institute Cargo Clauses (A) 2009. Days of use: our estimate.")
 stats = [
-    (CORAL, PINK, "46.6%", "of container ships arrived on time in October 2026. "
-                           "The late ones were 6.34 days late on average."),
-    (TEAL, MINT, "$0", "paid for delay by a standard cargo policy, even when an insured "
-                       "event caused it (Clause 4.5)."),
-    (AMBER, CREAM, "Narrow", "Trade disruption cover pays only for listed events, such as "
-                             "natural disasters and political risks."),
+    (CORAL, PINK, "92 tonnes", "of TDI, the liquid that becomes foam, on one plant's permit. That is about 12 "
+                               "days of use. At 100 tonnes, EU rules get stricter."),
+    (TEAL, MINT, "4%", "of ships from the Far East to Europe were on time in September 2026. On average they "
+                       "ran 9.9 days late."),
+    (AMBER, CREAM, "6 to 8 weeks", "of stock is the least these plants need now, \u201cwhere this is possible\u201d. "
+                                   "They used to run on 4 to 6."),
 ]
 for i, (accent, fill, big, small) in enumerate(stats):
     x = 0.6 + i * 4.1
     card(s, x, 2.15, 3.85, 2.9, fill)
-    text(s, x + 0.3, 2.4, 3.3, 0.9, big, size=40, font=HEAD, bold=True, color=accent)
-    text(s, x + 0.3, 3.4, 3.3, 1.5, small, size=16)
+    text(s, x + 0.3, 2.4, 3.4, 0.9, big, size=34, font=HEAD, bold=True, color=accent)
+    text(s, x + 0.3, 3.3, 3.3, 1.6, small, size=16)
 card(s, 0.6, 5.35, 12.1, 0.95, NAVY)
-text(s, 0.9, 5.35, 11.5, 0.95, "A plant with a few days of stock stops its line, "
-     "and often carries the loss itself.", size=20, color=WHITE, bold=True,
+text(s, 0.9, 5.35, 11.5, 0.95, "A standard cargo policy pays nothing for delay. "
+     "The plant carries the loss itself.", size=20, color=WHITE, bold=True,
      anchor=MSO_ANCHOR.MIDDLE)
 
 # 3. Our answer ---------------------------------------------------------------------
-s = page(3, "OUR ANSWER", "Reserve the same stock at the port, before the ship is late",
-         "The idea is simple. Each year the plant pays a distributor to keep a small lot of its "
-         "exact grade on call at the port. When a ship runs late, we work out how much is needed "
-         "to fill the gap, and that lot is released. Because it is the same producer, site and "
-         "grade, the plant needs no new approval. How much stock sits at each port is not "
-         "yet measured, and no distributor has joined yet.",
-         sources="How much stock sits at each port is not yet measured. No distributor has joined yet.")
+s = page(3, "OUR ANSWER", "Ten factories share one stock at the port",
+         "The idea is simple. About ten foam plants that use the same TDI pay a distributor to keep 20 tank "
+         "containers for them at a licensed terminal in Rotterdam or Antwerp. When one ship runs late, we work out "
+         "how much that plant is short of, and it buys that much from the shared stock. Its line keeps "
+         "running. All plants have already approved this TDI, so nobody has to test a new one. Whether ten "
+         "plants would accept the same maker is the first thing we have to find out. No plant, distributor or "
+         "terminal has joined yet.",
+         sources="Whether ten plants would accept the same maker's TDI is not known yet. No plant, distributor or terminal has joined.")
 flow = [
-    (PINK, CORAL, "1", "Reserved", "A distributor keeps a small lot of the plant's exact "
-                                   "grade on call at the port."),
-    (MINT, TEAL, "2", "The ship is late", "We see the delay early and size only the gap the "
-                                          "plant cannot cover."),
-    (CREAM, AMBER, "3", "No line stop", "The lot is released, and the plant keeps running."),
+    (PINK, CORAL, "1", "One stock", f"A distributor keeps {TANKS} tanks at a licensed port terminal, for ten "
+                                    "plants."),
+    (MINT, TEAL, "2", "A ship is late", "We see the delay early and size only the gap the "
+                                        "plant cannot cover."),
+    (CREAM, AMBER, "3", "No line stop", "The plant buys what it is short of, and keeps running."),
 ]
 for i, (fill, accent, n, head, body) in enumerate(flow):
     x = 0.6 + i * 4.15
@@ -251,29 +255,26 @@ for i, (fill, accent, n, head, body) in enumerate(flow):
     if i < 2:
         arrow(s, x + 3.65, 3.3)
 card(s, 0.6, 5.4, 12.1, 0.9, PALE)
-text(s, 0.9, 5.4, 11.5, 0.9, [[("Same producer, site and grade: ", True, NAVY),
-                              ("no new approval of the grade for the plant.", False, NAVY)]],
+text(s, 0.9, 5.4, 11.5, 0.9, [[("Shared, so it is affordable: ", True, NAVY),
+                              ("each plant pays for two tanks and can draw on twenty.", False, NAVY)]],
      size=20, anchor=MSO_ANCHOR.MIDDLE)
 
 # 4. How it works -------------------------------------------------------------------
-s = page(4, "HOW IT WORKS", "Three steps, and we wait as long as is safe before we spend",
-         "Spot: we combine container tracking with the plant's own stock and usage, so we only "
-         "alert on delays that would stop the line. Size: we work out how much stock fills the "
-         "gap, and no more. Release: the reserved lot and the late containers make the same trip from "
-         "the port, so a plant with five days of stock can wait up to five days after the due date. If "
-         "the containers are still missing, the distributor releases the lot before the line stops. "
-         "Nothing is rerouted at sea. The reserve fills a gap of up to six days. On our model that is "
-         "enough about two times in three; a longer delay needs a second purchase.",
-         sources="How early tracking warns is not measured yet. The reserve fills "
-                 f"a gap of up to {YEAR.reserve_days} days, enough about two times in three (simulated); longer "
-                 "delays need a second purchase.")
+s = page(4, "HOW IT WORKS", "Spot the delay, draw what is missing, give it back",
+         "Spot: we combine container tracking with the plant's own stock, so we only alert on delays that would "
+         "stop the line. Draw: the port stock and the late tanks make the same trip to the plant, so the plant can "
+         "wait almost until its own stock ends. If its ship is still missing, it buys what it needs, and no more. "
+         "Give back: when its own tanks land, the plant sells the same number back at the same price. So the "
+         "stock is full again for the next late ship. That refill is what makes sharing pay. Nothing is rerouted at "
+         "sea.",
+         sources="How early tracking warns is not measured yet. How the sale back sits with a plant's bank is for counsel to confirm.")
 steps = [
     (CORAL, PINK, "Spot", "We see the delay early and check it against the plant's own "
                           "stock. We alert only if the line would stop."),
-    (TEAL, MINT, "Size", "We work out how much stock fills the gap, and no more. Nothing is "
-                         "spent yet."),
-    (AMBER, CREAM, "Release", "Once the containers miss their date, the distributor releases "
-                              "the lot, before the plant runs out."),
+    (TEAL, MINT, "Draw", "If the ship is still missing when stock runs low, the plant buys what it needs "
+                         "from the port stock."),
+    (AMBER, CREAM, "Refill", "When its own tanks land, it sells the same number back, at the same price. The "
+                             "stock is full again."),
 ]
 for i, (accent, fill, head, body) in enumerate(steps):
     x = 0.6 + i * 4.15
@@ -284,87 +285,87 @@ for i, (accent, fill, head, body) in enumerate(steps):
     if i < 2:
         arrow(s, x + 3.65, 3.45)
 card(s, 0.6, 5.5, 12.1, 0.9, PALE)
-text(s, 0.9, 5.5, 11.5, 0.9, [[("And the late shipment? ", True, NAVY),
-                              ("It goes straight to the line, and the next order is smaller. "
-                               "Nothing is rerouted at sea.",
+text(s, 0.9, 5.5, 11.5, 0.9, [[("Why at the port? ", True, NAVY),
+                              ("A licensed terminal may hold more than one plant\u2019s permit allows. TDI keeps there for at "
+                               "least 12 months if it stays warm.",
                                False, NAVY)]], size=18, anchor=MSO_ANCHOR.MIDDLE)
 
 # 5. The cover ----------------------------------------------------------------------
-s = page(5, "THE PROPOSED COVER", "The plant pays for a normal year.\nA proposed cover pays in a bad one.",
-         f"We call each late shipment we cover a bridge. Cover for every bridge would not work: on public "
-         f"schedule data, a plant with {YEAR.plant.stock_days} days of stock would need about "
-         f"{YEAR.bridges_a_year:.0f} in an average year, so the premium would cost more than the bridges. "
-         f"So the plant pays for the first {COVER.plant_pays_first} itself. The proposed cover pays the "
-         f"extra cost of the next {COVER.cover_pays_next}, up to {money(COVER.yearly_limit_usd)} a year, and "
-         "only when the port's arrival record confirms the delay. On our model that means about "
-         "$20,000 of expected claims a plant a year and a premium near $38,000. Simulated, not a "
-         "quote. The data are global averages, and some lanes run far later: Xeneta found only 4% of "
-         "ships from the Far East to Europe on time in September 2026. On those figures this plant "
-         "would need about 19 days of stock, not 5, so terms must be set lane by lane. No capacity is "
-         "committed today.",
-         sources="Simulated on public global averages, June 2024 to September 2026 (Sea-Intelligence), not a "
-                 "quote. Some lanes run far later (Xeneta), so terms must be set lane by lane.")
+s = page(5, "THE PROPOSED COVER", "The plants pay for a normal year.\nA proposed cover pays in a bad one.",
+         "Late ships are normal now, so nobody can insure every one of them. The plants pay for the normal "
+         "year themselves, by sharing the stock. The proposed cover is for the bad year, when too many ships are "
+         f"late at once and the shared stock runs out. Then it pays {money(W.downtime_low_usd)} to "
+         f"{money(W.downtime_high_usd)} for each day a line stops, a sum each plant agrees at the start of the year. "
+         f"It pays for up to {COVER.plant_days} days a plant and $2 million a group in one year. Two records decide, and "
+         "the insurer reads them itself: the port's record of when the ship landed, and the register of the port "
+         "stock. On our model a group of ten would claim in about one year in nine. The premium would be about "
+         "12,000 to 20,000 dollars a plant. That is simulated, not a quote. We assume the hard case, where all "
+         "plants that load in the same week share one ship. No capacity is committed today.",
+         sources="Simulated on Far East to Europe arrivals in four rough months of 2026 (Xeneta), not a quote. War, strikes and "
+                 "closures of a whole port are excluded or limited.")
 card(s, 0.6, 2.15, 5.9, 3.2, PINK)
-text(s, 0.95, 2.4, 5.3, 0.5, "THE PLANT PAYS", size=13, color=CORAL, bold=True)
-text(s, 0.95, 2.9, 5.3, 0.7, f"Bridges 1 to {COVER.plant_pays_first}", size=28, font=HEAD, bold=True)
-text(s, 0.95, 3.7, 5.3, 1.6, "A bridge is one late shipment covered with port stock. About five "
-     "is a normal year for a plant on thin stock.", size=17)
+text(s, 0.95, 2.4, 5.3, 0.5, "THE PLANTS PAY", size=13, color=CORAL, bold=True)
+text(s, 0.95, 2.9, 5.3, 0.7, "A normal year", size=28, font=HEAD, bold=True)
+text(s, 0.95, 3.7, 5.3, 1.6, "Their share of the port stock, what they draw from it, and our flat fee. That "
+     "carries their lines through most late ships.", size=17)
 card(s, 6.8, 2.15, 5.9, 3.2, MINT)
 text(s, 7.15, 2.4, 5.3, 0.5, "NEW (PROPOSED): THE COVER PAYS", size=13, color=TEAL, bold=True)
-text(s, 7.15, 2.9, 5.3, 0.7, f"Bridges {FIRST} to {LAST}", size=28, font=HEAD, bold=True)
-text(s, 7.15, 3.7, 5.3, 1.6, f"The extra cost only, up to {money(COVER.yearly_limit_usd)} a plant a year, "
-     "and only when the port's arrival record confirms the delay.", size=17)
+text(s, 7.15, 2.9, 5.3, 0.7, "A bad year", size=28, font=HEAD, bold=True)
+text(s, 7.15, 3.7, 5.3, 1.6, "An agreed sum for each day a line stops because the port stock is empty. About one "
+     "year in nine for a group of ten (simulated).", size=17)
 card(s, 0.6, 5.6, 12.1, 0.85, NAVY)
-text(s, 0.9, 5.6, 11.5, 0.85, "A proposed yearly cover with a hard limit, to design with "
+text(s, 0.9, 5.6, 11.5, 0.85, "A proposed cover with a hard yearly limit, to design with "
      "underwriters. No capacity is committed today.", size=19, color=WHITE, bold=True,
      anchor=MSO_ANCHOR.MIDDLE)
 
 # 6. Worked example -----------------------------------------------------------------
-s = page(6, "ONE EXAMPLE (ILLUSTRATIVE)", f"{money(W.extra_cost_usd)} instead of a {W.gap_days}-day stop",
-         f"An illustrative case built on assumptions, not data. A car-parts plant waits for "
-         f"{W.late_teu} containers of plastic pellets (polypropylene) worth {money(W.late_value_usd)}. "
-         f"They run {W.delay_days} days late, and the plant holds {W.safety_stock_days} days of stock, so "
-         f"its line would stop for {W.gap_days} days. At {money(W.downtime_low_usd)} to "
-         f"{money(W.downtime_high_usd)} a day, that is {money(W.stoppage_low_usd)} to "
-         f"{money(W.stoppage_high_usd)}. {W.bridge_teu} containers fill the gap. The extra cost is "
-         f"{money(W.extra_cost_usd)}: {money(W.margin_usd)} is the distributor's margin and "
-         f"{money(W.logistics_usd)} is transport and storage. The pellets themselves are not a cost, "
-         "because the plant uses them and makes its next order smaller. We charge a flat yearly fee and "
-         f"nothing per bridge. With its share of the yearly costs, a bridge comes to about "
-         f"{money(round(A_BRIDGE, -3))}.",
-         sources=f"Assumptions, not data: {W.late_teu} containers (TEU) of plastic pellets worth "
-                 f"{money(W.late_value_usd)}, {W.delay_days} days late; {W.safety_stock_days} days of stock; "
-                 f"a stop costs {money(W.downtime_low_usd)} to {money(W.downtime_high_usd)} a day.")
-card(s, 0.6, 2.05, 5.9, 4.3, PINK)
-text(s, 0.95, 2.3, 5.3, 0.5, "WITHOUT STEAD.AI", size=13, color=CORAL, bold=True)
-text(s, 0.95, 2.8, 5.4, 1.0, "$180,000 to $1.08M", size=36, font=HEAD, bold=True, color=CORAL)
-text(s, 0.95, 3.9, 5.3, 2.3, [f"The containers are {W.delay_days} days late.",
-                              f"The plant has {W.safety_stock_days} days of stock.",
-                              f"So the line stops for {W.gap_days} days."], size=19)
-card(s, 6.8, 2.05, 5.9, 4.3, MINT)
-text(s, 7.15, 2.3, 5.3, 0.5, "WITH STEAD.AI", size=13, color=TEAL, bold=True)
-text(s, 7.15, 2.8, 5.3, 1.0, f"{money(W.extra_cost_usd)} extra", size=36, font=HEAD, bold=True, color=TEAL)
-text(s, 7.15, 3.9, 5.3, 0.5, f"{W.bridge_teu} reserved containers fill the gap. It costs:", size=19)
-split = [(money(W.margin_usd), "distributor's margin", NAVY),
-         (money(W.logistics_usd), "transport and extra storage", GREY),
-         (f"About {money(round(A_BRIDGE, -3))}", "with yearly costs included", TEAL)]
+s = page(6, "ONE EXAMPLE (ILLUSTRATIVE)", f"{money(W.draw_cost_usd)} instead of a {W.gap_days}-day stop",
+         f"An illustrative case built on assumptions, not data. A foam plant waits for {W.late_tanks} tanks of TDI "
+         f"worth {money(W.late_value_usd)}. The ship runs {W.delay_days} days late, and the plant has {W.stock_days} days of "
+         f"stock, so its line would stop for {W.gap_days} days. At {money(W.downtime_low_usd)} to {money(W.downtime_high_usd)} a "
+         f"day, that is {money(W.stoppage_low_usd)} to {money(W.stoppage_high_usd)}. Two tanks fill the gap. The extra cost is "
+         f"{money(W.draw_cost_usd)}: {money(W.margin_on(2))} for the distributor and {money(W.handling_of(2))} for release, transport "
+         "and storage. The TDI itself is not a cost, because the plant uses it and sells two tanks back later. Over a "
+         "whole year, sharing costs this plant about 200,000 to 210,000 dollars with everything included, and its line "
+         "stops about once in 19 years. Holding seven weeks of stock alone costs 220,000 to 240,000 dollars, and the line "
+         "still stops about once in 7 years. That part is simulated.",
+         sources=f"Assumptions, not data: {W.late_tanks} tanks of 22 tonnes worth {money(W.late_value_usd)}, {W.delay_days} days late; "
+                 f"{W.stock_days} days of stock; a stop costs {money(W.downtime_low_usd)} to {money(W.downtime_high_usd)} a day. "
+                 "Yearly figures simulated.")
+card(s, 0.6, 2.05, 5.9, 3.3, PINK)
+text(s, 0.95, 2.25, 5.3, 0.5, "WITHOUT STEAD.AI", size=13, color=CORAL, bold=True)
+text(s, 0.95, 2.65, 5.4, 0.9, "$180,000 to $360,000", size=34, font=HEAD, bold=True, color=CORAL)
+text(s, 0.95, 3.6, 5.3, 1.7, [f"The ship is {W.delay_days} days late.",
+                              f"The plant has {W.stock_days} days of stock.",
+                              f"So the line stops for {W.gap_days} days."], size=18)
+card(s, 6.8, 2.05, 5.9, 3.3, MINT)
+text(s, 7.15, 2.25, 5.3, 0.5, "WITH STEAD.AI", size=13, color=TEAL, bold=True)
+text(s, 7.15, 2.65, 5.3, 0.9, f"{money(W.draw_cost_usd)} extra", size=34, font=HEAD, bold=True, color=TEAL)
+text(s, 7.15, 3.6, 5.3, 0.5, "Two tanks from the port fill the gap. It costs:", size=18)
+split = [(money(W.margin_on(2)), "distributor's margin", NAVY),
+         (money(W.handling_of(2)), "release, transport and storage", GREY)]
 for i, (amt, label, c) in enumerate(split):
-    y = 4.6 + i * 0.52
+    y = 4.2 + i * 0.5
     dot(s, 7.2, y + 0.06, 0.28, c, "", size=8)
     text(s, 7.6, y, 4.9, 0.45, [[(amt + "  ", True, NAVY), (label, False, NAVY)]], size=18)
+card(s, 0.6, 5.5, 12.1, 0.95, PALE)
+text(s, 0.9, 5.5, 11.6, 0.95, [[("Over a year: ", True, NAVY), ("sharing costs $200,000 to $210,000, with 1 stop in 19 years. Holding 7 "
+     "weeks alone: $220,000 to $240,000, with 1 stop in 7 years.", False, NAVY)]], size=17, anchor=MSO_ANCHOR.MIDDLE)
 
 # 7. Who gains ----------------------------------------------------------------------
 s = page(7, "WHO GAINS", "What each party would gain",
-         "The plant keeps its line running at a cost it knows in advance. The distributor would earn a "
-         "yearly fee for the reserve and a margin on each sale; none has joined yet. Underwriters "
-         "would get a new yearly cover, still proposed, with a hard limit per plant. Brokers would "
-         "get a prevention service to offer at renewal, so they compete on more than price. Global cargo premium was $24.2 billion in "
-         "2025, per IUMI. We start small: polypropylene, a plastic used in car parts, into "
-         "Rotterdam and Antwerp, for plants that cannot hold more stock.",
-         sources="Sources: IUMI via AJOT, 22 Sep 2026 (global cargo premium 2025); ICIS, 30 Mar 2020 (polypropylene in car parts).")
-gains = [(CORAL, PINK, "Plant", "Keeps the line running, at a cost known in advance."),
-         (TEAL, MINT, "Distributor", "A yearly fee for the reserve, and a margin on each sale."),
-         (AMBER, CREAM, "Underwriter", "A proposed yearly cover, with a hard limit per plant."),
+         "The plant keeps its line running without storing more than its permit allows. The distributor would earn a "
+         "yearly fee for keeping the stock and a margin on each draw; none has joined yet. Underwriters "
+         "would get a new cover, still proposed, that pays rarely and has a hard limit. Brokers would "
+         "get a prevention service to offer at renewal, so they compete on more than price. Global cargo premium was "
+         "$24.2 billion in 2025, per IUMI. We start small: 109 plants make this kind of foam in the European Economic "
+         "Area, Switzerland and the UK. After foam come other hazardous materials. The EU's Seveso safety "
+         "rules cover over 11,000 sites. How many of them depend on late ships is not known yet.",
+         sources="Sources: IUMI via AJOT, 22 Sep 2026 (cargo premium 2025); EUROPUR industry data (foam plants); European Commission "
+                 "(Seveso sites).")
+gains = [(CORAL, PINK, "Plant", "Keeps running, and stays within its permit."),
+         (TEAL, MINT, "Distributor", "A yearly fee for the stock, and a margin on each draw."),
+         (AMBER, CREAM, "Underwriter", "A proposed cover that pays rarely, with a hard limit."),
          (PURPLE, LILAC, "Broker", "Something to offer beyond price.")]
 for i, (accent, fill, head, body) in enumerate(gains):
     x = 0.6 + i * 3.06
@@ -372,30 +373,32 @@ for i, (accent, fill, head, body) in enumerate(gains):
     text(s, x + 0.25, 2.3, 2.4, 0.6, head, size=22, font=HEAD, bold=True, color=accent)
     text(s, x + 0.25, 2.95, 2.4, 1.6, body, size=17)
 card(s, 0.6, 4.85, 5.9, 1.6, PALE)
-text(s, 0.9, 4.95, 5.4, 0.6, "$24.2B", size=34, font=HEAD, bold=True, color=TEAL)
-text(s, 0.9, 5.65, 5.4, 0.7, "global cargo insurance premium in 2025", size=16)
+text(s, 0.9, 4.95, 5.4, 0.5, "WHERE WE START", size=13, color=TEAL, bold=True)
+text(s, 0.9, 5.4, 5.4, 1.0, "109 foam plants in the EEA, Switzerland and the UK. That is a ceiling, and a small "
+     "one.", size=17)
 card(s, 6.8, 4.85, 5.9, 1.6, PALE)
-text(s, 7.1, 4.95, 5.4, 0.5, "WHERE WE START", size=13, color=TEAL, bold=True)
-text(s, 7.1, 5.4, 5.4, 1.0, "Polypropylene into Rotterdam and Antwerp, for plants that cannot "
-     "hold more stock all year.", size=17)
+text(s, 7.1, 4.95, 5.4, 0.5, "WHERE IT CAN GO", size=13, color=TEAL, bold=True)
+text(s, 7.1, 5.4, 5.4, 1.0, "Other hazardous materials: EU Seveso rules cover over 11,000 sites. Not sized "
+     "yet.", size=17)
 
 # 8. Others -------------------------------------------------------------------------
-s = page(8, "WHO ELSE", "Others warn, or pay after.\nWe reserve the stock first.",
+s = page(8, "WHO ELSE", "Others warn, or pay after.\nWe put the stock at the port first.",
          "Tracking platforms such as FourKites and project44 warn early but do not supply stock. "
          "Marsh's parametric delay cover, developed by Lloyd's Lab alumnus Otonomi, pays cash once "
-         "a delay passes a trigger of 6, 8 or 10 days. A plant could hold both: that cash could "
-         "pay for a bridge. Rush buying works if someone finds the exact grade in time. The "
-         "strongest alternative is holding more stock, and a plant with the room and cash should "
-         "do that: it is far cheaper than we are. We start with plants that cannot. We found no one "
-         "else who ties reserved port stock to a delay alert and a proposed cover for the bad year.",
-         sources="Sources: Marsh, Parametric coverage for cargo delay (6, 8 or 10 day triggers, "
-                 "developed by Otonomi); company websites.")
+         "a delay passes a trigger of 6, 8 or 10 days. A plant could hold both. Rush buying works if someone has "
+         "approved TDI to sell: in the summer of 2025 the price rose from 1,600 to 2,750 euros a tonne in six weeks. "
+         "The strongest alternative is to hold more stock alone, in tanks that wait at the port. On our model that "
+         "costs a bit more than sharing and protects less. A plant that gets a ship every week or two gains nothing from "
+         "sharing. We found no one else who ties one shared port stock to a delay alert and a proposed cover for "
+         "the day it runs out.",
+         sources="Sources: Marsh, Parametric coverage for cargo delay (6, 8 or 10 day triggers, developed by Otonomi); Chemical "
+                 "Week, 5 Sep 2025 (price); company websites. Yearly comparison simulated.")
 rows = [("Tracking", "FourKites, project44", "Warns early", "No stock, no cover"),
         ("Delay cover", "Marsh, built by Otonomi", "Pays cash after a 6 to 10 day delay",
          "No stock for the line"),
-        ("Rush buying", "Distributors, air freight", "Finds stock, if there is time", "The exact grade, in time"),
-        ("More stock", "The plant itself", "Works well, and costs less", "Needs room and cash all year"),
-        ("stead.ai", "Us", "The same grade, reserved before the delay", "Port stock not yet measured")]
+        ("Rush buying", "Traders, other makers", "Finds stock, if there is any", "A price agreed before"),
+        ("More stock", "The plant, alone", "Works in most years", "Room on site; tanks at the port"),
+        ("stead.ai", "Us, ten plants together", "One stock at the port, refilled each time", "A first group of plants")]
 cols = [(0.6, 2.3), (2.9, 3.3), (6.2, 3.6), (9.8, 2.9)]
 heads = ["Option", "Who", "What it does", "What is missing"]
 y0 = 2.05
@@ -409,9 +412,9 @@ for r, row in enumerate(rows):
         text(s, x + 0.15, y, w - 0.25, 0.62, val, size=16 if c else 18,
              bold=(c == 0 or last), color=TEAL if last and c == 0 else NAVY,
              anchor=MSO_ANCHOR.MIDDLE, font=HEAD if c == 0 else BODY)
-text(s, 0.6, 6.06, 12.1, 0.45, [[("We found no one else ", True, NAVY),
-                               ("who ties reserved port stock to a delay alert and a proposed cover for the bad year.",
-                                False, NAVY)]], size=17)
+text(s, 0.6, 6.03, 12.1, 0.45, [[("We found no one else ", True, NAVY),
+                               ("who ties one shared port stock to a delay alert and a proposed cover for the day it runs out.",
+                                False, NAVY)]], size=16)
 
 # 9. Team ---------------------------------------------------------------------------
 s = page(9, "TEAM", "Two founders, both full time",
@@ -419,9 +422,9 @@ s = page(9, "TEAM", "Two founders, both full time",
          "and safety, and machine learning risk systems. He has more than 20 years in fintech, "
          "telecom, mobile security and enterprise platforms. Ronit holds a PhD from Cornell, where "
          "she worked as an algorithm developer, and spent nearly six years leading product at Wix. "
-         "So far we have built a proof of concept that runs one bridge on mock data, and a first "
-         "model of the yearly cover on 23 months of public schedule data. What we lack is "
-         "experience in cargo insurance and polymer distribution. We will recruit an advisor in "
+         "So far we have built a proof of concept that runs one late ship on mock data, and a day-by-day "
+         "model of ten plants on public delay figures. What we lack is "
+         "experience in cargo insurance and chemical distribution. We will recruit an advisor in "
          "each.",
          )
 people = [("udi_bahat.jpg", "Udi Bahat", "CEO", PINK,
@@ -442,21 +445,21 @@ for i, (img, name, role, fill, lines) in enumerate(people):
     text(s, x + 0.3, 3.65, 3.35, 2.3, lines, size=16)
 card(s, 8.9, 2.05, 3.8, 3.95, NAVY)
 text(s, 9.2, 2.3, 3.3, 0.4, "BUILT SO FAR", size=13, color=TEAL, bold=True)
-text(s, 9.2, 2.8, 3.3, 3.1, ["A proof of concept that runs one bridge on mock data, from alert "
-                             "to release and port record check.",
-                             "A first model of the yearly cover, on 23 months of public schedule data."],
+text(s, 9.2, 2.8, 3.3, 3.1, ["A proof of concept that runs one late ship on mock data, from alert "
+                             "to draw, refill and cover.",
+                             "A day-by-day model of ten plants, on public delay figures."],
      size=14, color=WHITE)
 text(s, 9.2, 4.45, 3.3, 0.4, "WHAT WE LACK", size=13, color=AMBER, bold=True)
-text(s, 9.2, 4.9, 3.3, 1.0, ["Experience in cargo insurance and polymer distribution. An advisor in each is "
+text(s, 9.2, 4.9, 3.3, 1.0, ["Experience in cargo insurance and chemical distribution. An advisor in each is "
                              "still to be recruited."], size=14, color=WHITE)
 
 # 10. Plan --------------------------------------------------------------------------
 s = page(10, "OUR 10 WEEKS AT THE LAB", "What we will build with the market",
-         "Weeks 1 to 2: we add real vessel arrivals to our backtest, lane by lane, and start logging "
-         "live forecasts, so we can count false alarms. No mentor data is needed. Weeks 3 to 5: we "
-         "draft the wording with underwriters and counsel. Weeks 6 to 8: we ask distributors what "
-         "a reserve needs, and build the stock feed and the risk score an underwriter would see. "
-         "Weeks 9 to 10: a paper pilot, walking one late Rotterdam shipment through every step, "
+         "Weeks 1 to 2: we add real vessel arrivals from Asia to Rotterdam and Antwerp to our backtest, and start "
+         "logging live forecasts, so we can count false alarms. No mentor data is needed. Weeks 3 to 5: we "
+         "draft the wording with underwriters and counsel. Weeks 6 to 8: we ask foam plants, terminals and "
+         "distributors what a shared stock needs, and build the stock register an underwriter would read. "
+         "Weeks 9 to 10: a paper pilot, walking one late ship and one bad year through every step, "
          "with no goods moved. We have not held interviews yet. We plan them from week 1 of the Lab, "
          "through mentors. Our ask is time with underwriters, claims teams and brokers to "
          "co-design the wording and pricing. Not sales. No capacity is committed. Goal for Demo "
@@ -466,10 +469,10 @@ plan = [(CORAL, PINK, "Weeks 1 to 2", "Test", "Add real vessel arrivals to our p
                                               "backtest. Log live forecasts."),
         (TEAL, MINT, "Weeks 3 to 5", "Write", "Draft the wording with underwriters and "
                                               "counsel."),
-        (AMBER, CREAM, "Weeks 6 to 8", "Supply", "Ask distributors what a reserve needs. Build "
-                                                 "the stock feed and risk score."),
-        (PURPLE, LILAC, "Weeks 9 to 10", "Rehearse", "Paper pilot: one late Rotterdam "
-                                                     "shipment, no goods moved.")]
+        (AMBER, CREAM, "Weeks 6 to 8", "Supply", "Ask plants, terminals and distributors what a shared "
+                                                 "stock needs."),
+        (PURPLE, LILAC, "Weeks 9 to 10", "Rehearse", "Paper pilot: one late ship and one bad "
+                                                     "year, no goods moved.")]
 for i, (accent, fill, weeks, head, body) in enumerate(plan):
     x = 0.6 + i * 3.06
     card(s, x, 2.05, 2.86, 2.75, fill)
