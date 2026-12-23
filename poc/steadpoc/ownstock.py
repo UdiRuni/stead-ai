@@ -7,7 +7,8 @@ bridges and a cover when ten more days of stock cost less and stop almost every 
 no plant that can hold stock runs on 5 days of it. So nothing here is compared with a thin
 stock. Every way of working is compared with the plant holding its own stock at the level that
 costs it least, and each one is then allowed to pick its own best level too. `--most-stock` caps that level, for a
-plant that cannot hold more.
+plant that cannot hold more. `Plant.site_tonnes` is the softer case: the site holds that much and
+anything more waits in rented tank containers at the port, at a daily price.
 
 Three ways to protect a plant, counted in days of its own use:
 
@@ -52,9 +53,10 @@ ASSUMED, for plants, a distributor and underwriters to replace
   and extra storage ($24,000 on 96 tonnes), sold back or not. No price is taken for the sale
   back being at another price;
 - stead.ai's flat $20,000 a plant a year; restocking by sea takes 56 days;
-- delays are exponential around each month's mean, drawn lot by lot. Two stresses put plants
-  in trouble together: `shared_ship`, the share of lots that ride a ship the others also ride
-  that week, and port closures, when nothing lands for anyone;
+- delays are exponential around each month's mean, drawn lot by lot (`shape` 1; a gamma shape
+  below 1 has a fatter tail, above 1 a thinner one, same mean). Two stresses put plants in
+  trouble together: `shared_ship`, the share of lots that ride a ship the others also ride that
+  week, and port closures, when nothing lands for anyone;
 - the cover, proposed only: an agreed sum for each day a line stops because the lot is empty,
   never more than the plant's own loss.
 
@@ -72,7 +74,7 @@ Run: (cd poc && python3 -m steadpoc.ownstock)              both sets of delays, 
      (cd poc && python3 -m steadpoc.ownstock --quick)      smaller sample, rougher numbers
      flags: --usd-per-tonne 1315, --lot-days 11, --stop-usd 30000, --fee 50000, --margin 0,
             --capital 6, --storage 60, --most-stock 21 (a plant that cannot hold more),
-            --shared-ship 50, --closures 0.2
+            --site-tonnes 92 (more waits at the port), --shared-ship 50, --closures 0.2, --shape 0.5
 """
 import argparse
 import math
@@ -87,6 +89,7 @@ ALONE, BY_SEA, SOLD_BACK = "alone", "by sea", "sold back"
 REFILLS = (BY_SEA, SOLD_BACK)
 LLOYDS_LOSS_RATIO_2025 = 0.876 - 0.356
 DAYS_PER_MONTH = 365 / 12
+NO_LIMIT = 10**9
 SEED = 20261223
 
 
@@ -113,6 +116,7 @@ class World:
     shared_ship: float = 0.0
     closures_a_year: float = 0.0
     closure_days: int = 14
+    shape: float = 1.0                          # of the delay tail: 1 is exponential
 
     def __post_init__(self):
         if not self.months:
@@ -124,6 +128,9 @@ class World:
         _share("shared_ship", self.shared_ship)
         _money("closures_a_year", self.closures_a_year)
         _whole("closure_days", self.closure_days, 0)
+        _money("shape", self.shape)
+        if not self.shape:
+            raise ValueError("shape must be above zero")
 
 
 def global_world(**stress) -> World:
@@ -148,10 +155,15 @@ class Plant:
     capital_rate: float = 0.08
     storage_usd_per_tonne: float = 126          # a year
     stop_usd_per_day: float = 60_000
+    site_tonnes: float | None = None            # what the site may hold; None is no limit
+    port_storage_usd_per_tonne: float = 40 * 365 / 22   # a year: $40 a day for a 22 tonne tank container
 
     def __post_init__(self):
-        for name in ("tonnes_a_year", "usd_per_tonne", "capital_rate", "storage_usd_per_tonne", "stop_usd_per_day"):
+        for name in ("tonnes_a_year", "usd_per_tonne", "capital_rate", "storage_usd_per_tonne", "stop_usd_per_day",
+                     "port_storage_usd_per_tonne"):
             _money(name, getattr(self, name))
+        if self.site_tonnes is not None:
+            _money("site_tonnes", self.site_tonnes)
         if not self.tonnes_a_year or not self.usd_per_tonne:
             raise ValueError("tonnes_a_year and usd_per_tonne must be above zero")
         _whole("lot_days", self.lot_days, 1)
@@ -166,9 +178,22 @@ class Plant:
         return self.tonnes_a_year / 365
 
     @property
+    def site_days(self) -> int:
+        """Whole days of use the site can hold."""
+        return NO_LIMIT if self.site_tonnes is None else int(self.site_tonnes / self.tonnes_a_day + 1e-9)
+
+    @property
     def stock_day_usd(self) -> float:
-        """What holding one more day of stock costs for a year."""
-        return self.tonnes_a_day * (self.usd_per_tonne * self.capital_rate + self.storage_usd_per_tonne)
+        """What holding one more day of stock costs for a year: at the port, once the site is full."""
+        storage = self.storage_usd_per_tonne if self.site_tonnes is None else self.port_storage_usd_per_tonne
+        return self.tonnes_a_day * (self.usd_per_tonne * self.capital_rate + storage)
+
+    def own_stock_usd(self, outcome: "Outcome") -> float:
+        """A year of the plant's own stock: money tied up, plus storage at the site and at the port."""
+        at_port = outcome.port_days if self.site_tonnes is not None else 0.0
+        return self.tonnes_a_day * (outcome.own_stock_days * self.usd_per_tonne * self.capital_rate
+                                    + (outcome.own_stock_days - at_port) * self.storage_usd_per_tonne
+                                    + at_port * self.port_storage_usd_per_tonne)
 
 
 @dataclass(frozen=True)
@@ -203,19 +228,27 @@ class Lot:
 @dataclass(frozen=True)
 class Outcome:
     """Averages per plant and year. `group_years` holds, for every simulated year, the days
-    stopped across all the plants that share the lot."""
+    stopped across all the plants that share the lot; `plant_years` the days each stopped plant
+    lost in it (only when `simulate` is asked for detail). `port_days` is the part of the plant's
+    own stock beyond what its site can hold."""
     stop_days: float
     stops: float
     bridged_days: float
     bridges: float
     own_stock_days: float
     group_years: tuple
+    port_days: float = 0.0
+    plant_years: tuple = ()
 
 
 def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.Random) -> list:
     """For each plant, its lots as (day due, day landed). Lots due up to `days` + 90."""
+    def size_of_delay():
+        """Mean 1; scaled by the month's mean delay."""
+        return rng.expovariate(1.0) if world.shape == 1 else rng.gammavariate(world.shape, 1 / world.shape)
+
     first_month = rng.randrange(len(world.months))
-    weeks = [(rng.random(), rng.expovariate(1.0)) for _ in range(days // 7 + 20)]
+    weeks = [(rng.random(), size_of_delay()) for _ in range(days // 7 + 20)]
     shut, t = [], 0.0
     while world.closures_a_year and world.closure_days:
         t += rng.expovariate(world.closures_a_year / 365)
@@ -227,7 +260,7 @@ def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.R
         lots, due = [], rng.randrange(lot_days)
         while due < days + 90:
             on_time, mean_late = world.months[(int(due / DAYS_PER_MONTH) + first_month) % len(world.months)]
-            chance, size, shares = rng.random(), rng.expovariate(1.0), rng.random()
+            chance, size, shares = rng.random(), size_of_delay(), rng.random()
             if shares < world.shared_ship:
                 chance, size = weeks[due // 7]
             lands = due + (max(1, round(size * mean_late)) if chance >= on_time else 0)
@@ -248,7 +281,7 @@ def _held(empty: int, first: int, last: int) -> int:
 
 
 def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: int, refill: str,
-         restock_days: int, days: int, warm: int) -> dict:
+         restock_days: int, days: int, warm: int, site_days: int = NO_LIMIT) -> dict:
     """Run every plant in `schedule` day by day. Totals from day `warm` on, all plants together."""
     n = len(schedule)
     target = stock_days + order_days + lot_days
@@ -264,8 +297,8 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
             landing[lands].append((p, k))
     free, coming, look = lot, defaultdict(int), 0
     bridged_on, stopped_on = [-9] * n, [-9] * n
-    stop_days = stops = bridged = bridges = held = 0
-    years = [0] * max(1, (days - warm) // 365)
+    stop_days = stops = bridged = bridges = held = at_port = 0
+    years = [defaultdict(int) for _ in range(max(1, (days - warm) // 365))]     # days stopped, by plant
     for t in range(days):
         free += coming.pop(t, 0)
         for p, k in landing.get(t, ()):
@@ -276,6 +309,7 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
             free += back
             if t > since[p]:
                 held += _held(empty[p], since[p], t)
+                at_port += _held(empty[p] - site_days, since[p], t)
                 since[p] = t
             empty[p] = max(empty[p], t) + q - back
         for p, k in ordering.get(t, ()):
@@ -302,13 +336,15 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
                 if t >= warm:
                     stop_days += 1
                     stops += stopped_on[p] != t - 1
-                    years[min((t - warm) // 365, len(years) - 1)] += 1
+                    years[min((t - warm) // 365, len(years) - 1)][p] += 1
                 stopped_on[p] = t
         look = max(t + 1, min(empty))                           # nobody runs out before this day
     for p in range(n):
         held += _held(empty[p], since[p], days)
+        at_port += _held(empty[p] - site_days, since[p], days)
     return dict(stop_days=stop_days, stops=stops, bridged=bridged, bridges=bridges, held=held,
-                years=years, free=free, owed=sum(owed), coming=sum(coming.values()))
+                at_port=at_port, years=[tuple(sorted(y.values())) for y in years],
+                free=free, owed=sum(owed), coming=sum(coming.values()))
 
 
 @lru_cache(maxsize=12)
@@ -321,39 +357,46 @@ def _ships(world: World, lot_days: int, plants: int, days: int, groups: int, see
 @lru_cache(maxsize=4096)
 def simulate(world: World, stock_days: int, lot_days: int = 30, order_days: int = 45,
              lot: int = 0, plants: int = 1, refill: str = SOLD_BACK, restock_days: int = 56,
-             years: int = 6, groups: int = 60, seed: int = SEED, warm: int = 200) -> Outcome:
+             years: int = 6, groups: int = 60, seed: int = SEED, warm: int = 200,
+             site_days: int = NO_LIMIT, detail: bool = False) -> Outcome:
     """Average year of one plant over `groups` groups of `plants` plants. The same seed gives the
     same ships whatever the stock or the lot, so setups are compared on equal luck."""
     for name, value, least in (("stock_days", stock_days, 0), ("lot_days", lot_days, 1),
                                ("order_days", order_days, 1), ("lot", lot, 0), ("plants", plants, 1),
                                ("restock_days", restock_days, 1), ("years", years, 1),
-                               ("groups", groups, 1), ("warm", warm, 0)):
+                               ("groups", groups, 1), ("warm", warm, 0), ("site_days", site_days, 0)):
         _whole(name, value, least)
     if refill not in REFILLS:
         raise ValueError(f"refill must be one of {', '.join(REFILLS)}")
     days = warm + 365 * years
-    total, group_years = defaultdict(int), []
+    total, group_years, plant_years = defaultdict(int), [], []
     for schedule in _ships(world, lot_days, plants, days, groups, seed):
-        r = play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm)
-        group_years += r["years"]
-        for key in ("stop_days", "stops", "bridged", "bridges", "held"):
+        r = play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days)
+        group_years += [sum(y) for y in r["years"]]
+        plant_years += r["years"] if detail else []
+        for key in ("stop_days", "stops", "bridged", "bridges", "held", "at_port"):
             total[key] += r[key]
     per = groups * plants * years
     return Outcome(total["stop_days"] / per, total["stops"] / per, total["bridged"] / per,
-                   total["bridges"] / per, total["held"] / per / 365, tuple(group_years))
+                   total["bridges"] / per, total["held"] / per / 365, tuple(group_years),
+                   total["at_port"] / per / 365, tuple(plant_years))
 
 
 @dataclass(frozen=True)
 class Cover:
-    """Proposed only: an agreed sum for each day a line stops because the lot is empty."""
+    """Proposed only: an agreed sum for each day a line stops because the lot is empty, for up to
+    `plant_days` a plant and `group_limit_usd` for the whole group in one year."""
     usd_per_day: float = 60_000
     group_limit_usd: float | None = None
+    plant_days: int | None = None
     loss_ratio: float = LLOYDS_LOSS_RATIO_2025
 
     def __post_init__(self):
         _money("usd_per_day", self.usd_per_day)
         if self.group_limit_usd is not None:
             _money("group_limit_usd", self.group_limit_usd)
+        if self.plant_days is not None:
+            _whole("plant_days", self.plant_days, 0)
         if not 0 < self.loss_ratio <= 1:
             raise ValueError("the loss ratio must be above 0 and at most 1")
 
@@ -361,7 +404,11 @@ class Cover:
         """What the cover pays the whole group in each simulated year, smallest first."""
         rate = min(self.usd_per_day, plant.stop_usd_per_day)
         cap = float("inf") if self.group_limit_usd is None else self.group_limit_usd
-        return sorted(min(d * rate, cap) for d in outcome.group_years)
+        if self.plant_days is None:
+            return sorted(min(d * rate, cap) for d in outcome.group_years)
+        if outcome.stop_days and not outcome.plant_years:
+            raise ValueError("a limit per plant needs simulate(detail=True)")
+        return sorted(min(sum(min(d, self.plant_days) for d in y) * rate, cap) for y in outcome.plant_years)
 
 
 @dataclass(frozen=True)
@@ -381,7 +428,7 @@ class Bill:
 
 
 def bill(plant: Plant, outcome: Outcome, lot: Lot | None = None, cover: Cover | None = None) -> Bill:
-    own = outcome.own_stock_days * plant.stock_day_usd
+    own = plant.own_stock_usd(outcome)
     stops = outcome.stop_days * plant.stop_usd_per_day
     if lot is None:
         if cover is not None:
@@ -414,7 +461,7 @@ def _run(plant: Plant, world: World, stock: int, lot: Lot | None, plant_years: i
     n = lot.plants if lot else 1
     return simulate(world, stock, plant.lot_days, plant.order_days, lot.days if lot else 0, n,
                     lot.refill if lot else SOLD_BACK, lot.restock_days if lot else 56,
-                    years, max(1, round(plant_years / n / years)), seed)
+                    years, max(1, round(plant_years / n / years)), seed, site_days=plant.site_days)
 
 
 def _cheapest(plant, world, tries, cover, plant_years) -> Setup:
@@ -484,6 +531,8 @@ def main(argv=None) -> int:
     ap.add_argument("--usd-per-tonne", type=float, default=2_500)
     ap.add_argument("--margin", type=float, help="percent of the goods' price per bridge")
     ap.add_argument("--most-stock", type=int, default=60, help="the most days of stock the plant can hold")
+    ap.add_argument("--site-tonnes", type=float, help="what the site may hold; the rest waits at the port")
+    ap.add_argument("--shape", type=float, default=1, help="of the delay tail: below 1 is fatter")
     ap.add_argument("--fee", type=float, default=20_000)
     ap.add_argument("--capital", type=float, default=8)
     ap.add_argument("--storage", type=float, default=126, help="dollars a tonne a year")
@@ -493,10 +542,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     try:
         plant = Plant(usd_per_tonne=a.usd_per_tonne, lot_days=a.lot_days, capital_rate=a.capital / 100,
-                      storage_usd_per_tonne=a.storage)
+                      storage_usd_per_tonne=a.storage, site_tonnes=a.site_tonnes)
         terms = {"fee_usd": a.fee} | ({} if a.margin is None else {"margin_rate": a.margin / 100})
         stocks = STOCKS if a.most_stock >= 60 else tuple(sorted({*range(0, a.most_stock + 1, 3), a.most_stock}))
-        stress = dict(shared_ship=a.shared_ship / 100, closures_a_year=a.closures)
+        stress = dict(shared_ship=a.shared_ship / 100, closures_a_year=a.closures, shape=a.shape)
         worlds = (global_world(**stress), replace(FAR_EAST_TO_EUROPE, **stress))
         print("SIMULATED on public averages and invented costs. Not a result, not a quote. The cover is only proposed.")
         for world in worlds:
