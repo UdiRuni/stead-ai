@@ -1,12 +1,33 @@
 # POC backlog
 
 Top item first. The CTO/DEV agent takes the first open item each day. The CEO/Product
-agent may add to "Product asks", which always come before "Engineering".
+agent may add to "Product asks", which always come before "Engineering". Items under "Parked"
+are not open.
 
-## Product asks
+## Product asks: the bridge purchase (the lead product)
 
 These come from `agents/LLOYDS_LAB_SCORECARD.md` and close gaps a Lab reviewer
-will score.
+will score. Udi decided on 2026-12-23 that the bridge purchase leads and the stock loan is
+phase 2, so this list holds what the bridge needs. Where an item also has loan-only steps
+(long stop, collateral, loan papers, war-year loans), skip those steps. The loan items are
+parked further down.
+
+- [ ] Product: the finance director's test, next (Udi in chat, 2026-12-23, a critique he passed
+      on: "holding 10 extra days of safety stock ... solves the problem"). First cut done
+      2026-12-23 (`steadpoc/ownstock.py`, see Done). For a plant free to hold stock, a lot kept
+      for it alone never beats its own stock, and one shared by about five or more does, by
+      little. For a plant that cannot hold more, it pays well. Why it matters: it is the first
+      question a plant asks, and it decides what the lead case may be. Every step below is
+      worth doing whatever Udi decides about the lead case. Still open, in order:
+      (a) the lot size an underwriter would insist on: a table of lot size against the chance
+      it runs empty, claims and the worst year, for 3, 5 and 10 plants; (b) unequal plants:
+      different sizes and lot rhythms, and a cap on what one plant may draw, so one plant
+      cannot empty the lot for the rest; (c) a heavier delay tail (the gamma shapes of
+      `warbuffer.py`), because the tail decides how much stock is sensible; (d) a plant that
+      cannot hold more stock, with a limit in tonnes instead of days (see the storage limits in
+      the log of 2026-12-23); (e) the resin price: the published case uses $2,500 a tonne,
+      polypropylene is about $1,315 today. Do not change `economics.py` yet; the CEO agent will
+      propose the new case once Udi decides.
 
 - [ ] Product: the yearly bridge and its proposed cover (the lead product since 2026-12-23,
       decided by Udi). First cut is on the PR 26 branch (`steadpoc/bridge.py`,
@@ -25,6 +46,25 @@ will score.
       port closures are excluded; (e) what makes us cheaper than more stock: a lower margin, or
       one reserve that serves several plants (`sharedhold.py`); (f) log live arrival forecasts to
       count false alarms.
+
+- [ ] Product: shared hold across plants, next (asked by Udi via CEO, 2026-11-29,
+      from the Mize comparison). First cut done 2026-12-09 (`steadpoc/sharedhold.py`,
+      see Done). Still open: (a) a shared hold placed on the early signal (the
+      triggered hold of `holds.py`), not only a standing one; (b) the real chance that
+      one event delays every vessel of a group, from arrival data (backtest step 2);
+      10% and 25% are invented; (c) a plant short on the shared hold falls back on
+      open-market stock (the no-hold route in `holds.py`); not counted yet, so the
+      short rows are a worst case for the hold alone; (d) whether plants would share a
+      hold and a distributor would sell one, and at what fee (interviews). Plants on
+      the same vessel never share (shown in the study).
+
+- [ ] Product: how often a delay outruns stock, next. First cut done 2026-11-30 (see
+      Done). Still open: (a) days of stock per grade from plants (Udi's interviews);
+      the model cannot supply it; (b) the real shape of the delay tail from arrival
+      data (backtest step 2), which decides the 30 day share; (c) a first market size
+      line needs shipments a year per lane or grade from a public source; do not
+      invent one.
+
 - [ ] Product: war-year delay buffer, next. First cut done 2026-12-16
       (`steadpoc/warbuffer.py`, see Done). Still open: (a) per lane: no public source
       gives delay by trade lane, so the buffers are global; needs per-vessel arrivals
@@ -35,17 +75,67 @@ will score.
       and its correction (419) in a browser; the agent's fetch was refused on
       2026-12-16, so October rests on Tradlinx; (d) add box-level delay (rolled boxes,
       missed transhipments) once a source exists.
-- [ ] Product: mandate-checked swap API, next. First cut done 2026-12-15
-      (`steadpoc/mandate.py`, see Done). Still open: (a) real mandate fields from a plant
-      buyer, a distributor and an underwriter (interviews; every value is invented);
-      (b) who may switch a war year and on what evidence (a person today, any person);
-      a sourced trigger (JWC listed area, a carrier's war-risk surcharge) is for the
-      CEO and Udi to pick; (c) a hold converted to a purchase is a new request today;
-      link the two so the hold's lot moves to the purchase without a gap; (d) a bound
-      loan on a war lane is only listed for review; what a person does then (top up
-      the long stop, convert to a sale) is for counsel and underwriters; (e) `--mandate`
-      on the demo or the video, only if the CEO wants it on screen; (f) pick an agent
-      standard (A2A, MCP) only when a partner asks for one.
+
+- [ ] Programme: backtest step 2, real vessel arrivals from open data (the first
+      Engineering item below, moved up). Slice 1 done 2026-11-21: the AIS port call
+      extractor (`steadpoc/portcalls.py`), tested on invented reports. Blocked next:
+      the AIS download hosts are not reachable from the agent sandbox (see
+      DATA_AUDIT.md, "Step 2 progress"). Next slices: (a) a real port definition with
+      its chart source: anchorages done 2026-11-24 (see Done), berth areas still
+      open, needs a sourced chart or port map of the container terminals; (b) run real files once a host is reachable or a file is put
+      in the repo; (c) feed the call list into the backtest. Why: pull request 2 says weeks 1 to 3 "extend
+      our backtest with real vessel arrivals"; a first cut before 17 Jan makes that
+      line evidence, not a promise.
+
+- [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
+      open: (a) a sourced figure for how many days a purchase from bonded stock takes
+      (order, payment, release); 3 days is an assumption; (b) done 2026-12-05, stock
+      that frees before the line stops, as a second view in the study (see Done);
+      (c) done 2026-12-01, `--warning` on the demo (see Done). New: (d) count the
+      route deadlines back from the stop date, not from T (a plant with 5 days of
+      stock and 3 days of warning really has 8 days); this needs the loan timeline
+      (alert, match, bind, release) to say whether the lender's lot can leave after
+      T, so check the brief's wording with the CEO first; (e) the same second view
+      on the demo (`--warning 3` with a lot freeing after T), only if the video needs it.
+
+- [ ] Product: paid hold on port stock, next (asked by Udi via CEO, 2026-11-29).
+      First cut done 2026-12-02 (`steadpoc/holds.py`, see Done). Still open:
+      (a) a fee level and hold length a distributor would accept (interviews; 0.25% of
+      held value is invented); (b) whether loan papers (agreement, collateral check,
+      long stop) can be done during a hold, so a converted hold binds as a loan on
+      short warning; this decides whether holds help plants that cannot buy (question
+      for underwriters and counsel); (c) done 2026-12-08, `--hold` on the demo (see
+      Done); (d) the early signal's real error, from ETA revision history (DATA_AUDIT.md
+      row D); sd 3 days is invented. New: (e) the T-7 market event in the demo is
+      invented; a distributor interview should say how fast port stock of one grade
+      really moves (days a lot stays unsold), which decides how often a hold matters.
+
+- [ ] Product: purchase route, next. Slice 1 done 2026-11-22 (`steadpoc/purchase.py`)
+      and (a) done 2026-11-23 (demo term sheet section), see Done. Still open:
+      (b) replace the assumed 8% cost of capital and 30 holding days with
+      figures a plant or a public source gives; (c) first cut done 2026-11-28 on a
+      public proxy (see Done). Still open in (c): a polypropylene-only or European
+      spot series that may be stored in the repo, to replace the proxy; (d) done
+      2026-12-03, price-move shares on the demo term sheet (see Done); (e) done
+      2026-12-04, price risk on the short-warning purchase sheet (see Done); (f) done
+      2026-12-06, price risk in the lead time study (see Done). New: (g) a stress
+      that is not the index's own worst month: one grade's spot price swings more,
+      so the 100% "still cheaper" row needs a sourced grade-level fall before it
+      may be quoted as more than a floor.
+
+- [ ] Product: re-shop the hold before the bind, next. First cut done 2026-12-23
+      (`steadpoc/reshop.py`, see Done). Still open: (a) every price, haul cost, lot
+      turnover and hold fee is invented; a distributor interview should say whether a
+      held price is locked, whether a hold fee is refunded on a move, and whether a lot
+      is split for a smaller need; (b) a real feed (STOCK_FEED.md) would carry price and
+      warehouse location, which the matcher does not read today; (c) the hold fee is a
+      share of the stock's value even on the loan route, so it is large next to a
+      lender's fee per TEU; a loan-route hold fee set on the lender's fee would change
+      the loan column; (d) moves within one distributor (a cheaper lot at the same hub)
+      are treated as a re-price, not a re-shop, and never move the hold; (e) the
+      collateral check and deal pack are assumed to redo in 1 day after a move
+      (`freeze_days`); counsel should say how long; (f) `--reshop` on the demo or the
+      video, only if the CEO wants it on screen.
 
 - [ ] Product: AI across the swap and onboarding (Udi in chat, 2026-12-10; written up in
       `docs/application/product_framework.md` section 7b, PR 14). Why: shows reviewers
@@ -86,6 +176,62 @@ will score.
       style reading (decimal commas, day-first dates) if real exports need it;
       (d6) a cost line per grade only once a sourced downtime cost exists (scorecard
       outside-reader question 3); none is shown today, on purpose.
+
+- [ ] Product: mandate-checked swap API, next. First cut done 2026-12-15
+      (`steadpoc/mandate.py`, see Done). Still open: (a) real mandate fields from a plant
+      buyer, a distributor and an underwriter (interviews; every value is invented);
+      (b) who may switch a war year and on what evidence (a person today, any person);
+      a sourced trigger (JWC listed area, a carrier's war-risk surcharge) is for the
+      CEO and Udi to pick; (c) a hold converted to a purchase is a new request today;
+      link the two so the hold's lot moves to the purchase without a gap; (d) a bound
+      loan on a war lane is only listed for review; what a person does then (top up
+      the long stop, convert to a sale) is for counsel and underwriters; (e) `--mandate`
+      on the demo or the video, only if the CEO wants it on screen; (f) pick an agent
+      standard (A2A, MCP) only when a partner asks for one.
+
+## Engineering
+
+- [ ] Accumulation, next: put events into the Monte Carlo (chance an event happens and
+      the days it adds), and an aggregate limit for the whole book. Needs a sourced
+      event frequency first (for example port strikes or closures per year at
+      Rotterdam and Antwerp); do not invent one.
+
+- [ ] Backtest step 2 (see `poc/DATA_AUDIT.md` section 4): real per-vessel arrival and
+      waiting times at one US port from Marine Cadastre AIS (CC0), with IMF PortWatch
+      chokepoint transits as the warning signal. Check the PortWatch licence first.
+
+- [ ] Backtest noise: report each month as the mean of several seeds with a range, so
+      single months can be read, not only the trend.
+
+- [ ] Sensitivity table: safety stock days by downtime cost per day, showing where a
+      swap beats no action, air freight and delay cover. Output as CSV and as text.
+
+- [ ] Parametric delay cover model that reproduces the published comparison (pays
+      $137,500 to $187,500 on the worked case, $250,000 top limit, 6 to 10 day
+      triggers). Find the published terms first; if they cannot be reproduced, write
+      a "For CEO" note.
+
+- [ ] Swap timeline as a state machine (alert, match, bind, release, return) with the
+      customs limits checked, including the 90 day temporary storage limit.
+
+- [ ] Stock feed, next: the simulation still draws random stock; let it read a feed
+      (or several) instead. Open questions for distributors are listed in
+      `poc/STOCK_FEED.md` (tonnes or bags, not TEU; customs status; promised lots).
+
+- [ ] Replace the invented delay model with a replay of public schedule reliability
+      data. Find sources that may be used and redistributed; record link and date.
+
+- [ ] Command line tool, rest of it: the demo (`python3 -m steadpoc.demo`) walks an
+      invented booking. Still open: read a booking, ETA updates and a stock feed from
+      files. The stock feed part is done (`--stock-feed`, 2026-11-20); booking and ETA
+      updates from files are still open.
+
+- [ ] Demo: add the parametric delay cover row to the term sheet comparison once that
+      model exists. (Long-stop date and method estimate added 2026-11-19.)
+
+## Parked: the stock loan (phase 2)
+
+Do not take these until Udi brings the loan back. Moved here unchanged on 2026-12-23.
 
 - [ ] Product: lender fee band, next. First cut done 2026-12-17 (`steadpoc/feeband.py`,
       see Done). Still open: (a) a distributor interview for every floor input
@@ -134,64 +280,6 @@ will score.
       (2) done 2026-11-18 and (3) done 2026-11-19, see Done. Why: accumulation is the
       first question a cargo underwriter will ask.
 
-- [ ] Programme: backtest step 2, real vessel arrivals from open data (the first
-      Engineering item below, moved up). Slice 1 done 2026-11-21: the AIS port call
-      extractor (`steadpoc/portcalls.py`), tested on invented reports. Blocked next:
-      the AIS download hosts are not reachable from the agent sandbox (see
-      DATA_AUDIT.md, "Step 2 progress"). Next slices: (a) a real port definition with
-      its chart source: anchorages done 2026-11-24 (see Done), berth areas still
-      open, needs a sourced chart or port map of the container terminals; (b) run real files once a host is reachable or a file is put
-      in the repo; (c) feed the call list into the backtest. Why: pull request 2 says weeks 1 to 3 "extend
-      our backtest with real vessel arrivals"; a first cut before 17 Jan makes that
-      line evidence, not a promise.
-
-- [ ] Product: purchase route, next. Slice 1 done 2026-11-22 (`steadpoc/purchase.py`)
-      and (a) done 2026-11-23 (demo term sheet section), see Done. Still open:
-      (b) replace the assumed 8% cost of capital and 30 holding days with
-      figures a plant or a public source gives; (c) first cut done 2026-11-28 on a
-      public proxy (see Done). Still open in (c): a polypropylene-only or European
-      spot series that may be stored in the repo, to replace the proxy; (d) done
-      2026-12-03, price-move shares on the demo term sheet (see Done); (e) done
-      2026-12-04, price risk on the short-warning purchase sheet (see Done); (f) done
-      2026-12-06, price risk in the lead time study (see Done). New: (g) a stress
-      that is not the index's own worst month: one grade's spot price swings more,
-      so the 100% "still cheaper" row needs a sourced grade-level fall before it
-      may be quoted as more than a floor.
-
-- [ ] Product: warning lead time, next. First cut done 2026-11-29 (see Done). Still
-      open: (a) a sourced figure for how many days a purchase from bonded stock takes
-      (order, payment, release); 3 days is an assumption; (b) done 2026-12-05, stock
-      that frees before the line stops, as a second view in the study (see Done);
-      (c) done 2026-12-01, `--warning` on the demo (see Done). New: (d) count the
-      route deadlines back from the stop date, not from T (a plant with 5 days of
-      stock and 3 days of warning really has 8 days); this needs the loan timeline
-      (alert, match, bind, release) to say whether the lender's lot can leave after
-      T, so check the brief's wording with the CEO first; (e) the same second view
-      on the demo (`--warning 3` with a lot freeing after T), only if the video needs it.
-
-- [ ] Product: paid hold on port stock, next (asked by Udi via CEO, 2026-11-29).
-      First cut done 2026-12-02 (`steadpoc/holds.py`, see Done). Still open:
-      (a) a fee level and hold length a distributor would accept (interviews; 0.25% of
-      held value is invented); (b) whether loan papers (agreement, collateral check,
-      long stop) can be done during a hold, so a converted hold binds as a loan on
-      short warning; this decides whether holds help plants that cannot buy (question
-      for underwriters and counsel); (c) done 2026-12-08, `--hold` on the demo (see
-      Done); (d) the early signal's real error, from ETA revision history (DATA_AUDIT.md
-      row D); sd 3 days is invented. New: (e) the T-7 market event in the demo is
-      invented; a distributor interview should say how fast port stock of one grade
-      really moves (days a lot stays unsold), which decides how often a hold matters.
-
-- [ ] Product: shared hold across plants, next (asked by Udi via CEO, 2026-11-29,
-      from the Mize comparison). First cut done 2026-12-09 (`steadpoc/sharedhold.py`,
-      see Done). Still open: (a) a shared hold placed on the early signal (the
-      triggered hold of `holds.py`), not only a standing one; (b) the real chance that
-      one event delays every vessel of a group, from arrival data (backtest step 2);
-      10% and 25% are invented; (c) a plant short on the shared hold falls back on
-      open-market stock (the no-hold route in `holds.py`); not counted yet, so the
-      short rows are a worst case for the hold alone; (d) whether plants would share a
-      hold and a distributor would sell one, and at what fee (interviews). Plants on
-      the same vessel never share (shown in the study).
-
 - [ ] Product: plant credit risk on a loan, next. First cut done 2026-12-22
       (`steadpoc/creditrisk.py`, see Done). From outside-reader question 2
       (2026-12-19) and Udi's open design decision (pledge alone or cover set up in
@@ -209,20 +297,6 @@ will score.
       these inputs the fee band floor ($20,804) plus the expected credit cost still
       sits under $28,000, so no published number moves.
 
-- [ ] Product: re-shop the hold before the bind, next. First cut done 2026-12-23
-      (`steadpoc/reshop.py`, see Done). Still open: (a) every price, haul cost, lot
-      turnover and hold fee is invented; a distributor interview should say whether a
-      held price is locked, whether a hold fee is refunded on a move, and whether a lot
-      is split for a smaller need; (b) a real feed (STOCK_FEED.md) would carry price and
-      warehouse location, which the matcher does not read today; (c) the hold fee is a
-      share of the stock's value even on the loan route, so it is large next to a
-      lender's fee per TEU; a loan-route hold fee set on the lender's fee would change
-      the loan column; (d) moves within one distributor (a cheaper lot at the same hub)
-      are treated as a re-price, not a re-shop, and never move the hold; (e) the
-      collateral check and deal pack are assumed to redo in 1 day after a move
-      (`freeze_days`); counsel should say how long; (f) `--reshop` on the demo or the
-      video, only if the CEO wants it on screen.
-
 - [ ] Product: settle the long stop in kind, next. First cut done 2026-12-19
       (`steadpoc/inkind.py`, see Done). Still open: (a) the spot premium (3%),
       sourcing cost ($150/TEU) and the chance identical stock is free at the long stop
@@ -237,51 +311,39 @@ will score.
       could reuse `matching.py` on a feed once the demo needs it; (e) arrival day and
       price move are taken as independent; a port-wide event may move both.
 
-- [ ] Product: how often a delay outruns stock, next. First cut done 2026-11-30 (see
-      Done). Still open: (a) days of stock per grade from plants (Udi's interviews);
-      the model cannot supply it; (b) the real shape of the delay tail from arrival
-      data (backtest step 2), which decides the 30 day share; (c) a first market size
-      line needs shipments a year per lane or grade from a public source; do not
-      invent one.
-
-## Engineering
-
-- [ ] Accumulation, next: put events into the Monte Carlo (chance an event happens and
-      the days it adds), and an aggregate limit for the whole book. Needs a sourced
-      event frequency first (for example port strikes or closures per year at
-      Rotterdam and Antwerp); do not invent one.
-
-- [ ] Backtest step 2 (see `poc/DATA_AUDIT.md` section 4): real per-vessel arrival and
-      waiting times at one US port from Marine Cadastre AIS (CC0), with IMF PortWatch
-      chokepoint transits as the warning signal. Check the PortWatch licence first.
-- [ ] Backtest noise: report each month as the mean of several seeds with a range, so
-      single months can be read, not only the trend.
-- [ ] Sensitivity table: safety stock days by downtime cost per day, showing where a
-      swap beats no action, air freight and delay cover. Output as CSV and as text.
-- [ ] Parametric delay cover model that reproduces the published comparison (pays
-      $137,500 to $187,500 on the worked case, $250,000 top limit, 6 to 10 day
-      triggers). Find the published terms first; if they cannot be reproduced, write
-      a "For CEO" note.
 - [ ] Long-stop premium: estimate the chance the late boxes pass a long-stop date from
       the delay distribution, price it, and compare with the $16,000 placeholder.
-- [ ] Swap timeline as a state machine (alert, match, bind, release, return) with the
-      customs limits checked, including the 90 day temporary storage limit.
-- [ ] Stock feed, next: the simulation still draws random stock; let it read a feed
-      (or several) instead. Open questions for distributors are listed in
-      `poc/STOCK_FEED.md` (tonnes or bags, not TEU; customs status; promised lots).
-- [ ] Replace the invented delay model with a replay of public schedule reliability
-      data. Find sources that may be used and redistributed; record link and date.
-- [ ] Command line tool, rest of it: the demo (`python3 -m steadpoc.demo`) walks an
-      invented booking. Still open: read a booking, ETA updates and a stock feed from
-      files. The stock feed part is done (`--stock-feed`, 2026-11-20); booking and ETA
-      updates from files are still open.
-- [ ] Demo: add the parametric delay cover row to the term sheet comparison once that
-      model exists. (Long-stop date and method estimate added 2026-11-19.)
+
 - [ ] Demo: warn when the long-stop date falls beyond the 90 day temporary storage
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
 
+- [x] 2026-12-23 Product: the finance director's test, first cut (Udi in chat; built by the CEO
+      agent to review a critique he passed on). SIMULATED ON PUBLIC AVERAGES AND INVENTED COSTS,
+      NOT A RESULT. `(cd poc && python3 -m steadpoc.ownstock [--quick] [--usd-per-tonne X]
+      [--lot-days N] [--most-stock N] [--shared-ship P] [--closures N])`. Day by day: a plant
+      with its own stock, against a lot at the port kept for one plant or shared by 3, 5 or 10,
+      restocked by sea or refilled by the plants' late boxes (sold back). Each way of working
+      picks its own cheapest stock on one set of ships and is priced on a fresh set.
+      Findings (a $20M a year plant, one lot a month, after stead.ai's $20,000 and the premium;
+      a stopped day $30,000 to $180,000): (1) the plant's own best stock is 18 to 27 days left
+      when the next lot is due on global averages, 33 to 42 from the Far East (about 6 to 7
+      weeks on average), never 5; (2) a lot kept for that plant alone costs it $27,000 to
+      $45,000 a year MORE than its own stock, so changing the 5 days does not fix the case;
+      (3) ten plants sharing one lot save $7,000 to $60,000 each if it is restocked by sea,
+      $19,000 to $75,000 if the late boxes refill it; three plants lose at $30,000 a day;
+      (4) with a lot every 11 days (33 a year, the published case) ten plants get -$7,000 to
+      $38,000; (5) at $1,315 a tonne, polypropylene today, $5,000 to $53,000; (6) with half the
+      lots on a shared ship and a two-week port closure every five years, -$2,000 to $62,000;
+      (7) a Far East importer that cannot hold more than 21 days (about 4 weeks on average)
+      stops about 0.9 times a year. Here even a lot for one plant pays ($19,000 at $30,000 a
+      day, $199,000 at $60,000), and one shared by ten saves $105,000 to $120,000 and $295,000
+      to $320,000. With a 28-day limit: $20,000 to $31,000 and $87,000 to $98,000. So the
+      product pays where more stock is not possible, not where it is merely thin. The cover
+      then pays for days stopped because the lot is empty: in (7), up to 19% of the group's
+      years, for $1,000 to $21,000 of premium a plant at $60,000 a day. 95 tests, one of them a
+      second engine written apart. Worked case and simulated run unchanged.
 - [x] 2026-12-23 Product: re-shop the hold before the bind, first cut (Udi via CEO,
       2026-11-29). `steadpoc/reshop.py`, run `(cd poc && python3 -m steadpoc.reshop)`.
       A hold placed at T-12 reads each daily mock feed until the bind (T-8) and moves

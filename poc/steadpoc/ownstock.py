@@ -1,0 +1,512 @@
+"""Is a lot at the port cheaper than simply holding more stock? The finance director's test.
+
+SIMULATED ON PUBLIC AVERAGES AND INVENTED COSTS. NOT A RESULT.
+
+Why it exists (Udi in chat, 2026-12-23, passing on a critique). No finance director pays for
+bridges and a cover when ten more days of stock cost less and stop almost every stoppage, and
+no plant that can hold stock runs on 5 days of it. So nothing here is compared with a thin
+stock. Every way of working is compared with the plant holding its own stock at the level that
+costs it least, and each one is then allowed to pick its own best level too. `--most-stock` caps that level, for a
+plant that cannot hold more.
+
+Three ways to protect a plant, counted in days of its own use:
+
+- alone: its own stock and nothing else;
+- a lot at the port, refilled by sea: when a late ship has emptied its own stock, the plant
+  buys what it needs from the lot day by day; the distributor replaces that weeks later;
+- a lot at the port, sold back: the same purchase, but when the plant's own late boxes land it
+  sells the same amount back, so the lot is full again within days.
+
+Each lot is tried for one plant alone and shared by several that use the same exact grade (same
+producer, same producing plant, same code) through the same port.
+
+How a day runs. Boxes land and pay back the lot first. Orders go out: one lot every
+`lot_days`, ordered `order_days` before it is due, sized to bring stock plus orders under way
+back to the target. Then every plant uses one day of stock. A plant with none left takes a day
+from the lot; if the lot is empty, its line stops for that day. The turn to go first moves by
+one plant every day. `stock_days` is what the plant plans to have left when its next lot is due.
+
+PUBLIC
+- `global_world()`: monthly on-time share and mean delay of late ships,
+  poc/data/schedule_reliability_monthly.csv (Sea-Intelligence press releases).
+- `FAR_EAST_TO_EUROPE`: the four 2026 months for which Xeneta gives both figures (opened
+  2026-12-23): February 18% to 19% on time and 4.9 days, August 6% and 8.2, September 4% and
+  9.9, October 7% and 9.0, average across all vessels, so divided here by the late share.
+  https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-february-2026-monthly-update
+  https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-august-2026
+  https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-september-2026
+  https://www.xeneta.com/blog/xeneta-schedule-reliability-scorecard-october-2026
+  Harsher than a normal year on that lane: April to June 2026 ran 39% on time.
+- Loss ratio 52% (Lloyd's 2025: combined ratio 87.6% less expense ratio 35.6%).
+  https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025
+
+ASSUMED, for plants, a distributor and underwriters to replace
+- the plant uses 8,000 tonnes a year at $2,500 a tonne ($20M, the published bridge case), one
+  lot a month, ordered 45 days ahead. $2,500 is far above polypropylene today: injection grade
+  was EUR 1,225 to 1,235 a tonne in north-west Europe on 2 to 4 December 2026
+  (https://www.chemportal.com.tr/markets/polymers.html), about $1,315 at the ECB rate of 1.0690
+  on 22 December. `--usd-per-tonne 1315` runs that price;
+- a tonne in stock costs 8% of its price a year for the money and $126 for storage (about $14 a
+  pallet a month); the lot at the port costs the same, split by the plants that share it;
+- a bridge costs what it does in the published case: a 6% margin and $99 a tonne for transport
+  and extra storage ($24,000 on 96 tonnes), sold back or not. No price is taken for the sale
+  back being at another price;
+- stead.ai's flat $20,000 a plant a year; restocking by sea takes 56 days;
+- delays are exponential around each month's mean, drawn lot by lot. Two stresses put plants
+  in trouble together: `shared_ship`, the share of lots that ride a ship the others also ride
+  that week, and port closures, when nothing lands for anyone;
+- the cover, proposed only: an agreed sum for each day a line stops because the lot is empty,
+  never more than the plant's own loss.
+
+HOW THE NUMBERS ARE KEPT HONEST. The best stock and lot are chosen on one set of ships and then
+priced on a larger, fresh set, so a setup cannot win by luck. A second, separately written
+day-by-day program (numpy, not in the repo) gave the same stops, bridges and stock on nine
+setups on 2026-12-23.
+
+What it leaves out: how many plants really use one grade through one port (nobody has told us),
+whether a distributor would run such a lot, the legal form of the sale back, false alarms,
+goods that age or change price, and rented storage near the plant, which a plant short of room
+would look at first (`--storage 378` shows space at three times the price).
+
+Run: (cd poc && python3 -m steadpoc.ownstock)              both sets of delays, a few minutes
+     (cd poc && python3 -m steadpoc.ownstock --quick)      smaller sample, rougher numbers
+     flags: --usd-per-tonne 1315, --lot-days 11, --stop-usd 30000, --fee 50000, --margin 0,
+            --capital 6, --storage 60, --most-stock 21 (a plant that cannot hold more),
+            --shared-ship 50, --closures 0.2
+"""
+import argparse
+import math
+import random
+from collections import defaultdict
+from dataclasses import dataclass, replace
+from functools import lru_cache
+
+from .backtest import load_months
+
+ALONE, BY_SEA, SOLD_BACK = "alone", "by sea", "sold back"
+REFILLS = (BY_SEA, SOLD_BACK)
+LLOYDS_LOSS_RATIO_2025 = 0.876 - 0.356
+DAYS_PER_MONTH = 365 / 12
+SEED = 20261223
+
+
+def _whole(name, value, least):
+    if isinstance(value, bool) or not isinstance(value, int) or value < least:
+        raise ValueError(f"{name} must be a whole number, {least} or more")
+
+
+def _share(name, value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
+        raise ValueError(f"{name} must be between 0 and 1")
+
+
+def _money(name, value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < float("inf"):
+        raise ValueError(f"{name} must be a number, 0 or more")
+
+
+@dataclass(frozen=True)
+class World:
+    """How late ships run. `months` holds (on-time share, mean days late of the late ones)."""
+    name: str
+    months: tuple
+    shared_ship: float = 0.0
+    closures_a_year: float = 0.0
+    closure_days: int = 14
+
+    def __post_init__(self):
+        if not self.months:
+            raise ValueError("needs at least one month")
+        for on_time, mean_late in self.months:
+            _share("on-time share", on_time)
+            if not mean_late > 0:
+                raise ValueError("mean days late must be above zero")
+        _share("shared_ship", self.shared_ship)
+        _money("closures_a_year", self.closures_a_year)
+        _whole("closure_days", self.closure_days, 0)
+
+
+def global_world(**stress) -> World:
+    return World("Global averages, 23 public months",
+                 tuple((m.on_time_share, m.mean_lateness_days) for m in load_months() if m.usable),
+                 **stress)
+
+
+FAR_EAST_TO_EUROPE = World(
+    "Far East to Europe, four 2026 months",
+    tuple((on_time, over_all / (1 - on_time))
+          for on_time, over_all in ((0.185, 4.9), (0.06, 8.2), (0.04, 9.9), (0.07, 9.0))))
+
+
+@dataclass(frozen=True)
+class Plant:
+    """One plant. Assumptions, not data."""
+    tonnes_a_year: float = 8_000
+    usd_per_tonne: float = 2_500
+    lot_days: int = 30
+    order_days: int = 45
+    capital_rate: float = 0.08
+    storage_usd_per_tonne: float = 126          # a year
+    stop_usd_per_day: float = 60_000
+
+    def __post_init__(self):
+        for name in ("tonnes_a_year", "usd_per_tonne", "capital_rate", "storage_usd_per_tonne", "stop_usd_per_day"):
+            _money(name, getattr(self, name))
+        if not self.tonnes_a_year or not self.usd_per_tonne:
+            raise ValueError("tonnes_a_year and usd_per_tonne must be above zero")
+        _whole("lot_days", self.lot_days, 1)
+        _whole("order_days", self.order_days, 1)
+
+    @property
+    def yearly_spend_usd(self) -> float:
+        return self.tonnes_a_year * self.usd_per_tonne
+
+    @property
+    def tonnes_a_day(self) -> float:
+        return self.tonnes_a_year / 365
+
+    @property
+    def stock_day_usd(self) -> float:
+        """What holding one more day of stock costs for a year."""
+        return self.tonnes_a_day * (self.usd_per_tonne * self.capital_rate + self.storage_usd_per_tonne)
+
+
+@dataclass(frozen=True)
+class Lot:
+    """Identical stock kept at the port. `days` is its size in days of ONE plant's use."""
+    days: int
+    plants: int = 10
+    refill: str = SOLD_BACK
+    restock_days: int = 56
+    margin_rate: float = 14_500 / 240_000       # the published bridge case
+    transport_usd_per_tonne: float = 9_500 / 96
+    fee_usd: float = 20_000
+
+    def __post_init__(self):
+        _whole("lot size", self.days, 0)
+        _whole("plants", self.plants, 1)
+        _whole("restock_days", self.restock_days, 1)
+        if self.refill not in REFILLS:
+            raise ValueError(f"refill must be one of {', '.join(REFILLS)}")
+        for name in ("margin_rate", "transport_usd_per_tonne", "fee_usd"):
+            _money(name, getattr(self, name))
+
+    @property
+    def days_per_plant(self) -> float:
+        return self.days / self.plants
+
+    def bridge_usd(self, plant: Plant, days: float) -> float:
+        """What taking this many days of use from the lot costs on top of the goods."""
+        return days * plant.tonnes_a_day * (plant.usd_per_tonne * self.margin_rate + self.transport_usd_per_tonne)
+
+
+@dataclass(frozen=True)
+class Outcome:
+    """Averages per plant and year. `group_years` holds, for every simulated year, the days
+    stopped across all the plants that share the lot."""
+    stop_days: float
+    stops: float
+    bridged_days: float
+    bridges: float
+    own_stock_days: float
+    group_years: tuple
+
+
+def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.Random) -> list:
+    """For each plant, its lots as (day due, day landed). Lots due up to `days` + 90."""
+    first_month = rng.randrange(len(world.months))
+    weeks = [(rng.random(), rng.expovariate(1.0)) for _ in range(days // 7 + 20)]
+    shut, t = [], 0.0
+    while world.closures_a_year and world.closure_days:
+        t += rng.expovariate(world.closures_a_year / 365)
+        if t >= days:
+            break
+        shut.append(int(t))
+    out = []
+    for _ in range(plants):
+        lots, due = [], rng.randrange(lot_days)
+        while due < days + 90:
+            on_time, mean_late = world.months[(int(due / DAYS_PER_MONTH) + first_month) % len(world.months)]
+            chance, size, shares = rng.random(), rng.expovariate(1.0), rng.random()
+            if shares < world.shared_ship:
+                chance, size = weeks[due // 7]
+            lands = due + (max(1, round(size * mean_late)) if chance >= on_time else 0)
+            for start in shut:                                  # in order, so back to back works
+                if start <= lands < start + world.closure_days:
+                    lands = start + world.closure_days
+            lots.append((due, lands))
+            due += lot_days
+        out.append(lots)
+    return out
+
+
+def _held(empty: int, first: int, last: int) -> int:
+    """Stock left at the end of each day from `first` to `last` - 1, added up, for a plant
+    whose own stock runs out on day `empty` if nothing lands."""
+    top, low = empty - first - 1, max(0, empty - last)
+    return (top + low) * (top - low + 1) // 2 if last > first and top > 0 else 0
+
+
+def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: int, refill: str,
+         restock_days: int, days: int, warm: int) -> dict:
+    """Run every plant in `schedule` day by day. Totals from day `warm` on, all plants together."""
+    n = len(schedule)
+    target = stock_days + order_days + lot_days
+    landing, ordering, size = defaultdict(list), defaultdict(list), {}
+    under_way, owed, empty, since = [0] * n, [0] * n, [stock_days] * n, [warm] * n
+    for p, lots in enumerate(schedule):
+        for k, (due, lands) in enumerate(lots):
+            if due < order_days:                                # at sea when the clock starts
+                size[p, k] = lot_days
+                under_way[p] += lot_days
+            else:
+                ordering[due - order_days].append((p, k))
+            landing[lands].append((p, k))
+    free, coming, look = lot, defaultdict(int), 0
+    bridged_on, stopped_on = [-9] * n, [-9] * n
+    stop_days = stops = bridged = bridges = held = 0
+    years = [0] * max(1, (days - warm) // 365)
+    for t in range(days):
+        free += coming.pop(t, 0)
+        for p, k in landing.get(t, ()):
+            q = size.pop((p, k))
+            under_way[p] -= q
+            back = min(owed[p], q)                              # 0 unless sold back
+            owed[p] -= back
+            free += back
+            if t > since[p]:
+                held += _held(empty[p], since[p], t)
+                since[p] = t
+            empty[p] = max(empty[p], t) + q - back
+        for p, k in ordering.get(t, ()):
+            q = max(0, target - max(0, empty[p] - t) - under_way[p] + owed[p])
+            size[p, k] = q
+            under_way[p] += q
+        if t < look:
+            continue
+        for i in range(n):
+            p = (i + t) % n
+            if empty[p] > t:
+                continue
+            if free > 0:
+                free -= 1
+                if refill == SOLD_BACK:
+                    owed[p] += 1
+                else:
+                    coming[t + restock_days] += 1
+                if t >= warm:
+                    bridged += 1
+                    bridges += bridged_on[p] != t - 1
+                bridged_on[p] = t
+            else:
+                if t >= warm:
+                    stop_days += 1
+                    stops += stopped_on[p] != t - 1
+                    years[min((t - warm) // 365, len(years) - 1)] += 1
+                stopped_on[p] = t
+        look = max(t + 1, min(empty))                           # nobody runs out before this day
+    for p in range(n):
+        held += _held(empty[p], since[p], days)
+    return dict(stop_days=stop_days, stops=stops, bridged=bridged, bridges=bridges, held=held,
+                years=years, free=free, owed=sum(owed), coming=sum(coming.values()))
+
+
+@lru_cache(maxsize=12)
+def _ships(world: World, lot_days: int, plants: int, days: int, groups: int, seed: int) -> tuple:
+    """One set of ships for each group. Kept, because every setup is tried on the same ships."""
+    return tuple(draw_lots(world, lot_days, plants, days, random.Random(seed * 100_003 + g))
+                 for g in range(groups))
+
+
+@lru_cache(maxsize=4096)
+def simulate(world: World, stock_days: int, lot_days: int = 30, order_days: int = 45,
+             lot: int = 0, plants: int = 1, refill: str = SOLD_BACK, restock_days: int = 56,
+             years: int = 6, groups: int = 60, seed: int = SEED, warm: int = 200) -> Outcome:
+    """Average year of one plant over `groups` groups of `plants` plants. The same seed gives the
+    same ships whatever the stock or the lot, so setups are compared on equal luck."""
+    for name, value, least in (("stock_days", stock_days, 0), ("lot_days", lot_days, 1),
+                               ("order_days", order_days, 1), ("lot", lot, 0), ("plants", plants, 1),
+                               ("restock_days", restock_days, 1), ("years", years, 1),
+                               ("groups", groups, 1), ("warm", warm, 0)):
+        _whole(name, value, least)
+    if refill not in REFILLS:
+        raise ValueError(f"refill must be one of {', '.join(REFILLS)}")
+    days = warm + 365 * years
+    total, group_years = defaultdict(int), []
+    for schedule in _ships(world, lot_days, plants, days, groups, seed):
+        r = play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm)
+        group_years += r["years"]
+        for key in ("stop_days", "stops", "bridged", "bridges", "held"):
+            total[key] += r[key]
+    per = groups * plants * years
+    return Outcome(total["stop_days"] / per, total["stops"] / per, total["bridged"] / per,
+                   total["bridges"] / per, total["held"] / per / 365, tuple(group_years))
+
+
+@dataclass(frozen=True)
+class Cover:
+    """Proposed only: an agreed sum for each day a line stops because the lot is empty."""
+    usd_per_day: float = 60_000
+    group_limit_usd: float | None = None
+    loss_ratio: float = LLOYDS_LOSS_RATIO_2025
+
+    def __post_init__(self):
+        _money("usd_per_day", self.usd_per_day)
+        if self.group_limit_usd is not None:
+            _money("group_limit_usd", self.group_limit_usd)
+        if not 0 < self.loss_ratio <= 1:
+            raise ValueError("the loss ratio must be above 0 and at most 1")
+
+    def claims(self, plant: Plant, outcome: Outcome) -> list:
+        """What the cover pays the whole group in each simulated year, smallest first."""
+        rate = min(self.usd_per_day, plant.stop_usd_per_day)
+        cap = float("inf") if self.group_limit_usd is None else self.group_limit_usd
+        return sorted(min(d * rate, cap) for d in outcome.group_years)
+
+
+@dataclass(frozen=True)
+class Bill:
+    """What protection costs one plant in an average year."""
+    own_stock: float
+    stops: float
+    lot: float = 0.0
+    bridges: float = 0.0
+    fee: float = 0.0
+    premium: float = 0.0
+    claims: float = 0.0                        # paid back by the cover
+
+    @property
+    def total(self) -> float:
+        return self.own_stock + self.stops + self.lot + self.bridges + self.fee + self.premium - self.claims
+
+
+def bill(plant: Plant, outcome: Outcome, lot: Lot | None = None, cover: Cover | None = None) -> Bill:
+    own = outcome.own_stock_days * plant.stock_day_usd
+    stops = outcome.stop_days * plant.stop_usd_per_day
+    if lot is None:
+        if cover is not None:
+            raise ValueError("the cover needs a lot: it pays when the lot is empty")
+        return Bill(own, stops)
+    claims = premium = 0.0
+    if cover is not None:
+        paid = cover.claims(plant, outcome)
+        claims = sum(paid) / len(paid) / lot.plants
+        premium = claims / cover.loss_ratio
+    return Bill(own, stops, lot.days_per_plant * plant.stock_day_usd,
+                lot.bridge_usd(plant, outcome.bridged_days), lot.fee_usd, premium, claims)
+
+
+@dataclass(frozen=True)
+class Setup:
+    stock_days: int
+    lot: Lot | None
+    outcome: Outcome
+    bill: Bill
+
+
+STOCKS = tuple(range(3, 61, 3))
+LOT_SIZES = {1: (3, 6, 10, 15), 3: (6, 12, 20, 30), 5: (10, 20, 30, 45), 10: (20, 40, 70, 110)}
+
+
+def _run(plant: Plant, world: World, stock: int, lot: Lot | None, plant_years: int, seed: int,
+         years: int = 6) -> Outcome:
+    """Every setup rests on the same number of plant years, whatever the size of the group."""
+    n = lot.plants if lot else 1
+    return simulate(world, stock, plant.lot_days, plant.order_days, lot.days if lot else 0, n,
+                    lot.refill if lot else SOLD_BACK, lot.restock_days if lot else 56,
+                    years, max(1, round(plant_years / n / years)), seed)
+
+
+def _cheapest(plant, world, tries, cover, plant_years) -> Setup:
+    """Chosen on one set of ships, then priced on a fresh set four times the size."""
+    tries = list(tries)
+    if not tries:
+        raise ValueError("nothing to try")
+    stock, lot = min(tries, key=lambda x: bill(plant, _run(plant, world, *x, plant_years, SEED), x[1], cover).total)
+    o = _run(plant, world, stock, lot, 4 * plant_years, SEED + 1)
+    return Setup(stock, lot, o, bill(plant, o, lot, cover))
+
+
+def best_alone(plant: Plant, world: World, plant_years: int = 3000, stocks=STOCKS) -> Setup:
+    """The plant's own cheapest stock level. This is what we have to beat."""
+    return _cheapest(plant, world, ((s, None) for s in stocks), None, plant_years)
+
+
+def best_with_lot(plant: Plant, world: World, plants: int, refill: str = SOLD_BACK,
+                  cover: Cover | None = None, plant_years: int = 3000, stocks=STOCKS,
+                  sizes=None, **terms) -> Setup:
+    """The cheapest mix of own stock and lot. `terms` are `Lot` fields (fee_usd, margin_rate ...)."""
+    sizes = sizes or LOT_SIZES.get(plants) or tuple(plants * k for k in (2, 4, 7, 11))
+    lots = [Lot(size, plants, refill, **terms) for size in sizes]
+    return _cheapest(plant, world, ((s, lot) for s in stocks for lot in lots), cover, plant_years)
+
+
+def percentile(sorted_values, share: float) -> float:
+    """The value that at least `share` of the years stay at or below."""
+    if not sorted_values:
+        raise ValueError("needs at least one value")
+    _share("share", share)
+    return sorted_values[max(0, math.ceil(len(sorted_values) * share - 1e-9) - 1)]
+
+
+def _k(usd: float) -> str:
+    return f"${usd / 1000:,.0f}k"
+
+
+def report(plant: Plant, world: World, groups=(1, 3, 5, 10), stop_costs=(30_000, 60_000, 180_000),
+           plant_years: int = 3000, cover: Cover = Cover(), stocks=STOCKS, **terms) -> str:
+    lines = [f"{world.name}. One lot every {plant.lot_days} days, ${plant.yearly_spend_usd / 1e6:.0f}M a year. "
+             f"One more day of stock costs ${plant.stock_day_usd:,.0f} a year."]
+    for usd in stop_costs:
+        p = replace(plant, stop_usd_per_day=usd)
+        base = best_alone(p, world, plant_years, stocks)
+        lines += ["", f"  A stopped day costs {_k(usd)}. Own stock only: {base.stock_days} days left when the next "
+                      f"lot is due, {base.outcome.stops:.2f} stops and {_k(base.bill.total)} a year."]
+        for refill in REFILLS:
+            for n in groups:
+                s = best_with_lot(p, world, n, refill, cover, plant_years, stocks, **terms)
+                gain = base.bill.total - s.bill.total
+                paid = cover.claims(p, s.outcome)
+                lines.append(
+                    f"    lot for {n:>2}, {refill:9}: {'saves' if gain >= 0 else 'COSTS'} {_k(abs(gain)):>4}"
+                    f"{'     ' if gain >= 0 else ' more'} a plant | own stock {s.stock_days:>2} days, lot "
+                    f"{s.lot.days_per_plant:.0f} days a plant, {s.outcome.bridges:.1f} bridges, "
+                    f"{s.outcome.stops:.2f} stops | cover: premium {_k(s.bill.premium)} a plant, pays in "
+                    f"{sum(x > 0 for x in paid) / len(paid):.0%} of years, {_k(percentile(paid, 0.99))} for the "
+                    f"group in a 1 in 100 year")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Is a lot at the port cheaper than more stock? Simulated.")
+    ap.add_argument("--lot-days", type=int, default=30)
+    ap.add_argument("--stop-usd", type=float, action="append")
+    ap.add_argument("--usd-per-tonne", type=float, default=2_500)
+    ap.add_argument("--margin", type=float, help="percent of the goods' price per bridge")
+    ap.add_argument("--most-stock", type=int, default=60, help="the most days of stock the plant can hold")
+    ap.add_argument("--fee", type=float, default=20_000)
+    ap.add_argument("--capital", type=float, default=8)
+    ap.add_argument("--storage", type=float, default=126, help="dollars a tonne a year")
+    ap.add_argument("--shared-ship", type=float, default=0, help="percent of lots on a shared ship")
+    ap.add_argument("--closures", type=float, default=0, help="port closures of 14 days a year")
+    ap.add_argument("--quick", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        plant = Plant(usd_per_tonne=a.usd_per_tonne, lot_days=a.lot_days, capital_rate=a.capital / 100,
+                      storage_usd_per_tonne=a.storage)
+        terms = {"fee_usd": a.fee} | ({} if a.margin is None else {"margin_rate": a.margin / 100})
+        stocks = STOCKS if a.most_stock >= 60 else tuple(sorted({*range(0, a.most_stock + 1, 3), a.most_stock}))
+        stress = dict(shared_ship=a.shared_ship / 100, closures_a_year=a.closures)
+        worlds = (global_world(**stress), replace(FAR_EAST_TO_EUROPE, **stress))
+        print("SIMULATED on public averages and invented costs. Not a result, not a quote. The cover is only proposed.")
+        for world in worlds:
+            print()
+            print(report(plant, world, stop_costs=tuple(a.stop_usd or (30_000, 60_000, 180_000)),
+                         plant_years=600 if a.quick else 3000, stocks=stocks, **terms), flush=True)
+    except ValueError as e:
+        ap.error(str(e))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
