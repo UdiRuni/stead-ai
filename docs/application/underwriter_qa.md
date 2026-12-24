@@ -154,11 +154,28 @@ full: a cargo underwriter will hear those three letters as the insurance.
     $60,000 a stopped day), strikes that lock the stock in made 17% to 70% of the cover's claims,
     depending on how long and how often. The premium we quote elsewhere ($12,000 to $20,000 a
     plant) leaves them out, so it will rise. The group's yearly limit of $2M still caps the loss.
-  - Strikes do hit our ports. A Belgian national strike in November 2025 meant "all
-    vessel traffic has been temporarily halted"
+  - Strikes do hit our ports. A Belgian national strike in November 2025 meant "all vessel traffic
+    has been temporarily halted"
     (https://www.hapag-lloyd.com/de/services-information/offices-localinfo/local-news/2025/11/belgian-national-strike-disrupts-port-operations-and-logistics-c.html).
-    We found no public source that says whether goods in port tank terminals could still leave by
-    road in such a strike; that is a question for terminals.
+  - **Does a strike really lock the stock in? In Rotterdam in October 2025, mostly not.** The
+    lashers stopped the sea side. The port authority said the land side carried on as normal, and
+    APM Terminals that boxes still left by rail, road or barge (Binnenvaartkrant, 10 Oct 2025, in
+    Dutch,
+    https://binnenvaartkrant.nl/grote-vertragingen-in-rotterdamse-haven-door-staking-sjorders).
+    Hutchison Ports said the same of barges, trains and trucks
+    (https://media.shipco.com/rotterdam-labor-dispute-brings-back-port-delays-across-northern-europe/).
+    One terminal, RWG, did close its gate and stop its land side, because of demonstrations
+    (Contargo, undated,
+    https://www.contargo.net/en/business/business-news/detail-business/update-on-the-strike-in-rotterdam/).
+  - **In Antwerp we do not know.** Ships could not pass on 14 October 2025. On 26 November 2025
+    actions on roads, bridges and roundabouts in the port caused "serious hindrance" to road
+    traffic (Nieuwsblad Transport, in Dutch, part of the page is behind a paywall,
+    https://www.nt.nl/havens/2025/11/26/laatste-stakingsdag-belgie-zorgt-voor-veel-vertraging-havens-en-luchthavens/).
+    No source we found says whether cargo could still be collected.
+  - **What this means for the price.** The 17% to 70% above is the worst case, where every strike
+    locks the stock in. A strike that stops only ships hurts a sharing plant far less in our model.
+    How often each kind happens is not known. These sources are about container terminals; none
+    covers a chemical tank terminal or customs release in a strike. Ask the terminal both.
   - Keeping part of the stock away from the port would cut this risk (product case section 7f).
 - **Two ports are not two risks.** In October 2025 strikes hit Rotterdam and Antwerp at the same
   time (S&P Global,

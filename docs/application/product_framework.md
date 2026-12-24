@@ -495,6 +495,10 @@ A shared stock that a distributor keeps for a group of plants is a small, privat
 a vendor-based inventory. The strategy is about essential goods such as food, water, fuel
 and medicines; it does not name TDI or foam, and no public body has endorsed us.
 
+**A line we do not cross (Udi, 2026-12-24).** We stay out of national and EU reserves. Our stock
+is private: plants pay for it and a distributor owns it. We would not draw on, manage or replace
+any state stock.
+
 **4. Uncertainty: what still works when the shock is big.** The proposed cover excludes or
 limits war and port-wide closures. The service works either way: the stock is already on this
 side of the disruption, so in a war it buys time while ships go round the Cape (38 to 45 days
@@ -536,12 +540,12 @@ circulation"
 ([European Commission](https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operation/storage_en)).
 Seveso duties apply wherever the TDI sits. Some tank container firms already offer storage of
 full containers with dangerous goods and heating "at some sites", and carry isocyanates
-([Hoyer](https://www.hoyer-group.com/en/industry-sectors/chemicals)); we have not found a named
-inland site licensed for TDI.
+([Hoyer](https://www.hoyer-group.com/en/industry-sectors/chemicals)); we have not confirmed a
+named inland site licensed for TDI.
 
 | Where | What it could fix | What it costs or risks | What we must learn |
 |---|---|---|---|
-| Port terminal (today's case) | Refill straight from the late tanks; one site for the group | Closures and queues hit the stock and the ships at once | Can tanks leave a terminal by road when the port is shut to ships? |
+| Port terminal (today's case) | Refill straight from the late tanks; one site for the group | Closures and queues hit the stock and the ships at once | Can tanks leave a chemical terminal by road, with customs release, when the port is shut to ships? Container terminals in Rotterdam mostly kept their land side open in October 2025 ([Binnenvaartkrant, in Dutch](https://binnenvaartkrant.nl/grote-vertragingen-in-rotterdamse-haven-door-staking-sjorders)); one closed its gate |
 | Inland depot or tank farm, between the port and the plants | Out of reach of a port closure; closer to the plants, so a draw arrives sooner | A second truck trip for every refill; a licensed, heated site for TDI; customs warehouse status or duty paid | Is there such a site near our plants, at what price a tank a day? |
 | Split: part at the port, part inland | Spreads the risk without losing the easy refill | Two sites to run and audit; smaller lots at each | How the split changes stops and claims (CTO, simulated) |
 | A member plant's spare permitted room | No new site | Competitors hold each other's stock; the permit limit is the reason we exist | Whether any plant has room under its cap at all |
@@ -549,10 +553,21 @@ inland site licensed for TDI.
 
 **What it would change.** The register and the two records stay the same; only the "no tank
 free" rule would name every site. The price of the cover would depend on how much of the stock a
-port closure can lock in. Next steps: a Product ask for the CTO (split port and inland stock
-against a port closure, simulated) and two questions for Udi's calls: where would a terminal or a
-tank container firm keep TDI inland, and could tanks leave a port terminal by road when the port
-was shut to ships in October and November 2025?
+port closure can lock in.
+
+**What we need the Lab's help to check (Udi, 2026-12-24).** We have not confirmed any named inland
+site licensed to hold TDI, and our desk check was not completed. In weeks 6 to 8 we would ask,
+through the Lab's network of underwriters, brokers and terminals:
+
+1. Which licensed inland sites could hold part of the stock, and at what price a tank a day?
+2. How would an underwriter judge the risk there, against the port?
+3. Does a chemical terminal at the port keep releasing tanks by road when the port is shut to
+   ships? If yes, inland stock is worth less than it looks, and the port may be good enough.
+
+No mentor or site has agreed to help. Beside it, a Product ask for the CTO: split port and inland
+stock against a port closure (simulated).
+
+**Private storage only.** National and EU reserves are out of scope (section 7e, part 3).
 
 ## 8. Tradeoffs
 

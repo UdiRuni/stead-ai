@@ -154,11 +154,12 @@ stock days, the two records that trigger it, the agreed sum a day, the yearly li
 plants of a group on one ship, and the exclusions.
 
 Weeks 6 to 8, supply. We ask terminals and distributors what a shared stock needs: one approved
-TDI, heated storage, a price and rules for selling tanks back. We turn our mock register into
+TDI, heated storage, a price and rules for selling tanks back. With the Lab's help, we check
+whether part of it could sit inland. We turn our mock register into
 one an underwriter could read.
 
 Weeks 9 to 10, paper pilot. With mentors, we walk one late ship and one bad year through every
-step, no goods moved. If a mentor can share live shipments, we follow those too.
+step, no goods moved.
 
 All our interviews go through the Lab's network, from week 1: underwriters, claims teams,
 brokers, plants and terminals.
@@ -166,7 +167,7 @@ brokers, plants and terminals.
 At Demo Day we will present a wording and a price method shaped by underwriters and ready for a
 lead syndicate to review, plus a pilot plan.
 
-(245 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for foam plants sharing a port stock.)
+(247 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for foam plants sharing a port stock.)
 
 **Q (Cohort 18 form). Do you already work with insurance companies? Tell us a little about your experience with insurers for the solution you're working on, or other solutions you've launched 250 words.** (Programme: traction within the insurance industry; Team)
 
@@ -345,7 +346,7 @@ The public side. Their foam goes into mattresses and sofas, and polyurethane foa
 mattresses in hospitals. TDI is hazardous, so the extra stock waits at a licensed chemical terminal, not on
 the plant's site. The EU's Stockpiling Strategy asks for more work with the private sector,
 including "vendor-based inventories"; ours is a small private example. It does not name foam,
-and no public body backs us.
+no public body backs us, and we would not draw on or replace any national reserve.
 
 Then AI. Today a rule and a small statistical model raise the alert, on mock data. Next, AI
 would rank draws by days to a stop when the stock cannot serve everyone, read news of closures
@@ -456,8 +457,9 @@ product development focus)
   days, the two records, the sum a day, yearly limits, no two plants on one ship, exclusions)
   that a lead underwriter can review.
 - Weeks 6 to 8, supply: ask terminals and distributors what a shared stock needs (one approved
-  TDI, heated storage, a price, rules for selling tanks back); turn our mock register into one
-  an underwriter could read.
+  TDI, heated storage, a price, rules for selling tanks back). Check with the Lab's help whether
+  part of the stock could sit at a licensed inland site. Turn our mock register into one an
+  underwriter could read.
 - Weeks 9 to 10, paper pilot: walk one late ship and one bad year through every step with
   mentors, no goods moved. Live shipments are a bonus. List what a first group and a first
   facility would need.
@@ -468,7 +470,9 @@ Co-design, not customers. We want a marine cargo underwriter and a claims lead t
 wording and the price method with us, and a specialty broker to tell us how it would be placed.
 We also ask for introductions for interviews: underwriters, claims teams, brokers, their
 insured plants, terminals and distributors. These are research interviews, not sales calls.
-Finding the group, the distributor and two advisors is our job.
+One thing we have not settled, and want help to check: which licensed inland
+sites could hold part of the stock, and how an underwriter would judge the risk there against
+the port. Finding the group, the distributor and two advisors is our job.
 
 **Q. What does success look like at Demo Day?** (Programme)
 
