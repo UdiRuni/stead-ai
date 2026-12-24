@@ -15,13 +15,14 @@ ON_TIME = o.World("never late", ((1.0, 5.0),))
 ALWAYS = o.World("always late", ((0.0, 8.0),))
 
 
-def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days):
+def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days,
+              locked=()):
     """The same rules, one unit and one day at a time, with nothing clever in it."""
     n = len(schedule)
     hand, owed = [stock_days] * n, [0] * n
     boxes = [[[due, lands, lot_days if due < order_days else None] for due, lands in lots] for lots in schedule]
     free, restock = lot, []
-    out = dict(stop_days=0, stops=0, bridged=0, bridges=0, held=0, at_port=0)
+    out = dict(stop_days=0, stops=0, bridged=0, bridges=0, held=0, at_port=0, locked_stop_days=0)
     years = [[0] * n for _ in range(max(1, (days - warm) // 365))]
     was = [None] * n                                     # what each plant did yesterday
     for t in range(days):
@@ -46,7 +47,7 @@ def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_d
             if hand[p] > 0:
                 hand[p] -= 1
                 now = "own"
-            elif free > 0:
+            elif free > 0 and not any(start <= t < end for start, end in locked):
                 free -= 1
                 now = "lot"
                 if refill == o.SOLD_BACK:
@@ -61,6 +62,7 @@ def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_d
                 out["bridged"] += now == "lot"
                 out["bridges"] += now == "lot" and was[p] != "lot"
                 out["stop_days"] += now == "stop"
+                out["locked_stop_days"] += now == "stop" and any(start <= t < end for start, end in locked)
                 out["stops"] += now == "stop" and was[p] != "stop"
                 if now == "stop":
                     years[min((t - warm) // 365, len(years) - 1)][p] += 1
@@ -74,13 +76,16 @@ def test_the_engine_matches_a_slow_one_written_apart(seed):
     rng = random.Random(seed)
     world = o.World("rough", tuple((rng.random() * 0.8, rng.uniform(2, 14)) for _ in range(4)),
                     shared_ship=rng.choice((0, 0.5, 1)), closures_a_year=rng.choice((0, 1, 4)),
-                    shape=rng.choice((0.5, 1, 2)), shared_weeks=1 + seed % 3)
+                    shape=rng.choice((0.5, 1, 2)), shared_weeks=1 + seed % 3,
+                    strikes_a_year=rng.choice((0, 2, 6)), strike_days=rng.choice((0, 3, 14)))
     n, lot_days, order_days = rng.randint(1, 6), rng.choice((1, 7, 11, 30)), rng.choice((1, 20, 45))
     stock, lot = rng.randint(0, 25), rng.choice((0, 1, 5, 20, 60))
     warm, days = rng.choice((0, 50, 200)), 565
-    ships = o.draw_lots(world, lot_days, n, days, random.Random(seed))
+    locked = o.strike_windows(world, days, random.Random(seed + 1000))
+    ships = o.draw_lots(world, lot_days, n, days, random.Random(seed), locked)
     for refill in o.REFILLS:
-        args = (ships, stock, lot_days, order_days, lot, refill, rng.choice((1, 56)), days, warm, rng.choice((0, 3, 12)))
+        args = (ships, stock, lot_days, order_days, lot, refill, rng.choice((1, 56)), days, warm,
+                rng.choice((0, 3, 12)), locked)
         assert o.play(*args) == slow_play(*args)
 
 

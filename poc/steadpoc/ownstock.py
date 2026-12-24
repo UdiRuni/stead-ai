@@ -59,6 +59,13 @@ ASSUMED, for plants, a distributor and underwriters to replace
   trouble together: `shared_ship`, the share of lots that ride a ship the others also ride that
   week; `shared_weeks`, over how many weeks in a row those ships run late as one (a typhoon or a
   queue does not hit one sailing only); and port closures, when nothing lands for anyone;
+- strikes (`strikes_a_year`, `strike_days`, see `strike_study`): nothing lands AND nobody can draw
+  on the lot while one lasts, the worst case for a shared stock. A pilots' action that only stops
+  ships is a closure instead. How often a strike would lock stock in is not known: none of the
+  pages we read on Antwerp's ten-day pilots' action of October 2025 (about 150 ships blocked,
+  https://www.brusselstimes.com/belgium/1794061/chaos-continues-as-belgian-port-strike-enters-10th-day/,
+  read 2026-12-24) says whether goods in port warehouses could still leave by road. The grid of
+  strikes is invented;
 - the cover, proposed only: an agreed sum for each day a line stops because the lot is empty,
   never more than the plant's own loss.
 
@@ -77,6 +84,8 @@ Run: (cd poc && python3 -m steadpoc.ownstock)              both sets of delays, 
      flags: --usd-per-tonne 1315, --lot-days 11, --stop-usd 30000, --fee 50000, --margin 0,
             --capital 6, --storage 60, --most-stock 21 (a plant that cannot hold more),
             --site-tonnes 92 (more waits at the port), --shared-ship 50, --closures 0.2, --shape 0.5
+     (cd poc && python3 -m steadpoc.ownstock --strikes --shared-ship 100)   strikes that lock the lot in,
+            setups fixed in advance (--alone-days 20, --share-days 12, --lot 40, --plants 10)
 """
 import argparse
 import math
@@ -120,6 +129,8 @@ class World:
     closure_days: int = 14
     shape: float = 1.0                          # of the delay tail: 1 is exponential
     shared_weeks: int = 1                       # shared ships due this many weeks in a row are late as one
+    strikes_a_year: float = 0.0                 # strikes that lock the port stock in, as well as stop landings
+    strike_days: int = 7
 
     def __post_init__(self):
         if not self.months:
@@ -132,6 +143,8 @@ class World:
         _money("closures_a_year", self.closures_a_year)
         _whole("closure_days", self.closure_days, 0)
         _whole("shared_weeks", self.shared_weeks, 1)
+        _money("strikes_a_year", self.strikes_a_year)
+        _whole("strike_days", self.strike_days, 0)
         _money("shape", self.shape)
         if not self.shape:
             raise ValueError("shape must be above zero")
@@ -243,10 +256,27 @@ class Outcome:
     group_years: tuple
     port_days: float = 0.0
     plant_years: tuple = ()
+    locked_stop_days: float = 0.0               # days stopped while a strike locked the lot in
 
 
-def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.Random) -> list:
-    """For each plant, its lots as (day due, day landed). Lots due up to `days` + 90."""
+def strike_windows(world: World, days: int, rng: random.Random) -> tuple:
+    """Strikes as (first day, first day after), starting before `days`, in order. None if the
+    world has no strikes. Drawn from their own random numbers, so adding strikes never changes
+    the ships: a world with and without them is compared on the same luck."""
+    _whole("days", days, 0)
+    out, t = [], 0.0
+    while world.strikes_a_year and world.strike_days:
+        t += rng.expovariate(world.strikes_a_year / 365)
+        if t >= days:
+            break
+        out.append((int(t), int(t) + world.strike_days))
+    return tuple(out)
+
+
+def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.Random,
+              locked: tuple = ()) -> list:
+    """For each plant, its lots as (day due, day landed). Lots due up to `days` + 90. Nothing
+    lands in a port closure or during a strike (`locked`, from `strike_windows`)."""
     def size_of_delay():
         """Mean 1; scaled by the month's mean delay."""
         return rng.expovariate(1.0) if world.shape == 1 else rng.gammavariate(world.shape, 1 / world.shape)
@@ -260,6 +290,7 @@ def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.R
         if t >= days:
             break
         shut.append(int(t))
+    windows = sorted([(start, start + world.closure_days) for start in shut] + [tuple(w) for w in locked])
     out = []
     for _ in range(plants):
         lots, due = [], rng.randrange(lot_days)
@@ -269,9 +300,9 @@ def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.R
             if shares < world.shared_ship:
                 chance, size = weeks[(due // 7 + offset) // world.shared_weeks]
             lands = due + (max(1, round(size * mean_late)) if chance >= on_time else 0)
-            for start in shut:                                  # in order, so back to back works
-                if start <= lands < start + world.closure_days:
-                    lands = start + world.closure_days
+            for start, end in windows:                          # in order of start, so back to back works
+                if start <= lands < end:
+                    lands = end
             lots.append((due, lands))
             due += lot_days
         out.append(lots)
@@ -286,9 +317,12 @@ def _held(empty: int, first: int, last: int) -> int:
 
 
 def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: int, refill: str,
-         restock_days: int, days: int, warm: int, site_days: int = NO_LIMIT) -> dict:
-    """Run every plant in `schedule` day by day. Totals from day `warm` on, all plants together."""
+         restock_days: int, days: int, warm: int, site_days: int = NO_LIMIT, locked: tuple = ()) -> dict:
+    """Run every plant in `schedule` day by day. Totals from day `warm` on, all plants together.
+    On a day inside a `locked` window (a strike) the lot is still there but nobody can take from
+    it; `locked_stop_days` counts the days stopped on such days."""
     n = len(schedule)
+    shut_days = {t for start, end in locked for t in range(max(0, start), min(days, end))}
     target = stock_days + order_days + lot_days
     landing, ordering, size = defaultdict(list), defaultdict(list), {}
     under_way, owed, empty, since = [0] * n, [0] * n, [stock_days] * n, [warm] * n
@@ -302,7 +336,7 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
             landing[lands].append((p, k))
     free, coming, look = lot, defaultdict(int), 0
     bridged_on, stopped_on = [-9] * n, [-9] * n
-    stop_days = stops = bridged = bridges = held = at_port = 0
+    stop_days = stops = bridged = bridges = held = at_port = locked_stop_days = 0
     years = [defaultdict(int) for _ in range(max(1, (days - warm) // 365))]     # days stopped, by plant
     for t in range(days):
         free += coming.pop(t, 0)
@@ -323,11 +357,12 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
             under_way[p] += q
         if t < look:
             continue
+        is_locked = t in shut_days
         for i in range(n):
             p = (i + t) % n
             if empty[p] > t:
                 continue
-            if free > 0:
+            if free > 0 and not is_locked:
                 free -= 1
                 if refill == SOLD_BACK:
                     owed[p] += 1
@@ -340,6 +375,7 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
             else:
                 if t >= warm:
                     stop_days += 1
+                    locked_stop_days += is_locked
                     stops += stopped_on[p] != t - 1
                     years[min((t - warm) // 365, len(years) - 1)][p] += 1
                 stopped_on[p] = t
@@ -348,15 +384,19 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
         held += _held(empty[p], since[p], days)
         at_port += _held(empty[p] - site_days, since[p], days)
     return dict(stop_days=stop_days, stops=stops, bridged=bridged, bridges=bridges, held=held,
-                at_port=at_port, years=[tuple(sorted(y.values())) for y in years],
+                at_port=at_port, locked_stop_days=locked_stop_days, years=[tuple(sorted(y.values())) for y in years],
                 free=free, owed=sum(owed), coming=sum(coming.values()))
 
 
 @lru_cache(maxsize=12)
 def _ships(world: World, lot_days: int, plants: int, days: int, groups: int, seed: int) -> tuple:
-    """One set of ships for each group. Kept, because every setup is tried on the same ships."""
-    return tuple(draw_lots(world, lot_days, plants, days, random.Random(seed * 100_003 + g))
-                 for g in range(groups))
+    """One set of ships, and the strikes, for each group. Kept, because every setup is tried on
+    the same ships."""
+    out = []
+    for g in range(groups):
+        locked = strike_windows(world, days, random.Random(f"strikes {seed} {g}"))
+        out.append((draw_lots(world, lot_days, plants, days, random.Random(seed * 100_003 + g), locked), locked))
+    return tuple(out)
 
 
 @lru_cache(maxsize=4096)
@@ -375,16 +415,17 @@ def simulate(world: World, stock_days: int, lot_days: int = 30, order_days: int 
         raise ValueError(f"refill must be one of {', '.join(REFILLS)}")
     days = warm + 365 * years
     total, group_years, plant_years = defaultdict(int), [], []
-    for schedule in _ships(world, lot_days, plants, days, groups, seed):
-        r = play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days)
+    for schedule, locked in _ships(world, lot_days, plants, days, groups, seed):
+        r = play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days,
+                 locked)
         group_years += [sum(y) for y in r["years"]]
         plant_years += r["years"] if detail else []
-        for key in ("stop_days", "stops", "bridged", "bridges", "held", "at_port"):
+        for key in ("stop_days", "stops", "bridged", "bridges", "held", "at_port", "locked_stop_days"):
             total[key] += r[key]
     per = groups * plants * years
     return Outcome(total["stop_days"] / per, total["stops"] / per, total["bridged"] / per,
                    total["bridges"] / per, total["held"] / per / 365, tuple(group_years),
-                   total["at_port"] / per / 365, tuple(plant_years))
+                   total["at_port"] / per / 365, tuple(plant_years), total["locked_stop_days"] / per)
 
 
 @dataclass(frozen=True)
@@ -529,6 +570,85 @@ def report(plant: Plant, world: World, groups=(1, 3, 5, 10), stop_costs=(30_000,
     return "\n".join(lines)
 
 
+@dataclass(frozen=True)
+class StrikeRow:
+    """One strike setting, one plant's average year, with the setups fixed in advance."""
+    strikes_a_year: float
+    strike_days: int
+    alone: Outcome
+    share: Outcome
+    alone_bill: Bill
+    share_bill: Bill
+    claims: tuple                               # the group's claims in each simulated year, smallest first
+    calm_claims: tuple                          # the same ships with no strike
+
+    @property
+    def saving(self) -> float:
+        return self.alone_bill.total - self.share_bill.total
+
+    @property
+    def locked_share(self) -> float:
+        """Of the days a sharing plant stops, the part that falls while a strike locks the lot in."""
+        return self.share.locked_stop_days / self.share.stop_days if self.share.stop_days else 0.0
+
+    @property
+    def strike_claims_share(self) -> float:
+        """Of the cover's expected claims, the part the strikes add (same ships, no strike, for the rest)."""
+        now, calm = sum(self.claims), sum(self.calm_claims)
+        return max(0.0, now - calm) / now if now else 0.0
+
+
+STRIKE_GRID = ((0.0, 7), (0.2, 7), (0.2, 14), (1.0, 3), (1.0, 7), (2.0, 7))
+
+
+def strike_study(plant: Plant, world: World, alone_days: int, share_days: int, lot: Lot,
+                 cover: Cover = Cover(), grid=STRIKE_GRID, plant_years: int = 3000,
+                 seed: int = SEED) -> list:
+    """What a strike that locks the port stock in does to a plant alone and to a group that shares
+    the lot. The setups (own stock alone, own stock and lot when sharing) are fixed before any
+    strike, as a plant would choose them; every row runs on the same ships. A strike also stops
+    landings, like a closure; the difference is that nobody can draw on the lot while it lasts."""
+    _whole("alone_days", alone_days, 0)
+    _whole("share_days", share_days, 0)
+    _whole("plant_years", plant_years, 1)
+    grid = tuple(grid)
+    if not grid:
+        raise ValueError("nothing to try")
+    n, years = lot.plants, 6
+
+    def run(w, days, with_lot):
+        k = n if with_lot else 1
+        return simulate(w, days, plant.lot_days, plant.order_days, lot.days if with_lot else 0, k, lot.refill,
+                        lot.restock_days, years, max(1, round(plant_years / k / years)), seed,
+                        site_days=plant.site_days, detail=cover.plant_days is not None)
+
+    calm_world = replace(world, strikes_a_year=0.0)
+    calm_claims = tuple(cover.claims(plant, run(calm_world, share_days, True)))
+    rows = []
+    for rate, days in grid:
+        w = replace(world, strikes_a_year=rate, strike_days=days)
+        alone, share = run(w, alone_days, False), run(w, share_days, True)
+        rows.append(StrikeRow(rate, days, alone, share, bill(plant, alone), bill(plant, share, lot, cover),
+                              tuple(cover.claims(plant, share)), calm_claims))
+    return rows
+
+
+def strike_report(rows: list, plant: Plant, lot: Lot, alone_days: int, share_days: int) -> str:
+    lines = [f"Alone: {alone_days} days left when a ship is due. Sharing: {share_days} days, plus a lot of "
+             f"{lot.days} days of one plant's use for {lot.plants} plants ({lot.refill}). "
+             f"A stopped day costs {_k(plant.stop_usd_per_day)}.",
+             "  strikes      | stopped days a plant | sharing saves | stopped days     | claims the "
+             "| group claims",
+             "  a year, days | alone    sharing     | a plant       | in a strike      | strikes add "
+             "| 1 in 100 year"]
+    for r in rows:
+        lines.append(
+            f"  {r.strikes_a_year:>4.1f} x {r.strike_days:>2}d  | {r.alone.stop_days:>6.2f}  {r.share.stop_days:>6.2f}"
+            f"      | {'' if r.saving >= 0 else '-'}{_k(abs(r.saving)):>6}       | {r.locked_share:>6.0%} of them"
+            f"   | {r.strike_claims_share:>6.0%}      | {_k(percentile(r.claims, 0.99))}")
+    return "\n".join(lines)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Is a lot at the port cheaper than more stock? Simulated.")
     ap.add_argument("--lot-days", type=int, default=30)
@@ -544,6 +664,12 @@ def main(argv=None) -> int:
     ap.add_argument("--shared-ship", type=float, default=0, help="percent of lots on a shared ship")
     ap.add_argument("--closures", type=float, default=0, help="port closures of 14 days a year")
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--strikes", action="store_true",
+                    help="what a strike that locks the lot in does, setups fixed in advance (see strike_study)")
+    ap.add_argument("--alone-days", type=int, default=20, help="with --strikes: own stock when a ship is due, alone")
+    ap.add_argument("--share-days", type=int, default=12, help="with --strikes: own stock when sharing")
+    ap.add_argument("--lot", type=int, default=40, help="with --strikes: lot size in days of one plant's use")
+    ap.add_argument("--plants", type=int, default=10, help="with --strikes: plants sharing the lot")
     a = ap.parse_args(argv)
     try:
         plant = Plant(usd_per_tonne=a.usd_per_tonne, lot_days=a.lot_days, capital_rate=a.capital / 100,
@@ -553,6 +679,18 @@ def main(argv=None) -> int:
         stress = dict(shared_ship=a.shared_ship / 100, closures_a_year=a.closures, shape=a.shape)
         worlds = (global_world(**stress), replace(FAR_EAST_TO_EUROPE, **stress))
         print("SIMULATED on public averages and invented costs. Not a result, not a quote. The cover is only proposed.")
+        if a.strikes:
+            lot = Lot(a.lot, a.plants, SOLD_BACK, **terms)
+            cover = Cover(usd_per_day=60_000, plant_days=10, group_limit_usd=2_000_000)
+            for world in worlds:
+                for usd in a.stop_usd or (30_000, 60_000):
+                    p = replace(plant, stop_usd_per_day=usd)
+                    rows = strike_study(p, world, a.alone_days, a.share_days, lot, cover,
+                                        plant_years=600 if a.quick else 3000)
+                    print()
+                    print(world.name)
+                    print(strike_report(rows, p, lot, a.alone_days, a.share_days), flush=True)
+            return 0
         for world in worlds:
             print()
             print(report(plant, world, stop_costs=tuple(a.stop_usd or (30_000, 60_000, 180_000)),
