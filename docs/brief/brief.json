@@ -1,231 +1,454 @@
 {
-  "_how_to_edit": "This file is the only source of the 2-page brief. Edit text here, then run: python3 docs/brief/build_brief.py. Markup: **bold** and [link text](https://url). The build fails unless the result is exactly 2 pages. No em dashes.",
-  "footer": "stead.ai  ·  Lloyd’s Lab Cohort 18 application brief  ·  Illustrative figures are assumptions, not data",
+  "_how_to_edit": "This file is the only source of the 2-page brief. Edit text here, then run: python3 docs/brief/build_brief.py. Markup: **bold** and [link text](https://url). A bar may carry `top` (the high end of its range) and `show` (its label). The build fails unless the result is exactly 2 pages. No em dashes. The worked case and the worked year must agree with poc/steadpoc/economics.py, sharedstock.py and the deck.",
+  "title": "stead.ai: shared port stock for factories, Lloyd’s Lab Cohort 18 brief",
+  "footer": "stead.ai  |  Lloyd’s Lab Cohort 18 application brief  |  Illustrative figures are assumptions and simulations, not data",
   "pages": [
     [
       {
-        "type": "header",
-        "kicker": "LLOYD’S LAB  ·  COHORT 18  ·  THEME 1: RESILIENCE IN AN INTERCONNECTED WORLD",
+        "type": "hero",
+        "kicker": "LLOYD’S LAB  |  COHORT 18 APPLICATION  |  THEME 1: RESILIENCE IN AN INTERCONNECTED WORLD",
         "title": "stead.ai",
-        "subtitle": "Predict and prevent: insured stock swaps that keep factories running when ships run late.",
-        "byline": "UDI BAHAT, CEO  ·  RONIT OREN, PHD, CTO  ·  DECEMBER 2026"
+        "byline": [
+          "**Udi Bahat**, CEO  |  **Ronit Oren, PhD**, CTO",
+          "Marine cargo  |  December 2026"
+        ],
+        "tagline": "Predict and prevent: shared port stock that keeps factories running when ships run late",
+        "text": "About ten foam plants would share one stock at the port. When a ship is too late, a plant draws what it lacks, and sells the same number back when its own tanks land. A proposed cover pays in a bad year, when that stock runs out."
       },
       {
-        "type": "lead",
-        "text": "**Our mission:** keep factories running when shipping runs late. Delay cover pays once a delay passes its trigger; we act before the line stops. We spot the delay early, find identical stock at the port, and make the deal safe: the plant buys it, or borrows it and the late boxes repay it. In our thin-stock case, a stoppage of up to $1.08M becomes a $68,000 swap. **Our vision:** stock on call at the port, on terms agreed before the delay, built for war and AI agents."
+        "type": "callout",
+        "text": "**Our mission:** keep factories running when shipping runs late. **Our vision:** stock on call at the port, on terms agreed before the delay. In our worked year (simulated on assumptions), **a plant whose site is full pays $200k to $210k to share, with a stop about once in 19 years**. Holding more alone costs it $220k to $240k, with a stop once in 7."
       },
       {
-        "type": "stats",
+        "type": "cards",
+        "big_size": 18,
         "items": [
           {
-            "big": "$0",
-            "text": "paid for delay by a standard cargo policy (Institute Cargo Clauses, Clause 4.5), even when an insured peril caused it.",
-            "source": "[Institute Cargo Clauses (A)](https://cn.leman.com/media/lq5kz2jr/institute-cargo-clauses-a-01-01-2009.pdf)"
+            "tone": "coral",
+            "big": "92 tonnes",
+            "text": "of TDI, the liquid that becomes foam, on one plant’s permit: about 12 days of use (our estimate). At 100 tonnes, EU rules get stricter.",
+            "source": "[Permit 2023_DEP_02136](https://gpbv.omgeving.vlaanderen.be/api/view/vergunningsbesluiten/bestand?uniekeSleutel=4efdc002-821a-4df7-9177-c652c8a8596e); [Directive 2012/18/EU](https://legislation.gov.uk/eudr/2012/18/annex/I/part/2)"
           },
           {
-            "big": "30 days",
-            "text": "of delay before a leading Trade Disruption Insurance (TDI) policy pays, on named perils only.",
-            "source": "[Insurance Journal](https://www.insurancejournal.com/news/international/2022/09/29/687305.htm); [Aon](https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance)"
+            "tone": "teal",
+            "big": "4%",
+            "text": "of ships from the Far East to Europe were on time in November 2026. The average delay was 7.5 days.",
+            "source": "[Xeneta, via FreightWaves](https://www.freightwaves.com/news/global-container-ship-schedule-reliability-falls-to-22-lowest-since-june-2022); others [count differently](https://theloadstar.com/ocean-carrier-schedule-reliability-at-its-worst-since-covid/)"
           },
           {
-            "big": "6.34 days",
-            "text": "average lateness of late vessels in October 2026, when only 46.6% of vessels arrived on time.",
-            "source": "[Sea-Intelligence](https://www.worldcargonews.com/news/2026/11/schedule-reliability-drops-in-october-2026/)"
+            "tone": "amber",
+            "big": "6 to 8 weeks",
+            "text": "of stock is the least foam plants need now, “where this is possible”. They used to plan for 4 to 6.",
+            "source": "[Belvedere and Partner, on EUROPUR’s site](https://europur.org/wp-content/uploads/2026/05/EP_Middle_East_Updated_1st-May-2026.pdf)"
           }
         ]
       },
       {
         "type": "section",
-        "kicker": "THE GAP",
-        "heading": "Delay cover now exists, but it pays cash, not stock"
+        "kicker": "1. THE GAP",
+        "heading": "We found no cover that keeps the line running when a ship is late"
       },
       {
         "type": "para",
-        "text": "An 11-day delay stays with the factory: the cargo policy excludes it, and it falls inside the TDI deductible. In systemic events, like the 2026 war that [lifted European polypropylene about 115% in ten weeks](https://www.chemorbis.com/en/premium-plastics-news/European-PP-market-slips-from-4-year-highs-as-buyer-resistance-and-imports-trigger-correction/2026/05/13/971616), lenders’ boxes are late too, so loans bind only on single-shipment delays; in a war, plants buy or hold port stock. That limits correlated losses; a book limit is not built yet. [Marsh](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)’s parametric cover, built by Lloyd’s Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays once a delay passes its trigger."
+        "text": "The average ship does not stop a line. A very late one can, and there is little to fall back on: over 30% of Europe’s polyurethane raw materials [come from Asia-Pacific](https://europur.org/wp-content/uploads/2026/05/EP_Middle_East_Updated_1st-May-2026.pdf), and when one of Europe’s last two TDI makers stopped in 2025, the price rose [from €1,600 to €2,750 a tonne](https://chemweek.mydigitalpublication.com/articles/europe-tdi-surges-on-covestro-outage) in six weeks. A standard cargo policy [pays nothing for delay](https://cn.leman.com/media/lq5kz2jr/institute-cargo-clauses-a-01-01-2009.pdf). Trade disruption insurance pays on named perils, and a leading policy starts [after 30 days or so](https://www.insurancejournal.com/news/international/2022/09/29/687305.htm). Parametric delay cover, such as [Marsh’s](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html), built by Lab alumnus [Otonomi](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi), pays up to $250,000 in cash, but puts no TDI in the tank."
+      },
+      {
+        "type": "callout",
+        "dark": true,
+        "text": "**Who feels it first:** foam plants whose site is full and whose TDI comes by sea once a month. The ceiling is [109 plants](https://europur.org/flexible-pu-foam/industry-data/) in the EEA, Switzerland and the UK. **Our edge:** we found no one else who ties one shared port stock to a delay alert and a proposed cover for the day it runs out."
       },
       {
         "type": "section",
-        "kicker": "WHY NOT AT SEA",
-        "heading": "A mid-ocean title swap fails on day one; each barrier has a port-side substitute"
+        "kicker": "2. HOW ONE DRAW RUNS (ILLUSTRATIVE)",
+        "heading": "Share spare stock at the port, take what you lack, refill it when your ship lands"
       },
       {
-        "type": "table",
-        "widths": [0.165, 0.43, 0.405],
-        "header": ["BARRIER", "WHY IT BLOCKS AN AT-SEA SWAP", "DAY-1 DESIGN"],
-        "rows": [
-          [
-            "**Cargo data**",
-            "Ship positions (AIS) are open, but manifests, bills of lading and certificates of analysis (CoAs) are private. [US manifest data can be bought](https://www.law.cornell.edu/cfr/text/19/103.31); EU entry data (ICS2) is closed.",
-            "We do not scan the sea. We read only our insureds and 3 to 5 distributors, through links to their order and transport systems."
-          ],
-          [
-            "**Trust**",
-            "Two plants that never met will not lend each other stock.",
-            "One counterparty: a distributor acting as buffer hub, already holding the stock."
-          ],
-          [
-            "**eBL**",
-            "[About 12.8% of bills of lading are electronic (eBL)](https://www.bimco.org/media/25ufac3s/dcsa_fit-alliance-webinar_nov-27-2025.pdf), though [51% of survey respondents use some. Platform fragmentation is their top concern.](https://iccwbo.org/news-publications/news/electronic-bill-of-lading-adoption-grows-as-focus-shifts-to-interoperability/)",
-            "Delivery orders and bonded stock at the destination port. eBL is an upgrade where it already exists."
-          ],
-          [
-            "**Manifest cut-off**",
-            "Changing the named receiver (consignee) late brings fees, customs delays and double-VAT risk.",
-            "The plant stays consignee. Boxes change hands under customs suspension, after arrival."
-          ],
-          [
-            "**Vendor lock**",
-            "A plant’s quality team approves one producer’s plant and grade, not a generic chemical.",
-            "Same producer, plant and grade code, for example SABIC PP 575P for SABIC PP 575P."
-          ]
-        ]
-      },
-      {
-        "type": "section",
-        "kicker": "HOW ONE SWAP RUNS",
-        "heading": "The late boxes repay a stock loan, and duty is paid once"
-      },
-      {
-        "type": "para",
-        "text": "We buy the warning; we do not build it. Container-level tracking from [FourKites](https://www.businesswire.com/news/home/20260504510211/en/), [project44](https://www.project44.com/press-releases/project44-launches-ai-ocean-exceptions-agent-to-autonomously-resolve-rolled-container-disruptions/) or [Kpler](https://www.worldports.org/kpler-completes-acquisition-of-spire-maritime) flags boxes bumped to a later ship (rolled), missed connections and congestion, the causes behind most delays. From a booking number, we compare each new arrival estimate (ETA) with the plant’s safety stock and alert only when the delay outruns it."
-      },
-      {
-        "type": "flow",
-        "left": {"title": "Distributor hub", "text": "Bonded stock in Rotterdam or Antwerp"},
-        "right": {"title": "Insured plant", "text": "Stays consignee on the late shipment"},
-        "top": {
-          "title": "T: stock goes out on loan",
-          "text": "Alert at T-12, match at T-10, swap bound at T-8. On the original date, the hub releases 40 containers (40 TEU) digitally. The plant clears them in its own name and pays duty and VAT once."
-        },
-        "bottom": {
-          "title": "T+11: the late boxes repay the loan",
-          "text": "The plant does not clear them. They wait in temporary storage, then move under customs transit (T1) into the hub’s customs warehouse. Title passes, and duty and VAT stay suspended until the hub sells.",
-          "badge": "Proposed wrapper live until the boxes are back"
-        }
-      },
-      {
-        "type": "para",
-        "text": "T is the late shipment’s scheduled arrival. Day counts come from the illustrative case on page 2, and the 12-day alert is a target."
-      }
-    ],
-    [
-      {
-        "type": "section",
-        "kicker": "WHY IT WORKS TODAY",
-        "heading": "It runs on procedures ports already use"
-      },
-      {
-        "type": "bullets",
+        "type": "steps",
         "items": [
-          "**Release is digital.** [Rotterdam’s Secure Chain](https://breakbulk.news/port-of-rotterdam-ends-use-of-fraud-sensitive-pin-codes-for-container-release/) and [Antwerp](https://en.flows.be/?p=76415) have retired PIN codes, so forwarders and hauliers enroll first.",
-          "**Customs stays suspended.** Goods may wait [90 days in temporary storage](https://belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/customs/customs-processes/temporary-storage-of-goods/temporary-storage-of-goods). [Customs transit (T1)](https://flexport.com/glossary/External-Transit-T1) moves them to an approved warehouse, where [duty and VAT stay suspended](https://guichet.public.lu/en/entreprises/import-export/importation/import-depuis-pays-tiers/entrepot-douanier.html) and [rights under the procedure can transfer](https://www.thetradehub.eu/en/reglementation/uk/eu/ucc-952-2013/article/218) to a qualified holder.",
-          "**eBL-ready, not eBL-dependent.** An electronic bill of lading (eBL) or sea waybill lets the delivery order change 72 hours before berthing. With a to-order eBL, [recognised in Dutch law since July 2026](https://www.iccwbo.nl/news/the-green-light-for-ebls), control can pass to the lender as security, for counsel to confirm."
-        ]
-      },
-      {
-        "type": "section",
-        "kicker": "THE WRAPPER",
-        "heading": "The cover adds only what the cargo policy lacks"
-      },
-      {
-        "type": "para",
-        "text": "A distributor lends $1.2M of stock for 11 days only if the return leg is safe. Most of that safety exists already; we add the long stop."
-      },
-      {
-        "type": "table",
-        "widths": [0.2, 0.4, 0.4],
-        "header": ["LENDER’S FEAR", "HOW IT IS COVERED", "STATUS"],
-        "rows": [
-          [
-            "**The boxes are lost**",
-            "The plant’s cargo policy already insures them at [110% of cost, insurance and freight (CIF) value](https://www.thetradehub.eu/en/glossary/insurance-obligation). The lender is named loss payee.",
-            "Existing cover. [A contingent interest is insurable](https://www.irishstatutebook.ie/1906/en/act/pub/0041/sec0007.html) and [Quadra v XL (2023) needs no title](https://7kbw.co.uk/insurable-interest-in-unascertained-goods), subject to counsel."
-          ],
-          [
-            "**General Average**",
-            "The plant’s cargo insurer issues the [average guarantee](https://blogs.tradlinx.com/general-average-explained-why-your-cargo-can-be-held-after-a-ship-casualty/), as it does today.",
-            "Existing practice."
-          ],
-          [
-            "**The boxes arrive far later**",
-            "New: pays an agreed value if the late boxes pass a long-stop date.",
-            "The one new risk. $16,000 is a placeholder; a first method gives $2,500 to $5,200 by delay cause (not a quote)."
-          ]
+          {
+            "tone": "coral",
+            "when": "Start of year",
+            "title": "1. Share",
+            "text": "Ten plants that use the same TDI would pay a distributor to keep 20 tanks at a licensed port terminal. The cover is agreed too."
+          },
+          {
+            "tone": "teal",
+            "when": "Ship is late",
+            "title": "2. Detect and size",
+            "text": "Tracking shows 10 tanks ($550,000) running 26 days late, against 20 days of stock. The 6-day gap needs 2 tanks."
+          },
+          {
+            "tone": "amber",
+            "when": "By T+18",
+            "title": "3. Draw",
+            "text": "The tanks are still missing, so the plant buys two from the port stock at an agreed price. Extra cost: $11,000."
+          },
+          {
+            "tone": "purple",
+            "when": "T+26",
+            "title": "4. Refill",
+            "text": "The plant’s own ten tanks land. It sells two back at the same price, and the port stock is full again."
+          }
         ]
       },
       {
         "type": "para",
-        "text": "If the long stop pays, the insurer would take the late boxes, so its loss is price and carry, not $1.2M. Plant default is credit risk: it needs trade credit cover or a pledge over the trailing cargo. We propose to exclude delay the plant causes, time the trigger from port records, and check before each loan that the late boxes’ title is clear and unpledged, one lot per swap. [Arranging cover is regulated](https://handbook.fca.org.uk/handbook/perg5), so we would act under a broker or coverholder. No Lloyd’s capacity is committed today."
-      },
-      {
-        "type": "section",
-        "kicker": "WHY WE WIN",
-        "heading": "Others warn, pay out or sell stock. We find the stock and make the deal safe"
-      },
-      {
-        "type": "table",
-        "compact": true,
-        "highlight_last": true,
-        "widths": [0.25, 0.105, 0.315, 0.33],
-        "header": ["40 TEU, 11 DAYS LATE", "STOPPED", "COST TO THE PLANT", "RESULT"],
-        "rows": [
-          ["**No action**", "6 days", "$180,000 to $1.08M, by downtime cost", "Excluded by the cargo policy; assumes 5 days of stock"],
-          ["**Air freight:** [**Kuehne+Nagel**](https://home.kuehne-nagel.com/-/services/air-freight/time-critical)", "Partly", "$390,000 for a partial bridge", "Moves only part of the 40 TEU"],
-          ["**Delay cover:** [**Otonomi**](https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator/alumni/otonomi)**,** [**Marsh**](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html)", "6 days", "Pays $137,500 to $187,500 at most", "Pays once a delay passes its trigger"],
-          ["**Buy spot, with us or direct**", "0 days", "Price + $8,000 a month at 8% (assumed)", "Needs cash and storage for double stock"],
-          ["**stead.ai swap**", "**0 days**", "**$68,000**", "**No double stock; long stop insured**"]
-        ]
-      },
-      {
-        "type": "para",
-        "text": "**Our advantage.** We found no one else who finds identical stock before the line stops and makes both routes safe: an outright purchase, or a loan the late boxes repay. [FourKites](https://www.businesswire.com/news/home/20260504510211/en/) and [project44](https://www.project44.com/press-releases/project44-launches-ai-ocean-exceptions-agent-to-autonomously-resolve-rolled-container-disruptions/) warn, without stock or cover."
-      },
-      {
-        "type": "bars",
-        "items": [
-          {"title": "$28,000 lender yield", "text": "about 77% annualized", "weight": 0.45, "color": "navy"},
-          {"title": "$16,000 premium", "text": "a placeholder", "weight": 0.235, "color": "slate"},
-          {"title": "$24,000 stead.ai fee", "text": "2.0% of notional", "weight": 0.315, "color": "orange"}
-        ]
-      },
-      {
-        "type": "para",
-        "text": "**For carriers and brokers.** A prevention service, on existing cargo policies, to compete on more than price. A new short delay line, $0.25M to $0.52M of premium per 100 swaps, plus smaller TDI claims: above the deductible, the swap is a [TDI mitigation expense](https://www.aon.com/insights/articles/2022/mitigate-supply-chain-risk-with-trade-disruption-insurance); [sue and labour (ICC Clause 16) cannot](https://www.irishstatutebook.ie/1906/en/act/pub/0041/sec0078.html), as it reaches only covered loss."
-      },
-      {
-        "type": "section",
-        "kicker": "LIMITS",
-        "heading": "What we do not claim"
-      },
-      {
-        "type": "bullets",
-        "items": [
-          "**Demand is unproven.** We target mid-sized European plants on thin stock, whose delays fall inside the TDI deductible; many hold [about 30 days of inventory](https://www.insurancebusinessmag.com/uk/news/sme/businesses-are-carrying-supply-chain-risk-brokers-could-insure-589617.aspx), and sellers carry delays on delivered terms.",
-          "**Stock depth and lead time are unmeasured** until a distributor opens its data. Interviews with plants, distributors and underwriters come first.",
-          "**QA, tax and form vary.** [Some programs need formal approval](https://www.marvalindustries.com/color-compounding-blogs/plastic-resin-suppliers/plastic-resin-suppliers-oems-materials-mid-program.html); [Dutch zero-rating needs proof](https://www.bdo.nl/en-gb/insights/application-of-0-vat-on-goods-not-yet-imported); the swap is two netted sales."
-        ]
-      },
-      {
-        "type": "section",
-        "kicker": "THE ASK",
-        "heading": "Ten weeks from backtest to paper pilot"
+        "small": true,
+        "text": "Tank = a 20-foot tank container, about 22 tonnes. T = the arrival date confirmed at loading. Stock days = what the plant still has on day T: 12 on site and 8 at the port. We buy tracking ([FourKites](https://www.ajot.com/news/fourkites-expands-its-ocean-visibility-platform-with-dynamic-eta-for-ocean-and-new-tools-to-manage-demurrage-and-detention), [project44](https://www.prnewswire.com/news-releases/project44-launches-ai-ocean-exceptions-agent-to-autonomously-resolve-rolled-container-disruptions-302700658.html) or [Kpler](https://www.kpler.com/solutions/fundamental-intelligence/container-tracking)). How early it warns is not measured yet; false alarms cost the plant."
       },
       {
         "type": "cards",
         "items": [
-          {"kicker": "WEEKS 1 TO 3", "title": "Backtest", "text": "Extend our public-data backtest with real vessel arrivals. No mentor data needed."},
-          {"kicker": "WEEKS 4 TO 6", "title": "Wording", "text": "Draft the long-stop extension with counsel, ready for the Joint Cargo Committee (JCC)."},
-          {"kicker": "WEEKS 7 TO 8", "title": "Integration", "text": "Define the stock feed and risk score API, on a sample or a distributor’s feed."},
-          {"kicker": "WEEKS 9 TO 10", "title": "Paper pilot", "text": "Walk a late Rotterdam shipment through every step on paper. Scope a facility or MGA binder."}
+          {
+            "tone": "coral",
+            "title": "Licensed and kept warm",
+            "text": "TDI keeps for [at least 12 months at 20 to 25°C](https://chemicals.basf.com/dam/jcr:5fd59b4b-c881-4d7c-a1a3-8771794b4d76/TDS_Lupranat%20T80M_30835700.pdf), so it sits at a chemical terminal, as [a sister chemical has](https://chemanager-online.com/en/news/wanhua-and-borsodchem-invest-in-european-mdi-storage) in Rotterdam. Returned tanks are tested first."
+          },
+          {
+            "tone": "teal",
+            "title": "Two sales, no loan",
+            "text": "The plant buys two tanks and later sells two back at the same price, so the TDI itself is no extra cost. A lawyer must check that its bank accepts this."
+          },
+          {
+            "tone": "amber",
+            "title": "Two release paths",
+            "text": "Warehouse stock leaves on a [customs declaration](https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/importation_en), tanks that just landed by digital release ([Rotterdam](https://www.portofrotterdam.com/en/news-and-press-releases/new-step-rotterdam-introduction-secure-chain), [Antwerp](https://portofantwerpbruges.com/en/news/certified-pick-replace-pin-codes-15-january))."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "kicker": "3. THE PROPOSED COVER",
+        "heading": "The plants pay for a normal year; the cover pays in a bad one"
+      },
+      {
+        "type": "cards",
+        "big_size": 15,
+        "items": [
+          {
+            "tone": "coral",
+            "kicker": "LAYER 1: THE PLANTS PAY",
+            "big": "20 tanks",
+            "rest": "shared by ten plants",
+            "text": "They carry the lines through most late ships. Each plant pays about $38,000 a year for its share of the stock, $20,000 for stead.ai and $16,000 for its draws (simulated)."
+          },
+          {
+            "tone": "teal",
+            "kicker": "LAYER 2: THE PROPOSED COVER PAYS",
+            "big": "$30,000 to $60,000",
+            "rest": "a stopped day",
+            "text": "An agreed sum, only while the port stock is empty and a line stops: about 1 year in 9 for a group. Premium: about $12,000 to $20,000 a plant, so that claims take 52% of it, [as at Lloyd’s in 2025](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025) (simulated, not a quote)."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "widths": [
+          0.215,
+          0.785
+        ],
+        "header": [
+          "An underwriter will ask",
+          "Our proposed answer"
+        ],
+        "rows": [
+          [
+            "Why not hold more stock?",
+            "If the site has room, it should. If a permit caps it, more tanks at the port cost more alone, and protect less (page 2)."
+          ],
+          [
+            "What triggers it?",
+            "Two records the insurer reads: the port’s (the tanks landed after the agreed stock ran out) and the register’s (no tank free)."
+          ],
+          [
+            "What is the most it pays?",
+            "10 days a plant and $2M a group in one year. We expect $60,000 to $106,000 of claims a year for a group of ten (simulated)."
+          ],
+          [
+            "Ships late together?",
+            "Priced in: plants that load in the same week share one ship. If whole weeks of ships run late as one, claims about double."
+          ],
+          [
+            "Who gains from a claim?",
+            "Not stead.ai: our fee is flat. The daily sum is agreed in advance and is never more than the plant’s own loss."
+          ]
         ]
       },
       {
         "type": "para",
-        "text": "**Why we join the Lab: co-design, not customers.** A marine cargo or TDI underwriter and a claims lead to shape wording and pricing with us, a specialty broker, and interviews with underwriters and insured plants met through mentors. We recruit the distributor ourselves. Targets are polymer houses ([Ravago](https://ravago.com/en-BE/markets/polymers), [Biesterfeld](https://www.biesterfeld.com/en/lu/service/competence-in-plastics)) and chemical distributors (Brenntag, Univar, Helm, Barentz). None is a partner yet."
+        "small": true,
+        "space": 4,
+        "text": "No Lloyd’s capacity is committed today. War, strikes and port-wide closures are excluded or limited. EU plants would be covered [through Lloyd’s Europe](https://www.lloyds.com/insights/news/brexit-what-happens-next), arranged by an EEA-authorised broker or coverholder."
+      }
+    ],
+    [
+      {
+        "type": "page_header",
+        "title": "stead.ai",
+        "kicker": "ECONOMICS, EDGE, LIMITS, PLAN AND TEAM"
       },
       {
-        "type": "para",
-        "text": "**Team:** Udi Bahat, CEO, full time: lead PM for risk products at PayPal until November 2026, 20+ years in fintech, M.Sc. Computer Science, cum laude. Ronit Oren, PhD, CTO, full time: Cornell PhD and algorithm developer, nearly six years leading product at Wix. **Built so far:** a working proof of concept, on mock data, that runs one swap from alert to term sheet."
+        "type": "section",
+        "kicker": "4. THE WORKED YEAR (ASSUMPTIONS AND SIMULATION, NOT DATA)",
+        "heading": "Once the site is full, sharing costs less than holding more alone, and the line stops less often"
+      },
+      {
+        "type": "economics",
+        "chart_title": "A year’s cost, at $30k to $60k a stopped day",
+        "bars": [
+          {
+            "label": "Stay at 5 weeks",
+            "value": 350000,
+            "top": 580000,
+            "show": "$350k to $580k"
+          },
+          {
+            "label": "7 weeks alone",
+            "value": 220000,
+            "top": 240000,
+            "show": "$220k to $240k"
+          },
+          {
+            "label": "Share a stock",
+            "value": 200000,
+            "top": 210000,
+            "show": "$200k to $210k",
+            "ours": true
+          }
+        ],
+        "split_title": "Where the $200k goes when sharing, in $ thousands",
+        "split": [
+          {
+            "label": "Own stock",
+            "value": 113000,
+            "show": "113"
+          },
+          {
+            "label": "Port stock",
+            "value": 38000,
+            "show": "38"
+          },
+          {
+            "label": "stead.ai",
+            "value": 20000,
+            "show": "20"
+          },
+          {
+            "label": "Draws",
+            "value": 16000,
+            "show": "16"
+          },
+          {
+            "label": "Premium",
+            "value": 12000,
+            "show": "12"
+          }
+        ],
+        "table": {
+          "widths": [
+            0.19,
+            0.38,
+            0.43
+          ],
+          "header": [
+            "Who",
+            "Role",
+            "What it pays or earns"
+          ],
+          "rows": [
+            [
+              "Plant",
+              "Keeps five weeks of its own on average, shares 20 tanks",
+              "About $200,000 to $210,000 a year, fee and premium included"
+            ],
+            [
+              "Syndicate",
+              "Proposed: pays when the port stock runs out",
+              "About $12,000 to $20,000 gross premium a plant, a year"
+            ],
+            [
+              "Distributor",
+              "Owns and keeps the 20 tanks ($1.1M)",
+              "About $380,000 a year for stock and storage, plus 6% a draw"
+            ],
+            [
+              "stead.ai",
+              "Group, alert, register and the two records",
+              "A flat $20,000 a year a plant, nothing per draw"
+            ]
+          ]
+        },
+        "note": "One plant: 8,000 tonnes of foam a year, a third of it TDI at $2,500 a tonne; one ship a month. Five weeks on average = 20 days left when a ship is due. A stopped day costs $30,000 to $60,000, a tank at the port $40 a day, money 8%. Simulated on four rough months of 2026."
+      },
+      {
+        "type": "section",
+        "kicker": "5. WHY WE WIN",
+        "heading": "Others warn, pay cash or scramble; we put the right stock at the port first"
+      },
+      {
+        "type": "table",
+        "highlight_last": true,
+        "widths": [
+          0.225,
+          0.185,
+          0.285,
+          0.305
+        ],
+        "header": [
+          "Option",
+          "Line stops (simulated)",
+          "Cost or payout",
+          "What happens"
+        ],
+        "rows": [
+          [
+            "Stay at 5 weeks of stock",
+            "About once a year",
+            "$350,000 to $580,000 a year",
+            "The cargo policy excludes delay"
+          ],
+          [
+            "Delay cover (Otonomi, Marsh)",
+            "As often as before",
+            "Pays [up to $250,000](https://www.marsh.com/en/industries/cargo/expertise/parametric-coverage-for-cargo-delay.html) in cash",
+            "A useful extra, but no TDI for the line"
+          ],
+          [
+            "Rush spot buy",
+            "If none is for sale",
+            "[€1,600 to €2,750 a tonne](https://chemweek.mydigitalpublication.com/articles/europe-tdi-surges-on-covestro-outage) in 2025",
+            "Cheaper, if it works 8 to 9 times in 10"
+          ],
+          [
+            "7 weeks of stock, held alone",
+            "About once in 7 years",
+            "$220,000 to $240,000 a year",
+            "Four more tanks at the port, all year"
+          ],
+          [
+            "stead.ai (as designed)",
+            "About once in 19 years",
+            "$200,000 to $210,000 a year",
+            "20 tanks shared; proposed cover if empty"
+          ]
+        ]
+      },
+      {
+        "type": "section",
+        "kicker": "6. WHAT WE DO NOT CLAIM",
+        "heading": "Four limits we state now and test in the Lab"
+      },
+      {
+        "type": "cards",
+        "items": [
+          {
+            "tone": "coral",
+            "title": "Demand",
+            "text": "Unproven. No interviews held yet; planned in the Lab. A plant with room on site, or with a ship every week, does better alone."
+          },
+          {
+            "tone": "amber",
+            "title": "The group",
+            "text": "Sharing needs about ten plants that accept the same maker’s TDI. No plant, distributor or terminal has joined yet."
+          },
+          {
+            "tone": "purple",
+            "title": "Our model",
+            "text": "Thin: four rough months on one route. If whole weeks of ships run late together, most of the saving goes. Weeks 1 and 2 test it."
+          },
+          {
+            "tone": "teal",
+            "title": "Our team",
+            "text": "No one here has worked in cargo insurance or chemical distribution. An advisor in each is still to be recruited."
+          }
+        ]
+      },
+      {
+        "type": "section",
+        "kicker": "7. TEN WEEKS IN THE LAB (19 APRIL TO 23 JUNE 2027)",
+        "heading": "A wording and a price method, tested by walking one late ship through on paper"
+      },
+      {
+        "type": "plan",
+        "rows": [
+          {
+            "when": "Weeks 1 to 2",
+            "title": "Test",
+            "tone": "teal",
+            "weeks": [
+              1,
+              2
+            ],
+            "text": "Ask plants if the limit binds, why ships come monthly, and if TDI can be found in time. Add real arrivals to our backtest."
+          },
+          {
+            "when": "Weeks 3 to 5",
+            "title": "Wording",
+            "tone": "purple",
+            "weeks": [
+              3,
+              5
+            ],
+            "text": "Draft a manuscript wording with underwriters and counsel: stock days, two records, daily sum, yearly limits, exclusions."
+          },
+          {
+            "when": "Weeks 6 to 8",
+            "title": "Supply",
+            "tone": "amber",
+            "weeks": [
+              6,
+              8
+            ],
+            "text": "Ask terminals and distributors what a shared stock needs. Turn our mock register into one an underwriter could read."
+          },
+          {
+            "when": "Weeks 9 to 10",
+            "title": "Pilot",
+            "tone": "coral",
+            "weeks": [
+              9,
+              10
+            ],
+            "text": "Walk one late ship and one bad year through every step on paper. Live shipments are a bonus."
+          }
+        ],
+        "side_title": "Who we want to work with",
+        "side_items": [
+          "Marine cargo and stock throughput underwriters",
+          "Trade disruption underwriters",
+          "Marine claims directors",
+          "Specialty marine brokers",
+          "Foam plants and terminals, for interviews"
+        ],
+        "side_text": "Why we join: to co-design wording and pricing, not sales. Finding the group and two advisors is our job. Goal: wording a lead syndicate can review by Demo Day."
+      },
+      {
+        "type": "section",
+        "kicker": "8. TEAM",
+        "heading": "From fraud losses in payments to delay losses in cargo"
+      },
+      {
+        "type": "team",
+        "people": [
+          {
+            "tone": "coral",
+            "photo": "udi_bahat.jpg",
+            "name": "Udi Bahat",
+            "role": "CEO, FULL TIME",
+            "text": "Lead PM for risk products at PayPal until November 2026: real-time fraud detection, trust and safety, ML risk systems. 20+ years in fintech, telecom and mobile security. M.Sc. Computer Science, Reichman University, cum laude."
+          },
+          {
+            "tone": "teal",
+            "photo": "ronit_oren.jpg",
+            "name": "Ronit Oren, PhD",
+            "role": "CTO, FULL TIME",
+            "text": "PhD from Cornell University, where she also worked as an algorithm developer. Nearly six years leading product at Wix: Head of Product for the Wix CMS platform, GM of Wix Multilingual, and Wix Stores."
+          }
+        ]
+      },
+      {
+        "type": "callout",
+        "text": "**Built so far:** a proof of concept that runs one draw on mock data, from delay alert to gap, stock register, draw, refill and the two records, plus a day-by-day model of ten plants on public delay figures."
       }
     ]
   ]

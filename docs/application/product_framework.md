@@ -8,7 +8,86 @@ slide, the video script and the application answers.
 
 Rules that bind this file: the cover is always "proposed"; no Lloyd's capacity,
 partner or customer is committed; figures marked "assumption" are not data; every
-source below was opened on 2026-11-17.
+source in sections 1 to 9 was opened on 2026-11-17, and those behind section 0 on 2026-12-23
+(links in `underwriter_qa.md`).
+
+## 0. The product now: one port stock, shared by foam plants (2026-12-23)
+
+Decided by Udi on 2026-12-23: a purchase, not a loan, is the lead product; foam plants that share one
+port stock are the lead case; the proposed cover pays only in a bad year; interviews are planned
+during the Lab. **This section wins wherever an older section below differs.** Sections 1 to 9 were
+written for the stock loan, now phase 2; they stay as the record of that work. Numbers come from
+`poc/steadpoc/economics.py` (`DrawCase`, assumptions) and `sharedstock.py` (simulated).
+
+"TDI" in this section is the chemical, toluene diisocyanate. In sections 1 to 9 the insurance is
+always written out as trade disruption cover.
+
+| Framework step | Answer now |
+|---|---|
+| Who it is for | A European plant that makes foam for mattresses and sofas, gets its TDI by sea about once a month, and has a full site: a permit just under 100 tonnes |
+| Pain | One very late ship outlasts its stock, and a permit caps what the site holds. Cargo cover excludes delay; trade disruption cover is not built for it; parametric cover pays cash, not TDI |
+| Mission, vision, north star | Unchanged (sections 2 to 4) |
+| Solution | One year, four steps: ten plants would share 20 tanks at a licensed port terminal; detect the delay and size the gap; draw just before the plant's own stock ends; refill the stock when the plant's own tanks land |
+| The proposed cover | An agreed sum for each day a line stops because the port stock is empty ($30,000 to $60,000 in our example), at most 10 days a plant and $2M a group in one year. Two records decide: when the plant's own tanks landed (the port's) and whether a tank was free (the stock register) |
+| MVP | One late ship walked end to end (`python3 -m steadpoc.portstock`, mock data), the stock register, and the wording and price method for the cover |
+| Next | Other hazardous materials that are hard to stockpile, placed by brokers at renewal; the stock loan, if a plant or a distributor asks for it |
+
+**What each user gets**
+
+| User | Offering | Stage |
+|---|---|---|
+| Plant | The line keeps running without storing more than the permit allows, for about $200,000 to $210,000 a year, our fee and the premium included. Holding seven weeks alone costs $220,000 to $240,000 and stops more often (simulated) | In the Lab, on paper |
+| Distributor | About $380,000 a year to own and keep 20 tanks, plus a 6% margin on each draw (assumptions) | In the Lab. None has joined |
+| Underwriter | A cover that pays in about one year in nine for a group of ten: about $0.1M to $0.2M of premium, at most $2M of claims a year (simulated, not a quote) | Co-designed in the Lab |
+| Broker | A prevention service to offer at renewal | Next |
+| Underwriters pricing delay | Records of real lateness, false alarms and how fast the stock came back | Later, only with volume |
+
+**What we tested and dropped, in order**
+
+1. *The stock loan* (until 2026-12-23). Nobody lends $1.2M of stock to a plant that might fail without
+   a credit question the cover cannot carry. Phase 2 now.
+2. *A cover that pays for every late ship.* It would swap expected claims for a larger premium.
+3. *One plant reserving its own small lot of polypropylene, with a cover from the sixth bridge of the
+   year.* Udi passed on a critique the same day, and it was right: no plant that can hold more stock
+   runs on 5 days of it, and ten more days cost far less than the product. Our example also priced
+   polypropylene at about twice its market price.
+4. *A shared stock restocked by sea.* It costs about the same as holding stock alone. Late tanks that
+   refill it within days are what make sharing pay.
+
+**The three strongest arguments against us.** Each is a question for the first interviews.
+
+1. *Room on site.* A plant that could keep everything on its own site would pay about $75,000 to $80,000
+   a year on our model and would not need us. EU rules do not forbid more than 100 tonnes; they add
+   duties. What it costs a plant to go above the line is not known to us.
+2. *Weekly ships.* We model ten tanks on one ship a month. A plant that can spread them over weekly ships
+   pays about $77,000 to $88,000 a year alone. Freight is paid per tank, so this may be an easy fix. We
+   have no evidence yet that plants cannot do it. This is the weakest point of the case.
+3. *Rush buying.* If approved TDI can be found in time about 8 to 9 times in 10, at $500 a tonne above the
+   usual price, staying at five weeks and buying by road costs less than sharing.
+
+**If ships must come monthly, a stronger design is open.** Let every tank of all ten plants land in one
+common stock, and let each plant draw what it uses. The group then gets a ship every three days instead
+of one a month each. A first run of our engine puts that at about $90,000 to $100,000 a plant a year,
+with our fee and before the premium. Not built, not in the deck, and for Udi to decide.
+
+**The weakest numbers.** (1) Ships run late one week at a time in our model. If two weeks of ships run
+late as one, the saving shrinks to $7,000 to $12,000 a plant and expected claims nearly double. (2) $40 a
+day for a tank at the port. At $20 the saving shrinks to $4,000 to $10,000; at $70 it grows to $44,000 to
+$54,000. (3) Four rough months of 2026 on one route. With the better spring added, the ranking holds and
+the stops are fewer. (4) A stopped day at $30,000 to $60,000 is our assumption.
+
+**Whom it does not suit.** A plant with a ship every week or two; a plant with its own large licensed
+store; fewer than about ten plants, unless they keep to different ships. How many of the 109 plants
+EUROPUR counts are left is not known.
+
+**Metrics for the ten weeks:** how many plants say the limit binds, why their ships come monthly, and how
+often they look for approved TDI and find none; how often whole weeks of ships from Asia run late
+together; false alarms per 100 alerts from logged forecasts; a wording mentors have reviewed; a price method underwriters have corrected; one late
+ship and one bad year walked end to end on paper.
+
+---
+
+*Sections 1 to 9: the stock loan, as written from 2026-11-17 to 2026-12-18.*
 
 ## 1. Clarifying questions
 

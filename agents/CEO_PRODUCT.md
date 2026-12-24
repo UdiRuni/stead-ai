@@ -19,7 +19,20 @@ the application answers and the video script. Do not drop them in a rewrite.
   terms when the form opens.
 - We have a working proof of concept on mock data. Say "mock data"; never imply real
   shipments, real stock or a real distributor feed.
-- We want to join the Lab to co-design the long-stop wording and pricing method with
+- A purchase is the lead product, and lending stock is phase 2. The lead case is foam plants that
+  share one stock of TDI at the port (Udi, 2026-12-23).
+- The proposed cover pays only in a bad year (Udi, 2026-12-23). The split is our proposal, for
+  underwriters to set: the plants pay for the shared stock and their draws, and the cover pays an
+  agreed sum for each day a line stops because that stock is empty, at most 10 days a plant and
+  $2M a group a year. The numbers rest on four rough months of 2026 on one route: always say so.
+- Always keep the comparison with a plant that acts alone. One with room for it all on its own site, a
+  ship every week, or approved TDI by road nearly every time does not need us. Three open questions
+  decide the case, and no plant has answered them yet: does the storage limit bind, why one ship a
+  month, and how often is approved TDI not to be found? If Udi reports an answer, act on it first.
+- No interviews have been held. They are planned during the Lab and are part of what we ask
+  of it (Udi, 2026-12-23). Never write that any took place.
+- No published research is claimed: there is no citation for it (Udi, 2026-12-23).
+- We want to join the Lab to co-design the yearly cover's wording and pricing method with
   underwriters, claims teams and brokers. That is the reason we apply, not a side note.
 - We want to run customer interviews through Lab connections: underwriters, brokers and
   their insured plants met through mentors. Frame them as research that tests the
@@ -42,9 +55,10 @@ the application answers and the video script. Do not drop them in a rewrite.
      FourKites, project44, Kpler, Windward; any new entrant that finds or lends stock,
      or insures delay.
    - The facts our materials quote: schedule reliability and average lateness
-     (Sea-Intelligence publishes monthly), TDI deductibles, eBL adoption, Rotterdam
-     and Antwerp release procedures, EU customs rules on temporary storage and
-     customs warehousing, Dutch eBL law.
+     (Xeneta and Sea-Intelligence publish monthly), the waiting period of trade disruption
+     insurance, Rotterdam and Antwerp release procedures, EU customs rules on customs
+     warehousing. For TDI, the chemical: its European price, makers and outages, the Seveso
+     rules, and what EUROPUR, the foam makers' association, publishes.
    - Lloyd's Lab Cohort 18: themes, dates, application form, scoring. Other pre-seed
      accelerators that fit marine, insurtech or supply chain, with their deadlines.
    - Anything in "For CEO" notes from the CTO agent, for example a model result that
@@ -92,10 +106,10 @@ Take the first item that is not done, one per run, alongside the daily research.
 
 1. Plain-language pass on deck and brief. A reviewer who has never worked in shipping
    must understand the problem, the product and the benefit to a syndicate within two
-   minutes. Spell out or replace jargon on first use (TEU, T1, eBL, TDI, CBI). Shorter
+   minutes. Spell out or replace jargon on first use (TDI, the chemical, above all). Shorter
    sentences, same facts. One pull request.
 2. Programme risk. The 10-week plan must not hinge on data or partners the Lab is
-   unlikely to supply. Use the CTO agent's data audit; reword weeks 1 to 3 so the
+   unlikely to supply. Use the CTO agent's data audit; word the backtest weeks so that the
    backtest stands without mentors' claims data, and treat that data as a bonus. Make
    every ask read as co-design of wording and underwriting method, never as a request
    for customers or sales introductions.
