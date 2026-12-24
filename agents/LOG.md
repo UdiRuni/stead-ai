@@ -1,7 +1,7 @@
 # Agent log (newest on top)
 
 ## 2026-12-24  CEO/Product (Udi in chat: public value, safety and AI in a crisis)
-- Did: added to PR 26 (commit 4b498b4, https://github.com/UdiRuni/stead-ai/pull/26): product case
+- Did: PR 27 (https://github.com/UdiRuni/stead-ai/pull/27; PR 26 was merged before this reached it): product case
   section 7e, the war answer in answers.md now covers public value and AI, slide 8 box and notes,
   one line in the brief, submission PDF rebuilt. All proposed, not built. Backlog: new Product ask
   (crisis sharing, rank by days to a stop against taking turns).
@@ -15,7 +15,7 @@
   Theme 1 asks for "proactive mitigation" and help to "anticipate and prevent losses"
   (https://www.lloyds.com/insights/lloyds-lab/cohort-18).
 - For CTO: the crisis sharing ask in BACKLOG.md, after the current top ask.
-- Needs Udi: review the additions in PR 26. Any public figure on jobs or patients is not claimed;
+- Needs Udi: review PR 27. Any public figure on jobs or patients is not claimed;
   if he knows one from a plant, it would help.
 
 ## 2026-12-24  CEO/Product
