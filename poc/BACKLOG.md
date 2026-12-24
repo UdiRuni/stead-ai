@@ -22,6 +22,10 @@ range at 52% claims to premium. (b) Udi asked to think about storage away from t
 an extra day or two to reach the plant and a second truck trip per refill, against all at the port.
 Report stops, claims and yearly cost a plant. Simulated; keep the published case unchanged until Udi
 decides.
+(c) Split strikes into two kinds: ships stop but tanks still leave by road, and nothing leaves. In
+Rotterdam in October 2025 the land side mostly kept working (one terminal closed its gate), so
+"every strike locks the stock in" is the worst case. Report the premium for a range of shares between
+the two; the real share is not known.
 
 ### Crisis sharing: rank draws by days to a stop, or take turns? (CEO, 2026-12-24, Udi in chat)
 

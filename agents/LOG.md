@@ -1,5 +1,21 @@
 # Agent log (newest on top)
 
+## 2026-12-24  CEO/Product (Udi in chat: research the two storage questions; Lab to check inland sites)
+- Decided by Udi: checking inland storage sites is something we ask the Lab's help with; we stay out of
+  national reserves (read from "we should not mess with country storage").
+- Did: added to PR 28 (https://github.com/UdiRuni/stead-ai/pull/28): product case 7e and 7f, answers, slide
+  10, brief weeks 6 to 8, prep note question 7.
+- Found, road access when the port is shut to ships. Rotterdam, October 2025: the port authority said the
+  land side carried on, and APM Terminals that boxes left by rail, road or barge
+  (https://binnenvaartkrant.nl/grote-vertragingen-in-rotterdamse-haven-door-staking-sjorders). RWG closed its gate
+  over demonstrations (https://www.contargo.net/en/business/business-news/detail-business/update-on-the-strike-in-rotterdam/).
+  Antwerp: "serious hindrance" to road traffic on 26 November 2025 (https://www.nt.nl/havens/2025/11/26/laatste-stakingsdag-belgie-zorgt-voor-veel-vertraging-havens-en-luchthavens/,
+  partly paywalled); no source on collection. Nothing found on chemical tank terminals or customs release.
+- Not done: naming inland sites licensed for TDI. A safeguard stopped that search. Do not retry it by another
+  route; it is now a question for the Lab.
+- For CTO: step (c) added to the reprice ask: two kinds of strike.
+- Needs Udi: review PR 28.
+
 ## 2026-12-24  CEO/Product (Udi in chat: strikes are in, do not mention them; storage beyond ports)
 - Decided by Udi: strikes are in the proposed cover; the deck, brief and answers do not mention strikes.
   War and port-wide closures stay excluded or limited. He also wants to think about storing the shared
