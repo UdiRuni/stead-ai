@@ -138,7 +138,17 @@ full: a cargo underwriter will hear those three letters as the insurance.
 - **A whole port closing hits everyone at once.** War, strikes and port-wide closures are
   excluded or limited. In our model a two-week closure once in five years changes little, but
   only because the stock can still leave the port while no ship lands. A strike that locks the
-  stock in would help nobody, and we have not modelled that. In October 2025 strikes hit
+  stock in is worse, because it takes away the shared stock itself. In a first simulated look
+  (strike lengths and frequencies invented, $30,000 to $60,000 a stopped day), a 7-day lock-in
+  once in five years cuts the saving from sharing from $18,000 to $28,000 a plant to $16,000 to
+  $22,000; one every year leaves $0 to $4,000; two a year make sharing cost $12,000 to $30,000
+  more than going alone. A plant alone barely notices, because it holds two more weeks of its
+  own stock. So we propose to keep strikes that lock the stock in out of the cover, as the
+  standard market does: the Institute Strikes Clauses (Cargo) 2009 exclude loss "arising from the
+  absence shortage or withholding of labour" resulting from a strike (clause 3.7) and loss
+  "caused by delay" (clause 3.5)
+  (https://cn.leman.com/media/gfnds3no/institute-strikes-clauses-cargo-01-01-2009.pdf). The
+  plant then carries those stops, and we should say so to it. In October 2025 strikes hit
   Rotterdam and Antwerp at the same time (S&P Global,
   https://www.spglobal.com/energy/en/news-research/latest-news/shipping/101025-antwerp-rotterdam-ship-queues-grow-amid-prolonged-strikes),
   so two ports are not two separate risks.
