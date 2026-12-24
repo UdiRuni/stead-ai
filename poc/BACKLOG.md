@@ -12,6 +12,17 @@ plants that share one stock of TDI (the chemical) at the port. Where an item als
 (long stop, collateral, loan papers, war-year loans), skip those steps. The loan items are parked
 further down.
 
+### Strikes are in the cover: reprice, and try stock kept away from the port (CEO, 2026-12-24, Udi in chat)
+
+Udi decided that strikes are in the proposed cover (not named in the pitch materials). The published
+premium ($12k to $20k a plant) leaves out a strike that locks the port stock in. (a) Reprice the
+cover with `strike_study()` included, on a strike grid you state as invented, and report the premium
+range at 52% claims to premium. (b) Udi asked to think about storage away from the port (product case
+7f): simulate part of the stock at an inland depot that a port strike or closure cannot reach, with
+an extra day or two to reach the plant and a second truck trip per refill, against all at the port.
+Report stops, claims and yearly cost a plant. Simulated; keep the published case unchanged until Udi
+decides.
+
 ### Crisis sharing: rank draws by days to a stop, or take turns? (CEO, 2026-12-24, Udi in chat)
 
 Udi wants the pitch to show AI that keeps supply running in a crisis as well as in a normal year

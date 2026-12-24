@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-24  CEO/Product (Udi in chat: strikes are in, do not mention them; storage beyond ports)
+- Decided by Udi: strikes are in the proposed cover; the deck, brief and answers do not mention strikes.
+  War and port-wide closures stay excluded or limited. He also wants to think about storing the shared
+  stock somewhere other than the port.
+- Did: PR 28 (https://github.com/UdiRuni/stead-ai/pull/28): strikes removed from both decks, brief,
+  answers and product case; underwriter_qa.md question 7 keeps the decision for questions (goes beyond
+  the standard strikes clause 3.7; a tank that cannot leave the port counts as "no tank free"; premium
+  will rise); new product case 7f, storage options. PR 27 (public value and AI) was merged.
+- Found: EU customs warehousing can be in "any premises authorised by the customs authorities"
+  (https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operation/storage_en).
+  Hoyer offers dangerous goods storage and heating of tank containers "at some sites" and carries
+  isocyanates (https://www.hoyer-group.com/en/industry-sectors/chemicals); no named inland TDI site found.
+  Belgian national strike, Nov 2025: "all vessel traffic has been temporarily halted"
+  (https://www.hapag-lloyd.com/de/services-information/offices-localinfo/local-news/2025/11/belgian-national-strike-disrupts-port-operations-and-logistics-c.html).
+- For CTO: new Product ask in BACKLOG.md: reprice with strikes in, and a port plus inland split.
+- Needs Udi: review PR 28. For his calls: where would a terminal or tank container firm keep TDI inland,
+  and could tanks leave a port terminal by road when the port was shut to ships in late 2025?
+
 ## 2026-12-24  CEO/Product (Udi in chat: public value, safety and AI in a crisis)
 - Did: PR 27 (https://github.com/UdiRuni/stead-ai/pull/27; PR 26 was merged before this reached it): product case
   section 7e, the war answer in answers.md now covers public value and AI, slide 8 box and notes,
