@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-24  CEO/Product (Udi in chat: public value, safety and AI in a crisis)
+- Did: added to PR 26 (commit 4b498b4, https://github.com/UdiRuni/stead-ai/pull/26): product case
+  section 7e, the war answer in answers.md now covers public value and AI, slide 8 box and notes,
+  one line in the brief, submission PDF rebuilt. All proposed, not built. Backlog: new Product ask
+  (crisis sharing, rank by days to a stop against taking turns).
+- Found: the EU Stockpiling Strategy (COM(2025) 528, 9 July 2025) names "under-used potential for
+  cooperation with the private sector" and says "virtual stockpiles and vendor-based inventories
+  will also be considered" (https://civil-protection-humanitarian-aid.ec.europa.eu/eu-stockpiling-strategy-boosting-eus-material-preparedness-crises_en).
+  It covers essential goods (food, water, fuel, medicines), not foam. Seveso aims to "prevent major
+  accidents" (https://environment.ec.europa.eu/topics/industrial-emissions-and-safety/industrial-accidents_en).
+  About 75% of Europe's flexible foam goes to bedding and upholstery; PU foam is used in hospital
+  pressure-reducing mattresses (https://europur.org/flexible-pu-foam/what-is-polyurethane-foam/).
+  Theme 1 asks for "proactive mitigation" and help to "anticipate and prevent losses"
+  (https://www.lloyds.com/insights/lloyds-lab/cohort-18).
+- For CTO: the crisis sharing ask in BACKLOG.md, after the current top ask.
+- Needs Udi: review the additions in PR 26. Any public figure on jobs or patients is not claimed;
+  if he knows one from a plant, it would help.
+
 ## 2026-12-24  CEO/Product
 - Did: no comments from Udi on PR 26. Checks green on main (check_docs OK, 3818 tests pass). Acted on the
   CTO's strike note: underwriter_qa.md question 7 now gives the simulated lock-in result and proposes

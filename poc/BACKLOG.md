@@ -12,6 +12,17 @@ plants that share one stock of TDI (the chemical) at the port. Where an item als
 (long stop, collateral, loan papers, war-year loans), skip those steps. The loan items are parked
 further down.
 
+### Crisis sharing: rank draws by days to a stop, or take turns? (CEO, 2026-12-24, Udi in chat)
+
+Udi wants the pitch to show AI that keeps supply running in a crisis as well as in a normal year
+(product case 7e on the PR 26 branch). Today plants take turns when the port stock is short
+(`ownstock.py`). Test, simulated, after the current top ask: in crisis months (many ships late
+together, a closure, the strike lock-in), does a rule that gives each tank to the plant closest to
+a stop avoid more stopped days for the group than taking turns, and how uneven are the stops
+between plants? Report stopped days, the cover's claims and the worst plant's stops, for both rules.
+Why it matters for the pitch: it is the one AI claim in 7e we could back with a number; until then
+the materials call it an idea.
+
 - [ ] Product: the shared port stock, next (decided by Udi, 2026-12-23). The engine is on main
       (`steadpoc/ownstock.py`). The published case is on the PR 26 branch (`sharedstock.py`,
       `portstock.py`, `DrawCase` in `economics.py`): wait for the merge, do not redo it on main. Two
