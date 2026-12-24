@@ -1,5 +1,29 @@
 # Agent log (newest on top)
 
+## 2026-12-24  CEO/Product (Udi in chat: "3 other good options than foam, maybe even better")
+- Did: searched for new lead cases, about 50 web calls. No change to docs/. Udi has not decided. Reopen each source
+  before quoting it in docs/.
+- Found, 1, could beat foam: shared spare transformers for solar, wind, battery and factory sites. Real loss: two
+  transformers failed at Century's Iceland smelter in 2025, output fell by about two-thirds, insurers had paid $101.6M
+  by 30 September 2026 (https://www.sec.gov/Archives/edgar/data/0000949157/000162828026071033/cenx-20260930.htm). Lloyd's
+  market bulletin: lead times "can extend to several years"
+  (https://lmalloyds.com/wp-content/uploads/2026/10/Offshore-Wind-Claims-Bulletin-2026-.pdf). Failure rate 0.53% a year
+  (https://www.researchgate.net/publication/321660440_Standardized_survey_of_transformer_reliability_On_behalf_of_CIGRE_WG_A237).
+  My sum: ten sites, one spare, three years to replace it, 0.5% to 1% a year: the spare is there for 74% to 85% of
+  failures. Weak: designs differ (https://www.gao.gov/assets/gao-23-106180.pdf); US utilities already pool (Grid
+  Assurance, STEP); it is a breakdown, not a late ship. Lab Theme 2 as well as Theme 1.
+- Found, 2, closest to foam: soda ash for UK glass furnaces. The UK stopped making it
+  (https://www.tatachemicals.com/upload/content_pdf/Earnings_Call_Transcript_-_Q4FY25.pdf); a stopped furnace takes at
+  least half a year and up to EUR 25M to restart
+  (https://feve.org/wp-content/uploads/2022/03/FEVE-Position-on-non-interruptability-of-energy-supply-10032022.pdf).
+  Weak: no shortage or stop found, days of stock unknown, no storage limit found.
+- Found, 3, best proof of ordinary delay: clinker for Ghana's cement plants. Wait at Tema 7 days in January, 30 to 40 or
+  more in August 2026, $45M to $50M of waiting charges in eight months
+  (https://www.cemnet.com/News/story/182025/ghana-cement-producers-introduce-clinker-demurrage-surcharge.html). Weak: the
+  jam hits all plants at once, no confirmed stop, a cartel complaint is open.
+- For CTO: nothing until Udi decides.
+- Needs Udi: test transformers with one or two calls before 2 January, or stay with foam?
+
 ## 2026-12-24  CEO/Product (Udi in chat: "what do you think about this sample problem", RUTF, food for starving children)
 - Did: checked the case (peanut paste for severe malnutrition, imported milk powder late at the port) against
   our four conditions. My view to Udi: not a lead case; no change to docs/. He has not decided.
