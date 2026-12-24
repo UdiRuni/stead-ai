@@ -329,24 +329,34 @@ one ship. It cannot help when a typhoon or a queue holds up weeks of ships at on
 weeks of ships run late as one, expected claims about double. Weeks 1 and 2 measure how often
 that happens.
 
-**Q. Does it hold up in a war, and in a world of AI agents?** (Product: suitability and innovation)
+**Q. Does it hold up in a war, and what does it do for the public and with AI?** (Product: suitability and innovation; Theme 1)
 
-Proposed answer (Udi in chat, 2026-12-14; updated 2026-12-23; a direction, not built):
+Proposed answer (Udi in chat, 2026-12-14 and 2026-12-24; a direction, not built):
+
+Insurance is at its best when the loss never happens. Our aim is to keep a supply chain running
+through shocks no one can date: wars, strikes, closures.
 
 War first. Wars make delays worse: ships on time fell from 62.1% in 2023 to 46.6% in October
-2026, during the Iran war (Sea-Intelligence). The proposed cover excludes war. The stock can
-still help, because it is already at the port. But it can run out sooner, because every ship is
-late at once, and the refill takes longer.
+2026, during the Iran war (Sea-Intelligence), and ships from China to north-west Europe take
+38 to 45 days round the Cape, against 28 to 32. The proposed cover excludes war. The stock still
+helps, because it is already at the port. But it runs out sooner, and the refill takes longer.
 
-Then agents. Gartner expects 60% of the enterprises that use supply chain software to adopt
-agentic features by 2030, but inventory policy to stay with people. That is our design: people
-set the product, the stock days and the yearly budget once, and an agent, the plant's or ours,
-can ask for a draw inside those limits. Only the two records can trigger a payment. Today
-people and rules run every step in our proof of concept, on mock data.
+The public side. Their foam goes into mattresses and sofas, and polyurethane foam into pressure-reducing
+mattresses in hospitals. TDI is hazardous, so the extra stock waits at a licensed chemical terminal, not on
+the plant's site. The EU's Stockpiling Strategy asks for more work with the private sector,
+including "vendor-based inventories"; ours is a small private example. It does not name foam,
+and no public body backs us.
 
-Sources: `war_delay_evidence.md` and product case section 7d (Sea-Intelligence via FreshPlaza
-and Tradlinx; Gartner, 7 Apr and 24 Sep 2026). The Gartner pages were last opened on
-2026-12-14.
+Then AI. Today a rule and a small statistical model raise the alert, on mock data. Next, AI
+would rank draws by days to a stop when the stock cannot serve everyone, read news of closures
+for a whole route, and log every draw as the delay history underwriters lack. People set the
+sharing rule and the limits in advance, and no plant sees another's orders or stock.
+
+(About 230 words.)
+
+Sources: `war_delay_evidence.md`; product case sections 7d and 7e (Sea-Intelligence via
+Tradlinx; Belvedere and Partner, 1 May 2026; EUROPUR; European Commission, COM(2025) 528), all
+reopened on 2026-12-24 except the 2023 figure (FreshPlaza, opened 2026-12-14).
 
 **Q. Why is this new, and who else is doing it?** (Product: innovation)
 
