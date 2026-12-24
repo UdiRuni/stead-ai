@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-24  CEO/Product (Udi in chat: "what do you think about this sample problem", RUTF, food for starving children)
+- Did: checked the case (peanut paste for severe malnutrition, imported milk powder late at the port) against
+  our four conditions. My view to Udi: not a lead case; no change to docs/. He has not decided.
+- Found, against it: UNICEF, December 2025: capacity is "four to five times the level of funded demand" (290,000 t
+  against 80,000 t a year), with "excess idle capacity" and "raw material expiry"
+  (https://www.unicef.org/supply/media/24886/file/RUTF-Market-Supply-Update-2025.pdf). So another plant can fill a gap,
+  and a late plant can catch up. The stock-outs we found were blamed on funding
+  (https://www.unicefusa.org/press/nearly-two-million-severely-malnourished-children-risk-death-due-funding-shortages).
+  No source shows a plant stopped by late milk powder. We found no storage limit like the one on TDI.
+- Found: UNICEF's wording is that border delays can "disrupt production", not halt it
+  (https://www.unicef.org/supply/ready-use-therapeutic-food-rutf). The paper cited for that line (PMC7353625) gives
+  the 25% recipe only.
+- Found, useful for foam: the World Food Programme already runs a shared stock bought ahead. 2025: 805,000 t,
+  $552.8M, purchasing lead time cut "by an average of 74 days"
+  (https://executiveboard.wfp.org/document_download/WFP-0000173288). First precedent we have with a measured gain.
+- For CTO: nothing.
+- Needs Udi: use the World Food Programme precedent in answers.md ("Why is this new")?
+
 ## 2026-12-24  CEO/Product (Udi in chat: research the two storage questions; Lab to check inland sites)
 - Decided by Udi: checking inland storage sites is something we ask the Lab's help with; we stay out of
   national reserves (read from "we should not mess with country storage").
