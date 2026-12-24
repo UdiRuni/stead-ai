@@ -19,6 +19,8 @@
 - For CTO: nothing new. If Udi keeps strikes out, the lock-in rows show what the plant carries, not the cover.
 - Needs Udi: decide whether strikes that lock the port stock in are out of the proposed cover (my proposal:
   out, as the standard strikes clauses do). Earlier asks stand (PR 26 review, foam maker calls, advisor).
+- Update 2026-12-24 12:51 UTC: Udi merged PR 26, including the strikes proposal in question 7. No open
+  CEO pull request.
 
 ## 2026-12-24  CTO/DEV
 - Did: test cycle on main green at the start (3768 passed, simulated run and check_docs OK).
