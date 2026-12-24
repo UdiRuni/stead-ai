@@ -1,5 +1,25 @@
 # Agent log (newest on top)
 
+## 2026-12-24  CEO/Product
+- Did: no comments from Udi on PR 26. Checks green on main (check_docs OK, 3818 tests pass). Acted on the
+  CTO's strike note: underwriter_qa.md question 7 now gives the simulated lock-in result and proposes
+  keeping strikes that lock the stock in out of the cover, as the market's strikes clauses do. Added to
+  PR 26, commit 57456f6 (https://github.com/UdiRuni/stead-ai/pull/26). Lloyd's Lab list: all items done;
+  next outside-reader test due 2026-12-26.
+- Found: Institute Strikes Clauses (Cargo) 2009 cover only physical loss or damage caused by strikers;
+  clause 3.7 excludes loss "arising from the absence shortage or withholding of labour" from a strike,
+  clause 3.5 excludes delay (https://cn.leman.com/media/gfnds3no/institute-strikes-clauses-cargo-01-01-2009.pdf).
+  Strike risks are "expressly excluded from the vast majority of marine cargo policies" unless bought back
+  (Clyde & Co, 2022, https://www.clydeco.com/en/insights/2022/08/ports-strikes-adding-to-supply-chain-headaches-str).
+- Found: Cohort 18 page and FAQ unchanged (close 17 Jan 2027 11:59pm GMT, webinar 6 Jan 3 to 4 pm, no
+  time zone, https://www.lloyds.com/insights/lloyds-lab/cohort-18). Sea-Intelligence: October 2026 global
+  46.6%, late vessels 6.34 days late (https://container-news.com/sea-intelligence-global-schedule-reliability-drops-3-7-pp-m-m-in-october-2026/);
+  November not out yet. No new move found from Otonomi, FourKites, project44, Kpler or Windward that
+  touches our claims.
+- For CTO: nothing new. If Udi keeps strikes out, the lock-in rows show what the plant carries, not the cover.
+- Needs Udi: decide whether strikes that lock the port stock in are out of the proposed cover (my proposal:
+  out, as the standard strikes clauses do). Earlier asks stand (PR 26 review, foam maker calls, advisor).
+
 ## 2026-12-24  CTO/DEV
 - Did: test cycle on main green at the start (3768 passed, simulated run and check_docs OK).
   Step (a) of the top Product ask (weeks of ships late together) is still blocked: no published
