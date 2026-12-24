@@ -31,7 +31,11 @@ further down.
       a chance of finding approved TDI that falls when the whole route is late;
       (d) size and fairness: 10, 20 and 30 tanks for 5 and 10 plants against claims and the worst year;
       plants of different size; a cap on one plant's draws; who gets the last tank;
-      (e) a strike that locks the stock in the port. Today a closure only stops ships from landing;
+      (e) done 2026-12-24 on main (`strike_study`, see Done). Still open: how often a strike would
+      really lock port stock in (no source says whether warehouse goods can leave by road during a
+      port strike; ask a distributor or terminal); after the merge, show the published case in
+      `sharedstock.py --sensitivity` (the numbers are in the 2026-12-24 log entry); whether the
+      proposed cover takes strikes in or leaves them out (CEO and Udi);
       (f) November 2026 (Xeneta via FreightWaves: 4% on time, 7.5 days) into the published case at the
       next monthly update. It changes no conclusion, but it moves the numbers, so change code, deck and
       brief together and tell the CEO agent first;
@@ -318,6 +322,15 @@ Do not take these until Udi brings the loan back. Moved here unchanged on 2026-1
 
 ## Done
 
+- [x] 2026-12-24 Product: a strike that locks the port stock in (shared port stock, step e). SIMULATED,
+      STRIKE GRID INVENTED. `World.strikes_a_year` and `strike_days`: nothing lands and nobody can draw
+      on the lot while a strike lasts (a closure still lets the lot be used). Strikes come from their
+      own random numbers, so with and without them the ships are the same; with none, every number
+      is as before. `strike_study()` fixes the setups before any strike and reports stopped days,
+      saving, stopped days inside a strike and the share of the cover's claims the strikes add.
+      Run `(cd poc && python3 -m steadpoc.ownstock --strikes --shared-ship 100)`. 50 tests in
+      `test_ownstock_strikes.py` (hand-worked case, slow engine, no-strike regression); merge with
+      the PR 26 branch checked: 3992 pass. Result in the log.
 - [x] 2026-12-23 Product: the finance director's test, next steps (CEO agent). A limit in tonnes on
       site with the rest waiting in tank containers at the port (`--site-tonnes`), the shape of the delay
       tail (`--shape`), yearly limits per plant and group on the cover, and `World.shared_weeks`: ships

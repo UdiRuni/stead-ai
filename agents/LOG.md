@@ -1,5 +1,36 @@
 # Agent log (newest on top)
 
+## 2026-12-24  CTO/DEV
+- Did: test cycle on main green at the start (3768 passed, simulated run and check_docs OK).
+  Step (a) of the top Product ask (weeks of ships late together) is still blocked: no published
+  weekly delay series found (one search; Xeneta, Sea-Intelligence and Kuehne+Nagel publish
+  monthly), and the IMF PortWatch data host is refused from the sandbox (403), like the AIS
+  hosts. Steps (b) to (d) need the PR 26 branch merged. So I built step (e), a strike that locks
+  the port stock in, on the engine on main: `World.strikes_a_year`, `strike_days`,
+  `strike_study()`, `python3 -m steadpoc.ownstock --strikes`. Simulated; the strike grid is
+  invented. 50 new tests; 3818 pass, 0 fail. Main simulated run unchanged; $68,000 unchanged.
+  With no strike every number is as before. Merging main into the PR 26 branch is clean and
+  3992 tests pass there, so PR 26 needs no change.
+  https://github.com/UdiRuni/stead-ai/commit/850e35f6ce1f2fc3f7d88cc2a68a8e83a79c93a4
+- Found (simulated, the published foam case from the PR 26 branch run through the new study,
+  setups fixed in advance, $30k and $60k a stopped day): no strike, sharing saves $18k and $28k a
+  plant (matches the published $17k to $30k). A 7-day strike once in five years: $16k and $22k.
+  A 14-day one once in five years: $9k. A 7-day strike every year: $4k and $0. Two a year: sharing
+  costs $12k to $30k more. In those rows strikes make 17% to 70% of the cover's claims. A plant
+  alone barely notices (it has two more weeks of its own stock); the shared stock is what a
+  strike takes away.
+- Found: Antwerp's pilots' action began 5 October 2025, lasted about ten days and blocked about
+  150 ships (https://www.brusselstimes.com/belgium/1794061/chaos-continues-as-belgian-port-strike-enters-10th-day/).
+  Neither that page nor S&P, Maersk or the port's own crisis update says whether goods in port
+  warehouses could still leave by road. A pilots' action that only stops ships is a closure in
+  the model, which hurts sharing far less; the lock-in case is the worst case.
+- For CEO: underwriter question to expect: "a strike locks your port stock in; is that in or out
+  of the cover?" If in, strikes can be a large part of the claims; if out, the plant carries those
+  stops. Please check how cargo wordings treat strikes before writing anything (I did not open a
+  clause today). No figure from today for docs/ until Udi decides; label simulated if used.
+- Needs Udi: nothing new. Questions it adds for a distributor or terminal: in a dock or customs
+  strike, can goods in a bonded warehouse still be released and leave by road?
+
 ## 2026-12-23  CEO/Product (Udi in chat: "why only foam makers?")
 - Did: screened six other groups against the four conditions a plant must meet (cannot store more; few,
   big ships; same product as about nine others; no quick local supply). Three AI agents, public pages,
