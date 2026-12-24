@@ -334,7 +334,7 @@ that happens.
 Proposed answer (Udi in chat, 2026-12-14 and 2026-12-24; a direction, not built):
 
 Insurance is at its best when the loss never happens. Our aim is to keep a supply chain running
-through shocks no one can date: wars, strikes, closures.
+through shocks no one can date: wars, closures, a supplier's outage.
 
 War first. Wars make delays worse: ships on time fell from 62.1% in 2023 to 46.6% in October
 2026, during the Iran war (Sea-Intelligence), and ships from China to north-west Europe take
@@ -503,7 +503,7 @@ signed.
   it shrinks to $4,000 to $10,000 a plant a year; at $70 it grows to $44,000 to $54,000.
 - Our model is thin. It uses averages for four rough months of 2026 on one route; April to June
   were better, with 39% of ships on time. It misses tanks moved to a later ship, and it
-  includes war and strikes the cover would exclude. If the route runs like the world average
+  includes war, which the cover would exclude. If the route runs like the world average
   again, a plant on five weeks of stock stops only about once in eight years.
 - Competitors would share a stock. EU competition rules treat joint buying as unlikely to be a
   problem when the group's share is not above 15% of the buying and of the selling market.
