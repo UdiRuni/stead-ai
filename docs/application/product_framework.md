@@ -448,6 +448,80 @@ and a syndicate budgets for; agents are what could make it bind in hours, and th
 mandate is what keeps humans and underwriters in control. We do not claim agents run
 any of it today, and we do not claim any firm's agent will call us.
 
+## 7e. Keeping supply running in an uncertain world: public value, safety and AI
+
+Proposed by Udi on 2026-12-24, for the foam case of section 0. **Direction, not built**,
+except where a line says the proof of concept already does part of it. Sources opened on
+2026-12-24.
+
+**The idea in one line.** Insurance is at its best when the loss never happens. We aim to
+keep a supply chain running through shocks no one can date in advance (wars, strikes,
+closures, a plant outage at a supplier), and to use AI to see the gap early and share
+scarce stock well, in a crisis and in a normal year.
+
+**Why the Lab should care.** Cohort 18's Theme 1 asks for a move "from reactive claims
+payment towards forward-looking risk intelligence, proactive mitigation", and for help to
+"anticipate and prevent losses before they occur". One of the five principles for every
+applicant is "measurable impact across ... loss prevention"
+([Lloyd's Lab, Cohort 18](https://www.lloyds.com/insights/lloyds-lab/cohort-18)). Our north
+star, stoppage days avoided, is that measure.
+
+**1. Public value: what keeps running.** About 75% of Europe's flexible foam is "used in
+bedding and upholstery", and polyurethane foam is used in "special pressure-reducing
+mattresses in hospitals" ([EUROPUR](https://europur.org/flexible-pu-foam/what-is-polyurethane-foam/)).
+Car seats use moulded foam, a different process from the slabstock plants we start with. A foam line that
+stops also stops shifts at the plant and orders to its customers. We do not claim any figure
+for jobs or patients affected; we have none for foam plants.
+
+**2. Public safety: where the extra stock sits.** TDI is hazardous. The EU's Seveso rules aim
+to "prevent major accidents" with dangerous substances and to "limit their consequences" for
+people and the environment
+([European Commission](https://environment.ec.europa.eu/topics/industrial-emissions-and-safety/industrial-accidents_en)).
+Foam makers say they want more stock "where this is possible due to local hazard chemical
+storage regulations"
+([Belvedere and Partner, on EUROPUR's site, 1 May 2026](https://europur.org/wp-content/uploads/2026/05/EP_Middle_East_Updated_1st-May-2026.pdf)).
+Our design answers that pressure without pushing a plant past its permit: the extra stock
+waits at a licensed chemical terminal built for it, not on the plant's site. We do not claim
+this lowers accident risk in total; a lawyer and the terminal must confirm the permits, and
+moving tanks by road also carries risk.
+
+**3. Preparedness: a private stock the public side already asks for.** The EU Stockpiling
+Strategy (COM(2025) 528, 9 July 2025) names "under-used potential for cooperation with the
+private sector" and says "virtual stockpiles and vendor-based inventories will also be
+considered"; it adds that "disturbances in logistics chains can severely impact crisis
+response"
+([European Commission](https://civil-protection-humanitarian-aid.ec.europa.eu/eu-stockpiling-strategy-boosting-eus-material-preparedness-crises_en)).
+A shared stock that a distributor keeps for a group of plants is a small, private example of
+a vendor-based inventory. The strategy is about essential goods such as food, water, fuel
+and medicines; it does not name TDI or foam, and no public body has endorsed us.
+
+**4. Uncertainty: what still works when the shock is big.** The proposed cover excludes or
+limits war, strikes and port-wide closures, as the standard market does (`underwriter_qa.md`,
+question 7). The service is a different matter: the stock is already on this side of the
+disruption, so in a war it buys time while ships go round the Cape (38 to 45 days from China
+to north-west Europe, against 28 to 32 before, in the same 1 May 2026 paper). Limits, stated
+plainly: every ship is late at once, so the stock runs out sooner; the refill takes longer and
+costs more; a strike that locks the stock in takes it away (simulated, `underwriter_qa.md`,
+question 7); and the plants, not the cover, carry those stops.
+
+**5. AI that keeps supply running, in a normal year and in a crisis (proposed).**
+
+| | Normal year | Crisis (war, strike, closure) | Stays with people | In the POC today |
+|---|---|---|---|---|
+| See it early | Turn tracking alerts, ETA changes and each plant's use and stock into one number: the chance a plant runs dry, and when | Read news of closures, diversions and strikes with a language model, and move every open alert on a route at once | Who may declare a crisis on a route | A rule (`warning.py`) and a small statistical model on invented data (`stockoutrisk.py`); a person switches a route to war year (`mandate.py`). No language model |
+| Share scarce stock | Size each draw to the gap, no more | When the stock cannot serve every plant, rank draws by days to a stop, so the tanks go where a line stops first, inside rules the group agreed before the year | The sharing rule itself, set by the plants and the underwriter in advance | Plants take turns (the first turn moves by one plant a day, `ownstock.py`); no ranking |
+| Refill and re-plan | Suggest when to top up and how much, from season and lane | Look for approved TDI on other routes or ports and the cost of each, for a person to choose | Every purchase | Not built |
+| Learn and price | Log every alert, draw, false alarm and refill: the delay history underwriters lack | Log what the crisis did to the stock, so the next price and limit rest on it | The price and the limits | The two records and the register, on mock data |
+
+What AI must not do: decide who is worthy of stock outside the agreed rule, loosen the match
+on product and producer, or show one plant's orders and stock to the others. The plants are
+competitors, so the register keeps each one's data apart (EU guidelines on joint buying apply;
+counsel to confirm).
+
+**What it would take to show it.** A simulated test (Product ask in `poc/BACKLOG.md`): in a
+crisis month, does ranking draws by days to a stop avoid more stopped days than taking turns,
+and at what cost to fairness? Until that runs, the ranking is an idea.
+
 ## 8. Tradeoffs
 
 | Tradeoff | Workaround |
