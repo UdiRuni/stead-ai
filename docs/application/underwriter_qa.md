@@ -117,7 +117,9 @@ full: a cargo underwriter will hear those three letters as the insurance.
   a hundred $1.2M or more, up to the $2M limit.
 - **What the model misses, both ways.** It uses averages for all vessels, so it does not see
   tanks moved to a later ship or missed connections (claims too low). It includes delay from
-  war, strikes and port-wide events that we would exclude or limit (claims too high).
+  war and port-wide events that we would exclude or limit (claims too high). Strikes are in the
+  proposed cover, but a strike that keeps the stock from leaving the port is not in these
+  figures (claims too low; question 7).
 - **A syndicate's minimum premium is not in it.** A group of ten may be too small to be worth
   your time. Tell us what would be enough.
 
@@ -135,21 +137,48 @@ full: a cargo underwriter will hear those three letters as the insurance.
   saving is gone. The two yearly limits still cap the loss.
 - **We found no public figure for how often that happens on this route.** It is the first thing
   our backtest must measure, and it can change the price more than anything else.
-- **A whole port closing hits everyone at once.** War, strikes and port-wide closures are
-  excluded or limited. In our model a two-week closure once in five years changes little, but
-  only because the stock can still leave the port while no ship lands. A strike that locks the
-  stock in is worse, because it takes away the shared stock itself. In a first simulated look
-  (strike lengths and frequencies invented, $30,000 to $60,000 a stopped day), a 7-day lock-in
-  once in five years cuts the saving from sharing from $18,000 to $28,000 a plant to $16,000 to
-  $22,000; one every year leaves $0 to $4,000; two a year make sharing cost $12,000 to $30,000
-  more than going alone. A plant alone barely notices, because it holds two more weeks of its
-  own stock. So we propose to keep strikes that lock the stock in out of the cover, as the
-  standard market does: the Institute Strikes Clauses (Cargo) 2009 exclude loss "arising from the
-  absence shortage or withholding of labour" resulting from a strike (clause 3.7) and loss
-  "caused by delay" (clause 3.5)
-  (https://cn.leman.com/media/gfnds3no/institute-strikes-clauses-cargo-01-01-2009.pdf). The
-  plant then carries those stops, and we should say so to it. In October 2025 strikes hit
-  Rotterdam and Antwerp at the same time (S&P Global,
+- **A whole port closing hits everyone at once.** War and port-wide closures other than strikes
+  are excluded or limited. In our model a two-week closure once in five years changes little, but
+  only because the stock can still leave the port while no ship lands.
+- **Strikes are in (decided by Udi on 2026-12-24; he asked that the deck, brief and form answers
+  not mention them, so this note is only for when an underwriter asks).** The standard market leaves this to the plant:
+  the Institute Strikes Clauses (Cargo) 2009 exclude loss "arising from the absence shortage or
+  withholding of labour" resulting from a strike (clause 3.7) and loss "caused by delay" (clause
+  3.5) (https://cn.leman.com/media/gfnds3no/institute-strikes-clauses-cargo-01-01-2009.pdf). That
+  gap is one we want to close, so we propose to cover it and price it.
+  - A strike that stops ships makes the plant's tanks late, like any other delay.
+  - A strike that keeps the stock from leaving the port is worse: it takes away the shared stock
+    itself. We propose that a tank that cannot leave the port counts as "no tank free" in the
+    register record.
+  - It costs. In a first simulated look (strike lengths and frequencies invented, $30,000 to
+    $60,000 a stopped day), strikes that lock the stock in made 17% to 70% of the cover's claims,
+    depending on how long and how often. The premium we quote elsewhere ($12,000 to $20,000 a
+    plant) leaves them out, so it will rise. The group's yearly limit of $2M still caps the loss.
+  - Strikes do hit our ports. A Belgian national strike in November 2025 meant "all vessel traffic
+    has been temporarily halted"
+    (https://www.hapag-lloyd.com/de/services-information/offices-localinfo/local-news/2025/11/belgian-national-strike-disrupts-port-operations-and-logistics-c.html).
+  - **Does a strike really lock the stock in? In Rotterdam in October 2025, mostly not.** The
+    lashers stopped the sea side. The port authority said the land side carried on as normal, and
+    APM Terminals that boxes still left by rail, road or barge (Binnenvaartkrant, 10 Oct 2025, in
+    Dutch,
+    https://binnenvaartkrant.nl/grote-vertragingen-in-rotterdamse-haven-door-staking-sjorders).
+    Hutchison Ports said the same of barges, trains and trucks
+    (https://media.shipco.com/rotterdam-labor-dispute-brings-back-port-delays-across-northern-europe/).
+    One terminal, RWG, did close its gate and stop its land side, because of demonstrations
+    (Contargo, undated,
+    https://www.contargo.net/en/business/business-news/detail-business/update-on-the-strike-in-rotterdam/).
+  - **In Antwerp we do not know.** Ships could not pass on 14 October 2025. On 26 November 2025
+    actions on roads, bridges and roundabouts in the port caused "serious hindrance" to road
+    traffic (Nieuwsblad Transport, in Dutch, part of the page is behind a paywall,
+    https://www.nt.nl/havens/2025/11/26/laatste-stakingsdag-belgie-zorgt-voor-veel-vertraging-havens-en-luchthavens/).
+    No source we found says whether cargo could still be collected.
+  - **What this means for the price.** The 17% to 70% above is the worst case, where every strike
+    locks the stock in. A strike that stops only ships hurts a sharing plant far less in our model.
+    How often each kind happens is not known. These sources are about container terminals; none
+    covers a chemical tank terminal or customs release in a strike. Ask the terminal both.
+  - Keeping part of the stock away from the port would cut this risk (product case section 7f).
+- **Two ports are not two risks.** In October 2025 strikes hit Rotterdam and Antwerp at the same
+  time (S&P Global,
   https://www.spglobal.com/energy/en/news-research/latest-news/shipping/101025-antwerp-rotterdam-ship-queues-grow-amid-prolonged-strikes),
   so two ports are not two separate risks.
 - **Several groups on the same route are one risk too.** A second book on another route or

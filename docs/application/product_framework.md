@@ -251,7 +251,7 @@ proof of concept already does part of it. All of it runs on mock or public data 
 
 | Step | What AI would do (proposed) | What stays a rule or a person | In the POC today |
 |---|---|---|---|
-| Detect | Turn many signals into one number per plant and grade: the chance the delay outruns that plant's stock, and by how many days. Inputs: the vendor's arrival estimates and their revisions, vessel positions (AIS), transshipment-hub and berth congestion, and news of strikes, closures or casualties read by a language model. We do not compete on arrival estimates, which tracking vendors already sell; our model sits on top of them and adds the plant's consumption and stock | The alert threshold and the paid-hold trigger are set with the plant and the underwriter | A rule (`warning.py`): alert when the delay outruns safety stock. Beside it, a small statistical model tested on invented data (`stockoutrisk.py`): a probability of stockout per plant and grade, learned from how arrival estimates moved on past shipments; it lets the plant and underwriter choose an earlier alert at the cost of more false alerts. Not a result: real ETA revision history is needed to test it (`poc/DATA_AUDIT.md`, row D) |
+| Detect | Turn many signals into one number per plant and grade: the chance the delay outruns that plant's stock, and by how many days. Inputs: the vendor's arrival estimates and their revisions, vessel positions (AIS), transshipment-hub and berth congestion, and news of closures or casualties read by a language model. We do not compete on arrival estimates, which tracking vendors already sell; our model sits on top of them and adds the plant's consumption and stock | The alert threshold and the paid-hold trigger are set with the plant and the underwriter | A rule (`warning.py`): alert when the delay outruns safety stock. Beside it, a small statistical model tested on invented data (`stockoutrisk.py`): a probability of stockout per plant and grade, learned from how arrival estimates moved on past shipments; it lets the plant and underwriter choose an earlier alert at the cost of more false alerts. Not a result: real ETA revision history is needed to test it (`poc/DATA_AUDIT.md`, row D) |
 | Match | Read messy distributor stock lists, certificates of analysis and the plant's approved-materials list, and turn them into clean records; rank candidate lots by release date, cost and counterparty | Identity is never loosened: producer, plant and grade code must match exactly, checked by a rule, and the plant's quality team approves the grade once, at onboarding | Exact-match rules on a strict CSV feed (`matching.py`, `stockfeed.py`). First reading step built on invented data (`normalise.py`): rule-based reading of a distributor's own stock list (other column names, tonnes or bags, port codes, day-first dates) into the strict feed, with similarity suggestions; a person approves any change to a producer, grade or port code, and near misses are held for them. Not a trained model; no time saving measured |
 | Clear and paperwork | Fill a deal pack from one bound term sheet: delivery order request, customs transit (T1) and customs-warehouse data, loss payee endorsement, loan and netted-sale documents, collateral check on the late boxes, bind request to the broker or coverholder; track each step and chase what is late | Templates are written and approved by counsel; customs filings go through a licensed declarant or forwarder; cover is arranged under a broker or coverholder ([arranging cover is regulated](https://handbook.fca.org.uk/handbook/perg5)); a person signs | A one-page term sheet and a collateral check (`demo.py`, `collateral.py`). A rule-based deal pack (`dealpack.py`): one bound term sheet fills the placeholder papers (loan agreement, loss payee, bind request, delivery order, customs release, T1 return), marks what a named person must still supply, and tracks each step against its due day; templates wait for counsel; mock data. No time saving measured |
 | Learn | Every alert, match and swap is logged with what happened, which becomes the delay and stock history solution C sells to underwriters | | Not built |
@@ -455,7 +455,7 @@ except where a line says the proof of concept already does part of it. Sources o
 2026-12-24.
 
 **The idea in one line.** Insurance is at its best when the loss never happens. We aim to
-keep a supply chain running through shocks no one can date in advance (wars, strikes,
+keep a supply chain running through shocks no one can date in advance (wars, port
 closures, a plant outage at a supplier), and to use AI to see the gap early and share
 scarce stock well, in a crisis and in a normal year.
 
@@ -495,20 +495,23 @@ A shared stock that a distributor keeps for a group of plants is a small, privat
 a vendor-based inventory. The strategy is about essential goods such as food, water, fuel
 and medicines; it does not name TDI or foam, and no public body has endorsed us.
 
+**A line we do not cross (Udi, 2026-12-24).** We stay out of national and EU reserves. Our stock
+is private: plants pay for it and a distributor owns it. We would not draw on, manage or replace
+any state stock.
+
 **4. Uncertainty: what still works when the shock is big.** The proposed cover excludes or
-limits war, strikes and port-wide closures, as the standard market does (`underwriter_qa.md`,
-question 7). The service is a different matter: the stock is already on this side of the
-disruption, so in a war it buys time while ships go round the Cape (38 to 45 days from China
-to north-west Europe, against 28 to 32 before, in the same 1 May 2026 paper). Limits, stated
-plainly: every ship is late at once, so the stock runs out sooner; the refill takes longer and
-costs more; a strike that locks the stock in takes it away (simulated, `underwriter_qa.md`,
-question 7); and the plants, not the cover, carry those stops.
+limits war and port-wide closures. The service works either way: the stock is already on this
+side of the disruption, so in a war it buys time while ships go round the Cape (38 to 45 days
+from China to north-west Europe, against 28 to 32 before, in the same 1 May 2026 paper). Limits,
+stated plainly: every ship is late at once, so the stock runs out sooner; the refill takes longer
+and costs more; in a war the plants, not the cover, carry the stops; and anything that keeps the
+stock inside the port takes it away (section 7f looks at keeping stock elsewhere).
 
 **5. AI that keeps supply running, in a normal year and in a crisis (proposed).**
 
-| | Normal year | Crisis (war, strike, closure) | Stays with people | In the POC today |
+| | Normal year | Crisis (war, closure) | Stays with people | In the POC today |
 |---|---|---|---|---|
-| See it early | Turn tracking alerts, ETA changes and each plant's use and stock into one number: the chance a plant runs dry, and when | Read news of closures, diversions and strikes with a language model, and move every open alert on a route at once | Who may declare a crisis on a route | A rule (`warning.py`) and a small statistical model on invented data (`stockoutrisk.py`); a person switches a route to war year (`mandate.py`). No language model |
+| See it early | Turn tracking alerts, ETA changes and each plant's use and stock into one number: the chance a plant runs dry, and when | Read news of closures and diversions with a language model, and move every open alert on a route at once | Who may declare a crisis on a route | A rule (`warning.py`) and a small statistical model on invented data (`stockoutrisk.py`); a person switches a route to war year (`mandate.py`). No language model |
 | Share scarce stock | Size each draw to the gap, no more | When the stock cannot serve every plant, rank draws by days to a stop, so the tanks go where a line stops first, inside rules the group agreed before the year | The sharing rule itself, set by the plants and the underwriter in advance | Plants take turns (the first turn moves by one plant a day, `ownstock.py`); no ranking |
 | Refill and re-plan | Suggest when to top up and how much, from season and lane | Look for approved TDI on other routes or ports and the cost of each, for a person to choose | Every purchase | Not built |
 | Learn and price | Log every alert, draw, false alarm and refill: the delay history underwriters lack | Log what the crisis did to the stock, so the next price and limit rest on it | The price and the limits | The two records and the register, on mock data |
@@ -521,6 +524,50 @@ counsel to confirm).
 **What it would take to show it.** A simulated test (Product ask in `poc/BACKLOG.md`): in a
 crisis month, does ranking draws by days to a stop avoid more stopped days than taking turns,
 and at what cost to fairness? Until that runs, the ranking is an idea.
+
+## 7f. Where the shared stock sits: the port, and other places (to explore)
+
+Raised by Udi on 2026-12-24: "we might need to think of alternative stock storage than ports".
+**An open question, not a decision and not built.** Sources opened on 2026-12-24.
+
+**Why look beyond the port.** A port is where the late tanks land, which makes the refill easy.
+It is also where closures and queues hit, often at both of our ports at once (`underwriter_qa.md`
+question 7). Stock that cannot leave the port is no use to a plant, and costs the cover most.
+
+**What the rules allow.** A customs warehouse need not be at a port: non-EU goods can be stored
+"in any premises authorised by the customs authorities", and leave when "released for free
+circulation"
+([European Commission](https://taxation-customs.ec.europa.eu/customs/customs-procedures-import-and-export/customs-operation/storage_en)).
+Seveso duties apply wherever the TDI sits. Some tank container firms already offer storage of
+full containers with dangerous goods and heating "at some sites", and carry isocyanates
+([Hoyer](https://www.hoyer-group.com/en/industry-sectors/chemicals)); we have not confirmed a
+named inland site licensed for TDI.
+
+| Where | What it could fix | What it costs or risks | What we must learn |
+|---|---|---|---|
+| Port terminal (today's case) | Refill straight from the late tanks; one site for the group | Closures and queues hit the stock and the ships at once | Can tanks leave a chemical terminal by road, with customs release, when the port is shut to ships? Container terminals in Rotterdam mostly kept their land side open in October 2025 ([Binnenvaartkrant, in Dutch](https://binnenvaartkrant.nl/grote-vertragingen-in-rotterdamse-haven-door-staking-sjorders)); one closed its gate |
+| Inland depot or tank farm, between the port and the plants | Out of reach of a port closure; closer to the plants, so a draw arrives sooner | A second truck trip for every refill; a licensed, heated site for TDI; customs warehouse status or duty paid | Is there such a site near our plants, at what price a tank a day? |
+| Split: part at the port, part inland | Spreads the risk without losing the easy refill | Two sites to run and audit; smaller lots at each | How the split changes stops and claims (CTO, simulated) |
+| A member plant's spare permitted room | No new site | Competitors hold each other's stock; the permit limit is the reason we exist | Whether any plant has room under its cap at all |
+| The maker's or distributor's own European stock | Stock already exists | Not ours to promise; it is the first to go in a shortage | Whether a maker would hold stock for a group on agreed terms |
+
+**What it would change.** The register and the two records stay the same; only the "no tank
+free" rule would name every site. The price of the cover would depend on how much of the stock a
+port closure can lock in.
+
+**What we need the Lab's help to check (Udi, 2026-12-24).** We have not confirmed any named inland
+site licensed to hold TDI, and our desk check was not completed. In weeks 6 to 8 we would ask,
+through the Lab's network of underwriters, brokers and terminals:
+
+1. Which licensed inland sites could hold part of the stock, and at what price a tank a day?
+2. How would an underwriter judge the risk there, against the port?
+3. Does a chemical terminal at the port keep releasing tanks by road when the port is shut to
+   ships? If yes, inland stock is worth less than it looks, and the port may be good enough.
+
+No mentor or site has agreed to help. Beside it, a Product ask for the CTO: split port and inland
+stock against a port closure (simulated).
+
+**Private storage only.** National and EU reserves are out of scope (section 7e, part 3).
 
 ## 8. Tradeoffs
 
