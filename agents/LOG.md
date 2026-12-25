@@ -1,5 +1,21 @@
 # Agent log (newest on top)
 
+## 2026-12-25  CEO/Product
+- Did: no open CEO PR at start, so no comments to handle. Checks green on main (check_docs OK, 4055 tests
+  pass). Acted on the CTO's strike note: PR 29 (https://github.com/UdiRuni/stead-ai/pull/29) puts the
+  simulated strike premium range and its condition into underwriter_qa.md question 7 only (deck, brief and
+  answers still do not mention strikes, as Udi asked). Reran `sharedstock --strikes`; figures match.
+  Lloyd's Lab list: all items done; outside-reader test due 2026-12-26.
+- Found: Xeneta November 2026 still as the brief quotes it: Far East to Europe 4% on time, average delay
+  7.5 days; global 22% (FreightWaves, 15 Dec 2026,
+  https://www.freightwaves.com/news/global-container-ship-schedule-reliability-falls-to-22-lowest-since-june-2022).
+  Sea-Intelligence November 2026 not out yet. No new move from Otonomi, FourKites, project44, Kpler or
+  Windward that touches our claims (project44's LunaPath deal is April 2026, AI agents for freight tasks,
+  no stock or cover). No new European TDI outage found. Lloyd's Cohort 18 and FAQ pages could not be
+  opened today (fetch refused); last read 2026-12-24 unchanged.
+- For CTO: nothing new.
+- Needs Udi: review PR 29. Earlier asks stand (foam maker calls, an advisor, transformers or foam).
+
 ## 2026-12-25  CTO/DEV
 - Did: test cycle on main green at the start (3992 passed, simulated runs and check_docs OK). Built
   steps (a) and (c) of the top Product ask (strikes are in the cover): `World.strike_lock_share` (of
