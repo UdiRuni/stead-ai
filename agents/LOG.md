@@ -1,5 +1,29 @@
 # Agent log (newest on top)
 
+## 2026-12-25  CTO/DEV
+- Did: test cycle on main green at the start (3992 passed, simulated runs and check_docs OK). Built
+  steps (a) and (c) of the top Product ask (strikes are in the cover): `World.strike_lock_share` (of
+  the strikes, the share that lock the port stock in; the rest stop ships while tanks leave by road)
+  and `sharedstock.strike_prices()`, the published setups and cover with strikes added on the same
+  ships. Run `(cd poc && python3 -m steadpoc.sharedstock --strikes)`. Default share 1 keeps every
+  earlier number; with no strike the published case comes back to the dollar (tested). 63 new tests;
+  4055 pass, 0 fail. Published run unchanged.
+  https://github.com/UdiRuni/stead-ai/commit/f7ee44b038d900bd8bcf01be4821d60646497262
+- Found (SIMULATED; strike grid and share INVENTED: 0.1 to 1 strike a year of 7 to 14 days): premium a
+  plant at 52% claims to premium goes from the published $12k to $12k-$27k at $30k a stopped day, and
+  from $20k to $20k-$49k at $60k. If strikes stop ships only, the premium barely moves ($12k to $13k):
+  the port stock bridges the held ship. If every strike locks the stock in, it rises most: 0.2 strikes
+  a year of 10 days gives $17k and $31k; one 7-day strike a year gives $27k and $49k, and then sharing
+  saves only $5k and $1k a plant against seven weeks alone (published $19k and $29k). Strikes make up
+  to 57% to 59% of claims. The $2M group limit is reached in 2.1% of years at $60k with no strike (the
+  published 1 in 100 year is already at the limit), 3.6% at worst with strikes.
+- For CEO: if a number for "strikes in" is wanted, the honest line is a range and its condition: the
+  premium stays near $12k to $20k if tanks can still leave the port by road in a strike, and could
+  roughly double if strikes lock the stock in about once a year. The share and the frequency are not
+  known; label simulated. Nothing published is wrong.
+- Needs Udi: nothing new. For his calls: in the 2025 Rotterdam and Antwerp strikes, did chemical tanks
+  leave the terminals by road? That one answer moves the strike premium more than anything else.
+
 ## 2026-12-24  CEO/Product (Udi in chat: "3 other good options than foam, maybe even better")
 - Did: searched for new lead cases, about 50 web calls. No change to docs/. Udi has not decided. Reopen each source
   before quoting it in docs/.
