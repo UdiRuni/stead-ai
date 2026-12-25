@@ -66,6 +66,11 @@ ASSUMED, for plants, a distributor and underwriters to replace
   https://www.brusselstimes.com/belgium/1794061/chaos-continues-as-belgian-port-strike-enters-10th-day/,
   read 2026-12-24) says whether goods in port warehouses could still leave by road. The grid of
   strikes is invented;
+- two kinds of strike (`strike_lock_share`): a strike that locks the lot in, and one that stops
+  ships while tanks still leave the terminal by road (it stops landings only, like a closure).
+  Rotterdam, October 2025: the port authority said the land side carried on, and one terminal
+  closed its gate over demonstrations (CEO log 2026-12-24, sources there), so "every strike locks
+  the stock in" (share 1, the default) is the worst case. The real share is not known;
 - the cover, proposed only: an agreed sum for each day a line stops because the lot is empty,
   never more than the plant's own loss.
 
@@ -85,7 +90,8 @@ Run: (cd poc && python3 -m steadpoc.ownstock)              both sets of delays, 
             --capital 6, --storage 60, --most-stock 21 (a plant that cannot hold more),
             --site-tonnes 92 (more waits at the port), --shared-ship 50, --closures 0.2, --shape 0.5
      (cd poc && python3 -m steadpoc.ownstock --strikes --shared-ship 100)   strikes that lock the lot in,
-            setups fixed in advance (--alone-days 20, --share-days 12, --lot 40, --plants 10)
+            setups fixed in advance (--alone-days 20, --share-days 12, --lot 40, --plants 10,
+            --lock-share 50: half the strikes stop ships only)
 """
 import argparse
 import math
@@ -131,6 +137,7 @@ class World:
     shared_weeks: int = 1                       # shared ships due this many weeks in a row are late as one
     strikes_a_year: float = 0.0                 # strikes that lock the port stock in, as well as stop landings
     strike_days: int = 7
+    strike_lock_share: float = 1.0              # of the strikes, the share that lock the lot in; the rest stop ships only
 
     def __post_init__(self):
         if not self.months:
@@ -145,6 +152,7 @@ class World:
         _whole("shared_weeks", self.shared_weeks, 1)
         _money("strikes_a_year", self.strikes_a_year)
         _whole("strike_days", self.strike_days, 0)
+        _share("strike_lock_share", self.strike_lock_share)
         _money("shape", self.shape)
         if not self.shape:
             raise ValueError("shape must be above zero")
@@ -273,10 +281,22 @@ def strike_windows(world: World, days: int, rng: random.Random) -> tuple:
     return tuple(out)
 
 
+def split_strikes(world: World, windows: tuple, rng: random.Random) -> tuple:
+    """Split strikes into (those that lock the lot in, those that stop ships only), each in the
+    order given. Every strike takes one number from `rng`, whatever the share, and locks the lot in
+    if that number is below `world.strike_lock_share`. So on the same luck a larger share locks in
+    every strike a smaller share did, and more: shares are compared on equal ships and strikes."""
+    locked, ships_only = [], []
+    for w in windows:
+        (locked if rng.random() < world.strike_lock_share else ships_only).append(tuple(w))
+    return tuple(locked), tuple(ships_only)
+
+
 def draw_lots(world: World, lot_days: int, plants: int, days: int, rng: random.Random,
               locked: tuple = ()) -> list:
     """For each plant, its lots as (day due, day landed). Lots due up to `days` + 90. Nothing
-    lands in a port closure or during a strike (`locked`, from `strike_windows`)."""
+    lands in a port closure or during a strike (`locked`: every strike, of either kind, from
+    `strike_windows`; only those from `split_strikes` that lock the lot in go on to `play`)."""
     def size_of_delay():
         """Mean 1; scaled by the month's mean delay."""
         return rng.expovariate(1.0) if world.shape == 1 else rng.gammavariate(world.shape, 1 / world.shape)
@@ -390,12 +410,14 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
 
 @lru_cache(maxsize=12)
 def _ships(world: World, lot_days: int, plants: int, days: int, groups: int, seed: int) -> tuple:
-    """One set of ships, and the strikes, for each group. Kept, because every setup is tried on
-    the same ships."""
+    """One set of ships, and the strikes that lock the lot in, for each group. Kept, because every
+    setup is tried on the same ships. Every strike stops landings; only the share that lock the lot
+    in (`split_strikes`, its own random numbers) keep plants from drawing."""
     out = []
     for g in range(groups):
-        locked = strike_windows(world, days, random.Random(f"strikes {seed} {g}"))
-        out.append((draw_lots(world, lot_days, plants, days, random.Random(seed * 100_003 + g), locked), locked))
+        strikes = strike_windows(world, days, random.Random(f"strikes {seed} {g}"))
+        locked, _ = split_strikes(world, strikes, random.Random(f"strike kinds {seed} {g}"))
+        out.append((draw_lots(world, lot_days, plants, days, random.Random(seed * 100_003 + g), strikes), locked))
     return tuple(out)
 
 
@@ -670,13 +692,16 @@ def main(argv=None) -> int:
     ap.add_argument("--share-days", type=int, default=12, help="with --strikes: own stock when sharing")
     ap.add_argument("--lot", type=int, default=40, help="with --strikes: lot size in days of one plant's use")
     ap.add_argument("--plants", type=int, default=10, help="with --strikes: plants sharing the lot")
+    ap.add_argument("--lock-share", type=float, default=100,
+                    help="with --strikes: percent of strikes that lock the lot in; the rest stop ships only")
     a = ap.parse_args(argv)
     try:
         plant = Plant(usd_per_tonne=a.usd_per_tonne, lot_days=a.lot_days, capital_rate=a.capital / 100,
                       storage_usd_per_tonne=a.storage, site_tonnes=a.site_tonnes)
         terms = {"fee_usd": a.fee} | ({} if a.margin is None else {"margin_rate": a.margin / 100})
         stocks = STOCKS if a.most_stock >= 60 else tuple(sorted({*range(0, a.most_stock + 1, 3), a.most_stock}))
-        stress = dict(shared_ship=a.shared_ship / 100, closures_a_year=a.closures, shape=a.shape)
+        stress = dict(shared_ship=a.shared_ship / 100, closures_a_year=a.closures, shape=a.shape,
+                      strike_lock_share=a.lock_share / 100)
         worlds = (global_world(**stress), replace(FAR_EAST_TO_EUROPE, **stress))
         print("SIMULATED on public averages and invented costs. Not a result, not a quote. The cover is only proposed.")
         if a.strikes:

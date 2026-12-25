@@ -48,8 +48,17 @@ What it leaves out: whether ten plants would accept one producer's TDI, whether 
 distributor would run the stock, TDI that ages, false alarms, what a syndicate charges as a
 minimum, and any stop caused by something else than a late ship.
 
+STRIKES (`strike_prices`, asked by Udi via the CEO agent, 2026-12-24: strikes are in the proposed
+cover). The published premium leaves strikes out. Here the published setups stay fixed (five weeks and
+the shared port stock, seven weeks alone) and strikes are added on the same ships. Every strike stops
+landings. Some also lock the port stock in, so nobody can draw on it (`strike_lock_share`); the rest
+stop ships while tanks still leave by road. How often strikes come, how long they last and which kind
+they are is not known: the grid is invented, and the premium is priced at Lloyd's 2025 claims to
+premium of 52%, the same as the published one.
+
 Run: (cd poc && python3 -m steadpoc.sharedstock)                 the published case, about 15 seconds
      (cd poc && python3 -m steadpoc.sharedstock --sensitivity)   what changes it, a few minutes
+     (cd poc && python3 -m steadpoc.sharedstock --strikes)       the premium with strikes in, about two minutes
 """
 import argparse
 from dataclasses import dataclass, replace
@@ -265,11 +274,144 @@ def first_market_premium(ways: dict, stop_usd: float, plants: int = FOAM_PLANTS)
     return share.bill(stop_usd).premium * plants
 
 
+# INVENTED: strikes a year and days each. No source gives how often a strike would stop this port. The one
+# we read, Antwerp's pilots' action of October 2025, ran about ten days (see ownstock.py).
+STRIKE_PRICE_GRID = ((0.1, 7), (0.2, 7), (0.2, 10), (0.2, 14), (0.5, 7), (1.0, 7))
+LOCK_SHARES = (0.0, 0.25, 0.5, 0.75, 1.0)    # of the strikes, the share that lock the port stock in
+
+
+def at_limit(year: Year, stop_usd: float) -> float:
+    """The share of years in which the group's claims reach the cover's group limit (0 with no limit)."""
+    cap = year.cover.group_limit_usd
+    if cap is None:
+        return 0.0
+    paid = year.claims(stop_usd)
+    return sum(x >= cap for x in paid) / len(paid)
+
+
+@dataclass(frozen=True)
+class StrikePrice:
+    """The published setups, with one strike setting added. `calm` is the same ships with no strike."""
+    strikes_a_year: float
+    strike_days: int
+    lock_share: float
+    alone: Year
+    share: Year
+    calm: Year
+
+    def premium(self, stop_usd: float) -> float:
+        """A plant a year, at the cover's claims to premium."""
+        return self.share.bill(stop_usd).premium
+
+    def saving(self, stop_usd: float) -> float:
+        """What sharing saves a plant a year against seven weeks alone. Negative: sharing costs more."""
+        return self.alone.bill(stop_usd).total - self.share.bill(stop_usd).total
+
+    def one_in_100(self, stop_usd: float) -> float:
+        """What the cover pays the whole group in a 1 in 100 year."""
+        return percentile(self.share.claims(stop_usd), 0.99)
+
+    def pays_in(self, stop_usd: float) -> float:
+        """The share of years in which the cover pays anything."""
+        paid = self.share.claims(stop_usd)
+        return sum(x > 0 for x in paid) / len(paid)
+
+    def at_limit(self, stop_usd: float) -> float:
+        """The share of years in which the group's claims reach the cover's group limit (0 with no limit)."""
+        return at_limit(self.share, stop_usd)
+
+    def strike_part(self, stop_usd: float) -> float:
+        """Of the cover's expected claims, the part the strikes add (same ships, no strike, for the rest)."""
+        now, calm = sum(self.share.claims(stop_usd)), sum(self.calm.claims(stop_usd))
+        return max(0.0, now - calm) / now if now else 0.0
+
+    @property
+    def locked_part(self) -> float:
+        """Of the days a sharing plant stops, the part that falls while a strike locks the stock in."""
+        o = self.share.outcome
+        return o.locked_stop_days / o.stop_days if o.stop_days else 0.0
+
+
+def strike_prices(world: World = HARSH, grid=STRIKE_PRICE_GRID, lock_shares=LOCK_SHARES, plant: Plant = PLANT,
+                  lot: Lot | None = None, cover: Cover = COVER, groups: int = 500, seed: int = SEED) -> list:
+    """The published case with strikes in: one row for each strike setting and share that lock the
+    stock in. The own stock is fixed at the published five and seven weeks, as a plant would set it
+    before any strike, and every row runs on the ships of `three_ways`, so a row with no strike is the
+    published case to the dollar. The world's own strikes are replaced by each row's."""
+    grid, lock_shares = tuple(grid), tuple(lock_shares)
+    if not grid or not lock_shares:
+        raise ValueError("nothing to try")
+    for rate, days in grid:
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not 0 <= rate < float("inf"):
+            raise ValueError("strikes a year must be a number, 0 or more")
+        if isinstance(days, bool) or not isinstance(days, int) or days < 0:
+            raise ValueError("strike days must be a whole number, 0 or more")
+    for x in lock_shares:
+        if isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 <= x <= 1:
+            raise ValueError("a share that lock the stock in must be between 0 and 1")
+    lot = port_stock(plant=plant) if lot is None else lot
+
+    def year(w, name, weeks, stock):
+        o = simulate(w, days_left(weeks, plant.lot_days), plant.lot_days, plant.order_days,
+                     stock.days if stock else 0, lot.plants, stock.refill if stock else SOLD_BACK,
+                     lot.restock_days, 6, groups, seed, site_days=plant.site_days, detail=stock is not None)
+        return Year(name, o, stock, plant, cover if stock else None)
+
+    calm_world = replace(world, strikes_a_year=0.0, strike_lock_share=1.0)
+    calm = year(calm_world, SHARE, FIVE_WEEKS, lot)
+    rows = []
+    for rate, days in grid:
+        struck = replace(world, strikes_a_year=float(rate), strike_days=days, strike_lock_share=1.0)
+        alone = year(struck, ALONE, SEVEN_WEEKS, None)          # with no port stock, the kind of strike is no matter
+        for share in lock_shares:
+            rows.append(StrikePrice(float(rate), days, float(share), alone,
+                                    year(replace(struck, strike_lock_share=float(share)), SHARE, FIVE_WEEKS, lot),
+                                    calm))
+    return rows
+
+
+def strike_report(rows: list, stop_costs=(CASE.downtime_low_usd, CASE.downtime_high_usd)) -> str:
+    """For each stop cost: the premium a plant, then what sharing saves, by strike setting and share
+    that lock the stock in. Then the range across the grid."""
+    if not rows:
+        raise ValueError("needs at least one row")
+    shares = sorted({r.lock_share for r in rows})
+    settings = list(dict.fromkeys((r.strikes_a_year, r.strike_days) for r in rows))
+    cell = {(r.strikes_a_year, r.strike_days, r.lock_share): r for r in rows}
+    calm = rows[0].calm
+    head = "  strikes a year x days | " + "".join(f"{s:>9.0%}" for s in shares)
+    lines = ["The published setups, strikes added on the same ships. Strike grid INVENTED. "
+             f"Claims to premium {calm.cover.loss_ratio:.0%}.",
+             "Columns: of the strikes, the share that lock the port stock in (the rest stop ships only)."]
+    for d in stop_costs:
+        lines += ["", f"A stopped day costs {_k(d)}. With no strike: premium {_k(calm.bill(d).premium)} a plant."]
+        for title, value in (("premium a plant a year", lambda r: _k(r.premium(d))),
+                             ("sharing saves a plant a year, against seven weeks alone",
+                              lambda r: _k(r.saving(d)).replace("$-", "-$")),
+                             ("group claims in a 1 in 100 year", lambda r: _k(r.one_in_100(d)))):
+            lines += [f" {title}", head]
+            for rate, days in settings:
+                lines.append(f"  {rate:>6.1f} x {days:>2} days      | " + "".join(
+                    f"{value(cell[rate, days, s]) if (rate, days, s) in cell else '':>9}" for s in shares))
+        premiums = [r.premium(d) for r in rows]
+        lines.append(f" Premium across the grid: {_k(min(premiums))} to {_k(max(premiums))} a plant a year; "
+                     f"strikes make up to {max(r.strike_part(d) for r in rows):.0%} of the claims; the group "
+                     f"limit is reached in {min(r.at_limit(d) for r in rows):.1%} to "
+                     f"{max(r.at_limit(d) for r in rows):.1%} of years ({at_limit(calm, d):.1%} with no strike).")
+    return "\n".join(lines)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Ten foam plants share one port stock. Simulated.")
     ap.add_argument("--sensitivity", action="store_true")
+    ap.add_argument("--strikes", action="store_true", help="the premium with strikes in, on an invented strike grid")
     a = ap.parse_args(argv)
     print("SIMULATED on public averages and our own cost assumptions. Not a result, not a quote.\n")
+    if a.sensitivity and a.strikes:
+        ap.error("choose --sensitivity or --strikes")
+    if a.strikes:
+        print(strike_report(strike_prices()))
+        return 0
     if not a.sensitivity:
         print(report(three_ways()))
         return 0

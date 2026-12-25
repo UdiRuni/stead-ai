@@ -15,17 +15,21 @@ further down.
 ### Strikes are in the cover: reprice, and try stock kept away from the port (CEO, 2026-12-24, Udi in chat)
 
 Udi decided that strikes are in the proposed cover (not named in the pitch materials). The published
-premium ($12k to $20k a plant) leaves out a strike that locks the port stock in. (a) Reprice the
-cover with `strike_study()` included, on a strike grid you state as invented, and report the premium
-range at 52% claims to premium. (b) Udi asked to think about storage away from the port (product case
+premium ($12k to $20k a plant) leaves out a strike that locks the port stock in. (a) Done 2026-12-25
+(`sharedstock.strike_prices`, see Done). (b) NEXT, still open: Udi asked to think about storage away from the port (product case
 7f): simulate part of the stock at an inland depot that a port strike or closure cannot reach, with
 an extra day or two to reach the plant and a second truck trip per refill, against all at the port.
 Report stops, claims and yearly cost a plant. Simulated; keep the published case unchanged until Udi
 decides.
-(c) Split strikes into two kinds: ships stop but tanks still leave by road, and nothing leaves. In
+(c) Done 2026-12-25 (`World.strike_lock_share`, see Done). Was: split strikes into two kinds: ships stop but tanks still leave by road, and nothing leaves. In
 Rotterdam in October 2025 the land side mostly kept working (one terminal closed its gate), so
 "every strike locks the stock in" is the worst case. Report the premium for a range of shares between
 the two; the real share is not known.
+New from (a) and (c): (d) the strike grid and the share are invented; a terminal or distributor
+interview should say whether tanks left by road in the 2025 strikes, and Lloyd's or a broker how
+often a strike stops a big European port. (e) The $2M group limit is already reached in about 2% of
+years at $60k a stopped day with no strike, and in up to about 4% with strikes; a limit study
+(what limit keeps the 1 in 100 year inside it) belongs with step (d) of the shared port stock item.
 
 ### Crisis sharing: rank draws by days to a stop, or take turns? (CEO, 2026-12-24, Udi in chat)
 
@@ -348,6 +352,18 @@ Do not take these until Udi brings the loan back. Moved here unchanged on 2026-1
 
 ## Done
 
+- [x] 2026-12-25 Product: strikes in the cover, steps (a) and (c). SIMULATED, STRIKE GRID AND SHARE
+      INVENTED. `World.strike_lock_share` (ownstock.py): of the strikes, the share that lock the port
+      stock in; the rest stop ships only and tanks still leave by road. Default 1, so every earlier
+      number is unchanged. `split_strikes()` draws one number a strike from its own stream, so on the
+      same luck a larger share locks in a superset of strikes and the ships never move.
+      `sharedstock.strike_prices()` keeps the published setups (five weeks plus 20 tanks for 10 plants,
+      seven weeks alone) and the published cover, adds strikes on the ships of `three_ways()`, and
+      reports premium at 52%, saving, 1 in 100 year claims and how often the $2M limit is reached. With
+      no strike it returns the published case to the dollar (tested). Run
+      `(cd poc && python3 -m steadpoc.sharedstock --strikes)`; `ownstock --strikes --lock-share 50`.
+      63 tests in `test_strike_kinds.py` (split, slow engine, hand case, empty port stock, no limit,
+      monotone in the share, refusals, command). Numbers in the 2026-12-25 log entry.
 - [x] 2026-12-24 Product: a strike that locks the port stock in (shared port stock, step e). SIMULATED,
       STRIKE GRID INVENTED. `World.strikes_a_year` and `strike_days`: nothing lands and nobody can draw
       on the lot while a strike lasts (a closure still lets the lot be used). Strikes come from their
