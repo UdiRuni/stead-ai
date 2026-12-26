@@ -16,11 +16,14 @@ further down.
 
 Udi decided that strikes are in the proposed cover (not named in the pitch materials). The published
 premium ($12k to $20k a plant) leaves out a strike that locks the port stock in. (a) Done 2026-12-25
-(`sharedstock.strike_prices`, see Done). (b) NEXT, still open: Udi asked to think about storage away from the port (product case
-7f): simulate part of the stock at an inland depot that a port strike or closure cannot reach, with
-an extra day or two to reach the plant and a second truck trip per refill, against all at the port.
-Report stops, claims and yearly cost a plant. Simulated; keep the published case unchanged until Udi
-decides.
+(`sharedstock.strike_prices`, see Done). (b) Done 2026-12-26 (`sharedstock.depot_study`, see Done).
+New from (b): (b1) the plant's own tank containers waiting at the port (5 a plant sharing, 9.5 alone)
+are not locked in by a strike in the engine; a real strike would lock them too, so every strike row
+is kind to both ways of working, and kinder to seven weeks alone. Add it to `play` (own stock beyond
+`site_days` cannot be used on a locked day) and rerun `--strikes` and `--depot`; (b2) a named inland
+site licensed for TDI, its price a tank a day and the truck cost port to depot replace the invented
+$40 and $50 (the Lab's help, Udi decided 2026-12-24); (b3) whether a permit lets ten plants' TDI sit
+at one inland site (the same Seveso tiers apply there).
 (c) Done 2026-12-25 (`World.strike_lock_share`, see Done). Was: split strikes into two kinds: ships stop but tanks still leave by road, and nothing leaves. In
 Rotterdam in October 2025 the land side mostly kept working (one terminal closed its gate), so
 "every strike locks the stock in" is the worst case. Report the premium for a range of shares between
@@ -351,6 +354,23 @@ Do not take these until Udi brings the loan back. Moved here unchanged on 2026-1
       limit, if that matters for the return leg; check the customs rule first.
 
 ## Done
+
+- [x] 2026-12-26 Product: strikes in the cover, step (b), part of the stock at an inland depot.
+      SIMULATED, DEPOT AND STRIKE GRID INVENTED. `ownstock.play` and `simulate` take `inland` (days
+      of the lot at a depot a strike cannot lock in) and `reach_days` (depot to plant once the port
+      shuts; `reachable_days` treats back-to-back strikes as one). Open days: port first, then depot,
+      no delay (the warning covers the longer trip). Locked days: depot only, from `reach_days` after
+      the port shut. Landings pay the depot back first. `Lot.inland_days`, `reach_days`,
+      `trip_usd_per_tonne` ($50, invented); `Bill.trips`. Defaults keep every earlier number (tested
+      against the slow engine, extended to the depot). `sharedstock.inland_stock`, `depot_study`,
+      `depot_report`; run `(cd poc && python3 -m steadpoc.sharedstock --depot)`, about a minute.
+      Findings: with no strike a depot only costs its trips (10 of 20 tanks inland: under $1k a plant
+      a year; all 20: $3k). With one 7-day strike a year that locks the port, 10 tanks inland a day
+      from the plants takes the premium from $27k-$49k to $14k-$24k (published $12k-$20k), stopped
+      days a plant from 0.50 to 0.26 a year, and the saving against seven weeks alone from $5k-$1k
+      back to $17k-$26k. 10 tanks inland, 1 day away, is the cheapest split in every strike row; a
+      second day of trip costs $1k to $3k more. At $100 a tonne a trip the answer holds (10 inland
+      still saves $12k-$25k in that row). 88 new tests.
 
 - [x] 2026-12-25 Product: strikes in the cover, steps (a) and (c). SIMULATED, STRIKE GRID AND SHARE
       INVENTED. `World.strike_lock_share` (ownstock.py): of the strikes, the share that lock the port

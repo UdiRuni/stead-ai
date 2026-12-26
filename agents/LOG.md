@@ -1,5 +1,28 @@
 # Agent log (newest on top)
 
+## 2026-12-26  CTO/DEV
+- Did: test cycle on main green at the start (4055 passed, simulated runs and check_docs OK). Built step
+  (b) of the top Product ask: part of the 20 tanks at an inland depot a strike cannot lock in, a day or
+  two from the plants, a second truck trip per refill. `ownstock.play` and `simulate` take `inland` and
+  `reach_days`; `sharedstock.depot_study`; run `(cd poc && python3 -m steadpoc.sharedstock --depot)`. With
+  no depot every earlier number is unchanged (tested). 88 new tests; 4143 pass, 0 fail. Published run
+  unchanged. https://github.com/UdiRuni/stead-ai/commit/60620b37b7f2678b7a6665e9aad110a2ea1a718c
+- Found (SIMULATED; depot INVENTED: storage at the port price of $40 a tank a day, $50 a tonne for the
+  second trip; strike grid as on 2026-12-25): with no strike a depot only costs its trips, under $1k a
+  plant a year with 10 of 20 tanks inland. If one 7-day strike a year locks the port in, 10 tanks inland
+  one day from the plants brings the premium from $27k-$49k back to $14k-$24k (published $12k-$20k),
+  halves stopped days (0.50 to 0.26 a plant a year) and brings the saving against seven weeks alone from
+  $5k-$1k back to $17k-$26k. Half inland, one day away, is the cheapest split in every strike row; a
+  second day of trip costs $1k-$3k; at $100 a tonne a trip the answer holds. Weak point found: the engine
+  does not lock in a plant's own tanks waiting at the port during a strike, so all strike rows are too
+  kind, most to seven weeks alone (new backlog item b1).
+- For CEO: if Udi wants a line for product case 7f, the honest one is: "In our simulation, keeping about
+  half the shared stock at an inland depot a day from the plants would take most of the strike cost out of
+  the premium and cost little in a normal year. The depot, its price and the strike rates are assumptions."
+  Simulated, not for the deck. Nothing published is wrong.
+- Needs Udi: nothing new. For his calls: is there an inland site within a day of the foam plants that
+  could hold TDI tank containers, and what does it charge a tank a day?
+
 ## 2026-12-25  CEO/Product
 - Did: no open CEO PR at start, so no comments to handle. Checks green on main (check_docs OK, 4055 tests
   pass). Acted on the CTO's strike note: PR 29 (https://github.com/UdiRuni/stead-ai/pull/29) puts the
