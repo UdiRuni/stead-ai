@@ -174,8 +174,21 @@ full: a cargo underwriter will hear those three letters as the insurance.
     No source we found says whether cargo could still be collected.
   - **What this means for the price.** The 17% to 70% above is the worst case, where every strike
     locks the stock in. A strike that stops only ships hurts a sharing plant far less in our model.
+    A second simulated look (25 December 2026; strike lengths, frequencies and the lock-in share
+    invented; claims at 52% of premium) puts it in numbers:
+    - If tanks can still leave the port by road, the premium barely moves: $12,000 to $13,000 a
+      plant at $30,000 a stopped day, and $20,000 to $22,000 at $60,000, against $12,000 and
+      $20,000 with no strike. The port stock bridges the held ship.
+    - If every strike locks the stock in, it rises most. One 10-day strike every five years gives
+      about $17,000 and $31,000. One 7-day strike every year gives about $27,000 and $49,000, and
+      then sharing saves a plant only about $5,000 and $1,000 a year against seven weeks of stock
+      alone (about $19,000 and $29,000 with no strike).
+    - So the honest answer to "what do strikes add?" is a range and its condition: little, if
+      tanks can leave by road in a strike; roughly double the premium, if strikes lock the stock
+      in about once a year. The $2M group limit still caps the loss in every case.
     How often each kind happens is not known. These sources are about container terminals; none
-    covers a chemical tank terminal or customs release in a strike. Ask the terminal both.
+    covers a chemical tank terminal or customs release in a strike. Ask the terminal both. Run it
+    with `(cd poc && python3 -m steadpoc.sharedstock --strikes)`; simulated, not a quote.
   - Keeping part of the stock away from the port would cut this risk (product case section 7f).
 - **Two ports are not two risks.** In October 2025 strikes hit Rotterdam and Antwerp at the same
   time (S&P Global,
