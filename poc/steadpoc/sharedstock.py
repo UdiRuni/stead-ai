@@ -56,9 +56,23 @@ stop ships while tanks still leave by road. How often strikes come, how long the
 they are is not known: the grid is invented, and the premium is priced at Lloyd's 2025 claims to
 premium of 52%, the same as the published one.
 
+AN INLAND DEPOT (`depot_study`, asked by Udi via the CEO agent, 2026-12-24, product case 7f). Part of the
+20 tanks waits at a depot inland that a port strike cannot lock in. On an ordinary late ship nothing
+changes but the bill: the early warning leaves time for the longer trip, and every tank taken from the
+depot means a second truck trip when it is replaced (port to depot), $50 a tonne, INVENTED (the published
+$100 a tonne for release, transport and extra storage is the only anchor). When a strike locks the port,
+the depot serves from one or two days after the port shut (a strike is not known in advance), the port
+part not at all. Storage inland is priced like the port ($40 a tank a day): no price for an inland site
+licensed for TDI was found, nor a named site (CEO log, 2026-12-24; Hoyer offers dangerous goods storage
+"at some sites"). Not counted: the one-off trip to place the tanks inland, the plant's own tanks waiting
+at the port, which a real strike would lock in too (so every strike row here is kind to both ways of
+working), and whether a permit would let ten plants' TDI sit at one inland site. The setups stay fixed at
+the published five weeks and 20 tanks, and the strike grid is the invented one of `strike_prices`.
+
 Run: (cd poc && python3 -m steadpoc.sharedstock)                 the published case, about 15 seconds
      (cd poc && python3 -m steadpoc.sharedstock --sensitivity)   what changes it, a few minutes
      (cd poc && python3 -m steadpoc.sharedstock --strikes)       the premium with strikes in, about two minutes
+     (cd poc && python3 -m steadpoc.sharedstock --depot)         part of the stock at an inland depot, a few minutes
 """
 import argparse
 from dataclasses import dataclass, replace
@@ -99,6 +113,13 @@ def days_left(weeks: float, lot_days: int = 30) -> int:
     if weeks <= 0:
         raise ValueError("weeks of stock must be above zero")
     return max(0, round(weeks * 7 - lot_days / 2))
+
+
+def _depot(lot: Lot | None) -> dict:
+    """The inland part of a lot, as `simulate` takes it; nothing for no lot or no depot."""
+    if lot is None or not lot.inland_days:
+        return {}
+    return dict(inland=lot.inland_days, reach_days=lot.reach_days)
 
 
 def port_stock(plants: int = PLANTS, tanks_each: float = TANKS_EACH, refill: str = SOLD_BACK,
@@ -150,7 +171,8 @@ def three_ways(world: World = HARSH, plant: Plant = PLANT, lot: Lot | None = Non
     for name, weeks, stock in ((STAY, FIVE_WEEKS, None), (ALONE, SEVEN_WEEKS, None), (SHARE, FIVE_WEEKS, lot)):
         o = simulate(world, days_left(weeks, plant.lot_days), plant.lot_days, plant.order_days,
                      stock.days if stock else 0, lot.plants, stock.refill if stock else SOLD_BACK,
-                     lot.restock_days, 6, groups, seed, site_days=plant.site_days, detail=stock is not None)
+                     lot.restock_days, 6, groups, seed, site_days=plant.site_days, detail=stock is not None,
+                     **_depot(stock))
         out[name] = Year(name, o, stock, plant, cover if stock else None)
     return out
 
@@ -191,7 +213,7 @@ def best(world: World, plant: Plant, lot: Lot | None, stop_usd: float, plants: i
     def run(stock, n, seed):
         o = simulate(world, stock, plant.lot_days, plant.order_days, lot.days if lot else 0, plants,
                      lot.refill if lot else SOLD_BACK, lot.restock_days if lot else 56, 6, n, seed,
-                     site_days=plant.site_days, detail=lot is not None)
+                     site_days=plant.site_days, detail=lot is not None, **_depot(lot))
         return Year(f"{stock} days", o, lot, plant, cover if lot else None)
     pick = min(stocks, key=lambda x: run(x, max(1, groups // 5), SEED + 1).bill(stop_usd).total)
     return run(pick, groups, SEED + 2)
@@ -354,7 +376,8 @@ def strike_prices(world: World = HARSH, grid=STRIKE_PRICE_GRID, lock_shares=LOCK
     def year(w, name, weeks, stock):
         o = simulate(w, days_left(weeks, plant.lot_days), plant.lot_days, plant.order_days,
                      stock.days if stock else 0, lot.plants, stock.refill if stock else SOLD_BACK,
-                     lot.restock_days, 6, groups, seed, site_days=plant.site_days, detail=stock is not None)
+                     lot.restock_days, 6, groups, seed, site_days=plant.site_days, detail=stock is not None,
+                     **_depot(stock))
         return Year(name, o, stock, plant, cover if stock else None)
 
     calm_world = replace(world, strikes_a_year=0.0, strike_lock_share=1.0)
@@ -401,14 +424,166 @@ def strike_report(rows: list, stop_costs=(CASE.downtime_low_usd, CASE.downtime_h
     return "\n".join(lines)
 
 
+# INVENTED: the inland depot. No named site, price or truck time was found (see the docstring).
+DEPOT_TANKS = (0, 5, 10, 15, 20)              # of the 20 tanks, those kept at the inland depot
+DEPOT_REACH = (1, 2)                          # days from the depot to a plant once a strike shuts the port
+DEPOT_TRIP_USD_PER_TONNE = 50                 # the second truck trip, port to depot, for each tank replaced
+# (strikes a year, days each, share that lock the stock in); the first row is the published world with no strike
+DEPOT_STRIKES = ((0.0, 7, 1.0), (0.2, 10, 1.0), (0.2, 10, 0.5), (1.0, 7, 1.0), (1.0, 7, 0.5))
+
+
+def inland_stock(tanks: float, reach_days: int, lot: Lot | None = None, plant: Plant = PLANT,
+                 trip_usd_per_tonne: float = DEPOT_TRIP_USD_PER_TONNE) -> Lot:
+    """The shared stock with `tanks` of its tank containers at an inland depot, the rest at the port.
+    Tanks are turned into whole days of one plant's use, never more than the whole stock."""
+    lot = port_stock(plant=plant) if lot is None else lot
+    if isinstance(tanks, bool) or not isinstance(tanks, (int, float)) or not 0 <= tanks < float("inf"):
+        raise ValueError("inland tanks must be a number, 0 or more")
+    days = min(lot.days, int(tanks * CASE.tank_tonnes / plant.tonnes_a_day + 1e-9))
+    return replace(lot, inland_days=days, reach_days=reach_days, trip_usd_per_tonne=trip_usd_per_tonne)
+
+
+@dataclass(frozen=True)
+class DepotRow:
+    """The published setups under one strike setting, with part of the port stock inland. `port` is
+    the same strike with every tank at the port; `alone` is seven weeks alone on the same ships."""
+    strikes_a_year: float
+    strike_days: int
+    lock_share: float
+    inland_tanks: float
+    reach_days: int
+    share: Year
+    port: Year
+    alone: Year
+
+    def cost(self, stop_usd: float) -> float:
+        """A plant a year, everything in: own stock, the port stock, draws, trips, fee, stops and premium, less claims."""
+        return self.share.bill(stop_usd).total
+
+    def extra(self, stop_usd: float) -> float:
+        """What the depot adds to a plant's year against every tank at the port. Negative: it saves."""
+        return self.cost(stop_usd) - self.port.bill(stop_usd).total
+
+    def saving(self, stop_usd: float) -> float:
+        """What sharing saves a plant a year against seven weeks alone. Negative: sharing costs more."""
+        return self.alone.bill(stop_usd).total - self.cost(stop_usd)
+
+    def premium(self, stop_usd: float) -> float:
+        return self.share.bill(stop_usd).premium
+
+    def trips(self, stop_usd: float) -> float:
+        return self.share.bill(stop_usd).trips
+
+    def mean_claims(self, stop_usd: float) -> float:
+        """What the cover pays the whole group in an average year."""
+        paid = self.share.claims(stop_usd)
+        return sum(paid) / len(paid)
+
+    def one_in_100(self, stop_usd: float) -> float:
+        return percentile(self.share.claims(stop_usd), 0.99)
+
+    def at_limit(self, stop_usd: float) -> float:
+        return at_limit(self.share, stop_usd)
+
+
+def depot_study(world: World = HARSH, tanks=DEPOT_TANKS, reach=DEPOT_REACH, strikes=DEPOT_STRIKES,
+                plant: Plant = PLANT, lot: Lot | None = None, cover: Cover = COVER,
+                trip_usd_per_tonne: float = DEPOT_TRIP_USD_PER_TONNE, groups: int = 500, seed: int = SEED) -> list:
+    """One row for each strike setting, inland tanks and days to reach a plant. Own stock fixed at the
+    published five and seven weeks; every row runs on the ships of `three_ways`, so the row with no
+    strike and no tank inland is the published case to the dollar. With no tank inland the days to
+    reach a plant do not matter, so that row is given once for each strike setting (reach 0)."""
+    tanks, reach, strikes = tuple(tanks), tuple(reach), tuple(strikes)
+    if not tanks or not reach or not strikes:
+        raise ValueError("nothing to try")
+    for r in reach:
+        if isinstance(r, bool) or not isinstance(r, int) or r < 0:
+            raise ValueError("days to reach a plant must be a whole number, 0 or more")
+    for rate, days, share in strikes:
+        if isinstance(rate, bool) or not isinstance(rate, (int, float)) or not 0 <= rate < float("inf"):
+            raise ValueError("strikes a year must be a number, 0 or more")
+        if isinstance(days, bool) or not isinstance(days, int) or days < 0:
+            raise ValueError("strike days must be a whole number, 0 or more")
+        if isinstance(share, bool) or not isinstance(share, (int, float)) or not 0 <= share <= 1:
+            raise ValueError("a share that lock the stock in must be between 0 and 1")
+    lot = port_stock(plant=plant) if lot is None else replace(lot, inland_days=0)
+    lots = {(0, 0): lot}
+    for t in tanks:
+        for r in reach:
+            stock = inland_stock(t, r, lot, plant, trip_usd_per_tonne)
+            lots[(t, r) if stock.inland_days else (0, 0)] = stock if stock.inland_days else lot
+
+    def year(w, name, weeks, stock):
+        o = simulate(w, days_left(weeks, plant.lot_days), plant.lot_days, plant.order_days,
+                     stock.days if stock else 0, lot.plants, stock.refill if stock else SOLD_BACK,
+                     lot.restock_days, 6, groups, seed, site_days=plant.site_days, detail=stock is not None,
+                     **_depot(stock))
+        return Year(name, o, stock, plant, cover if stock else None)
+
+    rows = []
+    for rate, days, share in strikes:
+        struck = replace(world, strikes_a_year=float(rate), strike_days=days, strike_lock_share=float(share))
+        alone = year(replace(struck, strike_lock_share=1.0), ALONE, SEVEN_WEEKS, None)
+        port = year(struck, SHARE, FIVE_WEEKS, lot)
+        for (t, r), stock in lots.items():
+            y = port if (t, r) == (0, 0) else year(struck, SHARE, FIVE_WEEKS, stock)
+            if not stock.inland_days:
+                inland = 0.0
+            elif t * CASE.tank_tonnes / plant.tonnes_a_day < lot.days + 1:
+                inland = float(t)                       # as asked; whole days of use round it down a little
+            else:
+                inland = round(lot.days * plant.tonnes_a_day / CASE.tank_tonnes, 1)    # more than the stock holds
+            rows.append(DepotRow(float(rate), days, float(share), inland, r, y, port, alone))
+    return rows
+
+
+def depot_report(rows: list, stop_costs=(CASE.downtime_low_usd, CASE.downtime_high_usd)) -> str:
+    """For each strike setting: stops, premium, cost a plant and what the depot adds, by inland tanks
+    and days to reach a plant. Then, for each setting, the split that costs a plant least."""
+    if not rows:
+        raise ValueError("needs at least one row")
+    lo, hi = stop_costs[0], stop_costs[-1]
+    lines = ["The published setups (five weeks, 20 tanks for 10 plants; seven weeks alone), part of the 20 tanks at",
+             f"an inland depot. Strike grid and depot INVENTED: second trip ${rows[0].share.lot.trip_usd_per_tonne:,.0f} "
+             f"a tonne, inland storage at the port price. Costs at {_k(lo)} to {_k(hi)} a stopped day."]
+    settings = list(dict.fromkeys((r.strikes_a_year, r.strike_days, r.lock_share) for r in rows))
+
+    def money(x):
+        return _k(x).replace("$-", "-$")
+    for rate, days, share in settings:
+        group = [r for r in rows if (r.strikes_a_year, r.strike_days, r.lock_share) == (rate, days, share)]
+        head = ("No strike." if not rate or not days else
+                f"{rate:.1f} strikes a year of {days} days, {share:.0%} of them lock the port in.")
+        lines += ["", head,
+                  "  inland  reach | stopped days | stops a year      | premium a plant | cost a plant    | depot adds    | sharing saves",
+                  "  tanks   days  | a plant      |                   |                 |                 | a plant       | vs seven weeks"]
+        for r in group:
+            lines.append(
+                f"  {r.inland_tanks:>5.0f}  {r.reach_days if r.inland_tanks else '-':>5} | "
+                f"{r.share.outcome.stop_days:>8.3f}     | "
+                f"{r.share.outcome.stops:.3f} (1 in {r.share.one_stop_in_years:>3.0f}) | "
+                f"{_k(r.premium(lo)):>6} to {_k(r.premium(hi)):>5} | {_k(r.cost(lo)):>6} to {_k(r.cost(hi)):>6} | "
+                f"{money(r.extra(lo)):>5} to {money(r.extra(hi)):>5} | {money(r.saving(lo)):>5} to {money(r.saving(hi)):>5}")
+        for d in stop_costs:
+            b = min(group, key=lambda r: r.cost(d))
+            where = "every tank at the port" if not b.inland_tanks else \
+                f"{b.inland_tanks:.0f} tanks inland, {b.reach_days} day{'s' * (b.reach_days != 1)} to reach a plant"
+            lines.append(f"  Cheapest at {_k(d)} a stopped day: {where}, {_k(b.cost(d))} a plant a year.")
+    return "\n".join(lines)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Ten foam plants share one port stock. Simulated.")
     ap.add_argument("--sensitivity", action="store_true")
     ap.add_argument("--strikes", action="store_true", help="the premium with strikes in, on an invented strike grid")
+    ap.add_argument("--depot", action="store_true", help="part of the port stock at an inland depot, invented costs")
     a = ap.parse_args(argv)
+    if a.sensitivity + a.strikes + a.depot > 1:
+        ap.error("choose one of --sensitivity, --strikes and --depot")
     print("SIMULATED on public averages and our own cost assumptions. Not a result, not a quote.\n")
-    if a.sensitivity and a.strikes:
-        ap.error("choose --sensitivity or --strikes")
+    if a.depot:
+        print(depot_report(depot_study()))
+        return 0
     if a.strikes:
         print(strike_report(strike_prices()))
         return 0

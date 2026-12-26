@@ -16,23 +16,40 @@ ALWAYS = o.World("always late", ((0.0, 8.0),))
 
 
 def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days,
-              locked=()):
-    """The same rules, one unit and one day at a time, with nothing clever in it."""
+              locked=(), inland=0, reach_days=0):
+    """The same rules, one unit and one day at a time, with nothing clever in it. `inland` units
+    sit at a depot that serves on a locked day only once the port has been shut for `reach_days`
+    days in a row; on an open day it serves once the port part is empty."""
     n = len(schedule)
-    hand, owed = [stock_days] * n, [0] * n
+    hand, owed, owed_in = [stock_days] * n, [0] * n, [0] * n
     boxes = [[[due, lands, lot_days if due < order_days else None] for due, lands in lots] for lots in schedule]
-    free, restock = lot, []
-    out = dict(stop_days=0, stops=0, bridged=0, bridges=0, held=0, at_port=0, locked_stop_days=0)
+    free, restock, free_in, restock_in = lot - inland, [], inland, []
+    out = dict(stop_days=0, stops=0, bridged=0, bridges=0, held=0, at_port=0, locked_stop_days=0, inland_bridged=0)
+
+    def shut(day):
+        return any(start <= day < end for start, end in locked)
+
+    def shut_for(day):
+        """How many days in a row the port was shut just before `day`."""
+        k = 0
+        while day - k - 1 >= 0 and shut(day - k - 1):
+            k += 1
+        return k
     years = [[0] * n for _ in range(max(1, (days - warm) // 365))]
     was = [None] * n                                     # what each plant did yesterday
     for t in range(days):
         free += sum(1 for day in restock if day == t)
         restock = [day for day in restock if day != t]
+        free_in += sum(1 for day in restock_in if day == t)
+        restock_in = [day for day in restock_in if day != t]
         for p in range(n):
             for box in boxes[p]:
                 if box[1] == t:
                     for _ in range(box[2]):
-                        if owed[p] > 0:
+                        if owed_in[p] > 0:
+                            owed_in[p] -= 1
+                            free_in += 1
+                        elif owed[p] > 0:
                             owed[p] -= 1
                             free += 1
                         else:
@@ -41,19 +58,28 @@ def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_d
             for box in boxes[p]:
                 if box[0] - order_days == t:
                     under_way = sum(b[2] for b in boxes[p] if b[2] is not None and b[1] > t)
-                    box[2] = max(0, stock_days + order_days + lot_days - (hand[p] + under_way - owed[p]))
+                    box[2] = max(0, stock_days + order_days + lot_days - (hand[p] + under_way - owed[p] - owed_in[p]))
         for i in range(n):
             p = (i + t) % n
             if hand[p] > 0:
                 hand[p] -= 1
                 now = "own"
-            elif free > 0 and not any(start <= t < end for start, end in locked):
+            elif free > 0 and not shut(t):
                 free -= 1
                 now = "lot"
                 if refill == o.SOLD_BACK:
                     owed[p] += 1
                 else:
                     restock.append(t + restock_days)
+            elif free_in > 0 and (not shut(t) or shut_for(t) >= reach_days):
+                free_in -= 1
+                now = "lot"
+                if t >= warm:
+                    out["inland_bridged"] += 1
+                if refill == o.SOLD_BACK:
+                    owed_in[p] += 1
+                else:
+                    restock_in.append(t + restock_days)
             else:
                 now = "stop"
             if t >= warm:
@@ -68,7 +94,8 @@ def slow_play(schedule, stock_days, lot_days, order_days, lot, refill, restock_d
                     years[min((t - warm) // 365, len(years) - 1)][p] += 1
             was[p] = now
     stopped = [tuple(sorted(d for d in y if d)) for y in years]
-    return out | dict(years=stopped, free=free, owed=sum(owed), coming=len(restock))
+    return out | dict(years=stopped, free=free, owed=sum(owed), coming=len(restock), free_inland=free_in,
+                      owed_inland=sum(owed_in), coming_inland=len(restock_in))
 
 
 @pytest.mark.parametrize("seed", range(24))

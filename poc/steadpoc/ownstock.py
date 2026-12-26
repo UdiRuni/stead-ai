@@ -231,14 +231,21 @@ class Lot:
     margin_rate: float = 14_500 / 240_000       # the published bridge case
     transport_usd_per_tonne: float = 9_500 / 96
     fee_usd: float = 20_000
+    inland_days: int = 0                        # of `days`, the part kept at an inland depot
+    reach_days: int = 1                         # from the depot to a plant, once a strike shuts the port
+    trip_usd_per_tonne: float = 50              # INVENTED: the second truck trip to refill the depot
 
     def __post_init__(self):
         _whole("lot size", self.days, 0)
         _whole("plants", self.plants, 1)
         _whole("restock_days", self.restock_days, 1)
+        _whole("inland_days", self.inland_days, 0)
+        _whole("reach_days", self.reach_days, 0)
+        if self.inland_days > self.days:
+            raise ValueError("the inland part cannot be larger than the lot")
         if self.refill not in REFILLS:
             raise ValueError(f"refill must be one of {', '.join(REFILLS)}")
-        for name in ("margin_rate", "transport_usd_per_tonne", "fee_usd"):
+        for name in ("margin_rate", "transport_usd_per_tonne", "fee_usd", "trip_usd_per_tonne"):
             _money(name, getattr(self, name))
 
     @property
@@ -265,6 +272,7 @@ class Outcome:
     port_days: float = 0.0
     plant_years: tuple = ()
     locked_stop_days: float = 0.0               # days stopped while a strike locked the lot in
+    inland_bridged_days: float = 0.0            # of `bridged_days`, those taken from the inland depot
 
 
 def strike_windows(world: World, days: int, rng: random.Random) -> tuple:
@@ -336,13 +344,42 @@ def _held(empty: int, first: int, last: int) -> int:
     return (top + low) * (top - low + 1) // 2 if last > first and top > 0 else 0
 
 
+def reachable_days(locked: tuple, reach_days: int, days: int) -> frozenset:
+    """The locked days on which the inland depot can already feed a plant. A strike is not known
+    before it starts, so a tank from the depot reaches the plant `reach_days` after the port shuts;
+    strikes that overlap or follow on with no open day between count as one shut port."""
+    _whole("reach_days", reach_days, 0)
+    out, start, end = set(), None, None
+    for s, e in sorted(tuple(w) for w in locked if w[1] > w[0]) + [(10**12, 10**12)]:
+        if start is not None and s <= end:
+            end = max(end, e)
+            continue
+        if start is not None:
+            out.update(range(max(0, start + reach_days), min(days, end)))
+        start, end = s, e
+    return frozenset(out)
+
+
 def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: int, refill: str,
-         restock_days: int, days: int, warm: int, site_days: int = NO_LIMIT, locked: tuple = ()) -> dict:
+         restock_days: int, days: int, warm: int, site_days: int = NO_LIMIT, locked: tuple = (),
+         inland: int = 0, reach_days: int = 0) -> dict:
     """Run every plant in `schedule` day by day. Totals from day `warm` on, all plants together.
     On a day inside a `locked` window (a strike) the lot is still there but nobody can take from
-    it; `locked_stop_days` counts the days stopped on such days."""
+    it; `locked_stop_days` counts the days stopped on such days.
+
+    `inland` of the `lot` days sit at an inland depot that a strike cannot lock in. A plant draws
+    from the port first and from the depot when the port part is empty, both at once on an open
+    day (the early warning gives time for the longer trip). On a locked day only the depot serves,
+    and only from `reach_days` after the port shut (`reachable_days`). A plant whose tanks land
+    pays back the depot first, then the port, so the strike reserve fills first; by sea, a tank
+    goes back to where it was taken from. `inland_bridged` counts draws from the depot: each one
+    brings a second truck trip when it is replaced."""
     n = len(schedule)
+    _whole("inland", inland, 0)
+    if inland > lot:
+        raise ValueError("the inland part cannot be larger than the lot")
     shut_days = {t for start, end in locked for t in range(max(0, start), min(days, end))}
+    far_days = reachable_days(locked, reach_days, days) if inland else frozenset()
     target = stock_days + order_days + lot_days
     landing, ordering, size = defaultdict(list), defaultdict(list), {}
     under_way, owed, empty, since = [0] * n, [0] * n, [stock_days] * n, [warm] * n
@@ -354,25 +391,32 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
             else:
                 ordering[due - order_days].append((p, k))
             landing[lands].append((p, k))
-    free, coming, look = lot, defaultdict(int), 0
+    free, coming, look = lot - inland, defaultdict(int), 0
+    free_in, coming_in, owed_in = inland, defaultdict(int), [0] * n
     bridged_on, stopped_on = [-9] * n, [-9] * n
-    stop_days = stops = bridged = bridges = held = at_port = locked_stop_days = 0
+    stop_days = stops = bridged = bridges = held = at_port = locked_stop_days = inland_bridged = 0
     years = [defaultdict(int) for _ in range(max(1, (days - warm) // 365))]     # days stopped, by plant
     for t in range(days):
         free += coming.pop(t, 0)
+        if inland:
+            free_in += coming_in.pop(t, 0)
         for p, k in landing.get(t, ()):
             q = size.pop((p, k))
             under_way[p] -= q
-            back = min(owed[p], q)                              # 0 unless sold back
+            back_in = min(owed_in[p], q)                        # the depot first; 0 unless sold back
+            owed_in[p] -= back_in
+            free_in += back_in
+            back = min(owed[p], q - back_in)
             owed[p] -= back
             free += back
+            back += back_in
             if t > since[p]:
                 held += _held(empty[p], since[p], t)
                 at_port += _held(empty[p] - site_days, since[p], t)
                 since[p] = t
             empty[p] = max(empty[p], t) + q - back
         for p, k in ordering.get(t, ()):
-            q = max(0, target - max(0, empty[p] - t) - under_way[p] + owed[p])
+            q = max(0, target - max(0, empty[p] - t) - under_way[p] + owed[p] + owed_in[p])
             size[p, k] = q
             under_way[p] += q
         if t < look:
@@ -392,6 +436,17 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
                     bridged += 1
                     bridges += bridged_on[p] != t - 1
                 bridged_on[p] = t
+            elif free_in > 0 and (not is_locked or t in far_days):
+                free_in -= 1
+                if refill == SOLD_BACK:
+                    owed_in[p] += 1
+                else:
+                    coming_in[t + restock_days] += 1
+                if t >= warm:
+                    bridged += 1
+                    inland_bridged += 1
+                    bridges += bridged_on[p] != t - 1
+                bridged_on[p] = t
             else:
                 if t >= warm:
                     stop_days += 1
@@ -405,7 +460,8 @@ def play(schedule: list, stock_days: int, lot_days: int, order_days: int, lot: i
         at_port += _held(empty[p] - site_days, since[p], days)
     return dict(stop_days=stop_days, stops=stops, bridged=bridged, bridges=bridges, held=held,
                 at_port=at_port, locked_stop_days=locked_stop_days, years=[tuple(sorted(y.values())) for y in years],
-                free=free, owed=sum(owed), coming=sum(coming.values()))
+                free=free, owed=sum(owed), coming=sum(coming.values()), inland_bridged=inland_bridged,
+                free_inland=free_in, owed_inland=sum(owed_in), coming_inland=sum(coming_in.values()))
 
 
 @lru_cache(maxsize=12)
@@ -425,29 +481,35 @@ def _ships(world: World, lot_days: int, plants: int, days: int, groups: int, see
 def simulate(world: World, stock_days: int, lot_days: int = 30, order_days: int = 45,
              lot: int = 0, plants: int = 1, refill: str = SOLD_BACK, restock_days: int = 56,
              years: int = 6, groups: int = 60, seed: int = SEED, warm: int = 200,
-             site_days: int = NO_LIMIT, detail: bool = False) -> Outcome:
+             site_days: int = NO_LIMIT, detail: bool = False, inland: int = 0, reach_days: int = 0) -> Outcome:
     """Average year of one plant over `groups` groups of `plants` plants. The same seed gives the
-    same ships whatever the stock or the lot, so setups are compared on equal luck."""
+    same ships whatever the stock or the lot, so setups are compared on equal luck. `inland` of
+    the `lot` days sit at a depot a strike cannot lock in (see `play`)."""
     for name, value, least in (("stock_days", stock_days, 0), ("lot_days", lot_days, 1),
                                ("order_days", order_days, 1), ("lot", lot, 0), ("plants", plants, 1),
                                ("restock_days", restock_days, 1), ("years", years, 1),
-                               ("groups", groups, 1), ("warm", warm, 0), ("site_days", site_days, 0)):
+                               ("groups", groups, 1), ("warm", warm, 0), ("site_days", site_days, 0),
+                               ("inland", inland, 0), ("reach_days", reach_days, 0)):
         _whole(name, value, least)
+    if inland > lot:
+        raise ValueError("the inland part cannot be larger than the lot")
     if refill not in REFILLS:
         raise ValueError(f"refill must be one of {', '.join(REFILLS)}")
     days = warm + 365 * years
     total, group_years, plant_years = defaultdict(int), [], []
     for schedule, locked in _ships(world, lot_days, plants, days, groups, seed):
         r = play(schedule, stock_days, lot_days, order_days, lot, refill, restock_days, days, warm, site_days,
-                 locked)
+                 locked, inland, reach_days)
         group_years += [sum(y) for y in r["years"]]
         plant_years += r["years"] if detail else []
-        for key in ("stop_days", "stops", "bridged", "bridges", "held", "at_port", "locked_stop_days"):
+        for key in ("stop_days", "stops", "bridged", "bridges", "held", "at_port", "locked_stop_days",
+                    "inland_bridged"):
             total[key] += r[key]
     per = groups * plants * years
     return Outcome(total["stop_days"] / per, total["stops"] / per, total["bridged"] / per,
                    total["bridges"] / per, total["held"] / per / 365, tuple(group_years),
-                   total["at_port"] / per / 365, tuple(plant_years), total["locked_stop_days"] / per)
+                   total["at_port"] / per / 365, tuple(plant_years), total["locked_stop_days"] / per,
+                   total["inland_bridged"] / per)
 
 
 @dataclass(frozen=True)
@@ -489,10 +551,12 @@ class Bill:
     fee: float = 0.0
     premium: float = 0.0
     claims: float = 0.0                        # paid back by the cover
+    trips: float = 0.0                         # second truck trips to refill an inland depot
 
     @property
     def total(self) -> float:
-        return self.own_stock + self.stops + self.lot + self.bridges + self.fee + self.premium - self.claims
+        return (self.own_stock + self.stops + self.lot + self.bridges + self.fee + self.premium - self.claims
+                + self.trips)
 
 
 def bill(plant: Plant, outcome: Outcome, lot: Lot | None = None, cover: Cover | None = None) -> Bill:
@@ -507,8 +571,9 @@ def bill(plant: Plant, outcome: Outcome, lot: Lot | None = None, cover: Cover | 
         paid = cover.claims(plant, outcome)
         claims = sum(paid) / len(paid) / lot.plants
         premium = claims / cover.loss_ratio
+    trips = outcome.inland_bridged_days * plant.tonnes_a_day * lot.trip_usd_per_tonne
     return Bill(own, stops, lot.days_per_plant * plant.stock_day_usd,
-                lot.bridge_usd(plant, outcome.bridged_days), lot.fee_usd, premium, claims)
+                lot.bridge_usd(plant, outcome.bridged_days), lot.fee_usd, premium, claims, trips)
 
 
 @dataclass(frozen=True)
@@ -529,7 +594,8 @@ def _run(plant: Plant, world: World, stock: int, lot: Lot | None, plant_years: i
     n = lot.plants if lot else 1
     return simulate(world, stock, plant.lot_days, plant.order_days, lot.days if lot else 0, n,
                     lot.refill if lot else SOLD_BACK, lot.restock_days if lot else 56,
-                    years, max(1, round(plant_years / n / years)), seed, site_days=plant.site_days)
+                    years, max(1, round(plant_years / n / years)), seed, site_days=plant.site_days,
+                    inland=lot.inland_days if lot else 0, reach_days=lot.reach_days if lot and lot.inland_days else 0)
 
 
 def _cheapest(plant, world, tries, cover, plant_years) -> Setup:
