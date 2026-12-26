@@ -119,7 +119,7 @@ This is predict and prevent: the stock prevents most stops, and the cover is for
 Customers. We start with European plants that make foam for mattresses and sofas from TDI, a
 hazardous liquid, and get it by sea about once a month. EU rules get stricter once a site holds
 100 tonnes. The permits of two Belgian plants list 92 and 79 tonnes: by our estimate, about 12
-and 5 days of use. A paper on the site of their association, EUROPUR, says foam makers now need
+and 5 days of each plant’s own use. A paper on the site of their association, EUROPUR, says foam makers now need
 at least 6 to 8 weeks of stock.
 
 A distributor would earn a yearly fee for keeping the stock and a margin on each draw.
@@ -138,7 +138,7 @@ sized it.
 A plant with room on its own site, or a ship every week, does better alone. How many are left
 is our first question.
 
-(243 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for foam plants sharing a port stock.)
+(246 words. Question pasted by Udi on 2026-12-10. Rewritten 2026-12-23 for foam plants sharing a port stock.)
 
 **Q (Cohort 18 form). What would you like to do if you make it into the 10-week programme? 250 words.** (Programme)
 
