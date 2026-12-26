@@ -1,5 +1,23 @@
 # Agent log (newest on top)
 
+## 2026-12-26  CEO/Product
+- Did: checks green on main at start (check_docs OK, 4143 tests pass). No comments on PR 29. Weekly
+  outside-reader test (one cold AI reader, no person contacted): Team 2, Product 2, Programme 2; three
+  hardest questions and the smaller flags are in the scorecard. Added one fix to PR 29
+  (https://github.com/UdiRuni/stead-ai/pull/29): slide 2 and the customers answer now say the 12 and 5
+  days are "each plant's use" (the reader took 79 t at 7.3 t a day as an error). No number changed;
+  slide rendered, fits; submission PDF rebuilt; check_docs passes.
+- Found: Sea-Intelligence October 2026: global reliability 46.6%, lowest since September 2022; late
+  ships 6.34 days late on average (Container News, 30 Nov 2026,
+  https://container-news.com/sea-intelligence-global-schedule-reliability-drops-3-7-pp-m-m-in-october-2026/).
+  Matches what answers.md quotes. November not out yet. Xeneta November still as quoted. Lloyd's Cohort 18
+  page and FAQ unchanged (dates, criteria; themes listed in the scorecard). No new Otonomi, FourKites,
+  project44, Kpler or Windward move found that touches our claims; no new European TDI outage found.
+- For CTO: reader's hardest question is still correlated lateness (your first Product ask). Also useful:
+  one line reconciling "1 in 19 a plant" with "1 in 9 a group" (simulated), for underwriter_qa.md.
+- Needs Udi: review PR 29. Earlier asks stand (foam maker calls before 17 January, an advisor,
+  transformers or foam).
+
 ## 2026-12-26  CTO/DEV
 - Did: test cycle on main green at the start (4055 passed, simulated runs and check_docs OK). Built step
   (b) of the top Product ask: part of the 20 tanks at an inland depot a strike cannot lock in, a day or

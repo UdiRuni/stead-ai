@@ -15,6 +15,12 @@ disruption" (https://www.lloyds.com/insights/lloyds-lab/cohort-17). That is our 
 The accelerator page promises mentors, market access and pilots with syndicates; it does
 not mention data (https://www.lloyds.com/insights/lloyds-lab/programmes-and-initiatives/lloyds-lab-accelerator).
 
+Re-read 2026-12-26: Cohort 18 page and FAQ unchanged (close 17 Jan 2027 11:59pm GMT, notice 8 Feb,
+Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun, webinar 6 Jan 3 to 4 pm). Themes: "Resilience in an
+Interconnected World", "Powering the Transition: The Energy, Compute and Carbon Nexus", "Emerging
+Liability and Frontier Risk". Still no questions on the page and no mandatory weeks named; FAQ criteria
+unchanged (https://www.lloyds.com/insights/lloyds-lab/cohort-18, https://www.lloyds.com/insights/lloyds-lab/faqs).
+
 Re-read 2026-12-16: Cohort 18 page and FAQ unchanged (close 17 Jan 2027 11:59pm GMT,
 notice 8 Feb, Pitch Day 10 Mar, start 19 Apr, Demo Day 23 Jun, webinar 6 Jan 3 to 4 pm;
 no questions on the page). Accelerator page still says shortlist 5 Feb and calls 19 Apr
@@ -247,6 +253,39 @@ still carry the old wording, and weeks 7 to 10 still need a distributor we do no
 | Clear writing | First outside-reader test 2026-11-21 (section below); plain-language pass still waits in pull request 1 | CEO |
 | Market size (Product, per the scoring guidance) | Not shown anywhere. Needs a sourced figure or an honest "not yet sized" | CEO, in the application answers |
 | Traction in the insurance industry (Programme, per the scoring guidance) | None. Interviews with underwriters would be the first evidence | Udi |
+
+## Outside-reader test, 2026-12-26 (main, deck, brief and form answers)
+
+One AI agent that had not seen the work read the deck text, the brief and answers.md cold as a
+sceptical London cargo underwriter; no person was contacted. It scored Team 2, Product 2,
+Programme 2. Our own scores change only on a Monday.
+
+1. **"You price a 1 in 9 bad year on four months of one route. Why believe the rate?"** (Product.)
+   Slide 5 footnote, brief "Our model", answers "Biggest risks" admit it; claims "about double" if
+   weeks of ships run late together. Satisfied: no. It also read answers.md ("at world-average
+   punctuality a five-week plant stops only about once in eight years") as undoing slide 6's "once a
+   year". Gap: correlated lateness (CTO backlog, first Product ask) and one line that says slide 6 is
+   the Far East to Europe lane, not the world average. Owner: CTO, then CEO.
+2. **"Your plants already keep stock at the port. Is this not pooled consignment stock a distributor
+   could offer without you?"** (Product: innovation.) Slide 7, brief section 5, answers "Why is this
+   new". Satisfied: partly. The saving over going alone ($10k to $40k a plant) is close to our $20k
+   fee, and shrinks to $4k to $10k at $20 a day storage or with five plants. Owner: Udi (foam maker
+   calls decide it); CEO keeps the comparison honest.
+3. **"Who keeps the trigger record, and what stops a plant running its stock down?"** (Product:
+   suitability.) Slide 5, brief section 3, answers "How it works". Satisfied: partly. stead.ai runs
+   one of the two records and is paid by the insured; "agreed stock" is declared, not measured; the
+   brief says the agreed daily sum "is never more than the plant's own loss", which mixes agreed value
+   and indemnity. Owner: CEO, with counsel in weeks 4 to 6; consider a third-party stock count.
+
+Also flagged: (a) slide 2 "92 and 79 tonnes: about 12 and 5 days" read as an arithmetic error (79 t at
+7.3 t a day is 11 days; the plants differ in output). Fix proposed in PR 29 on 2026-12-26. (b) Lead
+statistic 4% on time beside Sea-Intelligence's 45% may read as cherry-picking; the notes already give
+both. (c) Slide 1 says "Theme 1: predict and prevent", the brief says "Theme 1: Resilience in an
+Interconnected World" (the Cohort 18 page, read 2026-12-26, names that theme). (d) Ranges drift in
+answers.md: going alone "$75,000 to $88,000", "$75,000 to $80,000", "$77,000 to $88,000" (different
+setups, but not labelled as such). (e) "1 in 19 years" a plant (slide 6) and "1 in 9" a group (slide 5)
+are not reconciled on the page. (f) Jargon for a non-shipping reader: "approved TDI", "T+18", "stock
+days", "manuscript wording", "coverholder", "Seveso". Polish only; take with the next material change.
 
 ## Outside-reader test, 2026-12-23, evening (PR 26, foam plants sharing a port stock)
 
